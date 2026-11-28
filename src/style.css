@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #ece8e0;
+  color: #1c2733;
+}
+
+.app {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.canvas-wrap {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(28, 39, 51, 0.12);
+  padding: 12px;
+}
+
+canvas {
+  display: block;
+  border-radius: 10px;
+  touch-action: none;
+  user-select: none;
+}
+
+.side {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(28, 39, 51, 0.08);
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+#puzzle-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #4a5663;
+}
+
+select,
+button {
+  font: inherit;
+  border-radius: 9px;
+  border: 1px solid #c9cfd8;
+  padding: 8px 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+select {
+  width: 100%;
+}
+
+button {
+  background: #2f6fed;
+  color: #fff;
+  border-color: #2f6fed;
+  flex: 1;
+}
+
+button.secondary {
+  background: #fff;
+  color: #1c2733;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+#status {
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f3f5f8;
+  border-left: 4px solid #8a94a3;
+}
+
+#status[data-tone='ok'] {
+  border-left-color: #2f9e44;
+  background: #edf9f0;
+}
+
+#status[data-tone='warn'] {
+  border-left-color: #d68910;
+  background: #fdf6e3;
+}
+
+#status[data-tone='error'] {
+  border-left-color: #e5484d;
+  background: #fdecee;
+}
+
+#goal-banner {
+  font-weight: 700;
+  color: #2f9e44;
+  min-height: 22px;
+}
+
+.legend {
+  font-size: 12px;
+  color: #6a7683;
+  line-height: 1.8;
+}
+
+.legend .swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}

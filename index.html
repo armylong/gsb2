@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>杯托换位 · 桌面规则原型</title>
+  </head>
+  <body>
+    <div class="app">
+      <div class="canvas-wrap">
+        <canvas id="board"></canvas>
+      </div>
+      <div class="side">
+        <div class="card">
+          <h1>杯托换位原型</h1>
+          <select id="puzzle-select" aria-label="选择题目"></select>
+        </div>
+        <div class="card">
+          <p id="puzzle-desc"></p>
+        </div>
+        <div class="card">
+          <div id="goal-banner"></div>
+          <div class="btn-row">
+            <button id="btn-undo" disabled>撤销 (⌘Z)</button>
+            <button id="btn-reset" class="secondary">重来</button>
+          </div>
+          <div class="btn-row" style="margin-top: 8px">
+            <button id="btn-check" class="secondary">检查合法动作</button>
+            <button id="btn-hint" class="secondary">提示</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="status"></div>
+        </div>
+        <div class="card legend">
+          <div><span class="swatch" style="background:#fff;border:1px solid #8a94a3"></span>白板孔;虚线彩圈是该杯目标孔,✓ 表示已到位</div>
+          <div>横向/纵向色带是可抽出的托盘,公共孔被多个托盘共用,同时只能有一只杯</div>
+          <div>长杯沿向占两孔,转向后占锚孔的垂直相邻两孔;拖动中红色=该落点会撞</div>
+          <div>拖到一半松开或按 Esc 都会回到原位置;点托盘可查看拦截的杯子</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
