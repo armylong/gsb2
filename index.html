@@ -1,97 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>流线绘图台 · 本地流速场</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="app">
-    <aside class="panel">
-      <header>
-        <h1>流线绘图台</h1>
-        <p class="sub">程序生成流速场 · canvas 本地绘制 · 无外部数据</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地流线绘图页</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>流线绘图页</h1>
+            <p class="subtitle">程序生成的流速场 · 沿流向与逆流向追踪 · 场景坐标可导出</p>
+          </div>
+        </div>
+        <div class="field-tabs" role="tablist" aria-label="流速图">
+          <button class="field-tab" data-field="vortex" role="tab" aria-selected="true">绕中心打转</button>
+          <button class="field-tab" data-field="confluence" role="tab" aria-selected="false">从两侧汇入</button>
+          <button class="field-tab" data-field="obstacle" role="tab" aria-selected="false">绕静止圆区</button>
+        </div>
+        <div class="masthead-actions">
+          <button id="btn-export-json" class="btn ghost">导出路径 JSON</button>
+          <button id="btn-export-png" class="btn ghost">导出对照图</button>
+          <button id="btn-help" class="btn ghost icon" aria-label="操作说明">?</button>
+        </div>
       </header>
 
-      <section class="group">
-        <h2>流速图</h2>
-        <select id="fieldSelect" aria-label="选择流速图"></select>
-        <p id="fieldDesc" class="desc"></p>
-      </section>
+      <main class="workspace">
+        <aside class="rail rail-left" aria-label="绘图控制">
+          <section class="card">
+            <div class="card-head">
+              <span class="kicker" id="field-kicker">旋涡</span>
+              <h2 id="field-title">绕中心打转</h2>
+            </div>
+            <p class="muted" id="field-desc"></p>
+            <p class="hint" id="field-hint"></p>
+            <div class="field-meta">
+              <span id="field-extent">场景 x −100..100 · y −62.5..62.5</span>
+            </div>
+          </section>
 
-      <section class="group">
-        <h2>起点</h2>
-        <label class="row">
-          线间密度
-          <select id="densitySelect" aria-label="线间密度">
-            <option value="sparse">稀疏（弱密度）</option>
-            <option value="normal" selected>标准</option>
-            <option value="dense">较密</option>
-          </select>
-        </label>
-        <div class="btn-grid">
-          <button id="btnRedistribute" type="button">重新分布自动起点</button>
-          <button id="btnClearAuto" type="button">清除未锁定起点</button>
-        </div>
-        <div class="btn-grid">
-          <button id="btnLock" type="button">锁定 / 解锁选中</button>
-          <button id="btnDelete" type="button">删除选中起点</button>
-        </div>
-        <p class="hint">点击画布放置手动起点（粉色）；锁定后重新分布与切换流速图都会保留。</p>
-      </section>
+          <section class="card">
+            <div class="card-head"><h2>操作</h2></div>
+            <div class="segmented" role="group" aria-label="指针模式">
+              <button class="seg-btn" data-mode="probe" aria-pressed="true">探针</button>
+              <button class="seg-btn" data-mode="place" aria-pressed="false">放起点</button>
+              <button class="seg-btn" data-mode="pan" aria-pressed="false">移动</button>
+            </div>
+            <p class="micro" id="mode-hint">点画面任意处: 显示该点的方向、速度与旋转方向。</p>
+            <div class="toggle-row">
+              <label class="check"><input type="checkbox" id="opt-arrows" checked /> 规则箭头</label>
+              <label class="check"><input type="checkbox" id="opt-guides" checked /> 网格与边框</label>
+            </div>
+            <div class="toggle-row">
+              <label class="check"><input type="checkbox" id="opt-auto" /> 自动起点</label>
+              <button class="btn tiny" id="btn-locate-probe" disabled>定位探针</button>
+            </div>
+          </section>
 
-      <section class="group">
-        <h2>显示</h2>
-        <label class="check"><input type="checkbox" id="chkArrowGrid" checked /> 规则箭头网格</label>
-        <label class="check"><input type="checkbox" id="chkStreamArrows" checked /> 流线方向箭头</label>
-        <label class="check"><input type="checkbox" id="chkZones" checked /> 静止区 / 涡核</label>
-        <label class="check"><input type="checkbox" id="chkReference" /> 解析参考曲线（检查场）</label>
-        <div class="btn-grid">
-          <button id="btnZoomIn" type="button">放大 +</button>
-          <button id="btnZoomOut" type="button">缩小 −</button>
-          <button id="btnResetView" type="button">复位视图</button>
-        </div>
-        <label class="row">
-          工具
-          <select id="toolSelect" aria-label="指针工具">
-            <option value="seed" selected>放置 / 选择起点</option>
-            <option value="probe">探测速度方向</option>
-          </select>
-        </label>
-      </section>
+          <section class="card" id="auto-card">
+            <div class="card-head">
+              <h2>自动起点</h2>
+              <span class="badge" id="auto-count">0</span>
+            </div>
+            <label class="slider-label" for="density">
+              <span>线间密度</span>
+              <span class="mono" id="density-value">24 场景单位</span>
+            </label>
+            <input type="range" id="density" min="10" max="46" step="1" value="24" />
+            <div class="density-ends"><span>更密</span><span>更疏 (弱一些)</span></div>
+            <div class="row wrap">
+              <button class="btn primary" id="btn-reseed">重新分布</button>
+              <button class="btn" id="btn-repeat-seed">同视图重复生成</button>
+            </div>
+            <div class="seed-row">
+              <span class="micro">种子</span>
+              <span class="mono" id="seed-value">—</span>
+              <button class="btn tiny ghost" id="btn-seed-minus" aria-label="上一批">−</button>
+              <button class="btn tiny ghost" id="btn-seed-plus" aria-label="下一批">+</button>
+            </div>
+            <p class="micro" id="seed-note">自动起点按当前可见范围铺开; 同视图同种子可重复生成完全相同的起点。</p>
+          </section>
 
-      <section class="group">
-        <h2>导出与检查</h2>
-        <div class="btn-grid">
-          <button id="btnExportJSON" type="button">导出路径 JSON（场景坐标）</button>
-          <button id="btnExportPNG" type="button">导出对照图 PNG</button>
-        </div>
-        <button id="btnRunCheck" class="full" type="button">运行本地检查（直线 / 圆路径）</button>
-        <div id="checkSummary" class="check-summary" hidden></div>
-      </section>
+          <section class="card grow">
+            <div class="card-head">
+              <h2>起点列表</h2>
+              <span class="badge" id="start-count">0</span>
+            </div>
+            <div class="start-list" id="start-list">
+              <p class="empty">还没有起点。切到「放起点」模式, 在画面上点几处。</p>
+            </div>
+          </section>
 
-      <section class="group">
-        <h2>选中起点</h2>
-        <div id="seedInfo" class="seed-info muted">未选中</div>
-      </section>
+          <section class="card">
+            <div class="card-head"><h2>导出与检查</h2></div>
+            <div class="row wrap">
+              <button class="btn" id="btn-check">运行本地检查</button>
+              <button class="btn ghost" id="btn-export-csv">导出 CSV</button>
+              <button class="btn ghost" id="btn-clear">清空全部</button>
+            </div>
+            <p class="micro">检查用直线匀速与已知圆两套参照场, 在浏览器里即时跑一遍; 同样的检查也能用 npm run test / npm run verify 离线执行。</p>
+            <div id="check-summary" class="check-summary"></div>
+          </section>
+        </aside>
 
-      <footer class="tips">
-        <p>拖拽平移 · 滚轮缩放（锚定光标） · Alt+点击切换为探测</p>
-        <p>停止点颜色：<span class="dot" style="background:#898781"></span>边界
-          <span class="dot" style="background:#fab219"></span>零速
-          <span class="dot" style="background:#ec835a"></span>静止区
-          <span class="dot" style="background:#199e70"></span>闭合
-          <span class="dot" style="background:#e36363"></span>步数保护</p>
-      </footer>
-    </aside>
+        <section class="stage-wrap">
+          <div class="stage-toolbar">
+            <div class="legend">
+              <span class="legend-item"><i class="swatch blue"></i>自动线</span>
+              <span class="legend-item"><i class="swatch ink"></i>手动线</span>
+              <span class="legend-item"><i class="swatch orange"></i>选中</span>
+              <span class="legend-item"><i class="swatch red"></i>被挡住</span>
+              <span class="legend-item"><i class="swatch violet"></i>已锁定</span>
+            </div>
+            <div class="zoom-hud">
+              <button class="btn tiny" id="btn-zoom-out" aria-label="缩小">−</button>
+              <button class="btn tiny" id="btn-zoom-fit" aria-label="适应画面">适应</button>
+              <button class="btn tiny" id="btn-zoom-in" aria-label="放大">+</button>
+              <span class="mono zoom-label" id="zoom-label">100%</span>
+            </div>
+          </div>
+          <div class="canvas-shell" id="canvas-shell">
+            <canvas id="stage" aria-label="流速场与流线画布"></canvas>
+            <div class="axis-label x" id="axis-x">x →</div>
+            <div class="axis-label y" id="axis-y">y ↑</div>
+            <div class="canvas-empty" id="canvas-empty">
+              <strong>点一处看看流向</strong>
+              <span>切到「放起点」可以从任意处向上下游各画一条路径。</span>
+            </div>
+          </div>
+          <div class="stage-footer">
+            <span id="status-line" class="status">探针模式 · 点击画面读取方向与速度</span>
+            <span class="micro" id="mouse-coords">场景坐标 —</span>
+          </div>
+        </section>
 
-    <main class="stage">
-      <canvas id="canvas"></canvas>
-      <div id="statusBar" class="status-bar"></div>
-    </main>
-  </div>
+        <aside class="rail rail-right" aria-label="读数与解释">
+          <section class="card">
+            <div class="card-head">
+              <h2>探针读数</h2>
+              <span class="badge muted" id="probe-badge">未取点</span>
+            </div>
+            <div id="probe-readout" class="readout">
+              <div class="big-num" id="probe-angle">—</div>
+              <div class="big-unit" id="probe-angle-label">方向 (°)</div>
+              <div class="kv"><span>速度</span><b id="probe-speed">—</b></div>
+              <div class="kv"><span>场景坐标</span><b class="mono" id="probe-pos">—</b></div>
+              <div class="kv"><span>旋转方向</span><b id="probe-swirl">—</b></div>
+              <div class="kv"><span>状态</span><b id="probe-state">—</b></div>
+            </div>
+            <div class="arrow-dial" id="probe-dial" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--rule)" />
+                <line x1="60" y1="60" x2="60" y2="20" stroke="var(--muted)" />
+                <g id="dial-needle">
+                  <line x1="60" y1="60" x2="60" y2="22" stroke="var(--select)" stroke-width="2.4" />
+                  <circle cx="60" cy="22" r="3.2" fill="var(--select)" />
+                </g>
+                <circle cx="60" cy="60" r="2.4" fill="var(--ink)" />
+              </svg>
+            </div>
+          </section>
 
-  <script type="module" src="dist/src/app/main.js"></script>
-</body>
+          <section class="card">
+            <div class="card-head">
+              <h2>选中路径</h2>
+              <span class="badge muted" id="sel-badge">未选中</span>
+            </div>
+            <div id="sel-readout">
+              <p class="empty">在上方起点列表或画面上选中一条路径。</p>
+            </div>
+            <div class="row wrap" id="sel-actions" hidden>
+              <button class="btn" id="btn-lock">锁定</button>
+              <button class="btn ghost" id="btn-delete">删除</button>
+              <button class="btn ghost" id="btn-focus">居中</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>为什么停在这里</h2>
+              <span class="badge muted" id="stop-badge">—</span>
+            </div>
+            <div id="stop-readout">
+              <p class="empty">选中路径后, 这里会说明正向与反向各自停下的原因。</p>
+            </div>
+            </section>
+
+          <section class="card">
+            <div class="card-head"><h2>缩放不变</h2></div>
+            <div class="kv"><span>当前视图 (场景)</span><b class="mono" id="view-rect">—</b></div>
+            <div class="kv"><span>选中起点在场景里</span><b class="mono" id="sel-scene-pos">—</b></div>
+            <div class="kv"><span>同一像素落点</span><b class="mono" id="sel-screen-pos">—</b></div>
+            <p class="micro">线宽按屏幕像素固定; 平移缩放只改变观察窗口, 不改变记录的场景坐标。</p>
+          </section>
+        </aside>
+      </main>
+
+      <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+      <dialog id="help-dialog">
+        <header>
+          <h2>怎么用</h2>
+          <button class="btn tiny ghost" id="btn-help-close">关闭</button>
+        </header>
+        <ol>
+          <li>在「探针」模式下点一处, 右侧给出方向角、速度与绕行方向。</li>
+          <li>切到「放起点」, 点几处; 每个起点都会沿流向和逆流向画出同一条路径, 两边都从起点出发。</li>
+          <li>路径出画面, 或进入无流速区 (旋涡眼、静止圆区、汇入核心) 就在那里停下, 右侧写明原因。</li>
+          <li>绕回起点时按闭合处理: 闭合到起点即停, 不会叠很多圈才耗尽长度。</li>
+          <li>打开「自动起点」, 用密度滑块和「重新分布」铺开; 同视图点「同视图重复生成」得到完全相同的一批。</li>
+          <li>手动放的线点「锁定」后, 重新分布、切换流速图、缩放都会保留。</li>
+          <li>滚轮缩放, 拖拽平移; 线宽保持不变, 选中的起点在场景里的坐标不变。</li>
+          <li>「导出路径 JSON」记录每个点的场景坐标; 「导出对照图」附带直线匀速与已知圆的检查面板。</li>
+        </ol>
+      </dialog>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

@@ -1,166 +1,233 @@
-// 程序生成的二维流速场。不模拟真实流体，只给出位置 -> 速度向量的解析公式，
-// 便于用已知解析路径（匀速直线、刚体旋转圆）做本地检查。
-import {
-  Vec2,
-  VelocityField,
-  StopZone,
-  Rect,
-  pointInZone,
-  pointInRect,
-  clamp
-} from './types.js';
+import type { BlockInfo, FieldDecor, FlowField } from './types';
+import { length, rectContains } from './vec';
+import type { Rect, Vec2 } from './vec';
 
-/** 统一场景：1000 x 800，原点在中心，y 轴向下（与 canvas 一致） */
-export const WORLD: Rect = { xmin: -500, xmax: 500, ymin: -400, ymax: 400 };
-const SPEED_FLOOR = 1e-6;
+/**
+ * Three program-generated velocity pictures.
+ *
+ * Every field is analytic (no integration of real fluid), bounded inside the
+ * scene extent, and has an explicit zero-flow region so the stream tracer's
+ * stop reasons are visible and testable.
+ */
 
-function inWorld(p: Vec2): boolean {
-  return pointInRect(p, WORLD);
-}
+const SCENE: Rect = { x0: -100, y0: -62.5, x1: 100, y1: 62.5 };
 
-/** 通用判定：在场景内且不在任何静止区里 */
-function placeable(p: Vec2, zones: StopZone[]): boolean {
-  return inWorld(p) && !zones.some((z) => pointInZone(p, z));
-}
+const VORTEX_CORE = 7.5;
+const VORTEX_EYE = 3.8;
 
-/* ---------------- 1. 绕中心打转（Lamb-Oseen 涡 + 微弱向心吸入） ---------------- */
-
-const VORTEX_CORE_R = 28;
-const VORTEX_GAMMA = 900; // 环量，决定切向速度尺度
-const VORTEX_INWARD = 0.008; // 向心漂移系数，使流线为缓慢收紧的螺旋
-
-function vortexVelocity(p: Vec2): Vec2 {
-  const dx = p.x;
-  const dy = p.y;
-  const r2 = dx * dx + dy * dy;
-  const r = Math.sqrt(r2);
-  // Lamb-Oseen：切向速度 Vθ = Γ/(2πr)·(1 − e^(−r²/rc²))，中心为 0、核外 ~1/r
-  const tangential =
-    (VORTEX_GAMMA / (2 * Math.PI * Math.max(r, 1e-9))) *
-    (1 - Math.exp(-r2 / (VORTEX_CORE_R * VORTEX_CORE_R)));
-  // 切向单位向量（顺时针：屏幕坐标下 (dy, -dx)/r）
-  const tx = r > 1e-9 ? dy / r : 0;
-  const ty = r > 1e-9 ? -dx / r : 0;
-  // 向心（吸入）分量，让路径在有限长度内抵达涡核并触发「涡核停止」
-  const inward = VORTEX_INWARD * r;
-  const u = tangential * tx - (r > 1e-9 ? (inward * dx) / r : 0);
-  const v = tangential * ty - (r > 1e-9 ? (inward * dy) / r : 0);
-  return { x: u, y: v };
-}
-
-/* ---------------- 2. 从两侧汇入（向 x=0 汇聚，中间为停滞线） ---------------- */
-
-const CONVERGE_STAG_R = 10;
-
-function convergeVelocity(p: Vec2): Vec2 {
-  // 二维汇聚（sink 型）：u=-k·x、v=-k'·y，两个分量都指向中心，
-  // 左右来流沿内收曲线汇入中心停滞盘；停滞线 x=0 上仍有纵向速度，不会提前零速停笔。
-  return { x: -0.9 * p.x, y: -0.25 * p.y };
-}
-
-/* ---------------- 3. 绕静止圆区（均匀来流 + 圆柱势流） ---------------- */
-
-const CYL = { x: 0, y: 0, r: 90 };
-const U_INF = 60;
-
-function cylinderVelocity(p: Vec2): Vec2 {
-  const dx = p.x - CYL.x;
-  const dy = p.y - CYL.y;
-  const r2 = dx * dx + dy * dy;
-  const a2 = CYL.r * CYL.r;
-  // 势流绕圆柱（来流沿 +x）：
-  // u = U·(1 − a²(r²−2x²)/r⁴)，v = −U·a²·2xy/r⁴
-  const u = U_INF * (1 - (a2 * (r2 - 2 * dx * dx)) / (r2 * r2));
-  const v = U_INF * (-(a2 * 2 * dx * dy) / (r2 * r2));
-  return { x: u, y: v };
-}
-
-/* ---------------- 检查专用：匀速直线来流（解析路径 = 直线） ---------------- */
-
-function uniformVelocity(p: Vec2): Vec2 {
-  void p;
-  return { x: 60, y: 0 };
-}
-
-/* ---------------- 检查专用：刚体旋转（解析路径 = 正圆） ---------------- */
-
-const RIGID_OMEGA = 0.08;
-
-function rigidVelocity(p: Vec2): Vec2 {
-  // 屏幕坐标下顺时针刚体旋转
-  return { x: RIGID_OMEGA * p.y, y: -RIGID_OMEGA * p.x };
-}
-
-/* ---------------- 工厂与注册表 ---------------- */
-
-export const FIELD_DEFS = {
-  vortex: {
-    id: 'vortex',
-    label: '绕中心打转（螺旋涡）',
-    desc: 'Lamb-Oseen 涡，切向速度核外按 1/r 衰减，叠加微弱向心吸入；路径收紧到涡核即停。',
-    speedFloor: SPEED_FLOOR,
-    zones: [{ kind: 'circle' as const, x: 0, y: 0, r: VORTEX_CORE_R }],
-    velocity: vortexVelocity
-  },
-  converge: {
-    id: 'converge',
-    label: '从两侧汇入',
-    desc: 'u=−0.9x、v=−0.25y 的 sink 型汇聚场，左右来流沿内收曲线汇入中心停滞盘。',
-    speedFloor: SPEED_FLOOR,
-    zones: [{ kind: 'circle' as const, x: 0, y: 0, r: CONVERGE_STAG_R }],
-    velocity: convergeVelocity
-  },
-  cylinder: {
-    id: 'cylinder',
-    label: '绕静止圆区',
-    desc: '均匀来流 + 圆柱势流解析解，圆内为无流速静止区，流线沿圆周绕行。',
-    speedFloor: SPEED_FLOOR,
-    zones: [{ kind: 'circle' as const, ...CYL }],
-    velocity: cylinderVelocity
-  },
-  uniform: {
-    id: 'uniform',
-    label: '检查场：匀速直线',
-    desc: '速度恒为 (60, 0)，解析路径是水平直线，用于检查偏离与停止位置。',
-    speedFloor: SPEED_FLOOR,
-    zones: [] as StopZone[],
-    velocity: uniformVelocity
-  },
-  rigid: {
-    id: 'rigid',
-    label: '检查场：刚体旋转圆',
-    desc: '角速度恒定的刚体旋转，解析路径是正圆，用于检查闭合判定与径向偏离。',
-    speedFloor: SPEED_FLOOR,
-    zones: [] as StopZone[],
-    velocity: rigidVelocity
+/**
+ * Rankine-style vortex with a narrow closed-orbit band.
+ *
+ * The tangential ring gives a stable closed orbit between r=22 and r=46, so
+ * starts there close after exactly one lap. Inside r=22 a gentle inward drift
+ * makes the spiral approach the still eye and stop there; outside r=46 a weak
+ * outward drift carries paths off the frame. All three stop reasons therefore
+ * appear in one picture, and none of it simulates real water.
+ */
+function vortexSample(p: Vec2): Vec2 {
+  const r = Math.hypot(p.x, p.y);
+  if (r <= VORTEX_CORE) return { x: 0, y: 0 };
+  const t = (r - VORTEX_CORE) / 18;
+  const speed = 7.2 * t * Math.exp(1 - Math.min(t, 4));
+  const tang = { x: -p.y / r, y: p.x / r };
+  let radial = 0;
+  const closedInner = 22;
+  const closedOuter = 46;
+  if (r < closedInner) {
+    radial = -2.2 * ((closedInner - r) / (closedInner - VORTEX_CORE));
+  } else if (r > closedOuter) {
+    const out = (r - closedOuter) / 40;
+    radial = 2.4 * out * out;
   }
+  const rad = { x: p.x / r, y: p.y / r };
+  return { x: tang.x * speed + rad.x * radial, y: tang.y * speed + rad.y * radial };
+}
+
+const vortexBlock = (p: Vec2): BlockInfo | null => {
+  const r = Math.hypot(p.x, p.y);
+  if (r <= VORTEX_CORE) {
+    return {
+      code: 'vortex-core',
+      label: '旋涡中心',
+      reason: `距中心 ${r.toFixed(1)} 单位, 在半径 ${VORTEX_CORE} 的静止眼内, 流速为零`,
+    };
+  }
+  return null;
 };
 
-export type FieldId = keyof typeof FIELD_DEFS;
+const CONFLUENCE_CENTER: Vec2 = { x: 8, y: 0 };
+const CONFLUENCE_CORE = 6.5;
 
-export function createField(id: FieldId): VelocityField {
-  const d = FIELD_DEFS[id];
-  return {
-    id: d.id,
-    label: d.label,
-    desc: d.desc,
-    domain: WORLD,
-    speedFloor: d.speedFloor,
-    zones: d.zones,
-    velocity: (p: Vec2) => d.velocity(p),
-    isPlaceable: (p: Vec2) => placeable(p, d.zones)
-  };
+/** Two side inlets feeding a slow sink with a gentle roll around it. */
+function confluenceSample(p: Vec2): Vec2 {
+  const dx = CONFLUENCE_CENTER.x - p.x;
+  const dy = CONFLUENCE_CENTER.y - p.y;
+  const d = Math.hypot(dx, dy);
+  if (d <= CONFLUENCE_CORE) return { x: 0, y: 0 };
+  const t = (d - CONFLUENCE_CORE) / 34;
+  // Peak speed a little away from the core, still strong at the inlets.
+  const speed = Math.max(0.75, 5.2 * t * Math.exp(1 - Math.min(t, 1.6)));
+  const ur = { x: dx / d, y: dy / d };
+  // Rotate the inward direction by a radius-dependent angle so the two feed
+  // streams visibly curl into the sink from opposite sides.
+  const theta = 0.55 * Math.exp(-(d - CONFLUENCE_CORE) / 30);
+  const cos = Math.cos(theta);
+  const sin = Math.sin(theta);
+  const vx = ur.x * cos - ur.y * sin;
+  const vy = ur.x * sin + ur.y * cos;
+  return { x: vx * speed, y: vy * speed };
 }
 
-/** 刚体旋转参数导出，供检查模块计算解析圆路径 */
-export const RIGID_PARAMS = { omega: RIGID_OMEGA };
-export const UNIFORM_PARAMS = { u: 60, v: 0 };
-export { VORTEX_CORE_R, CYL, CONVERGE_STAG_R };
+const confluenceBlock = (p: Vec2): BlockInfo | null => {
+  const r = Math.hypot(p.x - CONFLUENCE_CENTER.x, p.y - CONFLUENCE_CENTER.y);
+  if (r <= CONFLUENCE_CORE) {
+    return {
+      code: 'confluence-core',
+      label: '汇入核心',
+      reason: `距汇入点 ${r.toFixed(1)} 单位, 在半径 ${CONFLUENCE_CORE} 的静止核心内, 流速为零`,
+    };
+  }
+  return null;
+};
 
-/** 把任意点夹回场景内（用于 UI 层边界保护） */
-export function clampToWorld(p: Vec2): Vec2 {
-  return {
-    x: clamp(p.x, WORLD.xmin + 1, WORLD.xmax - 1),
-    y: clamp(p.y, WORLD.ymin + 1, WORLD.ymax - 1)
-  };
+const OBSTACLE_RADIUS = 16;
+const OBSTACLE_CENTER: Vec2 = { x: 4, y: -2 };
+
+/** Uniform stream past a solid circular island (potential flow solution). */
+function obstacleSample(p: Vec2): Vec2 {
+  const dx = p.x - OBSTACLE_CENTER.x;
+  const dy = p.y - OBSTACLE_CENTER.y;
+  const r = Math.hypot(dx, dy);
+  if (r <= OBSTACLE_RADIUS) return { x: 0, y: 0 };
+  const U = 3.4;
+  const a2 = OBSTACLE_RADIUS * OBSTACLE_RADIUS;
+  const r2 = r * r;
+  const cos = dx / r;
+  const sin = dy / r;
+  // Cylinder in uniform flow: u_r = U(1 - a²/r²)cosθ, u_θ = -U(1 + a²/r²)sinθ
+  const vx = U * (1 - (a2 / r2) * (cos * cos - sin * sin));
+  const vy = -U * (a2 / r2) * (2 * cos * sin);
+  // A small inward bias within a thin skin layer means a path that grazes the
+  // island actually crosses the boundary and demonstrates the solid-area stop;
+  // paths farther out still sweep cleanly around it.
+  const skin = Math.exp(-(r - OBSTACLE_RADIUS) / 2.4);
+  const inward = 2.4 * skin;
+  return { x: vx - cos * inward, y: vy - sin * inward };
 }
+
+const obstacleBlock = (p: Vec2): BlockInfo | null => {
+  const r = Math.hypot(p.x - OBSTACLE_CENTER.x, p.y - OBSTACLE_CENTER.y);
+  if (r < OBSTACLE_RADIUS) {
+    return {
+      code: 'solid-area',
+      label: '静止圆区',
+      reason: `在半径 ${OBSTACLE_RADIUS} 的静止圆区内部, 流速为零, 水流只能绕过`,
+    };
+  }
+  return null;
+};
+
+interface FieldSpec {
+  id: FlowField['id'];
+  title: string;
+  kicker: string;
+  description: string;
+  hint: string;
+  sample: (p: Vec2) => Vec2;
+  block: (p: Vec2) => BlockInfo | null;
+  landmark: FlowField['landmark'];
+  decor: FieldDecor;
+  swirl: 'clockwise' | 'counter-clockwise' | null;
+  senseRadius: number;
+}
+
+const build = (spec: FieldSpec): FlowField => ({
+  id: spec.id,
+  title: spec.title,
+  kicker: spec.kicker,
+  description: spec.description,
+  hint: spec.hint,
+  extent: SCENE,
+  sample: spec.sample,
+  block: spec.block,
+  landmark: spec.landmark,
+  decor: spec.decor,
+  swirlSense:
+    spec.swirl === null
+      ? () => null
+      : (p) =>
+          Math.hypot(p.x - spec.landmark.center.x, p.y - spec.landmark.center.y) >
+          spec.landmark.radius * 0.8
+            ? spec.swirl
+            : null,
+});
+
+export const vortexField = build({
+  id: 'vortex',
+  title: '绕中心打转',
+  kicker: '旋涡',
+  description: '中心有一个明确的无流速眼, 外侧速度随半径先升后降, 同一半径上速度一致。',
+  hint: '把起点放在不同半径上对比环流; 朝中心走会因无流速而停。',
+  sample: vortexSample,
+  block: vortexBlock,
+  landmark: { kind: 'vortex', center: { x: 0, y: 0 }, radius: VORTEX_CORE, label: '旋涡眼' },
+  decor: { kind: 'vortex', center: { x: 0, y: 0 }, coreRadius: VORTEX_CORE, eyeRadius: VORTEX_EYE },
+  swirl: 'clockwise',
+  senseRadius: VORTEX_CORE,
+});
+
+export const confluenceField = build({
+  id: 'confluence',
+  title: '从两侧汇入',
+  kicker: '汇流',
+  description: '两条来自左侧上下的水流在右中部汇合, 靠近核心有一点回转。',
+  hint: '起点放在左侧两条支流上, 前进方向会先汇合再绕进核心。',
+  sample: confluenceSample,
+  block: confluenceBlock,
+  landmark: { kind: 'inlets', center: CONFLUENCE_CENTER, radius: CONFLUENCE_CORE, label: '汇入点' },
+  decor: {
+    kind: 'confluence',
+    center: CONFLUENCE_CENTER,
+    coreRadius: CONFLUENCE_CORE,
+    ports: [
+      { x: -100, y: -34 },
+      { x: -100, y: 34 },
+    ],
+  },
+  swirl: 'counter-clockwise',
+  senseRadius: CONFLUENCE_CORE,
+});
+
+export const obstacleField = build({
+  id: 'obstacle',
+  title: '绕静止圆区',
+  kicker: '绕流',
+  description: '从左向右的均匀来流遇到一块静止的圆形区域, 只能从两侧绕过去。',
+  hint: '在圆区两侧放起点, 路径会贴着圆区转过去, 不能进入内部。',
+  sample: obstacleSample,
+  block: obstacleBlock,
+  landmark: { kind: 'solid', center: OBSTACLE_CENTER, radius: OBSTACLE_RADIUS, label: '静止圆区' },
+  decor: { kind: 'obstacle', center: OBSTACLE_CENTER, coreRadius: OBSTACLE_RADIUS, flowDir: { x: 1, y: 0 } },
+  swirl: null,
+  senseRadius: OBSTACLE_RADIUS,
+});
+
+export const FIELDS: FlowField[] = [vortexField, confluenceField, obstacleField];
+
+export const fieldById = (id: string): FlowField => {
+  const f = FIELDS.find((x) => x.id === id);
+  if (!f) throw new Error(`unknown field ${id}`);
+  return f;
+};
+
+export const SceneExtent = SCENE;
+export const insideScene = (p: Vec2): boolean => rectContains(SCENE, p);
+
+/** Peak synthetic speed, used for the colour legend and probe scaling. */
+export const MAX_SPEED = 7.2;
+
+/** Normalised speed 0..1 used by the heat tint and legend. */
+export const speedFraction = (v: Vec2): number => {
+  const s = length(v);
+  return s <= 0 ? 0 : Math.min(1, s / MAX_SPEED);
+};

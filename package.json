@@ -1,17 +1,26 @@
 {
-  "name": "streamline-canvas",
+  "name": "streamline-drawing-page",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "本地流线绘图页：程序生成的二维流速场，canvas 绘制流线",
+  "description": "本地流速场流线绘图页 (TypeScript + Canvas)",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "watch": "tsc -p tsconfig.json --watch",
-    "start": "npm run build && node scripts/server.js",
-    "check": "npm run build && node dist/tests/check.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "tsx scripts/verify.ts",
+    "smoke": "node scripts/smoke.mjs"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "typescript": "^5.7.0"
-  }
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
 }
