@@ -1,1 +1,4 @@
-import './ui/main';
+import './styles.css';
+import './ui/app';
+
+export {};

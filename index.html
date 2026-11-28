@@ -3,12 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f2ead9" />
-    <title>叠印 · 纸版印画</title>
-    <meta name="description" content="挑选墨色，转动与翻面纸版，规划每一次盖印，做出样图。" />
+    <title>印画工作室 · 纸版叠印</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f3ecdc'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23c9433d'/%3E%3Ccircle cx='21' cy='21' r='8' fill='%2333679e'/%3E%3Ccircle cx='21' cy='12' r='6' fill='%23dda92f' opacity='.85'/%3E%3C/svg%3E"
+    />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>印画工作室</span>
+        </div>
+        <nav class="level-switch" id="level-switch" aria-label="关卡"></nav>
+        <div class="top-status" id="top-status"></div>
+      </header>
+
+      <main class="layout">
+        <section class="stage">
+          <div class="board-frame">
+            <div class="board-head">
+              <div>
+                <h1 id="level-name"></h1>
+                <p id="level-brief"></p>
+              </div>
+              <div class="demo-banner" id="demo-banner" hidden></div>
+            </div>
+            <div class="canvas-holder">
+              <canvas id="board" width="512" height="512" aria-label="纸板棋盘"></canvas>
+            </div>
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <div class="inspector card" id="inspector"></div>
+        </section>
+
+        <aside class="panel" id="panel"></aside>
+      </main>
+
+      <section class="dock card" id="dock"></section>
+      <section class="script-doc card" id="script-doc"></section>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
