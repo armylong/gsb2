@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>陶杯车削剖面工作室</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>陶杯车削剖面工作室</h1>
+      <div class="hint">左侧画剖面（拖拽点移动 · 双击边加点 · 双击点删除 · 滚轮缩放），右侧实时车削</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-2d">
+        <div class="panel-title">二维剖面（r-y 半平面）</div>
+        <canvas id="profile-canvas"></canvas>
+        <div class="legend">
+          <span><i class="dot normal"></i>普通点</span>
+          <span><i class="dot sharp"></i>硬折角点</span>
+          <span><i class="dot axis"></i>零半径点</span>
+          <span><i class="line bad"></i>问题边</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="control-group">
+          <label class="control-label">样杯</label>
+          <select id="preset"></select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">
+            圆周分段数 <span id="segments-value" class="value">48</span>
+          </label>
+          <input id="segments" type="range" min="3" max="128" step="1" value="48" />
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">
+            扫掠角度 <span id="sweep-value" class="value">360°</span>
+          </label>
+          <input id="sweep" type="range" min="30" max="360" step="5" value="360" />
+          <div class="btn-row">
+            <button id="sweep-half" class="btn">半圈 180°</button>
+            <button id="sweep-full" class="btn">整圈 360°</button>
+          </div>
+        </div>
+
+        <div class="control-group checkboxes">
+          <label><input id="wireframe" type="checkbox" /> 线框显示</label>
+          <label><input id="double-sided" type="checkbox" /> 双面显示（默认单面）</label>
+          <label><input id="auto-rotate" type="checkbox" /> 自动旋转</label>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">选中点操作</label>
+          <div class="btn-row">
+            <button id="toggle-sharp" class="btn" disabled>设为硬折角</button>
+            <button id="delete-point" class="btn" disabled>删除点</button>
+          </div>
+        </div>
+
+        <div class="control-group stats">
+          <div>顶点数：<strong id="vertex-count">–</strong></div>
+          <div>三角面数：<strong id="face-count">–</strong></div>
+          <button id="export-obj" class="btn primary">导出 OBJ</button>
+        </div>
+
+        <div id="status" class="status ok"></div>
+        <ul id="issues" class="issues"></ul>
+      </aside>
+
+      <section class="panel panel-3d">
+        <div class="panel-title">三维车削结果</div>
+        <div id="view3d"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
