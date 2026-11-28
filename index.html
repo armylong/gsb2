@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101814" />
+    <title>站台翻页牌 · 微缩解谜</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark">站</span>
+          <div>
+            <h1>站台翻页牌</h1>
+            <p class="sub">三块牌，同一拍，指定图案</p>
+          </div>
+        </div>
+        <div class="level-switch" id="level-switch" role="tablist" aria-label="关卡"></div>
+      </header>
+
+      <section class="stage">
+        <div class="board-wrap">
+          <canvas id="board" width="1120" height="356" aria-label="翻页牌机台"></canvas>
+        </div>
+        <aside class="side">
+          <div class="card pulse" id="tick-card">
+            <label class="cap">回合</label>
+            <div class="big"><span id="tick-number">0</span><small>拍</small></div>
+            <div class="phase-line" id="phase-line">登记阶段 · 未扳任何拨杆</div>
+          </div>
+
+          <div class="card" id="lever-card">
+            <div class="card-head">
+              <label class="cap">这一拍扳什么</label>
+              <button class="ghost tiny" id="clear-stage" type="button">清空</button>
+            </div>
+            <div id="lever-controls" class="lever-controls"></div>
+            <div class="beat-note" id="beat-note"></div>
+          </div>
+
+          <div class="card" id="controls-card">
+            <div class="controls">
+              <button class="primary" id="play-btn" type="button" title="连续跑完计划（空格）">
+                <span class="glyph">▶</span> 播放
+              </button>
+              <button id="step-btn" type="button" title="只走这一拍（回车）">
+                <span class="glyph">♦</span> 走一拍
+              </button>
+              <button id="undo-btn" type="button" title="撤销上一拍（⌘Z）">
+                <span class="glyph">↺</span> 撤销
+              </button>
+              <button id="reset-btn" type="button" title="回到起始状态">
+                <span class="glyph">⟲</span> 重置
+              </button>
+            </div>
+            <div class="speed-row">
+              <label class="cap" for="speed">拍速</label>
+              <input id="speed" type="range" min="1" max="6" step="1" value="3" />
+              <span class="speed-label" id="speed-label">每拍 1.2 秒</span>
+            </div>
+          </div>
+
+          <div class="card" id="plan-card">
+            <div class="card-head">
+              <label class="cap">计划表</label>
+              <div class="plan-actions">
+                <button class="ghost tiny" id="append-btn" type="button" title="把这个暂存的拍加进计划">＋ 记一拍</button>
+                <button class="ghost tiny" id="empty-btn" type="button" title="加入一个空拍">＋ 空拍</button>
+                <button class="ghost tiny" id="drop-btn" type="button" title="删掉计划末尾还没走的拍">－</button>
+              </div>
+            </div>
+            <ol class="plan-list" id="plan-list"></ol>
+            <div class="plan-foot" id="plan-foot"></div>
+            <div class="plan-actions bottom">
+              <button class="ghost tiny" id="demo-btn" type="button" title="载入本关参考计划">载入参考计划</button>
+              <button class="ghost tiny" id="verify-btn" type="button" title="三次重放校验同一拍过关">校验重放 ×3</button>
+            </div>
+          </div>
+
+          <details class="card hint-card" id="hint-card">
+            <summary><span class="cap">提示 · 规则</span></summary>
+            <p class="hint" id="hint"></p>
+          </details>
+        </aside>
+      </section>
+
+      <section class="lower">
+        <div class="card log-card">
+          <div class="card-head">
+            <label class="cap">上一拍记录</label>
+            <span class="tag" id="last-beat-tag">尚无记录</span>
+          </div>
+          <div class="last-beat" id="last-beat"></div>
+          <label class="cap sub-cap">逐拍解说</label>
+          <ol class="log" id="log"></ol>
+        </div>
+        <div class="card banner-card">
+          <div id="banner" class="banner"></div>
+          <div class="rules">
+            <h2>机台规则</h2>
+            <ol>
+              <li>每拍先<strong>登记</strong>：扳杆后，动作同时送给这根杆上的所有牌。</li>
+              <li>还在转的牌把动作放进自己的<strong>等待位</strong>；等待位满了，这次动作整根杆一起拒收。</li>
+              <li><strong>传动</strong>时所有在转的牌各翻一页。正好翻完的那一拍，等待位里的动作立刻接手，但下一拍才动。</li>
+              <li>过关要求：三块牌<strong>同一拍</strong>都在目标图案、都已停稳、等待位全空。</li>
+              <li>播放、逐一走、撤销、重置都走同一套「登记 → 传动 → 判定」。</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
