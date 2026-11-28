@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>有色透明样板叠层 · 直线光衰减演示</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport">
+        <canvas id="canvas"></canvas>
+        <div id="hud">
+          <div id="hud-title">有色透明样板叠层 · Beer–Lambert 直线衰减（无折射）</div>
+          <div id="hud-hint">
+            左键旋转 · 右键平移 · 滚轮缩放 · 单击样板选中后用 gizmo 移动/旋转 ·
+            Alt+点击底板 添加取样点
+          </div>
+        </div>
+        <div id="labels"></div>
+      </div>
+      <aside id="sidebar">
+        <div id="gui-root"></div>
+        <div id="readout-panel">
+          <h3>取样读数</h3>
+          <div id="readout-body" class="muted">尚无取样点</div>
+        </div>
+        <div id="verify-panel">
+          <h3>本地核对</h3>
+          <div id="verify-body" class="muted">点击「运行正视/斜视核对」</div>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
