@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f1f3f5;
+  color: #212529;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+h1, h2, h3 { font-weight: 700; }
+
+button {
+  font-family: inherit;
+}
+
+.btn {
+  border: 1px solid #ced4da;
+  background: #f8f9fa;
+  color: #343a40;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: #e9ecef; border-color: #adb5bd; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn--primary { background: #3876d9; border-color: #3876d9; color: #fff; }
+.btn--primary:hover:not(:disabled) { background: #2f63b8; }
+.btn--active { background: #343a40; border-color: #343a40; color: #fff; }
+.btn--warn { background: #e8590c; border-color: #e8590c; color: #fff; }
+.btn--warn:hover:not(:disabled) { background: #d04f0b; }
+.btn--mini { padding: 3px 9px; font-size: 12px; border-radius: 7px; }
+
+input[type='range'] {
+  accent-color: #3876d9;
+  width: 100%;
+}
+
+table { font-variant-numeric: tabular-nums; }
