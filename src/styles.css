@@ -1,0 +1,136 @@
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #23303d;
+  background: #e8ebef;
+}
+
+.app { height: 100%; display: flex; flex-direction: column; }
+
+/* ---------- 工具栏 ---------- */
+.toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; background: #2d3a4a; color: #eef2f6;
+}
+.toolbar strong { margin-right: 8px; }
+.toolbar button {
+  background: #43566d; color: #eef2f6; border: 1px solid #5a718c;
+  border-radius: 4px; padding: 3px 10px; cursor: pointer; font-size: 13px;
+}
+.toolbar button:hover { background: #506786; }
+.message { margin-left: auto; font-size: 12px; color: #b9c8d8; }
+
+.swap-hint {
+  padding: 4px 12px; background: #fff3d6; color: #7a5b12;
+  border-bottom: 1px solid #e8d9a8; font-size: 13px;
+}
+
+/* ---------- 工作区 ---------- */
+.workspace { flex: 1; min-height: 0; padding: 8px; }
+.split-root { height: 100%; }
+.split-outer { height: 100%; width: 100%; }
+
+.split { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.split-row { flex-direction: row; }
+.split-column { flex-direction: column; }
+.split-child { min-width: 0; min-height: 0; overflow: hidden; }
+
+/* ---------- 隔板 ---------- */
+.divider {
+  flex: 0 0 6px; position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  background: #c9d1da; touch-action: none; user-select: none;
+}
+.divider-v { cursor: col-resize; flex-direction: column; }
+.divider-h { cursor: row-resize; flex-direction: row; }
+.divider:hover, .divider.dragging, .divider:focus-visible { background: #7ea6c9; outline: none; }
+.dv-btn {
+  border: none; background: rgba(255,255,255,.75); color: #33475b;
+  width: 14px; height: 14px; padding: 0; font-size: 10px; line-height: 1;
+  border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.divider-h .dv-btn { width: 16px; height: 12px; }
+.dv-btn:hover { background: #fff; }
+
+/* ---------- 格子 ---------- */
+.pane {
+  display: flex; flex-direction: column; width: 100%; height: 100%;
+  background: #fff; border: 1px solid #b9c3cd; border-radius: 4px; overflow: hidden;
+}
+.pane.drop-target { outline: 2px dashed #f0a35e; outline-offset: -2px; }
+.pane-missing { align-items: center; justify-content: center; color: #a33; }
+.pane-header {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px; background: #eef2f6; border-bottom: 1px solid #d4dce4;
+  cursor: grab; user-select: none;
+}
+.pane-header.swap-src { background: #ffe1b8; }
+.pane-grip { color: #93a3b3; font-size: 11px; }
+.pane-title { font-weight: 600; font-size: 13px; }
+.ph-btn {
+  margin-left: auto; border: 1px solid #b9c3cd; background: #fff; color: #33475b;
+  width: 20px; height: 18px; padding: 0; font-size: 12px; line-height: 1;
+  border-radius: 3px; cursor: pointer;
+}
+.ph-btn + .ph-btn { margin-left: 0; }
+.ph-btn:hover { background: #dce7f2; }
+.ph-btn.active { background: #f0a35e; border-color: #d18a3e; }
+.pane-body { flex: 1; min-height: 0; overflow: auto; padding: 8px; }
+
+/* ---------- 折叠条 ---------- */
+.collapsed-strip {
+  width: 100%; height: 100%; background: #dde4eb; border: 1px solid #b9c3cd;
+  border-radius: 4px; display: flex; align-items: center; gap: 4px;
+}
+.strip-v { flex-direction: column; padding: 4px 0; }
+.strip-h { flex-direction: row; padding: 0 4px; }
+.strip-expand {
+  border: none; background: #7ea6c9; color: #fff; border-radius: 3px;
+  width: 18px; height: 18px; padding: 0; cursor: pointer; font-size: 11px; line-height: 1;
+}
+.strip-title { font-size: 12px; color: #4a5b6d; white-space: nowrap; }
+.strip-v .strip-title { writing-mode: vertical-rl; }
+
+/* ---------- 窄屏：同组切换 ---------- */
+.tabbed { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.tab-bar {
+  flex: 0 0 auto; display: flex; gap: 4px; flex-wrap: wrap;
+  padding: 4px; background: #dde4eb; border-radius: 4px 4px 0 0;
+}
+.tab {
+  border: 1px solid #b9c3cd; background: #f4f7fa; color: #33475b;
+  border-radius: 4px 4px 0 0; padding: 3px 12px; cursor: pointer; font-size: 13px;
+}
+.tab.active { background: #fff; border-bottom-color: #fff; font-weight: 600; }
+.tab.was-collapsed { color: #8a6d1f; }
+.tab-body { flex: 1; min-height: 0; }
+
+/* ---------- 格子内容 ---------- */
+.docs h3 { margin-top: 0; }
+.docs p { margin: 0 0 8px; text-align: justify; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram-caption { margin: 6px 0 0; font-size: 13px; }
+.params { border-collapse: collapse; width: 100%; font-size: 13px; }
+.params th, .params td { border: 1px solid #d4dce4; padding: 2px 8px; text-align: left; }
+.params thead th { position: sticky; top: -8px; background: #eef2f6; }
+.params tbody tr { cursor: pointer; }
+.params tbody tr:hover { background: #f0f5fa; }
+.params tr.selected { background: #ffe1b8; }
+.log { margin: 0; padding-left: 20px; font-size: 12px; }
+.log li { white-space: nowrap; }
+.log code { color: #567; }
+.notes {
+  width: 100%; height: 100%; min-height: 80px; resize: none;
+  border: 1px solid #d4dce4; border-radius: 4px; padding: 6px; font: inherit;
+}
+
+/* ---------- 自检清单 ---------- */
+.checklist {
+  flex: 0 0 auto; max-height: 30vh; overflow: auto;
+  background: #f4f7fa; border-top: 1px solid #d4dce4; padding: 4px 16px; font-size: 13px;
+}
+.checklist summary { cursor: pointer; font-weight: 600; }
+.checklist li { margin: 4px 0; }
