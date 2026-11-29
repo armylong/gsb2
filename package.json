@@ -1,0 +1,34 @@
+{
+  "name": "email-reading-proof",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser-based reading-environment proofing page for campaign HTML emails",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.app.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.app.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test && npm run build && npm run sample:static && npm run checklist:md",
+    "e2e": "node scripts/e2e.mjs",
+    "sample:static": "node scripts/render-static-samples.mjs",
+    "checklist:md": "node scripts/render-checklist-md.mjs",
+    "serve:checklist": "node scripts/serve-checklist.mjs"
+  },
+  "dependencies": {
+    "@vue/server-renderer": "3.5.46",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@vitejs/plugin-vue": "6.0.11",
+    "jsdom": "31.0.1",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.3.14"
+  }
+}
