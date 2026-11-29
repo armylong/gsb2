@@ -37,6 +37,11 @@ coverage/
 .coverage
 .pytest_cache/
 
+# ---- TypeScript 构建信息与 tsc -b 副产物 ----
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
 # ---- 系统与IDE ----
 .DS_Store
 .idea/
