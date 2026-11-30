@@ -1,7 +1,4 @@
-# 大而全的 .gitignore 模板
-# repo_create.sh 建仓时拷贝为 repo/.gitignore; 新场景有额外运行期产物, 在「运行期产物」一节追加
-
-# ---- 密钥与凭据(甲方红线: 不进仓库) ----
+# ---- 密钥与凭据 ----
 .env
 .env.*
 *.pem
@@ -37,8 +34,17 @@ coverage/
 .coverage
 .pytest_cache/
 
+# ---- Playwright ----
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
 # ---- 系统与IDE ----
 .DS_Store
 .idea/
 .vscode/
 *.swp
+
+# ---- TypeScript 增量构建信息 ----
+*.tsbuildinfo
