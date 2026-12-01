@@ -1,150 +1,175 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
-import PageLocator from './components/PageLocator.vue'
-import PrintArea from './components/PrintArea.vue'
-import ReaderView from './components/ReaderView.vue'
-import SettingsPanel from './components/SettingsPanel.vue'
-import SheetCard from './components/SheetCard.vue'
-import { useProofState, type PrintScope, type Settings } from './composables/useProofState'
+import { computed } from 'vue'
+import ControlPanel from './components/ControlPanel.vue'
+import SheetView from './components/SheetView.vue'
+import ReaderPreview from './components/ReaderPreview.vue'
+import SplitPanel from './components/SplitPanel.vue'
+import PrintRoot from './components/PrintRoot.vue'
+import { useImpositionStore } from './composables/useImposition'
 
-const {
-  settings,
-  volumes,
-  canUndo,
-  update,
-  undo,
-  resetAll,
-  selectedPage,
-  activeVolume,
-  printScope,
-  autoSizes,
-  effectiveSizes,
-} = useProofState()
+const store = useImpositionStore()
+const { state, result, previewResult } = store
 
-const tab = ref<'sheets' | 'reader'>('sheets')
-const affectedVols = ref<Set<number>>(new Set())
-
-const currentVolume = computed(() => volumes.value[activeVolume.value] ?? volumes.value[0])
-
-watch(volumes, () => {
-  if (activeVolume.value >= volumes.value.length) activeVolume.value = 0
+const previewSheets = computed(() => {
+  if (!state.preview || !previewResult.value) return []
+  return previewResult.value.booklets.flatMap((b) =>
+    b.sheets.map((s) => ({ booklet: b, sheet: s })),
+  )
 })
-
-function onAffected(v: Set<number>) {
-  affectedVols.value = v
-}
-
-function pickPage(page: number) {
-  selectedPage.value = page
-  // 若选中页属于别的册,自动切过去
-  const vi = volumes.value.findIndex((v) => v.realPages.includes(page))
-  if (vi >= 0) activeVolume.value = vi
-}
-
-// ---------- 打印 ----------
-function triggerPrint(scope: PrintScope) {
-  printScope.value = scope
-  // 等 DOM 更新出打印区后再唤起浏览器打印
-  requestAnimationFrame(() => {
-    window.print()
-  })
-}
-function printSheet(vi: number, si: number) {
-  triggerPrint({ kind: 'sheet', volume: vi, sheet: si })
-}
-function printVolume(vi: number) {
-  triggerPrint({ kind: 'volume', volume: vi })
-}
-function onAfterPrint() {
-  printScope.value = { kind: 'none' }
-}
-window.addEventListener('afterprint', onAfterPrint)
-onUnmounted(() => window.removeEventListener('afterprint', onAfterPrint))
-
-const totalBlanks = computed(() => volumes.value.reduce((a, v) => a + v.blanks.length, 0))
 </script>
 
 <template>
   <div class="app-shell">
-    <SettingsPanel
-      :settings="settings"
-      :can-undo="canUndo"
-      :auto-sizes="autoSizes"
-      :effective-sizes="effectiveSizes"
-      @update="(p: Partial<Settings>) => update(p)"
-      @undo="undo"
-      @reset="resetAll"
-      @affected="onAffected"
-    />
-
-    <main class="main no-print">
-      <div class="topbar">
-        <div class="tabs">
-          <button :class="{ on: tab === 'sheets' }" @click="tab = 'sheets'">纸张摊开图</button>
-          <button :class="{ on: tab === 'reader' }" @click="tab = 'reader'">读者翻页预览</button>
-        </div>
-        <div v-if="volumes.length > 1" class="vol-tabs">
-          <button
-            v-for="(v, i) in volumes"
-            :key="i"
-            :class="{ on: i === activeVolume }"
-            @click="activeVolume = i"
-          >
-            第 {{ i + 1 }} 册 · {{ v.realPages.length }}页 + {{ v.blanks.length }}白
-          </button>
-        </div>
-        <button
-          v-if="currentVolume"
-          class="btn primary"
-          style="margin-left: auto"
-          @click="printVolume(activeVolume)"
-        >
-          打印整册({{ currentVolume.sheets.length }} 张)
-        </button>
-      </div>
-
-      <p class="hint" style="margin: 0 0 14px">
-        共 {{ settings.pageCount }} 个真实内页,补白 {{ totalBlanks }} 页,
-        分 {{ volumes.length }} 册;
-        {{ settings.direction === 'ltr' ? '左翻' : '右翻' }} /
-        {{ settings.flipAxis === 'vertical' ? '竖翻长边' : '横翻短边' }}。
+    <header class="app-header no-print">
+      <h1>骑马钉小册子 · 拼版校样台</h1>
+      <p>
+        逻辑页 1–{{ state.pageCount }} ·
+        {{ state.direction === 'ltr' ? '左翻阅读' : '右翻阅读' }} ·
+        {{ state.flip === 'longEdge' ? '长边翻转' : '短边翻转' }}
       </p>
+    </header>
 
-      <PageLocator
-        :volumes="volumes"
-        :page="selectedPage"
-        :direction="settings.direction"
-        :flip-axis="settings.flipAxis"
-      />
+    <div class="layout no-print">
+      <ControlPanel class="sidebar" />
 
-      <div v-if="currentVolume?.exceedsLimit" class="warn" style="margin-bottom: 12px">
-        ⚠ 本册 {{ currentVolume.sheets.length }} 张,超过单册 {{ settings.maxSheetsPerVolume }}
-        张的上限,请在左侧调整拆分点。
-      </div>
+      <main class="workspace">
+        <SplitPanel class="block" />
 
-      <template v-if="tab === 'sheets' && currentVolume">
-        <SheetCard
-          v-for="sheet in currentVolume.sheets"
-          :key="sheet.indexInVolume"
-          :sheet="sheet"
-          :flip-axis="settings.flipAxis"
-          :selected-page="selectedPage"
-          :affected="affectedVols.has(currentVolume.index)"
-          @pick="pickPage"
-          @print-sheet="printSheet(currentVolume.index, sheet.indexInVolume)"
-        />
-      </template>
+        <section v-if="state.preview" class="block preview-zone">
+          <h2 class="block-title">
+            拆分预览（虚线为「应用后」的纸面，正式结果在下方）
+          </h2>
+          <div class="sheet-stack">
+            <SheetView
+              v-for="ps in previewSheets"
+              :key="`ghost-${ps.booklet.bookNo}-${ps.sheet.sheetNo}`"
+              :booklet="ps.booklet"
+              :sheet="ps.sheet"
+              :selected-page="state.selectedPage"
+              ghost
+            />
+          </div>
+        </section>
 
-      <ReaderView
-        v-else-if="tab === 'reader' && currentVolume"
-        :key="currentVolume.index"
-        :volume="currentVolume"
-        :direction="settings.direction"
-        :selected-page="selectedPage"
-        @pick="pickPage"
-      />
-    </main>
+        <section class="block">
+          <h2 class="block-title">一张纸摊开：正反面与翻面朝向</h2>
+          <div
+            v-for="booklet in result.booklets"
+            :key="booklet.bookNo"
+            class="booklet-block"
+          >
+            <h3 class="booklet-title">
+              第 {{ booklet.bookNo }} 册
+              <span class="sub">
+                真实 {{ booklet.realPageCount }} 页 · 补白 {{ booklet.blankCount }} 页 ·
+                {{ booklet.sheetCount }} 张纸（从外到内套帖）
+              </span>
+            </h3>
+            <div class="sheet-stack">
+              <SheetView
+                v-for="sheet in booklet.sheets"
+                :key="`${booklet.bookNo}-${sheet.sheetNo}`"
+                :booklet="booklet"
+                :sheet="sheet"
+                :selected-page="state.selectedPage"
+              />
+            </div>
+          </div>
+        </section>
 
-    <PrintArea :volumes="volumes" :scope="printScope" />
+        <section class="block">
+          <h2 class="block-title">读者翻页顺序（合上书 → 逐页翻开）</h2>
+          <div class="reader-stack">
+            <ReaderPreview
+              v-for="booklet in result.booklets"
+              :key="`reader-${booklet.bookNo}`"
+              :booklet="booklet"
+              :direction="state.direction"
+              :selected-page="state.selectedPage"
+            />
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <PrintRoot />
   </div>
 </template>
+
+<style scoped>
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.app-header p {
+  margin: 0 0 16px;
+  color: #667085;
+  font-size: 13px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 16px;
+}
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.block-title {
+  margin: 0;
+  font-size: 16px;
+}
+.preview-zone {
+  border: 1px dashed #f79009;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fffaeb;
+}
+.booklet-block {
+  border-left: 4px solid #4f7cff;
+  padding-left: 12px;
+  margin-bottom: 18px;
+}
+.booklet-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.booklet-title .sub {
+  font-weight: 400;
+  font-size: 12px;
+  color: #667085;
+  margin-left: 8px;
+}
+.sheet-stack,
+.reader-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+}
+</style>
