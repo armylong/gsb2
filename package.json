@@ -1,0 +1,22 @@
+{
+  "name": "kiln-ramp-sim",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "陶艺烧制温程模拟台 — Vue3 + TypeScript 纯前端教学演示（假数据，不接设备）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10"
+  }
+}
