@@ -1,0 +1,24 @@
+{
+  "name": "clock-reconcile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "两份观测日志的换钟时刻核对页（Vue 3 + TypeScript）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.4",
+    "vue-tsc": "^2.2.0"
+  }
+}
