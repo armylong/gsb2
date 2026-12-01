@@ -1,0 +1,27 @@
+{
+  "name": "term-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "面向用户的术语一致性审校台",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "^6.1.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}
