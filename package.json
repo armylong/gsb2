@@ -1,0 +1,28 @@
+{
+  "name": "motion-parity-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "减少动态效果对照实验室：React + TypeScript 本地演示，验证 reduced-motion 下信息与结果不缺失",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "tsx scripts/selfcheck.ts",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
