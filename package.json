@@ -1,0 +1,25 @@
+{
+  "name": "drama-pronunciation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "戏剧社人名读音标注工具 (Vue 3 + TypeScript)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.1",
+    "happy-dom": "^15.11.7",
+    "typescript": "5.7.2",
+    "vite": "5.4.11",
+    "vitest": "2.1.8",
+    "vue-tsc": "2.2.0"
+  }
+}
