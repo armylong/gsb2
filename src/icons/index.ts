@@ -1,0 +1,11 @@
+export * from './types';
+export { iconSets, setList, getIconDef, sharedIconNames } from './sets';
+export { partRegistry, getPart } from './geometry';
+export { resolveIcon, buildManifest, geometryFingerprint, roleColor } from './resolve';
+export { Icon } from './Icon';
+export type { IconProps } from './Icon';
+export { IconSettingsContext, ThemeContext, useIconSettings, useIconTheme } from './context';
+export { buildStandaloneSvg, downloadSvg } from './exportSvg';
+export type { ExportInstance, ExportOptions, ExportManifest } from './exportSvg';
+export { verifyStandaloneSvg, tamperSvg } from './verifySvg';
+export type { VerifyReport, InstanceReport, LayerIssue } from './verifySvg';
