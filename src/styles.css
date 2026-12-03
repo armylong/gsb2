@@ -1,0 +1,59 @@
+/* Dark technical lab theme. Palette validated for #0d1117 surface:
+   #3987e5 #d95926 #199e70 #c98500 (categorical, slots 1-4). */
+
+:root {
+  color-scheme: dark;
+  --surface-0: #070a0e;
+  --surface-1: #0d1117;
+  --surface-2: #131a23;
+  --surface-3: #1a2331;
+  --line: #24303f;
+  --line-strong: #354457;
+  --text-primary: #e6edf6;
+  --text-secondary: #9fb0c3;
+  --text-muted: #6c7d92;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --status-good: #199e70;
+  --status-warn: #c98500;
+  --status-bad: #e66767;
+  --status-info: #3987e5;
+  --radius: 8px;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--series-1);
+}
+
+::selection {
+  background: rgba(57, 135, 229, 0.35);
+}
