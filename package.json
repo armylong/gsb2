@@ -1,0 +1,26 @@
+{
+  "name": "voice-preview-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vue 3 + TypeScript 可复用试听控件示例：词语读音 / 例句分段 / 本地演练，声音由 Web Audio 程序合成",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8",
+    "vue-tsc": "^2.2.0"
+  }
+}
