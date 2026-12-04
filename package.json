@@ -1,0 +1,27 @@
+{
+  "name": "manual-measure-csv-review",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "手工测量表本地试导入核对台：CSV 结构检视、列对应、读法校验、冲突合并与可回溯导出",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "verify": "esbuild scripts/verify-roundtrip.ts --bundle --platform=node --format=esm --outfile=tmp/verify-roundtrip.mjs && node tmp/verify-roundtrip.mjs",
+    "e2e": "esbuild scripts/e2e.ts --bundle --platform=node --format=esm --external:playwright-core --outfile=tmp/e2e.mjs && node tmp/e2e.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.2",
+    "playwright-core": "^1.57.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
