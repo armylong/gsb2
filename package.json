@@ -1,0 +1,25 @@
+{
+  "name": "hangframe-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "展板挂法实验室：单点 vs 两点挂线的静力学教学网页（React + TypeScript）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify": "esbuild scripts/verify.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/hang-verify.mjs && node node_modules/.cache/hang-verify.mjs",
+    "test": "npm run verify"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}
