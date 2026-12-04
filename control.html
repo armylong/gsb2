@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237048e8'/%3E%3Crect x='6' y='8' width='9' height='16' rx='2' fill='white' opacity='.85'/%3E%3Crect x='18' y='8' width='8' height='5' rx='2' fill='white'/%3E%3C/svg%3E"
+    />
+    <title>对照组 · @media 只认窗口</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #f3f0ff;
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+          'Microsoft YaHei', 'Segoe UI', sans-serif;
+        color: #2b3445;
+      }
+      .ctl { padding: 14px; }
+      .ctl__head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 12.5px;
+      }
+      .ctl__tag {
+        background: #ede6ff;
+        color: #5f3dc4;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+      .ctl__w { color: #5b6678; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/control/main.ts"></script>
+  </body>
+</html>
