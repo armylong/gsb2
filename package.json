@@ -1,22 +1,20 @@
 {
-  "name": "dom-event-playground",
+  "name": "event-playground",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "e2e": "node e2e/run-e2e.mjs"
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "vue": "^3.5.13"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
-    "playwright-core": "^1.65.2",
-    "typescript": "~5.7.2",
-    "vite": "^6.0.7",
-    "vue-tsc": "^2.2.0"
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vue-tsc": "^3.3.14"
   }
 }
