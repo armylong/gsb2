@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* 注意：以下几何常量与 src/lib/layout.ts 的 FRAME 保持一致 */
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+          'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        background: transparent;
+        color: #1f2937;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      .page {
+        width: 560px; /* 由父页面 apply 写入 config.pageWidth */
+        border: 2px solid #6366f1; /* FRAME.pageBorderX = 2 */
+        border-radius: 14px;
+        padding: 24px; /* FRAME.pagePadX = 24（左右） */
+        background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+      }
+      .layer-tag {
+        margin: 0 0 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        user-select: none;
+      }
+      .page-tag {
+        color: #4338ca;
+      }
+      .card {
+        border: 2px solid #0d9488; /* FRAME.cardBorderX = 2 */
+        border-radius: 12px;
+        padding: 16px 20px; /* FRAME.cardPadX = 20（左右） */
+        background: #ffffff;
+        font-size: 16px; /* 由 apply 写入 cardFont 表达式编译后的 CSS */
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      }
+      .card-tag {
+        color: #0f766e;
+        margin-bottom: 10px;
+      }
+      .inner {
+        border: 1.5px dashed #ea580c; /* FRAME.innerBorderX = 1.5 */
+        border-radius: 10px;
+        background: #fff7ed;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        /* padding-left / padding-right 由 apply 写入 */
+        font-size: 16px; /* 由 apply 写入 innerFont */
+        cursor: pointer;
+      }
+      .inner-text {
+        margin: 0;
+        text-align: center;
+        font-weight: 700;
+        color: #9a3412;
+        line-height: 1.5;
+        user-select: none;
+      }
+      .inner-hint {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        font-weight: 500;
+        color: #c2410c;
+      }
+      .layer-clickable {
+        cursor: pointer;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page layer-clickable" data-layer="page">
+      <p class="layer-tag page-tag">
+        页面 .page ｜ 父框宽度 <span class="mono" id="page-width-readout">560</span> px
+      </p>
+      <div class="card layer-clickable" data-layer="card">
+        <p class="layer-tag card-tag">
+          卡片 .card ｜ font-size 写法 <span class="mono" id="card-font-readout">16px</span>
+        </p>
+        <div class="inner layer-clickable" data-layer="inner" id="inner">
+          <p class="inner-text" data-layer="inner-text">
+            内层内容 .inner
+            <span class="inner-hint">点我选中 · 左右留白由表达式决定</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      ;(function () {
+        var STAGE_ID = '__STAGE_ID__'
+        var SOURCE = 'gsb-spacing-stage'
+
+        function post(type, data) {
+          try {
+            parent.postMessage(
+              { source: SOURCE, stageId: STAGE_ID, type: type, data: data },
+              '*',
+            )
+          } catch (err) {}
+        }
+
+        function num(v) {
+          var n = parseFloat(v)
+          return isFinite(n) ? n : 0
+        }
+
+        function rectOf(el) {
+          var r = el.getBoundingClientRect()
+          return { x: r.left, y: r.top, w: r.width, h: r.height }
+        }
+
+        function measure() {
+          var html = document.documentElement
+          var page = document.querySelector('.page')
+          var card = document.querySelector('.card')
+          var inner = document.getElementById('inner')
+          var text = document.querySelector('.inner-text')
+          if (!page || !card || !inner || !text) return
+
+          var csHtml = getComputedStyle(html)
+          var csCard = getComputedStyle(card)
+          var csInner = getComputedStyle(inner)
+
+          var cardPadL = num(csCard.paddingLeft)
+          var cardPadR = num(csCard.paddingRight)
+          var innerBorderL = num(csInner.borderLeftWidth)
+          var innerBorderR = num(csInner.borderRightWidth)
+
+          var innerRect = rectOf(inner)
+          var textRect = rectOf(text)
+
+          var data = {
+            rootFontPx: num(csHtml.fontSize),
+            cardFontPx: num(csCard.fontSize),
+            innerFontPx: num(csInner.fontSize),
+            padLeftPx: num(csInner.paddingLeft),
+            padRightPx: num(csInner.paddingRight),
+            cardContentWidth: card.clientWidth - cardPadL - cardPadR,
+            innerBorderLeft: innerBorderL,
+            innerBorderRight: innerBorderR,
+            docWidth: html.scrollWidth,
+            docHeight: Math.max(document.body.scrollHeight, html.scrollHeight),
+            rects: {
+              page: rectOf(page),
+              card: rectOf(card),
+              inner: innerRect,
+              text: textRect,
+            },
+            // 几何量法：文本框边缘 到 内层边框内缘 的距离（rectOf 只给 x/y/w/h）
+            geoPadLeft: textRect.x - innerRect.x - innerBorderL,
+            geoPadRight: innerRect.x + innerRect.w - (textRect.x + textRect.w) - innerBorderR,
+            measuredAt: Date.now(),
+          }
+          post('metrics', data)
+        }
+
+        var rafA = 0
+        var rafB = 0
+        function scheduleMeasure() {
+          cancelAnimationFrame(rafA)
+          cancelAnimationFrame(rafB)
+          rafA = requestAnimationFrame(function () {
+            rafB = requestAnimationFrame(measure)
+          })
+        }
+
+        function apply(p) {
+          if (!p) return
+          document.documentElement.style.fontSize = p.rootFontSize + 'px'
+          var page = document.querySelector('.page')
+          page.style.width = p.pageWidth + 'px'
+          document.getElementById('page-width-readout').textContent = String(
+            Math.round(p.pageWidth),
+          )
+
+          var card = document.querySelector('.card')
+          card.style.fontSize = p.cardCss
+          document.getElementById('card-font-readout').textContent = p.cardText || p.cardCss
+
+          var inner = document.getElementById('inner')
+          inner.style.fontSize = p.innerFontCss
+          inner.style.paddingLeft = p.padLeftCss
+          inner.style.paddingRight = p.padRightCss
+
+          // 样式生效后等两帧再量，确保布局与 computed style 已更新
+          scheduleMeasure()
+          setTimeout(measure, 60)
+        }
+
+        window.addEventListener('message', function (e) {
+          var d = e.data
+          if (!d || d.source !== SOURCE || d.stageId !== STAGE_ID) return
+          if (d.type === 'apply') apply(d.payload)
+          if (d.type === 'measure') measure()
+        })
+
+        document.addEventListener('click', function (e) {
+          var target = e.target
+          var el = target && target.closest ? target.closest('[data-layer]') : null
+          if (el) {
+            var layer = el.getAttribute('data-layer')
+            if (layer === 'inner-text') layer = 'inner'
+            post('select', { layer: layer })
+          }
+        })
+
+        if ('ResizeObserver' in window) {
+          var ro = new ResizeObserver(scheduleMeasure)
+          ro.observe(document.documentElement)
+          ro.observe(document.body)
+          Array.prototype.forEach.call(
+            document.querySelectorAll('.page, .card, .inner'),
+            function (el) {
+              ro.observe(el)
+            },
+          )
+        }
+
+        window.addEventListener('load', function () {
+          measure()
+          scheduleMeasure()
+        })
+        if (document.readyState === 'complete') measure()
+        setTimeout(measure, 80)
+        setTimeout(measure, 350)
+
+        post('ready', null)
+      })()
+    </script>
+  </body>
+</html>
