@@ -1,262 +1,285 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { PROFILE_LABEL, TIMING, type StageSide } from '../engine/timing';
-import { GenerationGate } from '../engine/gate';
-import { EXPAND_ITEMS } from './content';
-import type { ExpandAction } from './actions';
-import { stageId, useRigProfile } from '../state/registry';
-import { useRegisteredStage } from '../state/useRegisteredStage';
-import { useLogger, useStageBridge } from '../state/hooks';
-import { StageFrame } from '../components/StageFrame';
-import { Icon } from '../components/Icon';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { FAQ_ITEMS, type FaqItem } from '../content/content';
+import { GuardedChannel, browserScheduler, type SettleReason } from '../lib/gate';
+import { ledger } from '../lib/ledger';
+import { matrix } from '../lib/matrix';
+import { lab } from '../lib/bridge';
+import { useStageHandle } from '../lib/useStageHandle';
+import { EXAMPLE_META, TIMING, reasonLabel, type MotionProfile, type PaneSide } from '../lib/timing';
+import { StagePane } from '../components/StagePane';
+import { ChevronIcon, ResetIcon } from '../components/Icons';
 
-type OpenMap = Record<string, boolean>;
-type AnimMap = Record<string, boolean>;
+type ItemPhase = 'closed' | 'opening' | 'open' | 'closing';
 
-const ALL_CLOSED: OpenMap = Object.fromEntries(EXPAND_ITEMS.map((item) => [item.id, false]));
+interface ItemUi {
+  /** 最后一次操作要求的逻辑展开状态（事实层）。 */
+  open: boolean;
+  /** 当前视觉相位（表现层，驱动高度过渡与 inert）。 */
+  phase: ItemPhase;
+  /** 该条目当前代际。 */
+  gen: number;
+}
 
-export function ExpandStage({ side }: { side: StageSide }) {
-  const example = 'expand' as const;
-  const id = stageId(example, side);
-  const motion = useRigProfile(example, side);
-  const log = useLogger(example, side);
-  const bridge = useStageBridge(id);
+const initialItems = (): Record<string, ItemUi> =>
+  Object.fromEntries(FAQ_ITEMS.map((item) => [item.id, { open: false, phase: 'closed' as ItemPhase, gen: 0 }]));
 
-  const gateRef = useRef<GenerationGate | null>(null);
-  if (gateRef.current === null) gateRef.current = new GenerationGate();
+const sideName = (side: PaneSide) => (side === 'full' ? '普通栏' : '减少栏');
 
-  const [openMap, setOpenMap] = useState<OpenMap>(ALL_CLOSED);
-  const [animMap, setAnimMap] = useState<AnimMap>({});
-  const openRef = useRef<OpenMap>(ALL_CLOSED);
-  const animRef = useRef<AnimMap>({});
-  const motionRef = useRef(motion);
-  motionRef.current = motion;
+function ExpandPane({ side }: { side: PaneSide }) {
+  const cellId = `expand:${side}`;
+  const [profile, setProfileState] = useState<MotionProfile>(side);
+  const itemsRef = useRef<Record<string, ItemUi>>(initialItems());
+  const [, bump] = useReducer((n: number) => n + 1, 0);
 
+  const profileRef = useRef(profile);
+  profileRef.current = profile;
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const collapseRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const openCount = useCallback(
-    (map: OpenMap) => EXPAND_ITEMS.filter((item) => map[item.id]).length,
-    [],
-  );
-
-  const refreshStatus = useCallback(
-    (token: number) => {
-      const anyBusy = Object.values(animRef.current).some(Boolean);
-      const count = openCount(openRef.current);
-      bridge.update({
-        busy: anyBusy,
-        phase: anyBusy ? '高度过渡进行中' : '就绪',
-        landing: `展开 ${count}/${EXPAND_ITEMS.length} 条`,
-        token,
-      });
-    },
-    [bridge, openCount],
-  );
-
-  const setItem = useCallback(
-    (itemId: string, target: boolean, source: string, focusPanel = false) => {
-      const item = EXPAND_ITEMS.find((candidate) => candidate.id === itemId);
-      if (!item) return;
-
-      const token = gateRef.current!.begin(itemId);
-      openRef.current = { ...openRef.current, [itemId]: target };
-      setOpenMap(openRef.current);
-      animRef.current = { ...animRef.current, [itemId]: true };
-      setAnimMap(animRef.current);
-
-      const ms = TIMING[motionRef.current].revealMs;
-      const count = openCount(openRef.current);
-      bridge.update({
-        busy: true,
-        phase: `${target ? '展开' : '收起'}中 · ${item.title.slice(0, 14)}…`,
-        landing: `展开 ${count}/${EXPAND_ITEMS.length} 条`,
-        token,
-      });
-
-      log(
-        'intent',
-        `${source} → 「${item.title}」${target ? '展开' : '收起'} · 条目通道令牌 #${token}`,
-        { token },
+  // 每个条目一条独立代际通道：不同条目的动画互不作废。
+  const channelsRef = useRef<Map<string, GuardedChannel> | null>(null);
+  if (channelsRef.current === null) {
+    const map = new Map<string, GuardedChannel>();
+    for (const item of FAQ_ITEMS) {
+      map.set(
+        item.id,
+        new GuardedChannel(browserScheduler, {
+          onSettle: (gen, reason) => settleItem(item.id, gen, reason),
+          onStale: (staleGen, currentGen) =>
+            ledger.log({
+              example: 'expand',
+              side,
+              kind: 'stale',
+              gen: staleGen,
+              text: `[${sideName(side)}] 条目「${item.question.slice(0, 14)}…」的过期完成通知 #${staleGen} 到达（当前 #${currentGen}）：已丢弃，没有改写新的展开状态。`,
+            }),
+        }),
       );
-      log('start', `高度过渡 · ${PROFILE_LABEL[motionRef.current]} · 时长 ${ms}ms`, { token, ms });
+    }
+    channelsRef.current = map;
+  }
+  const channels = channelsRef.current;
 
-      // 键盘触发展开时，焦点跟着进入展开区域标题
-      if (focusPanel && target) {
-        // 等一帧让区域进入可聚焦状态
-        requestAnimationFrame(() => panelRefs.current[itemId]?.focus());
+  const refreshMatrix = () => {
+    const items = itemsRef.current;
+    const moving = FAQ_ITEMS.some((f) => {
+      const phase = items[f.id]?.phase;
+      return phase === 'opening' || phase === 'closing';
+    });
+    const openCount = FAQ_ITEMS.filter((f) => items[f.id]?.open).length;
+    matrix.set({
+      id: cellId,
+      ready: !moving,
+      target: moving
+        ? `过渡中 · 逻辑已按最后操作落定（展开 ${openCount}/${FAQ_ITEMS.length}）`
+        : `已展开 ${openCount}/${FAQ_ITEMS.length} 条 · 全部结算 · 可操作`,
+    });
+  };
+
+  function settleItem(id: string, gen: number, reason: SettleReason) {
+    const it = itemsRef.current[id];
+    if (!it || it.gen !== gen) return; // 双保险：不是当前代际绝不写状态
+    it.phase = it.open ? 'open' : 'closed';
+    bump();
+    const faq = FAQ_ITEMS.find((f) => f.id === id);
+    ledger.log({
+      example: 'expand',
+      side,
+      kind: 'settle',
+      ready: true,
+      gen,
+      text: `[${sideName(side)}] 「${faq?.question.slice(0, 14) ?? id}…」${
+        it.open ? '展开' : '收起'
+      }落点结算（${reasonLabel(reason)}，代际 #${gen}）· 该条目可继续操作。`,
+    });
+    refreshMatrix();
+  }
+
+  /**
+   * 发起一次展开 / 收起请求。逻辑状态立即按本次操作落定（last-wins），
+   * 视觉过渡与完成通知走代际守卫。
+   */
+  const request = (id: string, nextOpen: boolean, origin?: 'pointer' | 'keyboard') => {
+    const channel = channels.get(id);
+    if (!channel) return;
+    const gen = channel.begin();
+    const current = itemsRef.current[id] ?? { open: false, phase: 'closed' as ItemPhase, gen: 0 };
+    current.open = nextOpen;
+    current.phase = nextOpen ? 'opening' : 'closing';
+    current.gen = gen;
+    itemsRef.current[id] = current;
+    bump();
+    refreshMatrix();
+
+    const faq = FAQ_ITEMS.find((f) => f.id === id);
+    ledger.log({
+      example: 'expand',
+      side,
+      kind: 'action',
+      gen,
+      text: `[${sideName(side)}] 请求${nextOpen ? '展开' : '收起'}「${
+        faq?.question.slice(0, 14) ?? id
+      }…」（代际 #${gen}，剖面=${profileRef.current}，时长 ${
+        TIMING[profileRef.current].revealMs
+      }ms）。`,
+    });
+    channel.schedule(gen, TIMING[profileRef.current].revealMs);
+
+    // 焦点跟随可操作内容：仅键盘操作时移动，鼠标不抢焦点。
+    if (origin === 'keyboard') {
+      window.setTimeout(() => {
+        if (nextOpen) collapseRefs.current[id]?.focus();
+        else triggerRefs.current[id]?.focus();
+      }, 0);
+    }
+  };
+
+  // 本栏剖面在过渡中途切到减少（零时长）：当前条目立即落点。
+  useEffect(() => {
+    if (profile !== 'reduced') return;
+    for (const faq of FAQ_ITEMS) {
+      const it = itemsRef.current[faq.id];
+      if (it && (it.phase === 'opening' || it.phase === 'closing')) {
+        const landed = channels.get(faq.id)?.landCurrent('mode-switch') ?? false;
+        if (landed) {
+          ledger.log({
+            example: 'expand',
+            side,
+            kind: 'setting',
+            text: `[${sideName(side)}] 本栏剖面在「${faq.question.slice(0, 14)}…」过渡中途切为减少动态：进行中的过渡已按当前目标立即落点。`,
+          });
+        }
       }
+    }
+  }, [profile, channels, side]);
 
-      gateRef.current!.notifyAfter(itemId, ms, {
-        token,
-        onSettle: (settledToken) => {
-          animRef.current = { ...animRef.current, [itemId]: false };
-          setAnimMap(animRef.current);
-          refreshStatus(settledToken);
-          log(
-            'settle',
-            `条目落点确定为「${target ? '展开' : '收起'}」 · 令牌 #${settledToken} · 过渡 ${ms}ms · 现在可以继续操作`,
-            { token: settledToken, ms, ready: true },
-          );
-        },
-        onStale: (staleToken, currentToken) => {
-          // 关键守卫：过时完成通知只记录，绝不写入 open 状态
-          log(
-            'stale',
-            `丢弃「${item.title}」的过时完成通知 #${staleToken}（当前 #${currentToken}）；条目保持最后操作落点「${
-              openRef.current[itemId] ? '展开' : '收起'
-            }」，新展开内容不会被收回`,
-            { token: staleToken },
-          );
-        },
-      });
-    },
-    [bridge, log, openCount, refreshStatus],
-  );
-
-  const toggle = useCallback(
-    (itemId: string, source: string, fromKeyboard: boolean) => {
-      const target = !openRef.current[itemId];
-      setItem(itemId, target, source, fromKeyboard);
-    },
-    [setItem],
-  );
-
-  const reset = useCallback(() => {
-    gateRef.current!.invalidateAll();
-    openRef.current = ALL_CLOSED;
-    animRef.current = {};
-    setOpenMap(ALL_CLOSED);
-    setAnimMap({});
-    bridge.update({ busy: false, phase: '就绪', landing: '初始状态：全部收起', token: 0 });
-    log('reset', '恢复初始状态：全部条目收起；取消所有未触发的高度过渡完成通知');
-  }, [bridge, log]);
-
-  useRegisteredStage(id, {
-    dispatch: (action: ExpandAction) => {
+  useStageHandle(cellId, {
+    dispatch: (action) => {
       switch (action.type) {
-        case 'toggle':
-          toggle(action.id, action.source ?? '同步工具条', false);
+        case 'toggle': {
+          const it = itemsRef.current[action.id];
+          request(action.id, !it?.open);
           break;
+        }
         case 'set':
-          setItem(action.id, action.open, action.source ?? '同步工具条');
+          request(action.id, action.open);
           break;
-        case 'expandAll':
-          EXPAND_ITEMS.forEach((item) => {
-            if (!openRef.current[item.id]) setItem(item.id, true, action.source ?? '全部展开');
-          });
+        case 'setAll':
+          for (const faq of FAQ_ITEMS) {
+            const it = itemsRef.current[faq.id];
+            if ((it?.open ?? false) !== action.open) request(faq.id, action.open);
+          }
           break;
-        case 'collapseAll':
-          EXPAND_ITEMS.forEach((item) => {
-            if (openRef.current[item.id]) setItem(item.id, false, action.source ?? '全部收起');
-          });
-          break;
-        case 'reset':
-          reset();
+        case 'race':
+          // 同一拍三连：开 → 关 → 开；三个完成通知都会到达，只有最后代际生效。
+          request(action.id, true);
+          request(action.id, false);
+          request(action.id, true);
           break;
       }
     },
-    reset,
-    getStatus: bridge.getStatus,
+    reset: () => {
+      for (const channel of channels.values()) channel.invalidate();
+      itemsRef.current = initialItems();
+      bump();
+      setProfileState(side);
+      matrix.reset(cellId, '4 条全部收起 · 已就绪');
+    },
+    setProfile: (p) => setProfileState(p),
   });
 
-  const firstProfile = useRef(true);
-  useEffect(() => {
-    if (firstProfile.current) {
-      firstProfile.current = false;
-      return;
-    }
-    log(
-      'mode',
-      `本栏剖面切换为「${PROFILE_LABEL[motion]}」：进行中的高度过渡按最后目标即时落点，之后的操作按新剖面执行`,
-    );
-  }, [motion, log]);
-
-  const onTriggerClick = (itemId: string, event: MouseEvent<HTMLButtonElement>) => {
-    // 键盘触发的 click 其 detail 为 0；鼠标点击 detail >= 1
-    const fromKeyboard = event.detail === 0;
-    toggle(itemId, fromKeyboard ? '键盘激活' : '鼠标点击', fromKeyboard);
-  };
-
-  const onInnerClose = (itemId: string) => {
-    setItem(itemId, false, '展开区内「收起这一条」按钮');
-    // 内容即将收起，把焦点交还该条目的触发按钮
-    requestAnimationFrame(() => triggerRefs.current[itemId]?.focus());
-  };
-
-  const revealMs = TIMING[motion].revealMs;
-
   return (
-    <StageFrame
-      example={example}
-      side={side}
-      profile={motion}
-      status={bridge.status}
-      onReset={reset}
-      resultLine={`${openCount(openMap)}/${EXPAND_ITEMS.length} 展开`}
+    <StagePane
+      id={cellId}
+      profile={profile}
+      title={side === 'full' ? '普通动效版' : '减少动态版'}
+      subtitle={side === 'full' ? '360ms 高度过渡；连点与反向按最后操作落状态' : '高度过渡归零；同一套代际守卫，结果一致'}
+      onProfileChange={setProfileState}
     >
-      <div className="acc-list">
-        {EXPAND_ITEMS.map((item) => {
-          const open = Boolean(openMap[item.id]);
-          const animating = Boolean(animMap[item.id]);
-          const triggerId = `${id}-trigger-${item.id}`;
-          const panelId = `${id}-panel-${item.id}`;
+      <div
+        className="acc-list"
+        style={{ ['--reveal-ms' as string]: `${TIMING[profile].revealMs}ms` }}
+      >
+        {FAQ_ITEMS.map((faq: FaqItem) => {
+          const item = itemsRef.current[faq.id];
+          const visualOpen = item.phase === 'opening' || item.phase === 'open';
+          const triggerId = `acc-trigger-${side}-${faq.id}`;
+          const panelId = `acc-panel-${side}-${faq.id}`;
           return (
-            <div className="acc-item" key={item.id} data-open={open}>
-              <h3 className="acc-item__heading">
+            <div
+              key={faq.id}
+              className="acc-item"
+              data-acc-item={faq.id}
+              data-open={String(visualOpen)}
+            >
+              <h4 className="acc-heading">
                 <button
                   type="button"
-                  className="acc-trigger"
                   id={triggerId}
-                  ref={(el) => {
-                    triggerRefs.current[item.id] = el;
-                  }}
-                  aria-expanded={open}
+                  className="acc-trigger"
+                  aria-expanded={item.open}
                   aria-controls={panelId}
-                  onClick={(event) => onTriggerClick(item.id, event)}
+                  data-acc-trigger={faq.id}
+                  ref={(el) => {
+                    triggerRefs.current[faq.id] = el;
+                  }}
+                  onClick={(event) =>
+                    request(faq.id, !item.open, event.detail === 0 ? 'keyboard' : 'pointer')
+                  }
                 >
-                  <span className="acc-trigger__title">{item.title}</span>
-                  <span className="acc-trigger__tag">{item.tag}</span>
-                  <Icon name="chevron" size={17} className="acc-chevron" />
+                  <span className="acc-chevron" aria-hidden="true">
+                    <ChevronIcon size={16} />
+                  </span>
+                  <span className="acc-trigger__text">
+                    <span className="acc-tag">{faq.tag}</span>
+                    <span className="acc-question">{faq.question}</span>
+                  </span>
+                  <span className={`acc-state ${item.open ? 'is-open' : ''}`}>
+                    {item.open ? '已展开' : '已收起'}
+                  </span>
                 </button>
-              </h3>
-
+              </h4>
               <div
-                className="reveal-grid"
-                data-open={open}
-                style={{ ['--reveal-ms' as string]: `${revealMs}ms` }}
-                aria-hidden={false}
+                className="acc-panel"
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                ref={(el) => {
+                  if (el) el.inert = item.phase === 'closed';
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape' && item.open) {
+                    event.stopPropagation();
+                    request(faq.id, false, 'keyboard');
+                  }
+                }}
               >
-                <div className="reveal-inner">
-                  <div
-                    className="acc-panel"
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={triggerId}
-                    tabIndex={-1}
-                    ref={(el) => {
-                      panelRefs.current[item.id] = el;
-                    }}
-                  >
-                    {item.paragraphs.map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
+                <div className="acc-panel__inner">
+                  <div className="acc-panel__content">
+                    {faq.answer.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
                     ))}
-                    <ul className="acc-points">
-                      {item.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <div className="acc-panel__meta">
-                      {item.meta}
-                      {animating ? ' · 过渡中…' : open ? ' · 已落定' : ''}
-                    </div>
-                    <div className="acc-panel__actions">
+                    {faq.bullets && (
+                      <ul className="doc-bullets">
+                        {faq.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="acc-panel__footer">
                       <button
                         type="button"
-                        className="btn btn--sm btn--ghost"
-                        onClick={() => onInnerClose(item.id)}
+                        className="btn btn--small"
+                        data-acc-collapse={faq.id}
+                        ref={(el) => {
+                          collapseRefs.current[faq.id] = el;
+                        }}
+                        onClick={(event) =>
+                          request(faq.id, false, event.detail === 0 ? 'keyboard' : 'pointer')
+                        }
                       >
-                        <Icon name="close" size={13} />
-                        收起这一条
+                        <CloseMark />
+                        收起这条
                       </button>
                     </div>
                   </div>
@@ -266,6 +289,85 @@ export function ExpandStage({ side }: { side: StageSide }) {
           );
         })}
       </div>
-    </StageFrame>
+    </StagePane>
+  );
+}
+
+function CloseMark() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>
+  );
+}
+
+export function ExpandSection() {
+  const meta = EXAMPLE_META.expand;
+  return (
+    <section className="example-card chrome-anim" id={meta.anchor} aria-labelledby="expand-title">
+      <header className="example-card__head">
+        <div className="example-card__heading">
+          <span className="example-index">{meta.index}</span>
+          <div>
+            <h2 id="expand-title">{meta.title}</h2>
+            <p>{meta.question}</p>
+          </div>
+        </div>
+        <div className="example-card__actions">
+          <div className="sync-bar" role="group" aria-label="展开内容两栏同步工具条">
+            <button
+              type="button"
+              className="btn btn--primary"
+              data-sync="expand-all-open"
+              onClick={() => lab.dispatchPair('expand', { type: 'setAll', open: true })}
+            >
+              同步全部展开
+            </button>
+            <button
+              type="button"
+              className="btn"
+              data-sync="expand-all-close"
+              onClick={() => lab.dispatchPair('expand', { type: 'setAll', open: false })}
+            >
+              同步全部收起
+            </button>
+            <button
+              type="button"
+              className="btn btn--danger-ghost"
+              data-sync="expand-race"
+              title="对「快速连点」条目同一拍连切三次（开→关→开）"
+              onClick={() => lab.dispatchPair('expand', { type: 'race', id: 'faq-race' })}
+            >
+              <BoltMark />
+              竞态三连
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn btn--ghost example-reset"
+            data-reset="expand"
+            onClick={() => lab.resetExample('expand')}
+          >
+            <ResetIcon size={14} />
+            重置本例
+          </button>
+        </div>
+        <p className="sync-hint">
+          {meta.syncHint}；键盘展开后焦点进入「收起这条」，Esc 可直接收起并回焦问题按钮。
+        </p>
+      </header>
+      <div className="compare-grid">
+        <ExpandPane side="full" />
+        <ExpandPane side="reduced" />
+      </div>
+    </section>
+  );
+}
+
+function BoltMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 2 3 14h7l-1 8 10-12h-7z" />
+    </svg>
   );
 }

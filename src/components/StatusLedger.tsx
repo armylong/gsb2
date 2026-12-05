@@ -1,174 +1,134 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ledger, useLedgerEntries, type LogKind } from '../state/ledger';
-import { useStageStatus } from '../state/registry';
-import { formatClock, type ExampleId } from '../engine/timing';
-import { Icon } from './Icon';
-import { StatusChip } from './StageFrame';
+import { KIND_META, ledger, useLedgerEvents, type LogKind } from '../lib/ledger';
+import { useMatrixCells } from '../lib/matrix';
+import { CheckIcon, CloseIcon, LedgerIcon } from './Icons';
 
-type Filter = 'all' | ExampleId | 'system';
+type FilterId = 'all' | 'key' | 'stale' | 'script';
 
-const FILTERS: Array<{ value: Filter; label: string }> = [
-  { value: 'all', label: '全部' },
-  { value: 'views', label: '视图' },
-  { value: 'expand', label: '展开' },
-  { value: 'toast', label: '提示' },
-  { value: 'system', label: '设置/脚本' },
+const FILTERS: Array<{ id: FilterId; label: string }> = [
+  { id: 'all', label: '全部' },
+  { id: 'key', label: '落点 / 操作' },
+  { id: 'stale', label: '过期丢弃' },
+  { id: 'script', label: '脚本' },
 ];
 
-const MATRIX: Array<{ id: string; name: string; scope: string }> = [
-  { id: 'views:full', name: '视图切换 · A', scope: '普通动效' },
-  { id: 'views:reduced', name: '视图切换 · B', scope: '减少动态' },
-  { id: 'expand:full', name: '展开内容 · A', scope: '普通动效' },
-  { id: 'expand:reduced', name: '展开内容 · B', scope: '减少动态' },
-  { id: 'toast:full', name: '临时提示 · A', scope: '普通动效' },
-  { id: 'toast:reduced', name: '临时提示 · B', scope: '减少动态' },
-  { id: 'system:probe', name: '设置探针', scope: '跟随覆盖设置' },
-];
-
-const KIND_LABEL: Record<LogKind, string> = {
-  intent: '意图',
-  start: '开始',
-  settle: '落点',
-  stale: '丢弃',
-  mode: '切换',
-  toast: '提示',
-  reset: '重置',
-  script: '脚本',
-  system: '系统',
+const SIDE_LABEL: Record<string, string> = {
+  full: '左·普通',
+  reduced: '右·减少',
+  global: '全局',
 };
 
-function MatrixCell({ id, name, scope }: { id: string; name: string; scope: string }) {
-  const status = useStageStatus(id);
-  return (
-    <div className="matrix-cell">
-      <div className="matrix-cell__name">
-        {name}
-        <small>
-          {scope} · {status.landing}
-        </small>
-      </div>
-      <StatusChip status={status} />
-    </div>
-  );
+function matchFilter(kind: LogKind, filter: FilterId): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'stale') return kind === 'stale';
+  if (filter === 'script') return kind === 'script';
+  return kind === 'action' || kind === 'settle' || kind === 'setting' || kind === 'reset';
 }
 
+/** 右侧常驻的状态记录中心：就绪矩阵 + 可筛选时间线。 */
 export function StatusLedger() {
-  const entries = useLedgerEntries();
-  const [filter, setFilter] = useState<Filter>('all');
-  const [autoFollow, setAutoFollow] = useState(true);
-  const scrollRef = useRef<HTMLOListElement | null>(null);
+  const events = useLedgerEvents();
+  const cells = useMatrixCells();
+  const [filter, setFilter] = useState<FilterId>('all');
+  const logRef = useRef<HTMLUListElement | null>(null);
 
-  const filtered = useMemo(
-    () => (filter === 'all' ? entries : entries.filter((entry) => entry.example === filter)),
-    [entries, filter],
+  const visible = useMemo(
+    () => events.filter((e) => matchFilter(e.kind, filter)).slice(-120),
+    [events, filter],
   );
 
-  // 新日志且处于自动跟随（或用户在底部附近）时滚到底
+  // 新事件到达时跟随到底部（用户手动上翻后仍保持跟随也无妨，记录区主要用于实时观察）。
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !autoFollow) return;
-    el.scrollTop = el.scrollHeight;
-  }, [filtered.length, autoFollow]);
+    const el = logRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [visible.length, filter]);
 
-  const handleScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
-    setAutoFollow(nearBottom);
-  };
+  const staleCount = events.filter((e) => e.kind === 'stale').length;
+  const readyCount = cells.filter((c) => c.ready).length;
 
   return (
-    <section className="panel status-board" id="status-ledger" aria-labelledby="ledger-title">
-      <div className="panel__head">
-        <div>
-          <h2 className="panel__title" id="ledger-title">
-            <Icon name="list" size={19} />
-            状态记录 · 什么时候已经可以继续操作
-          </h2>
-          <p className="panel__desc">
-            每条操作都记录「意图 → 过渡开始 → 代际落点（ready）」；红色「丢弃」是被令牌拦下的过时完成通知。
-            上方就绪矩阵实时显示七个栏位的 busy / 可操作状态与最近落点。
-          </p>
-        </div>
-      </div>
+    <section className="ledger-card chrome-anim" id="ledger" aria-labelledby="ledger-title">
+      <header className="ledger-card__head">
+        <h2 id="ledger-title">
+          <LedgerIcon size={18} />
+          状态记录
+        </h2>
+        <span className={`ledger-summary ${readyCount === cells.length ? 'is-all-ready' : 'is-busy'}`}>
+          就绪 {readyCount}/{cells.length}
+          {staleCount > 0 ? ` · 过期丢弃 ${staleCount}` : ''}
+        </span>
+      </header>
 
-      <div className="matrix" aria-label="各栏就绪状态">
-        {MATRIX.map((cell) => (
-          <MatrixCell key={cell.id} {...cell} />
+      <div className="matrix" role="list" aria-label="七个通道的就绪状态">
+        {cells.map((cell) => (
+          <div
+            key={cell.id}
+            role="listitem"
+            className={`matrix-cell ${cell.ready ? 'is-ready' : 'is-busy'}`}
+            data-cell-id={cell.id}
+            data-ready={String(cell.ready)}
+          >
+            <span className="matrix-cell__dot" aria-hidden="true" />
+            <div className="matrix-cell__text">
+              <span className="matrix-cell__label">{cell.label}</span>
+              <span className="matrix-cell__target">{cell.target}</span>
+            </div>
+            <span className="matrix-cell__flag">{cell.ready ? <CheckIcon size={13} /> : '…'}</span>
+          </div>
         ))}
       </div>
 
-      <div className="ledger-toolbar">
-        <div className="filter-chips" role="group" aria-label="按例子筛选记录">
-          {FILTERS.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              aria-pressed={filter === item.value}
-              onClick={() => setFilter(item.value)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <span className="spacer" />
+      <div className="log-filters" role="group" aria-label="筛选状态记录">
+        {FILTERS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            className={`log-filter ${filter === f.id ? 'is-active' : ''}`}
+            aria-pressed={filter === f.id}
+            data-filter={f.id}
+            onClick={() => setFilter(f.id)}
+          >
+            {f.label}
+          </button>
+        ))}
         <button
           type="button"
-          className="btn btn--sm btn--ghost"
-          onClick={() => setAutoFollow((value) => !value)}
-          aria-pressed={autoFollow}
+          className="log-clear"
+          onClick={() => ledger.clear()}
+          title="清空当前记录（不影响示例状态）"
         >
-          <Icon name="eye" size={13} />
-          {autoFollow ? '暂停滚动' : '继续跟随'}
-        </button>
-        <button type="button" className="btn btn--sm btn--ghost" onClick={() => ledger.clear()}>
-          <Icon name="trash" size={13} />
-          清空记录
+          <CloseIcon size={12} />
+          清空
         </button>
       </div>
 
-      <ol
-        className="ledger"
-        ref={scrollRef}
-        onScroll={handleScroll}
-        aria-label="状态事件日志"
-        aria-live="off"
-      >
-        {filtered.map((entry) => (
-          <li
-            key={entry.id}
-            className={`log-row log-row--${entry.kind}${entry.ready ? ' log-row--ready' : ''}`}
-          >
-            <span className="log-row__time">{formatClock(entry.at)}</span>
-            <span className={`log-row__scope scope-${entry.example}-${entry.side}`}>
-              {entry.example === 'system'
-                ? '全局'
-                : `${entry.example === 'views' ? '视图' : entry.example === 'expand' ? '展开' : '提示'}·${
-                    entry.side === 'full' ? 'A' : 'B'
-                  }`}
-            </span>
-            <span className={`log-row__kind kind-${entry.kind}`}>{KIND_LABEL[entry.kind]}</span>
-            <span className="log-row__text">
-              {entry.text}
-              {entry.token !== undefined ? ` 〔#${entry.token}〕` : ''}
-              {entry.ms !== undefined && entry.kind !== 'stale' ? ` （${entry.ms}ms）` : ''}
-              {entry.ready ? ' ✓可操作' : ''}
-            </span>
-          </li>
-        ))}
-      </ol>
-
-      <div className="ledger-foot">
-        <span>
-          共 <code>{entries.length}</code> 条记录（上限 500）
-        </span>
-        <span>
-          <code>settle</code> 绿色 = 当前代际落点，可继续操作
-        </span>
-        <span>
-          <code>stale</code> 红色 = 过时完成通知已丢弃，不改状态
-        </span>
-      </div>
+      <ul className="log-list" ref={logRef} aria-label="事件时间线" aria-live="off">
+        {visible.length === 0 && <li className="log-empty">当前筛选下还没有记录。</li>}
+        {visible.map((event) => {
+          const meta = KIND_META[event.kind];
+          return (
+            <li
+              key={event.id}
+              className={`log-row log-row--${event.kind}`}
+              data-event-id={event.id}
+              data-kind={event.kind}
+            >
+              <span className="log-row__clock">{event.clock.slice(3)}</span>
+              <span className={`log-row__side log-row__side--${event.side}`}>
+                {SIDE_LABEL[event.side] ?? event.side}
+              </span>
+              <span className={`log-row__kind log-row__kind--${meta.tone}`}>{meta.label}</span>
+              <span className="log-row__text">
+                {event.text}
+                {event.ready && <em className="log-row__ready"> ✓可继续</em>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="ledger-foot">
+        时间戳精确到毫秒；红色「过期丢弃」行表示旧动画完成通知被代际守卫拦截，状态未被改写。
+      </p>
     </section>
   );
 }

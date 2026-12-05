@@ -1,323 +1,310 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { PROFILE_LABEL, TIMING, type StageSide } from '../engine/timing';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
-  INITIAL_TOAST_QUEUE,
+  ToastController,
   TOAST_PRESETS,
-  toastQueueReducer,
-  type ToastMessage,
-} from '../engine/toastQueue';
-import type { ToastAction } from './actions';
-import { stageId, useRigProfile } from '../state/registry';
-import { useRegisteredStage } from '../state/useRegisteredStage';
-import { useLogger, useStageBridge } from '../state/hooks';
-import { StageFrame } from '../components/StageFrame';
-import { Icon } from '../components/Icon';
+  type ToastViewSnapshot,
+  type ToastTone,
+} from '../lib/toastController';
+import { browserScheduler } from '../lib/gate';
+import { ledger } from '../lib/ledger';
+import { matrix } from '../lib/matrix';
+import { lab } from '../lib/bridge';
+import { useStageHandle } from '../lib/useStageHandle';
+import { EXAMPLE_META, TIMING, TOAST_READ_SECONDS, type MotionProfile, type PaneSide } from '../lib/timing';
+import { StagePane } from '../components/StagePane';
+import { CheckIcon, CloseIcon, InfoIcon, ResetIcon, SendIcon, WarningIcon } from '../components/Icons';
 
-const TONE_ICON = { info: 'info', success: 'success', warning: 'warning' } as const;
+const sideName = (side: PaneSide) => (side === 'full' ? '普通栏' : '减少栏');
 
-interface TimerBag {
-  read: ReturnType<typeof setTimeout> | null;
-  exit: ReturnType<typeof setTimeout> | null;
+function toastCellTarget(s: ToastViewSnapshot): { ready: boolean; target: string } {
+  const queueN = s.waiting.length;
+  if (s.rendered) {
+    if (s.phase === 'exiting') {
+      return { ready: false, target: `「${s.rendered.title}」退场中…` };
+    }
+    return {
+      ready: true,
+      target: `展示中「${s.rendered.title}」· 阅读 ${TOAST_READ_SECONDS}s${
+        queueN > 0 ? ` · 排队 ${queueN}` : ''
+      } · 可继续操作`,
+    };
+  }
+  return {
+    ready: true,
+    target: queueN > 0 ? `队列 ${queueN} 条待显示` : '提示区为空 · 已就绪',
+  };
 }
 
-export function ToastStage({ side }: { side: StageSide }) {
-  const example = 'toast' as const;
-  const id = stageId(example, side);
-  const motion = useRigProfile(example, side);
-  const log = useLogger(example, side);
-  const bridge = useStageBridge(id);
+function ToneIcon({ tone, size = 16 }: { tone: ToastTone; size?: number }) {
+  if (tone === 'success') return <CheckIcon size={size} />;
+  if (tone === 'warning') return <WarningIcon size={size} />;
+  return <InfoIcon size={size} />;
+}
 
-  const [queue, dispatchQueue] = useReducer(toastQueueReducer, INITIAL_TOAST_QUEUE);
-  const [leavingId, setLeavingId] = useState<number | null>(null);
-  const timersRef = useRef<TimerBag>({ read: null, exit: null });
-  const motionRef = useRef(motion);
-  motionRef.current = motion;
-  // 每栏各自维护「自发推送」的序号；同步工具条对两栏派发相同动作，
-  // 两栏序号同步增长，从而保证同步触发时文案一致。
-  const showSeqRef = useRef(0);
+function ToastPane({ side }: { side: PaneSide }) {
+  const cellId = `toast:${side}`;
+  const [profile, setProfileState] = useState<MotionProfile>(side);
+  const sendBtnRef = useRef<HTMLButtonElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const localSeq = useRef(0);
 
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const controllerRef = useRef<ToastController | null>(null);
+  if (controllerRef.current === null) {
+    const controller = new ToastController(
+      browserScheduler,
+      { readMs: TIMING[side].toastReadMs, exitMs: TIMING[side].toastExitMs },
+      {
+        onShow: (msg, depth) => {
+          ledger.log({
+            example: 'toast',
+            side,
+            kind: 'queue',
+            ready: true,
+            text: `[${sideName(side)}] 提示「${msg.title}」开始展示，正文 ${msg.body.length} 字，阅读时长 ${TOAST_READ_SECONDS}s（与剖面无关）${
+              depth > 0 ? `；其后还有 ${depth} 条排队` : ''
+            }。`,
+          });
+          const snap = controllerRef.current?.getSnapshot();
+          if (snap) matrix.set({ id: cellId, ...toastCellTarget(snap) });
+        },
+        onQueue: (msg, depth) => {
+          ledger.log({
+            example: 'toast',
+            side,
+            kind: 'queue',
+            text: `[${sideName(side)}] 「${msg.title}」进入排队（队列深度 ${depth}），当前提示读完后按顺序展示。`,
+          });
+          const snap = controllerRef.current?.getSnapshot();
+          if (snap) matrix.set({ id: cellId, ...toastCellTarget(snap) });
+        },
+        onAdvance: (from, to) => {
+          ledger.log({
+            example: 'toast',
+            side,
+            kind: 'settle',
+            ready: true,
+            text: to
+              ? `[${sideName(side)}] 「${from?.title ?? ''}」结束阅读，队列推进到「${to.title}」（同样停留 ${TOAST_READ_SECONDS}s）· 可继续操作。`
+              : `[${sideName(side)}] 提示队列已全部读完 / 关闭，提示区回到空态 · 可继续操作。`,
+          });
+          const snap = controllerRef.current?.getSnapshot();
+          if (snap) matrix.set({ id: cellId, ...toastCellTarget(snap) });
+        },
+        onReset: () => {
+          matrix.reset(cellId, '提示区为空 · 已就绪');
+          ledger.log({
+            example: 'toast',
+            side,
+            kind: 'reset',
+            text: `[${sideName(side)}] 提示控制器已重置：正在展示与排队未显示的消息、阅读与退场计时器全部清空。`,
+          });
+        },
+        onStale: (tag) => {
+          ledger.log({
+            example: 'toast',
+            side,
+            kind: 'stale',
+            text: `[${sideName(side)}] 提示${tag}计时器的过期回调到达，代际已失效，未推进队列。`,
+          });
+        },
+      },
+    );
+    controllerRef.current = controller;
+  }
+  const controller = controllerRef.current;
+  const snap = useSyncExternalStore(controller.subscribe, controller.getSnapshot);
 
-  const readMs = TIMING[motion].toastReadMs; // 两剖面相同
-  const motionMs = TIMING[motion].toastMotionMs;
-  const exitMs = TIMING[motion].toastExitMs;
-
-  const clearTimers = useCallback(() => {
-    if (timersRef.current.read !== null) clearTimeout(timersRef.current.read);
-    if (timersRef.current.exit !== null) clearTimeout(timersRef.current.exit);
-    timersRef.current = { read: null, exit: null };
-  }, []);
-
-  /** 走完退场动画后，把当前条移出队列并提升下一条 */
-  const removeActive = useCallback(
-    (messageId: number, reason: 'read' | 'manual') => {
-      const exitMs = TIMING[motionRef.current].toastExitMs;
-      setLeavingId(messageId);
-      log(
-        'toast',
-        reason === 'read'
-          ? `提示 #${messageId} 已读满 ${TIMING.full.toastReadMs}ms，开始退场（两种剖面阅读时长一致）`
-          : `手动关闭提示 #${messageId}，开始退场`,
-        { ms: TIMING.full.toastReadMs },
-      );
-      if (timersRef.current.exit !== null) clearTimeout(timersRef.current.exit);
-      timersRef.current.exit = setTimeout(() => {
-        timersRef.current.exit = null;
-        setLeavingId(null);
-        dispatchQueue({ type: 'dismiss', id: messageId });
-      }, exitMs);
-    },
-    [log],
-  );
-
-  // 当前展示的消息变化时：记录展示事件并启动「足够读」的阅读计时
-  const active = queue.active;
   useEffect(() => {
-    if (!active) {
-      bridge.update({ busy: false, phase: '就绪', landing: '无展示中的提示', token: 0 });
-      return;
-    }
-    setLeavingId(null);
-    bridge.update({
-      busy: false,
-      phase: `提示 #${active.id} 展示中（阅读 ${TIMING.full.toastReadMs / 1000}s）`,
-      landing: `提示：${active.title}`,
-      token: active.id,
-    });
-    log(
-      'toast',
-      `展示提示 #${active.id}「${active.title}」 · ${PROFILE_LABEL[motionRef.current]} · 阅读停留 ${TIMING.full.toastReadMs}ms（不因减少动态缩短）`,
-      { ms: TIMING.full.toastReadMs, ready: true },
-    );
+    controller.applyProfile(profile);
+  }, [profile, controller]);
 
-    if (timersRef.current.read !== null) clearTimeout(timersRef.current.read);
-    timersRef.current.read = setTimeout(() => {
-      timersRef.current.read = null;
-      removeActive(active.id, 'read');
-    }, TIMING.full.toastReadMs);
-
-    return () => {
-      if (timersRef.current.read !== null) {
-        clearTimeout(timersRef.current.read);
-        timersRef.current.read = null;
-      }
-    };
-    // 只在当前消息 id 变化时重新计时；motion 变化不重置阅读时间
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active?.id]);
-
-  // 卸载清理
-  useEffect(() => clearTimers, [clearTimers]);
-
-  const showPreset = useCallback(
-    (presetIndex?: number, source = '操作') => {
-      const index =
-        presetIndex ??
-        (() => {
-          const picked = showSeqRef.current % TOAST_PRESETS.length;
-          showSeqRef.current += 1;
-          return picked;
-        })();
-      const preset = TOAST_PRESETS[index % TOAST_PRESETS.length]!;
-      const willQueue = queue.active !== null;
-      dispatchQueue({ type: 'enqueue', message: preset });
-      log(
-        'intent',
-        `${source} → 推送提示「${preset.title}」${willQueue ? '（当前有消息展示中，进入排队）' : '（立即展示）'}`,
-      );
-    },
-    [log, queue.active],
-  );
-
-  const burst = useCallback(
-    (count = 3, source = '连发') => {
-      // 固定取前 count 条，保证两栏同步连发时内容完全一致
-      for (let i = 0; i < count; i += 1) {
-        const preset = TOAST_PRESETS[i % TOAST_PRESETS.length]!;
-        dispatchQueue({ type: 'enqueue', message: preset });
-      }
-      log('intent', `${source} → 连续入队 ${count} 条提示；排队消息会依次获得完整阅读时间`);
-    },
-    [log],
-  );
-
-  const closeActive = useCallback(() => {
-    const current = queue.active;
-    if (!current) return;
-    if (timersRef.current.exit !== null) return; // 退场中，忽略重复关闭
-    if (timersRef.current.read !== null) {
-      clearTimeout(timersRef.current.read);
-      timersRef.current.read = null;
-    }
-    removeActive(current.id, 'manual');
-  }, [queue.active, removeActive]);
-
-  const reset = useCallback(() => {
-    clearTimers();
-    setLeavingId(null);
-    dispatchQueue({ type: 'reset' });
-    bridge.update({ busy: false, phase: '就绪', landing: '初始状态：队列已清空', token: 0 });
-    log(
-      'reset',
-      '恢复初始状态：关闭正在展示的提示，并丢弃所有还未显示的排队消息（含阅读/退场计时器）',
-    );
-  }, [bridge, clearTimers, log]);
-
-  useRegisteredStage(id, {
-    dispatch: (action: ToastAction) => {
-      switch (action.type) {
-        case 'show':
-          showPreset(action.preset, action.source ?? '同步工具条');
-          break;
-        case 'burst':
-          burst(action.count ?? 3, action.source ?? '同步连发');
-          break;
-        case 'close':
-          if (action.id !== undefined && queue.active?.id === action.id) closeActive();
-          else if (action.id === undefined) closeActive();
-          break;
-        case 'reset':
-          reset();
-          break;
+  useStageHandle(cellId, {
+    dispatch: (action) => {
+      if (action.type === 'send') {
+        const index =
+          action.preset ?? localSeq.current++ % TOAST_PRESETS.length;
+        controller.enqueue(TOAST_PRESETS[index % TOAST_PRESETS.length]);
+      } else if (action.type === 'burst') {
+        for (const index of action.presets) {
+          controller.enqueue(TOAST_PRESETS[index % TOAST_PRESETS.length]);
+        }
       }
     },
-    reset,
-    getStatus: bridge.getStatus,
+    reset: () => {
+      controller.reset();
+      setProfileState(side);
+    },
+    setProfile: (p) => setProfileState(p),
   });
 
-  const firstProfile = useRef(true);
-  useEffect(() => {
-    if (firstProfile.current) {
-      firstProfile.current = false;
-      return;
+  const handleClose = () => {
+    const focusWasInside = cardRef.current?.contains(document.activeElement) ?? false;
+    controller.closeActive();
+    if (focusWasInside) {
+      window.setTimeout(() => sendBtnRef.current?.focus(), 0);
     }
-    log('mode', `本栏剖面切换为「${PROFILE_LABEL[motion]}」：提示阅读时长保持 ${TIMING.full.toastReadMs}ms 不变`);
-  }, [motion, log]);
-
-  const isLeaving = active !== null && leavingId === active.id;
+  };
 
   return (
-    <StageFrame
-      example={example}
-      side={side}
-      profile={motion}
-      status={bridge.status}
-      onReset={reset}
-      resultLine={queue.waiting.length > 0 ? `排队 ${queue.waiting.length}` : '队列空'}
+    <StagePane
+      id={cellId}
+      profile={profile}
+      title={side === 'full' ? '普通动效版' : '减少动态版'}
+      subtitle={side === 'full' ? '240ms 进 / 220ms 出；阅读 5.2s' : '进出即时；阅读仍是 5.2s，文案一条不少'}
+      onProfileChange={setProfileState}
     >
-      <div className="toast-dock">
-        {active === null && (
+      <div className="toast-toolbar">
+        <button
+          type="button"
+          className="btn btn--primary"
+          ref={sendBtnRef}
+          data-toast-send
+          onClick={() => {
+            const index = localSeq.current++ % TOAST_PRESETS.length;
+            controller.enqueue(TOAST_PRESETS[index]);
+          }}
+        >
+          <SendIcon size={14} />
+          发送一条
+        </button>
+        <button
+          type="button"
+          className="btn"
+          data-toast-burst-pane
+          onClick={() => {
+            const start = localSeq.current % TOAST_PRESETS.length;
+            localSeq.current += 3;
+            controller.enqueue(TOAST_PRESETS[start]);
+            controller.enqueue(TOAST_PRESETS[(start + 1) % TOAST_PRESETS.length]);
+            controller.enqueue(TOAST_PRESETS[(start + 2) % TOAST_PRESETS.length]);
+          }}
+        >
+          连发 3 条
+        </button>
+      </div>
+
+      <div
+        className="toast-dock"
+        aria-live="polite"
+        aria-relevant="additions removals"
+        aria-label={`${sideName(side)}临时提示区`}
+        style={{
+          ['--toast-enter' as string]: `${TIMING[profile].toastEnterMs}ms`,
+          ['--toast-exit' as string]: `${TIMING[profile].toastExitMs}ms`,
+        }}
+      >
+        {snap.rendered ? (
+          <div
+            key={snap.showKey}
+            ref={cardRef}
+            className={`toast toast--${snap.rendered.tone}${snap.phase === 'exiting' ? ' toast--exit' : ''}`}
+            data-toast-card
+            data-toast-id={snap.rendered.id}
+            role="status"
+          >
+            <span className={`toast__icon toast__icon--${snap.rendered.tone}`}>
+              <ToneIcon tone={snap.rendered.tone} />
+            </span>
+            <div className="toast__body">
+              <div className="toast__head">
+                <strong className="toast__title">{snap.rendered.title}</strong>
+                <span className="toast__readtime">阅读 {TOAST_READ_SECONDS}s</span>
+              </div>
+              <p className="toast__text">{snap.rendered.body}</p>
+              <div className="toast__readbar" aria-hidden="true">
+                <i style={{ animationDuration: `${TIMING.full.toastReadMs}ms` }} />
+              </div>
+            </div>
+            <button
+              type="button"
+              className="toast__close"
+              data-toast-close
+              aria-label={`关闭提示：${snap.rendered.title}`}
+              onClick={handleClose}
+            >
+              <CloseIcon size={15} />
+            </button>
+          </div>
+        ) : (
           <p className="toast-dock__hint">
-            暂无提示。点击下方按钮或顶部「同步发一条提示」，两栏会同时收到相同消息。
+            暂无临时提示 —— 点「发送一条」，或用上方同步工具条同时触发两栏。
           </p>
         )}
-        {active !== null && (
-          <ToastCard
-            key={active.id}
-            message={active}
-            leaving={isLeaving}
-            readMs={readMs}
-            motionMs={motionMs}
-            exitMs={exitMs}
-            onClose={closeActive}
-            onClosedFocus={() => triggerRef.current?.focus()}
-          />
+
+        {snap.waiting.length > 0 && (
+          <div className="toast-queue">
+            <span className="queue-badge" data-queue-badge>
+              排队 {snap.waiting.length}
+            </span>
+            <ul className="queue-list" aria-label="等待展示的提示">
+              {snap.waiting.map((msg) => (
+                <li key={msg.id}>
+                  <span className={`queue-dot queue-dot--${msg.tone}`} aria-hidden="true" />
+                  {msg.title}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
-
-      <div className="toast-queue-meta">
-        <span className={`queue-badge ${queue.waiting.length > 0 ? 'queue-badge--waiting' : ''}`}>
-          排队 {queue.waiting.length}
-        </span>
-        <span>已处理 {queue.dismissed.length} 条</span>
-        <span>阅读时长 {readMs / 1000}s · 两栏一致</span>
-      </div>
-
-      <div className="toast-actions">
-        <button
-          type="button"
-          className="btn btn--primary btn--sm"
-          ref={triggerRef}
-          onClick={() => showPreset()}
-        >
-          <Icon name="bell" size={14} />
-          发一条提示
-        </button>
-        <button type="button" className="btn btn--sm" onClick={() => burst(3)}>
-          <Icon name="list" size={14} />
-          连发 3 条（制造排队）
-        </button>
-        <button
-          type="button"
-          className="btn btn--sm btn--ghost"
-          onClick={closeActive}
-          disabled={active === null}
-        >
-          <Icon name="close" size={14} />
-          关闭当前
-        </button>
-      </div>
-    </StageFrame>
+    </StagePane>
   );
 }
 
-interface ToastCardProps {
-  message: ToastMessage;
-  leaving: boolean;
-  readMs: number;
-  motionMs: number;
-  exitMs: number;
-  onClose: () => void;
-  /** 关闭按钮激活后把焦点还给本栏的「发一条提示」入口 */
-  onClosedFocus: () => void;
-}
-
-function ToastCard({
-  message,
-  leaving,
-  readMs,
-  motionMs,
-  exitMs,
-  onClose,
-  onClosedFocus,
-}: ToastCardProps) {
-  const iconName = TONE_ICON[message.tone];
+export function ToastSection() {
+  const meta = EXAMPLE_META.toast;
+  const syncSeq = useRef(0);
   return (
-    <div
-      className={`toast ${leaving ? 'toast--leaving' : ''}`}
-      data-tone={message.tone}
-      role="status"
-      aria-live="polite"
-      style={{
-        ['--toast-ms' as string]: `${motionMs}ms`,
-        ['--toast-exit-ms' as string]: `${exitMs}ms`,
-        ['--read-ms' as string]: `${readMs}ms`,
-      }}
-    >
-      <span className="toast__icon">
-        <Icon name={iconName} size={16} />
-      </span>
-      <div className="toast__body">
-        <div className="toast__title">
-          {message.title}
-          <span className="toast__readtime">阅读 {readMs / 1000}s</span>
+    <section className="example-card chrome-anim" id={meta.anchor} aria-labelledby="toast-title">
+      <header className="example-card__head">
+        <div className="example-card__heading">
+          <span className="example-index">{meta.index}</span>
+          <div>
+            <h2 id="toast-title">{meta.title}</h2>
+            <p>{meta.question}</p>
+          </div>
         </div>
-        <p className="toast__text">{message.body}</p>
+        <div className="example-card__actions">
+          <div className="sync-bar" role="group" aria-label="临时提示两栏同步工具条">
+            <button
+              type="button"
+              className="btn btn--primary"
+              data-sync="toast-sync-one"
+              onClick={() => {
+                const preset = syncSeq.current++ % TOAST_PRESETS.length;
+                lab.dispatchPair('toast', { type: 'send', preset });
+              }}
+            >
+              <SendIcon size={14} />
+              同步发一条
+            </button>
+            <button
+              type="button"
+              className="btn"
+              data-sync="toast-sync-burst"
+              onClick={() => lab.dispatchPair('toast', { type: 'burst', presets: [0, 1, 2] })}
+            >
+              同步连发 3 条
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn btn--ghost example-reset"
+            data-reset="toast"
+            onClick={() => lab.resetExample('toast')}
+          >
+            <ResetIcon size={14} />
+            重置本例
+          </button>
+        </div>
+        <p className="sync-hint">
+          {meta.syncHint}；每条提示两边都停留 {TOAST_READ_SECONDS} 秒，重置会连排队中尚未显示的消息一起清掉。
+        </p>
+      </header>
+      <div className="compare-grid">
+        <ToastPane side="full" />
+        <ToastPane side="reduced" />
       </div>
-      <button
-        type="button"
-        className="toast__close"
-        onClick={() => {
-          onClose();
-          onClosedFocus();
-        }}
-        aria-label={`关闭提示：${message.title}`}
-      >
-        <Icon name="close" size={15} />
-      </button>
-      <div className="toast__countdown" aria-hidden="true">
-        <div className="toast__countdown-bar" />
-      </div>
-    </div>
+    </section>
   );
 }

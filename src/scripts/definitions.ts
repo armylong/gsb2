@@ -1,348 +1,301 @@
+import { lab } from '../lib/bridge';
+import { ledger } from '../lib/ledger';
+import type { OverrideMode } from '../lib/timing';
+
 /**
- * 可逐步走的演示脚本。
- * 每一步都是对真实舞台注册表 / 设置上下文的操作，与用户手动点击走同一套代码路径；
- * 脚本不直接改 React state，因此脚本演练与手工操作的竞态保证完全一致。
+ * 可逐步走的演示脚本（需求 6）。
+ * 每一步都是一个真实动作序列，通过 LabBridge 驱动六个栏位与探针，
+ * 与鼠标 / 键盘操作走同一套协议；`cue` 告诉观察者这一步该对照看什么。
+ * 四串脚本覆盖：视图重播、展开竞速与关闭后马上再打开、设置中途切换、
+ * 提示阅读时长与重置清场。
  */
 
-import type { ExampleId } from '../engine/timing';
-import type { ExampleAction } from '../examples/actions';
-import type { OverrideChoice } from '../motion/MotionSettings';
-
-export interface ScriptContext {
-  wait: (ms: number) => Promise<void>;
-  /** 向某例子两栏同步派发动作，但不等待结算（用于需要在动画中途插入反向的步骤） */
-  firePair: (example: ExampleId, action: ExampleAction) => void;
-  /** 派发并等待两栏过渡落定 */
-  runPair: (example: ExampleId, action: ExampleAction) => Promise<void>;
-  /** 等待某例子两栏空闲 */
-  settlePair: (example: ExampleId) => Promise<void>;
-  fireStage: (id: string, action: { type: string } & Record<string, unknown>) => void;
-  runStage: (id: string, action: { type: string } & Record<string, unknown>) => Promise<void>;
-  setOverride: (choice: OverrideChoice) => void;
-  resetAll: () => void;
-  scrollTo: (anchor: string) => void;
-  log: (text: string) => void;
+export interface ScriptApi {
+  sleep: (ms: number) => Promise<void>;
+  setOverride: (mode: OverrideMode) => void;
 }
-
-export type Motif = 'sync' | 'replay' | 'race' | 'switch' | 'reset' | 'toast';
 
 export interface ScriptStep {
   id: string;
   title: string;
-  detail: string;
-  motifs?: Motif[];
-  /** 自动连播时本步完成后的观察停留 ms */
-  holdMs?: number;
-  run?: (ctx: ScriptContext) => void | Promise<void>;
+  cue: string;
+  run: (api: ScriptApi) => Promise<void> | void;
 }
 
 export interface DemoScript {
   id: string;
   name: string;
   tagline: string;
-  description: string;
   steps: ScriptStep[];
 }
 
-const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-export const DEMO_SCRIPTS: DemoScript[] = [
+export const SCRIPTS: DemoScript[] = [
   {
-    id: 'views-replay',
-    name: '视图切换 · 同拍与重播',
-    tagline: '同步切换三个标签 + 重播进场',
-    description:
-      '用同步工具条等价的动作协议同时驱动左右两栏，依次切换视图并重播过渡，核对两栏最终停在同一视图、信息完整。',
+    id: 'views',
+    name: '视图切换 · 重播',
+    tagline: '同步切换、连切三格、重播进场，对照两栏到达同一视图',
     steps: [
       {
-        id: 'v-reset',
-        title: '恢复初始状态',
-        detail: '两栏视图回到「概览」，所有旧过渡令牌作废。',
-        motifs: ['reset'],
-        holdMs: 700,
-        run: (ctx) => ctx.resetAll(),
+        id: 'views-compare',
+        title: '同步切到「数据对照」',
+        cue: '左栏有 300ms 滑入，右栏即时到位；表格五行参数两栏完全相同。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('views', { type: 'select', view: 'compare' });
+          await wait(780);
+        },
       },
       {
-        id: 'v-data',
-        title: '两栏同步切到「数据」',
-        detail: '左栏播放 280ms 位移淡入，右栏即时呈现；两者最终都是数据视图，表格与统计卡一致。',
-        motifs: ['sync'],
-        holdMs: 1500,
-        run: (ctx) => ctx.runPair('views', { type: 'select', index: 1, source: '脚本·同步切换' }),
+        id: 'views-settings',
+        title: '同步切到「设置说明」',
+        cue: '注意标签焦点与面板标题；右栏没有动画但内容一字不少。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('views', { type: 'select', view: 'settings' });
+          await wait(780);
+        },
       },
       {
-        id: 'v-settings',
-        title: '两栏同步切到「设置」',
-        detail: '再次同拍切换，观察每次切换都开启新令牌，旧完成通知不会影响新视图。',
-        motifs: ['sync'],
-        holdMs: 1500,
-        run: (ctx) => ctx.runPair('views', { type: 'select', index: 2, source: '脚本·同步切换' }),
+        id: 'views-race',
+        title: '同一拍连切三格（最后为准）',
+        cue: '概览→数据→设置在同一个任务里连发；记录里会出现每栏的过期进场通知。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('views', { type: 'select', view: 'overview' });
+          lab.dispatchPair('views', { type: 'select', view: 'compare' });
+          lab.dispatchPair('views', { type: 'select', view: 'settings' });
+          await wait(950);
+        },
       },
       {
-        id: 'v-replay',
-        title: '同步重播「设置」的进场过渡',
-        detail: '内容不变、动画再播一次：左栏重新位移淡入，右栏仍为即时落点，结果完全相同。',
-        motifs: ['replay'],
-        holdMs: 1300,
-        run: (ctx) => ctx.runPair('views', { type: 'replay', source: '脚本·重播' }),
+        id: 'views-replay',
+        title: '重播当前视图进场动画',
+        cue: '重播不改变视图，只重放进场；左栏重新动画，右栏瞬间重渲染。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('views', { type: 'replay' });
+          await wait(720);
+        },
       },
       {
-        id: 'v-next',
-        title: '同步执行「下一个视图」（等价键盘 →）',
-        detail: '设置 → 概览循环回到第一项。也可以手动 Tab 到标签页，用 ←/→/Home/End 验证键盘路径。',
-        motifs: ['sync'],
-        holdMs: 1300,
-        run: (ctx) => ctx.runPair('views', { type: 'next', source: '脚本·下一视图' }),
-      },
-      {
-        id: 'v-ledger',
-        title: '到状态记录核对落点',
-        detail: '筛选「视图」，两栏各有一条 ready 的 settle：落点相同、耗时分别对应各自剖面。',
-        motifs: ['sync'],
-        holdMs: 1600,
-        run: (ctx) => ctx.scrollTo('status-ledger'),
+        id: 'views-home',
+        title: '回到「概览」收束',
+        cue: '两栏最终都停在概览；就绪矩阵七个单元全部绿色。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('views', { type: 'select', view: 'overview' });
+          await wait(520);
+        },
       },
     ],
   },
   {
-    id: 'expand-race',
-    name: '展开竞速 · 连点与反向',
-    tagline: '中途反向、关闭即开、三连点',
-    description:
-      '在展开例子上制造最快的操作序列：动画途中反向、关闭后背靠背立刻再打开、快速连点三次。验证一切按最后操作落状态，过时完成通知被丢弃且不会收回新内容。',
+    id: 'expand',
+    name: '展开竞速 · 反向',
+    tagline: '三连点、关闭后马上再打开、全展全收，验证最后操作落状态与 stale 守卫',
     steps: [
       {
-        id: 'e-reset',
-        title: '恢复初始并定位到展开例子',
-        detail: '四个条目全部收起，所有未触发的高度过渡通知取消。',
-        motifs: ['reset'],
-        holdMs: 700,
-        run: (ctx) => {
-          ctx.resetAll();
-          ctx.scrollTo('example-expand');
+        id: 'expand-reset',
+        title: '先重置展开例子',
+        cue: '两栏四条全部收起，所有旧代际与待发通知作废。',
+        run: async ({ sleep: wait }) => {
+          lab.resetExample('expand');
+          await wait(380);
         },
       },
       {
-        id: 'e-open-first',
-        title: '同步展开第一条「核心问题」',
-        detail: '左栏 340ms 高度过渡 + 箭头旋转，右栏 0ms 即时展开；两栏段落、列表完全一致。',
-        motifs: ['sync'],
-        holdMs: 1000,
-        run: (ctx) => ctx.runPair('expand', { id: 'faq-motion', open: true, type: 'set', source: '脚本·展开第一条' }),
-      },
-      {
-        id: 'e-reverse-mid',
-        title: '展开第二条，120ms 后中途反向收起',
-        detail: '第二条的展开过渡进行到约三分之一时收到反向操作：新令牌接管，旧完成通知稍后到达只会被记为 stale。',
-        motifs: ['race'],
-        holdMs: 1000,
-        run: async (ctx) => {
-          ctx.firePair('expand', { id: 'faq-race', open: true, type: 'set', source: '脚本·展开第二条' });
-          await wait(120);
-          ctx.firePair('expand', { id: 'faq-race', type: 'toggle', source: '脚本·中途反向' });
-          await ctx.settlePair('expand');
+        id: 'expand-open-info',
+        title: '同步展开第一条「信息完整性」',
+        cue: '两栏同一段问答；左栏高度过渡，右栏直接显示全文。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('expand', { type: 'set', id: 'faq-info', open: true });
+          await wait(780);
         },
       },
       {
-        id: 'e-close-reopen',
-        title: '第一条：关闭后马上再打开',
-        detail: '两次派发在同一拍内背靠背发出（收起 → 展开）。最终第一条保持展开；记录里能看到过期通知与最后 settle 的配对。',
-        motifs: ['race', 'replay'],
-        holdMs: 1300,
-        run: async (ctx) => {
-          ctx.firePair('expand', { id: 'faq-motion', type: 'toggle', source: '脚本·关闭' });
-          ctx.firePair('expand', { id: 'faq-motion', type: 'toggle', source: '脚本·立即再打开' });
-          await ctx.settlePair('expand');
+        id: 'expand-race',
+        title: '对「快速连点」竞态三连（开→关→开）',
+        cue: '同一拍三次切换；最终该条在两栏都保持展开，记录中可见 4 条左右的过期丢弃。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('expand', { type: 'race', id: 'faq-race' });
+          await wait(980);
         },
       },
       {
-        id: 'e-triple',
-        title: '第四条快速连点 3 次（开→关→开）',
-        detail: '三连点不排队、不锁死，按最后一次操作落为「展开」；过时的完成通知不能收掉它。',
-        motifs: ['race'],
-        holdMs: 1300,
-        run: async (ctx) => {
-          for (let i = 0; i < 3; i += 1) {
-            ctx.firePair('expand', { id: 'faq-keyboard', type: 'toggle', source: `脚本·连点第 ${i + 1} 次` });
-          }
-          await ctx.settlePair('expand');
+        id: 'expand-reopen',
+        title: '关闭后马上再打开「中途切换」条',
+        cue: '先展开等落点，再同一拍发收起 + 展开；旧的收起完成通知不能关掉新内容。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('expand', { type: 'set', id: 'faq-switch', open: true });
+          await wait(720);
+          lab.dispatchPair('expand', { type: 'toggle', id: 'faq-switch' });
+          lab.dispatchPair('expand', { type: 'toggle', id: 'faq-switch' });
+          await wait(980);
         },
       },
       {
-        id: 'e-collapse-all',
+        id: 'expand-all-open',
+        title: '同步全部展开（两栏共 8 条）',
+        cue: '每条目独立通道并行过渡；矩阵显示展开 4/4 后回到可操作。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('expand', { type: 'setAll', open: true });
+          await wait(980);
+        },
+      },
+      {
+        id: 'expand-all-close',
         title: '同步全部收起',
-        detail: '所有条目按各自通道播放/即时收起，两栏落点都是 0/4。',
-        motifs: ['sync'],
-        holdMs: 1100,
-        run: (ctx) => ctx.runPair('expand', { type: 'collapseAll', source: '脚本·全部收起' }),
+        cue: '收起动画结束后内容不可聚焦（inert），键盘焦点不会落进隐藏面板。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('expand', { type: 'setAll', open: false });
+          await wait(880);
+        },
       },
       {
-        id: 'e-ledger',
-        title: '重置并查看 stale 记录',
-        detail: '重置后到状态记录筛选「展开」：红色 stale 行证明过时通知被拦截，绿色 settle 行是最后落点。',
-        motifs: ['reset'],
-        holdMs: 1600,
-        run: (ctx) => {
-          ctx.resetAll();
-          ctx.scrollTo('status-ledger');
+        id: 'expand-reset-end',
+        title: '重置本例，回到起点',
+        cue: '准备下一串脚本；注意重置不会影响其他例子。',
+        run: async ({ sleep: wait }) => {
+          lab.resetExample('expand');
+          await wait(320);
         },
       },
     ],
   },
   {
-    id: 'motion-switch',
-    name: '设置中途切换 · 明确落点',
-    tagline: '探针动画中途切换覆盖开关',
-    description:
-      '先把覆盖固定为完整动效，播放 1.4 秒位移探针，在动画中途切到减少动态，验证进行中的操作立即落到终点并产生 mode-switch 结算；随后在减少剖面下重播，并回到系统跟随、继续操作业务例子。',
+    id: 'motion',
+    name: '设置中途切换',
+    tagline: '1.6s 探针走到一半切减少动态；真实展开条中途换剖面；最后恢复系统跟随',
     steps: [
       {
-        id: 'm-prepare',
-        title: '覆盖先设为「完整动效」并重置',
-        detail: '保证下一步探针一定以 1400ms 完整动画运行，不受当前系统偏好影响。',
-        motifs: ['switch', 'reset'],
-        holdMs: 800,
-        run: (ctx) => {
-          ctx.setOverride('full');
-          ctx.resetAll();
-          ctx.scrollTo('settings');
+        id: 'motion-full',
+        title: '把本页覆盖设为「完整动效」',
+        cue: '顶部设置面板高亮「完整动效」，探针剖面变为 1600ms。',
+        run: async ({ setOverride, sleep: wait }) => {
+          setOverride('full');
+          await wait(280);
         },
       },
       {
-        id: 'm-play',
-        title: '播放探针位移（不等待播完）',
-        detail: '标记从起点向终点移动，进度条与百分比实时变化。',
-        motifs: ['sync'],
-        holdMs: 250,
-        run: (ctx) => ctx.fireStage('system:probe', { type: 'play' }),
+        id: 'motion-probe-play',
+        title: '播放设置探针',
+        cue: '观察探针圆点从起点向终点移动（全程 1.6 秒）。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatch('probe', { type: 'play' });
+          await wait(560);
+        },
       },
       {
-        id: 'm-mid-switch',
-        title: '动画约 1/4 时切到「减少动态」',
-        detail: '本步会自行重播探针并在 360ms 后切换覆盖：补间引擎立即把进行中的位移落到目标终点，记录出现 mode-switch 结算——当前操作有明确落点。',
-        motifs: ['switch'],
-        holdMs: 1400,
-        run: async (ctx) => {
-          ctx.fireStage('system:probe', { type: 'play' });
+        id: 'motion-switch-reduced',
+        title: '动画中途切到「减少动态」',
+        cue: '此刻补间约走了三分之一：探针应立即跳到终点，记录出现 mode-switch 落点，矩阵显示「已到终点 · 可操作」。',
+        run: async ({ setOverride, sleep: wait }) => {
+          setOverride('reduced');
+          await wait(950);
+        },
+      },
+      {
+        id: 'motion-probe-replay',
+        title: '在减少剖面下重播探针',
+        cue: '零时长剖面下播放即时到终点；证明切换之后操作照常。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatch('probe', { type: 'play' });
+          await wait(520);
+        },
+      },
+      {
+        id: 'motion-pane-switch',
+        title: '真实展开条：过渡中途把左栏切为减少',
+        cue: '先让普通栏展开「中途切换」条，约 180ms 后拨动该栏剖面小开关：高度过渡立即落点并记录。',
+        run: async ({ sleep: wait }) => {
+          lab.get('expand:full')?.setProfile?.('full');
+          lab.dispatch('expand:full', { type: 'set', id: 'faq-switch', open: true });
+          await wait(190);
+          lab.get('expand:full')?.setProfile?.('reduced');
+          await wait(760);
+        },
+      },
+      {
+        id: 'motion-restore',
+        title: '恢复「跟随系统」并复位探针与展开',
+        cue: '覆盖回到跟随系统（本机若无系统减少偏好则生效普通动效）；所有通道回到初始就绪。',
+        run: async ({ setOverride, sleep: wait }) => {
+          setOverride('system');
+          lab.resetExample('expand');
+          lab.dispatch('probe', { type: 'reset' });
+          await wait(420);
+        },
+      },
+    ],
+  },
+  {
+    id: 'toast',
+    name: '提示阅读 · 重置清场',
+    tagline: '同文案同时长、三连排队、等满 5.2s 推进、重置连排队一起清、清后立即恢复',
+    steps: [
+      {
+        id: 'toast-reset',
+        title: '重置提示两栏',
+        cue: '两栏提示区回到空态，旧计时器全部取消。',
+        run: async ({ sleep: wait }) => {
+          lab.resetExample('toast');
           await wait(360);
-          ctx.setOverride('reduced');
-          await wait(700);
         },
       },
       {
-        id: 'm-replay-reduced',
-        title: '在减少动态下重播探针',
-        detail: '探针 0ms 即时到终点，没有位移过程；信息（终点状态、进度 100%、记录）一点不少。',
-        motifs: ['replay', 'switch'],
-        holdMs: 1200,
-        run: async (ctx) => {
-          ctx.fireStage('system:probe', { type: 'play' });
-          await wait(250);
+        id: 'toast-one',
+        title: '同步发一条「保存成功」',
+        cue: '两栏各出现一条，阅读时长芯片都显示 5.2s，正文长度一致。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('toast', { type: 'send', preset: 0 });
+          await wait(950);
         },
       },
       {
-        id: 'm-follow-system',
-        title: '覆盖切回「跟随系统」',
-        detail: '设置恢复默认；系统偏好的后续变化仍会被实时监听。',
-        motifs: ['switch'],
-        holdMs: 900,
-        run: (ctx) => ctx.setOverride('system'),
-      },
-      {
-        id: 'm-business-after',
-        title: '切换之后继续操作展开例子',
-        detail: '滚动到展开例子，同步展开第一条再收起：设置切换没有留下任何卡死状态，后续操作照常按最后意图落定。',
-        motifs: ['sync'],
-        holdMs: 1400,
-        run: async (ctx) => {
-          ctx.scrollTo('example-expand');
-          await ctx.runPair('expand', { id: 'faq-motion', open: true, type: 'set', source: '脚本·切换后展开' });
-          await ctx.runPair('expand', { id: 'faq-motion', type: 'toggle', source: '脚本·切换后收起' });
+        id: 'toast-burst',
+        title: '同步连发 3 条进入排队',
+        cue: '当前条仍在阅读，两栏队列徽章都显示「排队 3」并列出标题。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('toast', { type: 'burst', presets: [1, 2, 3] });
+          await wait(650);
         },
       },
       {
-        id: 'm-ledger',
-        title: '查看设置相关记录',
-        detail: '状态记录中「system」作用域包含覆盖切换、探针 mode-switch 落点与后续 settle。',
-        motifs: ['switch'],
-        holdMs: 1500,
-        run: (ctx) => ctx.scrollTo('status-ledger'),
-      },
-    ],
-  },
-  {
-    id: 'toast-queue-reset',
-    name: '临时提示 · 阅读时长与清场',
-    tagline: '同文案、同时长、排队、重置清掉未显示',
-    description:
-      '验证临时提示在两栏内容与阅读时间完全一致；连发制造排队后立即重置，确认还没显示的排队消息被一并清除；重置后提示功能立刻恢复。',
-    steps: [
-      {
-        id: 't-reset',
-        title: '恢复初始并定位到提示例子',
-        detail: '两栏提示队列清空、计时器取消。',
-        motifs: ['reset'],
-        holdMs: 700,
-        run: (ctx) => {
-          ctx.resetAll();
-          ctx.scrollTo('example-toast');
+        id: 'toast-read-wait',
+        title: '留足 5.2s 阅读时间，观察队列推进',
+        cue: '不要打断：第一条读完后（含退场）第二条自动展示，两栏节奏一致；减少动态只省掉进出动画，不省阅读时间。',
+        run: async ({ sleep: wait }) => {
+          await wait(5500);
         },
       },
       {
-        id: 't-one',
-        title: '两栏同步发同一条提示',
-        detail: '两边都出现「保存成功」，标题正文相同，阅读停留均为 5.2s；右栏无滑入但倒计时条照常。',
-        motifs: ['toast', 'sync'],
-        holdMs: 1800,
-        run: (ctx) =>
-          ctx.runPair('toast', { type: 'show', preset: 0, source: '脚本·同步提示' }),
+        id: 'toast-reset-clear',
+        title: '重置：正在展示与排队未显示的一起清',
+        cue: '点击重置后两栏立即空态；此前排队的 3 条不会在之后弹出来。',
+        run: async ({ sleep: wait }) => {
+          lab.resetExample('toast');
+          await wait(520);
+        },
       },
       {
-        id: 't-burst',
-        title: '连发 3 条制造排队',
-        detail: '第一条仍在 5.2s 阅读期内，3 条新消息进入等待队列；两栏排队数一致，每条都会获得完整阅读时间。',
-        motifs: ['toast'],
-        holdMs: 1200,
-        run: (ctx) => ctx.firePair('toast', { type: 'burst', count: 3, source: '脚本·连发' }),
-      },
-      {
-        id: 't-reset-queue',
-        title: '立即重置：连未显示的提示一起处理',
-        detail: '不等排队消息展示：当前提示关闭、waiting 队列清空、阅读/退场计时器全部取消；两栏提示区回到空态。',
-        motifs: ['reset', 'toast'],
-        holdMs: 1400,
-        run: (ctx) => ctx.resetAll(),
-      },
-      {
-        id: 't-after-reset',
-        title: '重置后马上再发一条',
-        detail: '功能立即恢复：两栏同步出现新提示并完整停留；证明重置没有破坏后续操作。',
-        motifs: ['toast', 'replay'],
-        holdMs: 1600,
-        run: (ctx) =>
-          ctx.runPair('toast', { type: 'show', preset: 3, source: '脚本·重置后再发' }),
-      },
-      {
-        id: 't-close-ledger',
-        title: '手动关闭并核对记录',
-        detail: '同步关闭当前提示后到状态记录：toast 事件记录了展示时长、关闭与重置清场。',
-        motifs: ['toast'],
-        holdMs: 1600,
-        run: async (ctx) => {
-          ctx.firePair('toast', { type: 'close' });
-          await wait(450);
-          ctx.scrollTo('status-ledger');
+        id: 'toast-recover',
+        title: '重置后立即再发一条，功能恢复',
+        cue: '控制器没有被重置弄坏：两栏立刻各出一条新提示。',
+        run: async ({ sleep: wait }) => {
+          lab.dispatchPair('toast', { type: 'send', preset: 0 });
+          await wait(950);
         },
       },
     ],
   },
 ];
 
-export const MOTIF_LABEL: Record<NonNullable<ScriptStep['motifs']>[number], string> = {
-  sync: '同步对照',
-  replay: '重播',
-  race: '连点反向',
-  switch: '中途切换',
-  reset: '重置清场',
-  toast: '提示队列',
-};
+/** 运行器写脚本步骤日志的统一入口。 */
+export function logScriptStep(script: DemoScript, index: number): void {
+  const step = script.steps[index];
+  ledger.log({
+    example: 'global',
+    side: 'global',
+    kind: 'script',
+    text: `脚本「${script.name}」第 ${index + 1}/${script.steps.length} 步：${step.title}`,
+  });
+}
+
+export { sleep };

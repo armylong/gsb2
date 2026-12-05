@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// 本地演示固定使用 127.0.0.1，避免局域网暴露；端口被占用时 Vite 会自动顺延。
+// 本地演示：固定绑定回环地址与端口，方便自检脚本与人工复现。
 export default defineConfig({
   plugins: [react()],
   server: {

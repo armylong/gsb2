@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --port 4173",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
-    "selfcheck": "tsx scripts/selfcheck.ts",
+    "selfcheck": "tsx scripts/engine-selfcheck.ts",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {

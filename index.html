@@ -6,9 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="减少动态效果对照实验室：视图切换、展开内容、临时提示三组交互的完整动效与减少动态并排对照，含状态记录与分步演示脚本。"
+      content="减少动态效果信息完整性对照实验：视图切换、展开内容、临时提示三组交互，普通动效与减少动态并排触发、同结果对照。"
     />
-    <title>动效对照实验室 · Reduced Motion Parity Lab</title>
+    <title>动效对照实验室 · 减少动态会少一截信息吗？</title>
+    <script>
+      // 在首帧前确定生效剖面，避免设置切换前的闪烁；与 MotionContext 的解析规则保持一致。
+      (function () {
+        try {
+          var KEY = 'motion-parity.override.v1';
+          var stored = localStorage.getItem(KEY);
+          var override =
+            stored === 'full' || stored === 'reduced' || stored === 'system' ? stored : 'system';
+          var sysReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var effective = override === 'system' ? (sysReduced ? 'reduced' : 'full') : override;
+          var root = document.documentElement;
+          root.dataset.override = override;
+          root.dataset.systemReduced = String(sysReduced);
+          root.dataset.motion = effective;
+        } catch (error) {
+          document.documentElement.dataset.motion = 'full';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
