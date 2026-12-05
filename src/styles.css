@@ -1,0 +1,216 @@
+:root {
+  --bg: #f4f2ec;
+  --bg-grid: #ece8dd;
+  --panel: #fffdf8;
+  --panel-2: #faf7f0;
+  --ink: #20262f;
+  --ink--soft: #4a5260;
+  --ink-soft: #4a5260;
+  --ink-faint: #8a8f98;
+  --line: #e2ddd0;
+  --line-strong: #cfc8b6;
+  --brand: #1f5fa8;
+  --brand-deep: #174a85;
+  --brand-soft: #e8f0fb;
+  --accent: #d97706;
+  --accent-deep: #b45309;
+  --accent-soft: #fdf0dd;
+  --move: #7c3aed;
+  --move-soft: #f1eafe;
+  --ok: #15803d;
+  --ok-soft: #e7f5ec;
+  --danger: #dc2626;
+  --danger-deep: #b91c1c;
+  --danger-soft: #fdeaea;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(32, 38, 47, 0.06);
+  --shadow-md: 0 6px 22px rgba(32, 38, 47, 0.1);
+  --shadow-lg: 0 18px 50px rgba(32, 38, 47, 0.18);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* 拖动进行中：全局禁止选中文本、统一光标 */
+body.toc-dragging {
+  user-select: none;
+  -user-select: none;
+  cursor: grabbing !important;
+}
+
+body.toc-dragging .tree-row {
+  cursor: grabbing;
+}
+
+/* 细滚动条 */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background: #b3ab94;
+  background-clip: content-box;
+  border: 3px solid transparent;
+}
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 移动后的行高亮闪烁 */
+@keyframes row-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.55);
+    background: var(--move-soft);
+  }
+  60% {
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+  }
+}
+.row-flash {
+  animation: row-flash 1.1s ease-out 2;
+}
+
+/* 被规则挡住的固定页脉冲 */
+@keyframes barrier-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px var(--danger);
+    background: var(--danger-soft);
+  }
+  50% {
+    box-shadow: inset 0 0 0 3px var(--danger-deep), 0 0 0 4px rgba(220, 38, 38, 0.18);
+    background: #fbdcdc;
+  }
+}
+.barrier-flash {
+  animation: barrier-pulse 0.9s ease-in-out 3;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-enter {
+  animation: toast-in 0.22s ease-out;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.overlay-enter {
+  animation: overlay-in 0.18s ease-out;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(48px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.drawer-enter {
+  animation: drawer-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modal-in {
+  from {
+    transform: translateY(14px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.modal-enter {
+  animation: modal-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(217, 119, 6, 0);
+  }
+}
+.step-current {
+  animation: step-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
