@@ -1,0 +1,203 @@
+.rs-root {
+  --rs-track-height: 6px;
+  --rs-thumb-size: 22px;
+  --rs-color: #2563eb;
+  --rs-color-strong: #1d4ed8;
+  --rs-track-bg: #d7dce3;
+  --rs-range-bg: #93b4f5;
+  --rs-thumb-bg: #ffffff;
+  --rs-thumb-border: var(--rs-color);
+  --rs-focus-ring: #60a5fa;
+  --rs-text: #1f2937;
+  --rs-muted: #6b7280;
+  --rs-disabled: #c3c9d2;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: var(--rs-text);
+  width: 100%;
+  max-width: 560px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.rs-root[data-disabled] {
+  opacity: 0.6;
+}
+
+/* ---------- 读出与数字框 ---------- */
+
+.rs-readouts {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.rs-number-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rs-number-label {
+  font-size: 12px;
+  color: var(--rs-muted);
+  white-space: nowrap;
+}
+
+.rs-number-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #c4cad3;
+  border-radius: 8px;
+  outline: none;
+  color: inherit;
+  background: #fff;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.rs-number-input:focus {
+  border-color: var(--rs-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rs-focus-ring) 35%, transparent);
+}
+
+.rs-number-input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.rs-readout-separator {
+  padding-bottom: 9px;
+  color: var(--rs-muted);
+}
+
+/* ---------- 轨道 ---------- */
+
+.rs-track {
+  position: relative;
+  height: calc(var(--rs-thumb-size) + 12px);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  /* 两侧各留半个手柄的空间，使两端手柄不会溢出容器 */
+  margin-inline: calc(var(--rs-thumb-size) / 2);
+  width: calc(100% - var(--rs-thumb-size));
+}
+
+.rs-root[data-disabled] .rs-track {
+  cursor: not-allowed;
+}
+
+/* 轨道本身是居中的一条线，手柄挂在它上面，点击空白处即整段平移 */
+.rs-track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: var(--rs-track-height);
+  transform: translateY(-50%);
+  background: var(--rs-track-bg);
+  border-radius: 999px;
+}
+
+/* 选中区间：inset-inline-start + width，LTR/RTL 下都自动正确 */
+.rs-range {
+  position: absolute;
+  top: 50%;
+  height: var(--rs-track-height);
+  transform: translateY(-50%);
+  background: var(--rs-range-bg);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.rs-tick {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 12px;
+  /* 逻辑属性：RTL 下自动以右缘为起点 */
+  inset-inline-start: 0;
+  transform: translate(-50%, -50%);
+  background: #aab2bd;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* ---------- 手柄 ---------- */
+
+.rs-thumb {
+  position: absolute;
+  top: 50%;
+  width: var(--rs-thumb-size);
+  height: var(--rs-thumb-size);
+  padding: 0;
+  border: 2px solid var(--rs-thumb-border);
+  border-radius: 50%;
+  background: var(--rs-thumb-bg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+  inset-inline-start: 0;
+  /* 水平位移用逻辑方向，配合 inset-inline-start 在 RTL 下自动镜像 */
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  z-index: 1;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+[dir='rtl'] .rs-thumb,
+[dir='rtl'] .rs-tick {
+  transform: translate(50%, -50%);
+}
+
+.rs-thumb:hover {
+  border-color: var(--rs-color-strong);
+}
+
+.rs-thumb:active,
+.rs-dragging .rs-thumb-top {
+  cursor: grabbing;
+}
+
+.rs-thumb:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--rs-focus-ring) 45%, transparent),
+    0 1px 4px rgb(0 0 0 / 18%);
+}
+
+.rs-thumb:disabled {
+  cursor: not-allowed;
+  border-color: var(--rs-disabled);
+  background: #f3f4f6;
+}
+
+/* 重合时叠在上层的手柄：加一圈光晕，提示这里有两个可分别选中的手柄 */
+.rs-thumb-top {
+  z-index: 2;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--rs-range-bg) 55%, transparent),
+    0 1px 4px rgb(0 0 0 / 18%);
+}
+
+/* ---------- 量程标注 ---------- */
+
+.rs-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px calc(var(--rs-thumb-size) / 2) 0;
+  font-size: 12px;
+  color: var(--rs-muted);
+  font-variant-numeric: tabular-nums;
+}

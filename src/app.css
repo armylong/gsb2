@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  background: #f5f7fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 20px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 26px;
+  flex-basis: 100%;
+}
+
+.subtitle {
+  margin: 0;
+  color: #5b6472;
+  flex: 1 1 320px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+.demo-card {
+  background: #fff;
+  border: 1px solid #e5e8ed;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgb(16 24 40 / 6%);
+}
+
+.demo-card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-desc {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ghost-button,
+.outline-button {
+  font: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ghost-button {
+  border: 1px solid #c4cad3;
+  background: #fff;
+  color: #374151;
+}
+
+.ghost-button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.outline-button {
+  border: 1px dashed #2563eb;
+  background: #eff5ff;
+  color: #1d4ed8;
+  margin-bottom: 14px;
+}
+
+.outline-button:hover {
+  background: #dbeafe;
+}
+
+.adjust-note {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  color: #92400e;
+  font-size: 13px;
+}
+
+.value-readout {
+  margin: 18px 0 0;
+  padding: 12px;
+  background: #0f172a;
+  color: #a7f3d0;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.check-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #4b5563;
+  font-size: 13.5px;
+  line-height: 2;
+}
+
+[dir='rtl'] .check-list {
+  padding-left: 0;
+  padding-right: 20px;
+}
