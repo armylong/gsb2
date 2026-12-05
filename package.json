@@ -1,0 +1,23 @@
+{
+  "name": "rubbing-process-report",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "selftest": "esbuild scripts/selftest.ts --bundle --platform=node --format=esm --outfile=tmp/selftest.mjs && node tmp/selftest.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.0"
+  }
+}

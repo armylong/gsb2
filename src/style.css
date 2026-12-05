@@ -1,0 +1,349 @@
+/* ============================================================
+   拓印工序回报 · 全局样式 —— 宣纸 / 松烟墨 / 朱砂印
+   ============================================================ */
+
+:root {
+  --paper: #f4eedd;
+  --paper-deep: #ece3cc;
+  --paper-card: #fbf7ea;
+  --paper-card-2: #f8f2e2;
+  --ink: #2a251c;
+  --ink--soft: #57503f;
+  --ink-soft: #5c5445;
+  --ink-faint: #93886e;
+  --line: #ddd1b2;
+  --line-strong: #c7b890;
+  --vermilion: #b5402c;
+  --vermilion-deep: #93301e;
+  --vermilion-soft: #f6e2da;
+  --pine: #3d7a5c;
+  --pine-soft: #e2f0e7;
+  --ochre: #b07d2b;
+  --ochre-soft: #f5ead0;
+  --indigo: #33507a;
+  --indigo-soft: #e1e9f3;
+  --plum: #7a4d8a;
+
+  --shadow-card: 0 1px 2px rgba(74, 58, 28, 0.07), 0 8px 24px -16px rgba(74, 58, 28, 0.35);
+  --shadow-float: 0 10px 30px -10px rgba(50, 38, 18, 0.45);
+  --radius: 10px;
+  --radius-sm: 7px;
+
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+/* 宣纸底纹：细噪点 + 顶部淡墨晕 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 500px at 78% -8%, rgba(60, 52, 38, 0.10), transparent 60%),
+    radial-gradient(900px 420px at 8% 108%, rgba(181, 64, 44, 0.05), transparent 60%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc19c;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8a878;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------- 通用动画 ---------- */
+@keyframes fresh-flash {
+  0% {
+    background-color: rgba(181, 64, 44, 0.16);
+    box-shadow: 0 0 0 2px rgba(181, 64, 44, 0.55);
+  }
+  100% {
+    background-color: var(--paper-card);
+    box-shadow: 0 0 0 0 rgba(181, 64, 44, 0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(181, 64, 44, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(181, 64, 44, 0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes seal-stamp {
+  0% {
+    transform: scale(1.6) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.92) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes rev-highlight {
+  0% {
+    background-color: rgba(176, 125, 43, 0.28);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* ---------- 通用小部件 ---------- */
+.seal-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  color: #f7ecd6;
+  background: linear-gradient(145deg, #c24a33, #96321f);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(247, 236, 214, 0.35), 0 2px 6px rgba(147, 48, 30, 0.4);
+  font-weight: 700;
+  flex: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: #f4eedd;
+}
+.btn-ink:hover:not(:disabled) {
+  background: #3d3628;
+}
+
+.btn-vermilion {
+  background: linear-gradient(145deg, #c24a33, #a03622);
+  color: #fdf3e3;
+  box-shadow: 0 4px 14px -4px rgba(160, 54, 34, 0.6);
+}
+.btn-vermilion:hover:not(:disabled) {
+  background: linear-gradient(145deg, #cf553c, #ad3c27);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #fff;
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+.btn-ghost.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover:not(:disabled) {
+  background: rgba(42, 37, 28, 0.07);
+  color: var(--ink);
+}
+.icon-btn.bordered {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.45);
+}
+.icon-btn.bordered:hover:not(:disabled) {
+  background: #fff;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 减少动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
