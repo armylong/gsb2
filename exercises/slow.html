@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>练习 · 迟迟未就绪</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body>
+    <main class="ex" id="content">
+      <p class="ex__kicker">练习 · 加载状态演示</p>
+      <h2 class="ex__title">这个练习会一直停在“未就绪”</h2>
+      <p class="ex__lede">
+        它模拟第三方练习平台迟迟不回就绪信号的情况：内容早就画出来了，但没有告诉外层“可以了”。
+        外层会先按占位高度预留空间；超时后显示“未就绪”卡片，并给出原位重试。
+      </p>
+      <p class="ex__question" id="status-line">
+        当前状态：第一次加载，等待就绪信号……
+      </p>
+
+      <ul class="ex__options">
+        <li class="ex__option">
+          <span class="ex__option-label">?</span>
+          <span>这段内容本身是完整的，只是缺少就绪回调。</span>
+        </li>
+        <li class="ex__option">
+          <span class="ex__option-label">!</span>
+          <span>外层不会因此把正文跳到开头，也不会塌成零高度。</span>
+        </li>
+      </ul>
+
+      <p class="ex__note">
+        这个页面第一次打开时永远不发送“就绪”。在外层点“在原位重试”后，它会换一个实例重新加载，
+        这次会在约 1.2 秒后发送“就绪”，用来演示原位恢复。
+      </p>
+
+      <div class="ex__exit">
+        <button type="button" class="ex__btn" data-exit="prev">← 回到正文</button>
+        <button type="button" class="ex__btn" data-exit="next">完成，继续阅读 →</button>
+      </div>
+    </main>
+    <script type="module" src="./slow.ts"></script>
+  </body>
+</html>

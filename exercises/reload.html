@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>练习 · 已就绪后重载</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body>
+    <main class="ex" id="content">
+      <p class="ex__kicker">练习 · 重载状态演示</p>
+      <h2 class="ex__title">这个练习会先就绪，然后在原位重载</h2>
+      <p class="ex__lede">
+        它模拟练习平台的热更新或崩溃自恢复：先正常就绪，几秒后自己调用 <code>location.reload()</code>。
+        外层看到新的加载事件后暂时保留原来的高度，重载完成后又回到就绪。
+      </p>
+      <p class="ex__question" id="status-line">当前状态：已就绪</p>
+
+      <ul class="ex__options">
+        <li class="ex__option">
+          <span class="ex__option-label">1</span>
+          <span>就绪后继续操作下面的按钮，几秒后会触发一次原位重载。</span>
+        </li>
+        <li class="ex__option">
+          <span class="ex__option-label">2</span>
+          <span>重载期间正文位置不应变化，等待卡片只盖住这个练习。</span>
+        </li>
+      </ul>
+
+      <div class="ex__actions">
+        <button type="button" class="ex__btn ex__btn--primary" id="reload-now">立即重载</button>
+        <button type="button" class="ex__btn ex__btn--ghost" id="cancel-reload">取消自动重载</button>
+      </div>
+
+      <p class="ex__note" id="note">
+        自动重载将在 <span id="countdown">4</span> 秒后发生。
+      </p>
+
+      <div class="ex__exit">
+        <button type="button" class="ex__btn" data-exit="prev">← 回到正文</button>
+        <button type="button" class="ex__btn" data-exit="next">完成，继续阅读 →</button>
+      </div>
+    </main>
+    <script type="module" src="./reload.ts"></script>
+  </body>
+</html>

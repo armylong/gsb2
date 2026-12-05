@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>练习 · 阅读理解</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body>
+    <main class="ex" id="content">
+      <p class="ex__kicker">练习 · 阅读理解</p>
+      <h2 class="ex__title">哪一句最准确地概括了湿地的作用？</h2>
+      <p class="ex__lede">
+        湿地像一块巨大的海绵：丰水期它吸收多余的雨水，枯水期再慢慢释放。它还能过滤泥沙与污染物，
+        为鱼类、鸟类提供产卵和栖息的场所。城市扩张填埋湿地之后，洪水来得更快，退得也更急。
+      </p>
+      <p class="ex__question">从下面四句中选出一句，作为这段文字的主旨。</p>
+
+      <ul class="ex__options" id="options">
+        <li class="ex__option" data-key="A">
+          <span class="ex__option-label">A</span>
+          <span>湿地只对鸟类重要。</span>
+        </li>
+        <li class="ex__option" data-key="B">
+          <span class="ex__option-label">B</span>
+          <span>湿地调节水量并提供栖息地，填埋会带来代价。</span>
+        </li>
+        <li class="ex__option" data-key="C">
+          <span class="ex__option-label">C</span>
+          <span>城市扩张是唯一值得讨论的问题。</span>
+        </li>
+        <li class="ex__option" data-key="D">
+          <span class="ex__option-label">D</span>
+          <span>湿地应该全部改造成公园。</span>
+        </li>
+      </ul>
+
+      <div class="ex__actions">
+        <button
+          type="button"
+          class="ex__btn ex__btn--primary"
+          id="reveal"
+          aria-expanded="false"
+          aria-controls="answer"
+        >
+          显示参考答案（会变长）
+        </button>
+        <button type="button" class="ex__btn ex__btn--ghost" id="late-figure">
+          稍后插入示意图
+        </button>
+      </div>
+
+      <div class="ex__answer" id="answer" hidden>
+        <h3 class="ex__answer-title">参考答案：B</h3>
+        <p>
+          B 同时覆盖了“海绵”与“栖息地”两层信息，也点出了填埋湿地的代价，最贴近整段文字的重心。
+        </p>
+        <p>
+          A 只截取了鸟类这一细节，范围过窄；C 把城市扩张当成唯一议题，忽略了前半段对湿地功能的描写；
+          D 是文中没有提出的主张，属于过度推断。
+        </p>
+        <p>
+          做这类“主旨题”时，可以先为每个选项标记它覆盖了原文的哪几句：覆盖最广、最少额外假设的选项，
+          通常就是正确项。
+        </p>
+      </div>
+
+      <div id="figure-slot"></div>
+
+      <p class="ex__note">
+        提示：答案展开后，这个练习会变得更高；外层容器只会按内容留高，不会出现双层滚动。
+      </p>
+
+      <div class="ex__exit">
+        <button type="button" class="ex__btn" data-exit="prev">← 回到正文</button>
+        <button type="button" class="ex__btn" data-exit="next">完成，继续阅读 →</button>
+        <span>或按 <span class="ex__keys">Esc</span> 离开练习</span>
+      </div>
+    </main>
+    <script type="module" src="./answer.ts"></script>
+  </body>
+</html>

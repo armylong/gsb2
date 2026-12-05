@@ -1,0 +1,157 @@
+/* Article shell styles. The embeds own their own look; this file is only the
+   reading column and the demo controls. */
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+}
+
+.article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+}
+
+.article > header h1 {
+  font-size: 1.6rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.article > header .dek {
+  margin: 0 0 0.4rem;
+  color: #475569;
+}
+
+.article > header .byline {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.article :where(p, h2, h3, li, blockquote) {
+  font-size: 1rem;
+}
+
+.article p {
+  margin: 0 0 1rem;
+}
+
+.article h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.article blockquote {
+  margin: 1.25rem 0;
+  padding: 0.35rem 0 0.35rem 1rem;
+  border-left: 3px solid #cbd5e1;
+  color: #334155;
+  background: #fff;
+}
+
+.article .demo-controls {
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.85rem;
+}
+
+.article .demo-controls h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.article .demo-controls .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.article .demo-controls .row:last-child {
+  margin-bottom: 0;
+}
+
+.article .demo-controls button,
+.article .demo-controls select {
+  font: inherit;
+  font-size: 0.82rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  padding: 0.28rem 0.6rem;
+}
+
+.article .demo-controls button {
+  cursor: pointer;
+}
+
+.article .demo-controls button:hover {
+  background: #f1f5f9;
+}
+
+.article .demo-controls button:focus-visible,
+.article .demo-controls select:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.article .demo-controls label {
+  color: #475569;
+}
+
+.article .demo-controls .hint {
+  margin: 0.4rem 0 0;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.article .log {
+  margin: 0.5rem 0 0;
+  max-height: 8rem;
+  overflow: auto;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #d7e0ee;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.article .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .article {
+    padding: 1.25rem 0.9rem 4rem;
+  }
+}

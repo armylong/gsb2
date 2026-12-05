@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>练习 · 词汇快答</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body>
+    <main class="ex" id="content">
+      <p class="ex__kicker">练习 · 词汇快答</p>
+      <h2 class="ex__title">选出与加粗词意思最接近的一项</h2>
+      <p class="ex__lede">
+        他做事一向<b>谨慎</b>，每份合同都要逐条核对两遍才肯签字。
+      </p>
+      <p class="ex__question" id="prompt">哪一个词与“谨慎”最接近？</p>
+
+      <ul class="ex__options" id="options">
+        <li class="ex__option" data-key="A">
+          <span class="ex__option-label">A</span>
+          <span>勇敢</span>
+        </li>
+        <li class="ex__option" data-key="B">
+          <span class="ex__option-label">B</span>
+          <span>周到细致</span>
+        </li>
+        <li class="ex__option" data-key="C">
+          <span class="ex__option-label">C</span>
+          <span>随性</span>
+        </li>
+        <li class="ex__option" data-key="D">
+          <span class="ex__option-label">D</span>
+          <span>沉默寡言</span>
+        </li>
+      </ul>
+
+      <div class="ex__actions">
+        <button type="button" class="ex__btn ex__btn--primary" id="reveal" aria-expanded="false" aria-controls="answer">
+          显示答案
+        </button>
+        <button type="button" class="ex__btn ex__btn--ghost" id="next-word">
+          换一题（会缩回去）
+        </button>
+      </div>
+
+      <div class="ex__answer" id="answer" hidden>
+        <h3 class="ex__answer-title">答案：B 周到细致</h3>
+        <p>
+          “谨慎”强调的是对外部风险的重视和行动上的小心。B 的“周到细致”最接近这一层。
+          A 与 C 在语义上都有偏离，D 描述的是说话方式，与本题无关。
+        </p>
+      </div>
+
+      <div class="ex__extra" id="extra">
+        <h3 class="ex__extra-title">本组练习的做题提示</h3>
+        <ul>
+          <li>先圈出题干里的关键词，再看四个选项分别覆盖了哪一层意思。</li>
+          <li>如果两个选项都“有点像”，比较它们各自需要多少额外假设。</li>
+          <li>拿不准时，把每个选项代回原句读一遍，语感会更快给出答案。</li>
+          <li>这一块内容只出现在第一题；“换一题”之后它会被移除，因此容器会明显变矮。</li>
+        </ul>
+      </div>
+
+      <p class="ex__note" id="note">
+        提示：点击“换一题”会换成更短的题目，容器应当跟着缩回去，而下方的文章正文不应跳动。
+      </p>
+
+      <div class="ex__exit">
+        <button type="button" class="ex__btn" data-exit="prev">← 回到正文</button>
+        <button type="button" class="ex__btn" data-exit="next">完成，继续阅读 →</button>
+        <span>或按 <span class="ex__keys">Esc</span> 离开练习</span>
+      </div>
+    </main>
+    <script type="module" src="./quiz.ts"></script>
+  </body>
+</html>

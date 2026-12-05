@@ -1,0 +1,237 @@
+/* Shared styles for the local exercise pages. Deliberately no `100vh` and no
+   fixed heights: the page's height must be its natural content height so the
+   host can adopt it. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Vertical padding lives on the measured root, not on <body>: the host adopts
+   the document's natural height, and body padding would otherwise add a
+   scrollbar's worth of height the host never asked for. */
+.ex {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 16px 20px 18px;
+  font-size: 0.95rem;
+}
+
+.ex__kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #0369a1;
+  text-transform: uppercase;
+}
+
+.ex__title {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.ex__lede {
+  margin: 0 0 0.8rem;
+  color: #334155;
+}
+
+.ex__question {
+  margin: 0 0 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid #7dd3fc;
+  background: #f0f9ff;
+  border-radius: 0 6px 6px 0;
+}
+
+.ex__options {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ex__option {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+.ex__option--picked {
+  border-color: #38bdf8;
+  background: #e0f2fe;
+}
+
+.ex__option-label {
+  font-weight: 600;
+  color: #0369a1;
+}
+
+.ex__option--correct {
+  border-color: #4ade80;
+  background: #ecfdf5;
+}
+
+.ex__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.ex__btn {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.32rem 0.75rem;
+  cursor: pointer;
+}
+
+.ex__btn:hover {
+  background: #f1f5f9;
+}
+
+.ex__btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.ex__btn--primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.ex__btn--primary:hover {
+  background: #1d4ed8;
+}
+
+.ex__btn--ghost {
+  border-style: dashed;
+  color: #475569;
+}
+
+.ex__answer {
+  margin-top: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+}
+
+.ex__answer-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  color: #166534;
+}
+
+.ex__answer p {
+  margin: 0 0 0.55rem;
+}
+
+.ex__answer p:last-child {
+  margin-bottom: 0;
+}
+
+.ex__figure {
+  margin: 0.9rem 0;
+  padding: 0;
+}
+
+.ex__figure svg {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.ex__figure figcaption {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.ex__status {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.ex__extra {
+  margin: 0.9rem 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.ex__extra-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.ex__extra ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.ex__extra li {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.ex__extra li:last-child {
+  margin-bottom: 0;
+}
+
+.ex__exit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.ex__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.ex__keys {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0 0.25rem;
+}
