@@ -1,0 +1,25 @@
+{
+  "name": "lissajous-phase-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "李萨如图相位差实验台 —— Vue 3 + TypeScript 本地练习信号工具",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --port 5182",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "playwright-core": "^1.65.2",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}
