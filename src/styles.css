@@ -1,0 +1,366 @@
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --hairline: #e1e0d9;
+  --baseline: #c3c3b7;
+  --border: rgba(11, 11, 11, 0.1);
+
+  --series-blue: #2a78d6;
+  --series-orange: #eb6834;
+  --series-aqua: #1baf7a;
+  --series-yellow: #eda100;
+  --series-violet: #6250d6;
+  --series-red: #e34948;
+
+  --status-good: #0ca30c;
+  --status-warning: #b97a00;
+  --status-critical: #d03b3b;
+
+  --gnomon: #0b0b0b;
+  --shadow: #2a78d6;
+  --shadow-track: #1baf7a;
+  --hour-line: #52514e;
+  --legacy-line: #e34948;
+  --sun: #eda100;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.app-header p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+}
+
+.exercise-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.exercise-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.exercise-chip:hover {
+  border-color: var(--series-blue);
+  color: var(--series-blue);
+}
+
+.exercise-chip.active {
+  background: var(--series-blue);
+  border-color: var(--series-blue);
+  color: #fff;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.panel + .panel {
+  margin-top: 16px;
+}
+
+.panel h2 {
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: var(--text-primary);
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.field label .value {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.field input[type='range'] {
+  width: 100%;
+  accent-color: var(--series-blue);
+}
+
+.field select,
+.field input[type='number'],
+.field input[type='date'] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--baseline);
+  border-radius: 8px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.seg {
+  display: flex;
+  border: 1px solid var(--baseline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seg button {
+  flex: 1;
+  border: 0;
+  background: var(--surface-1);
+  padding: 7px 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text-secondary);
+}
+
+.seg button.active {
+  background: var(--series-blue);
+  color: #fff;
+}
+
+.readout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.readout {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.readout .k {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.readout .v {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout .v.good {
+  color: var(--status-good);
+}
+
+.readout .v.warn {
+  color: var(--status-warning);
+}
+
+.readout .v.critical {
+  color: var(--status-critical);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.good {
+  background: rgba(12, 163, 12, 0.12);
+  color: var(--status-good);
+}
+
+.badge.warn {
+  background: rgba(185, 122, 0, 0.14);
+  color: var(--status-warning);
+}
+
+.badge.critical {
+  background: rgba(208, 59, 59, 0.12);
+  color: var(--status-critical);
+}
+
+.table-wrap {
+  max-height: 260px;
+  overflow: auto;
+}
+
+table.deviation {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.deviation th,
+table.deviation td {
+  text-align: right;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+table.deviation th:first-child,
+table.deviation td:first-child {
+  text-align: left;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+}
+
+.legend .item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend .swatch {
+  width: 18px;
+  height: 0;
+  border-top-width: 2px;
+  border-top-style: solid;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.polar-night-banner {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(98, 80, 214, 0.1);
+  border: 1px solid rgba(98, 80, 214, 0.35);
+  color: var(--series-violet);
+  font-weight: 600;
+}
+
+.print-button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--text-primary);
+  color: var(--surface-1);
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.print-button:hover {
+  opacity: 0.88;
+}
+
+/* ---------- 打印：只输出校样，物理尺寸由 mm 锁定 ---------- */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .app-shell :where(.app-header, .exercise-bar, .controls-col, .no-print) {
+    display: none !important;
+  }
+  /* 纸面只保留底板校样与抬头；读数面板、表格、按钮等交互内容不打印 */
+  .print-col :where(.print-button, .table-wrap, .polar-night-banner, .readout-panel) {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .workspace {
+    display: block;
+  }
+  .print-col {
+    grid-column: auto;
+  }
+  .panel {
+    border: none;
+    padding: 0;
+  }
+  .dial-card {
+    border: none;
+    box-shadow: none;
+  }
+  /*
+   * 物理尺寸锁定：舞台按 mm 设定真实宽度，SVG viewBox 等比映射。
+   * A4 纵向可用宽约 186mm；板+留白超宽时用 min() 等比缩小，
+   * 缩放同时作用于板、刻线与核尺，内部几何比例严格不变，核尺可直接量纸。
+   */
+  .dial-stage {
+    width: min(calc(var(--board-mm) + 60mm), 186mm) !important;
+    margin: 0 auto;
+  }
+  /* 读数面板只保留抬头行，去掉卡片底色，避免浪费墨水 */
+  .print-col .panel:not(.dial-card) {
+    margin-top: 6mm;
+  }
+}
