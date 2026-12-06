@@ -1,0 +1,394 @@
+:root {
+  --ink: #1c2024;
+  --muted: #687076;
+  --line: #d7dbdf;
+  --bg: #f6f7f8;
+  --card: #ffffff;
+  --accent: #3e7bfa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+header h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+header p {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.panel h3 {
+  font-size: 15px;
+  margin: 12px 0 6px;
+}
+
+button {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+select {
+  font: inherit;
+  margin: 0 4px;
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.warn {
+  color: #b25e09;
+}
+
+/* ---------- 规则编辑 ---------- */
+.preset-row {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.boxes-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.box-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 220px;
+}
+
+.box-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.count-label {
+  width: 40px;
+}
+
+.count-num {
+  width: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps-list {
+  margin-top: 14px;
+}
+
+.step-card {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.step-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.follow-grid {
+  margin-top: 6px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.step-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 珠子 ---------- */
+.beads {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+  margin: 0 4px;
+}
+
+.bead {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.25);
+}
+
+.beads-empty {
+  color: var(--muted);
+}
+
+.color-chip {
+  display: inline-block;
+  color: #fff;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 13px;
+  line-height: 20px;
+  margin: 0 2px;
+}
+
+/* ---------- 概率树 ---------- */
+.tree-root,
+.tree-root ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.tree-root {
+  padding-left: 0;
+}
+
+.tree-node {
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+  margin: 4px 0;
+}
+
+.tree-node.selected {
+  border-left-color: var(--accent);
+}
+
+.tree-node.selected > .node-chip {
+  background: #e8f0fe;
+  border-color: var(--accent);
+}
+
+.node-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 10px;
+  background: #fff;
+}
+
+.node-box {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.node-prob {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.node-cum {
+  color: var(--muted);
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.node-empty {
+  color: #b25e09;
+  font-weight: 600;
+  margin: 0 4px;
+}
+
+.total-ok {
+  color: #18794e;
+  font-weight: 600;
+}
+
+.total-bad {
+  color: #cd2b31;
+  font-weight: 600;
+}
+
+.path-detail {
+  background: #f0f4ff;
+  border: 1px solid #c7d7fe;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 10px;
+}
+
+.path-detail ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.path-detail li {
+  margin: 4px 0;
+}
+
+/* ---------- 条件核对 ---------- */
+.condition-picker {
+  margin-bottom: 10px;
+}
+
+.impossible {
+  background: #fff1f0;
+  border: 1px solid #f1b0ac;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.condition-result ul {
+  list-style: none;
+  padding-left: 8px;
+}
+
+.condition-result li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0;
+}
+
+.route-key {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 实验区 ---------- */
+.manual-area,
+.batch-area {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.manual-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-height: 30px;
+}
+
+.manual-step.pending {
+  color: var(--muted);
+}
+
+.manual-buttons {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.batch-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.batch-area h3 {
+  width: 100%;
+}
+
+.session {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-top: 12px;
+}
+
+.session.active {
+  border-color: var(--accent);
+}
+
+.session-label {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #f0f1f3;
+}
+
+.row-empty td {
+  background: #fdf3e7;
+}
+
+.row-total td {
+  font-weight: 600;
+  background: #eef6f0;
+}
