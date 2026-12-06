@@ -36,9 +36,15 @@ bin/
 coverage/
 .coverage
 .pytest_cache/
+*.tsbuildinfo
 
 # ---- 系统与IDE ----
 .DS_Store
 .idea/
 .vscode/
 *.swp
+
+# ---- 自动化验证产物 ----
+scripts/.shots/
+test-results/
+playwright-report/
