@@ -1,0 +1,88 @@
+/* 全局基础样式：纸张 / 印泥的暖色调练习场 */
+
+:root {
+  --paper-bg: #f5ecdc;
+  --paper-bg-deep: #ecdcc2;
+  --ink-brown: #4a2f22;
+  --ink-brown-soft: #7a5c40;
+  --seal-red: #c0392b;
+  --line: #e0cdb2;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-brown);
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(192, 57, 43, 0.05), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(31, 97, 141, 0.05), transparent 40%),
+    linear-gradient(180deg, #f7efe1 0%, #f1e5d0 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+}
+
+button,
+input[type='range'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 滚动条（桌面端） */
+.log-list::-webkit-scrollbar,
+.stamp-picker__list::-webkit-scrollbar {
+  width: 8px;
+}
+.log-list::-webkit-scrollbar-thumb,
+.stamp-picker__list::-webkit-scrollbar-thumb {
+  background: #d3bd9c;
+  border-radius: 8px;
+}
+.log-list::-webkit-scrollbar-track,
+.stamp-picker__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(192, 57, 43, 0.22);
+}
+
+/* 让自动化/辅助技术能读到但不影响视觉的跳转链接（预留） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
