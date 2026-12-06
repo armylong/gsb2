@@ -1,0 +1,92 @@
+:root {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.page { max-width: 1700px; margin: 0 auto; padding: 16px; }
+
+h1 { font-size: 22px; margin: 8px 0; }
+h2 { font-size: 17px; margin: 4px 0 10px; }
+h3 { font-size: 14px; margin: 12px 0 6px; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.wrap { flex-wrap: wrap; }
+
+.tab {
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.tab:hover { background: #e5e7eb; }
+.tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+select, .tin {
+  font-size: 13px;
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-left: 4px;
+}
+.tin { width: 90px; }
+.tin.narrow { width: 60px; }
+
+.hint { color: #6b7280; font-size: 12px; }
+.bad { color: #dc2626; }
+.warn { color: #d97706; }
+
+.scroll-x { overflow-x: auto; }
+.diagram { background: #fff; }
+
+.tbl { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 13px; }
+.tbl th, .tbl td { border: 1px solid #e5e7eb; padding: 5px 8px; text-align: left; vertical-align: top; }
+.tbl th { background: #f9fafb; }
+
+.deps .dep {
+  display: inline-block;
+  background: #eff6ff;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin: 1px 3px 1px 0;
+  font-variant-numeric: tabular-nums;
+}
+.deps .dep.cancelled { background: #fee2e2; color: #dc2626; text-decoration: line-through; }
+
+.plan {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+.plan ol { margin: 6px 0 2px; padding-left: 22px; }
+
+.note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.note.okbox { background: #f0fdf4; border-color: #86efac; }
+.note.badbox { background: #fef2f2; border-color: #fca5a5; }
+
+.dislist { list-style: none; padding: 0; margin: 8px 0; font-size: 13px; }
+.dislist li { margin: 4px 0; display: flex; gap: 8px; align-items: center; }
+
+footer { margin: 16px 0 30px; }
