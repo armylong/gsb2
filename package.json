@@ -1,0 +1,24 @@
+{
+  "name": "repeat-score-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "乐团排练读谱顺序核对页：反复记号 / 第一第二房 / 内层反复的展开与逐步核对",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "vue-tsc": "^2.2.0"
+  }
+}
