@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    system-ui, -apple-system, sans-serif;
+  background: #f4f1ea;
+  color: #2b2620;
+  font-size: 14px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.mini {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #c9c0b0;
+  background: #fff;
+  font-size: 12.5px;
+  cursor: pointer;
+  color: #2b2620;
+}
+.mini:hover:not(:disabled) {
+  border-color: #0b6bcb;
+}
+.mini:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mini.primary {
+  background: #0b6bcb;
+  border-color: #0b6bcb;
+  color: #fff;
+}
+.mini.danger {
+  color: #a03328;
+  border-color: #d4a39c;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: #0b6bcb;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.app-shell {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.subtitle {
+  margin: 0 0 12px;
+  color: #6f675c;
+  font-size: 13px;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 0;
+  background: #fffdf7;
+  border: 1.5px solid #d8d2c6;
+  border-radius: 0 12px 12px 12px;
+  padding: 16px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pattern-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pattern-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #c9c0b0;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.pattern-tab small {
+  font-weight: 400;
+  color: #8a8175;
+  font-size: 11px;
+}
+.pattern-tab.active {
+  border-color: #0b6bcb;
+  background: #eef5fc;
+}
+.pattern-desc {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #8a8175;
+  line-height: 1.6;
+}
+
+.side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rule-select {
+  font-size: 12.5px;
+  color: #5c554b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rule-select select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #c9c0b0;
+  font-size: 12.5px;
+}
+.side-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preview-banner {
+  background: #eef5fc;
+  border: 1px solid #b9d6f0;
+  color: #0b4a8a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.side-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 26, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  max-width: 420px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.modal h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.modal p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5c554b;
+}
+.modal-ops {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 打印：只留课堂单 */
+@media print {
+  body {
+    background: #fff;
+  }
+  .app-shell > *:not(.print-sheet) {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: none;
+    padding: 0;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
+
+@media (max-width: 1080px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
