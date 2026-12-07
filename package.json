@@ -1,0 +1,34 @@
+{
+  "name": "framewatch",
+  "version": "1.0.0",
+  "description": "FrameWatch · 本地布景试片回看台 (Vue 3 + TypeScript)",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armylong/gsb2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/armylong/gsb2/issues"
+  },
+  "homepage": "https://github.com/armylong/gsb2#readme",
+  "type": "module",
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7",
+    "vue-tsc": "^2.2.12"
+  }
+}
