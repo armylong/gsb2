@@ -1,0 +1,22 @@
+{
+  "name": "course-legend-contrast-acceptance",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "课程页图例与开关的高对比验收页（Vue 3 + TypeScript）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.10"
+  }
+}
