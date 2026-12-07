@@ -1,0 +1,342 @@
+/* 全局基础与画布样式 */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif;
+  color: #1f2937;
+  background: #e8ecf3;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 细滚动条 */
+.side-scroll::-webkit-scrollbar,
+.edge-list::-webkit-scrollbar,
+.corr-edge-list::-webkit-scrollbar,
+.move-list::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.side-scroll::-webkit-scrollbar-thumb,
+.edge-list::-webkit-scrollbar-thumb,
+.corr-edge-list::-webkit-scrollbar-thumb,
+.move-list::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb {
+  background: #c7d0de;
+  border-radius: 8px;
+}
+.side-scroll::-webkit-scrollbar-thumb:hover,
+.edge-list::-webkit-scrollbar-thumb:hover {
+  background: #9aa7bd;
+}
+.side-scroll::-webkit-scrollbar-track,
+.edge-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 画布容器 ---------- */
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #dfe5ee;
+  background-image: radial-gradient(circle, rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.canvas-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 画纸 */
+.paper-sheet {
+  fill: #ffffff;
+  stroke: #c3ccdd;
+  stroke-width: 1.6;
+}
+
+/* 原草图叠加层 */
+.original-edge {
+  fill: none;
+  stroke: #7c8db5;
+  stroke-width: 1.8;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* 参照 */
+.horizon-line {
+  stroke: #64748b;
+  stroke-width: 1.7;
+  opacity: 0.95;
+  pointer-events: none;
+}
+.world-label {
+  font-family: inherit;
+  user-select: none;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.horizon-label {
+  fill: #64748b;
+  font-weight: 600;
+}
+.vp-label {
+  font-weight: 700;
+}
+.diag-label {
+  font-weight: 700;
+}
+.extension-line {
+  fill: none;
+  stroke-width: 1.9;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.horizon-error-mark {
+  fill: rgba(234, 88, 12, 0.12);
+  stroke: #ea580c;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.vp-diamond {
+  fill: #ffffff;
+  stroke-width: 2.8;
+}
+.perp-line {
+  stroke-width: 1.7;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* 草图边与手柄（命中检测在 JS 中按世界坐标完成） */
+.sketch-edge {
+  fill: none;
+  stroke: #262a31;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.sketch-edge.is-hover {
+  stroke: #0f172a;
+  stroke-width: 3.4;
+}
+.sketch-edge.is-selected {
+  stroke: #1d4ed8;
+  stroke-width: 3.6;
+}
+.endpoint-handle {
+  fill: #ffffff;
+  stroke-width: 2.4;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.25));
+}
+.snap-ring {
+  fill: rgba(37, 99, 235, 0.14);
+  stroke: #2563eb;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* 加线草稿 */
+.draft-line {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 2.2;
+  pointer-events: none;
+}
+.draft-first {
+  fill: #ffffff;
+  stroke: #2563eb;
+  stroke-width: 2.2;
+  pointer-events: none;
+}
+.draft-cursor {
+  fill: #2563eb;
+  pointer-events: none;
+}
+
+/* 屏幕空间徽章 */
+.badge-pill {
+  fill: rgba(255, 255, 255, 0.97);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22));
+}
+.badge-text {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  dominant-baseline: middle;
+  user-select: none;
+}
+.horizon-badge-pill {
+  stroke-dasharray: 6 4;
+}
+
+/* ---------- 画布上的 HTML 控件 ---------- */
+.canvas-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dde3ee;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.14);
+  z-index: 5;
+}
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.tool-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.tool-btn.active {
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+}
+
+.zoom-toolbar {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dde3ee;
+  border-radius: 11px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.14);
+  z-index: 5;
+}
+.zoom-btn {
+  width: 32px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 18px;
+  color: #334155;
+  cursor: pointer;
+  line-height: 1;
+}
+.zoom-btn:hover {
+  background: #f1f5f9;
+}
+.zoom-pct {
+  min-width: 56px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.zoom-pct:hover {
+  background: #f1f5f9;
+}
+.fit-btn {
+  width: auto;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.canvas-hud {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 62%;
+  font-size: 11.5px;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e2e8f0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 4;
+  font-variant-numeric: tabular-nums;
+}
+.hud-hint {
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.line-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(29, 78, 216, 0.95);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.4);
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .canvas-hud .hud-hint {
+    display: none;
+  }
+  .line-hint {
+    font-size: 11.5px;
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+  }
+}
