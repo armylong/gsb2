@@ -1,0 +1,172 @@
+/* ===== 分段控件（采集方式）===== */
+
+.seg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seg__group {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background: #eef1f5;
+  border: 1px solid #d6dbe3;
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.seg__group:focus-within {
+  border-color: #2b6ef2;
+  box-shadow: 0 0 0 1px #2b6ef2;
+}
+
+.seg--invalid .seg__group {
+  border-color: #c62828;
+  box-shadow: 0 0 0 1px #c62828;
+}
+
+.seg__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #2b323d;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+/* 三套互不冲突的状态：悬停 / 选中 / 焦点，各走各的视觉通道 */
+.seg__item:hover {
+  background: #e2e7ef;
+}
+
+.seg__item--checked {
+  background: #ffffff;
+  border-color: #b9c6dd;
+  box-shadow: 0 1px 3px rgba(20, 40, 80, 0.14);
+  font-weight: 600;
+  color: #123a86;
+}
+
+.seg__item--checked:hover {
+  background: #f4f7ff;
+}
+
+/* 原生 radio 视觉隐藏但保持可聚焦、可被 AT 访问 */
+.seg__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 校验代理：保持在布局与约束校验中生效，但视觉上完全不可见、不进 tab 序列。
+   不能用 display:none / visibility:hidden，否则浏览器会跳过它的 required 校验。 */
+.seg__proxy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 焦点环：只在键盘聚焦（:focus-visible）时出现，与选中底色明确区分 */
+.seg__input:focus-visible + .seg__label {
+  outline: 2px solid #2b6ef2;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.seg__item--disabled {
+  color: #97a0ad;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.seg__item--disabled:hover {
+  background: transparent;
+}
+
+/* 之前选中、如今不可用：保留“被选中过”的轮廓，但整体置灰并打失效标记 */
+.seg__item--checked-disabled {
+  background: #f1f3f6;
+  border-color: #c9cfd8;
+  color: #8a93a0;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.seg__stale-badge {
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #fdecea;
+  color: #b3261e;
+  border: 1px solid #f3c2bd;
+}
+
+.seg__stale-note,
+.seg__error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.seg__stale-note {
+  color: #8a5a00;
+}
+
+.seg__error {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.seg__clear {
+  align-self: flex-start;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: #2b6ef2;
+  background: #fff;
+  border: 1px solid #b9c6dd;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.seg__clear:hover:not(:disabled) {
+  background: #f4f7ff;
+}
+
+.seg__clear:disabled {
+  color: #97a0ad;
+  cursor: not-allowed;
+  background: #f1f3f6;
+}
+
+/* 整组被外层 fieldset 禁用时，fieldset 会把内部 input/button 置为 disabled，
+   这里补齐容器的置灰观感。 */
+fieldset:disabled .seg__group,
+.seg[data-disabled] .seg__group {
+  background: #f1f3f6;
+  border-color: #dde1e7;
+}
