@@ -1,0 +1,41 @@
+:root {
+  --ink: #1f2933;
+  --muted: #616e7c;
+  --line: #d9e2ec;
+  --surface: #ffffff;
+  --surface-2: #f4f5f7;
+  --hover: #eef4fb;
+  --focus: #2563eb;
+  --selected: #dbeafe;
+  --broken: #fee2e2;
+  --annotated: #fef9e7;
+  --danger: #b91c1c;
+  --row-head: #dbeafe;
+  --row-head-ink: #1e3a8a;
+  --col-head: #fdebd0;
+  --col-head-ink: #7c2d12;
+  --note-ink: #7c5e00;
+  --annotated-ink: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
