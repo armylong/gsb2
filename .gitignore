@@ -20,6 +20,9 @@ data.json
 *.sqlite3
 tmp/
 
+# 自测打包产物
+scripts/.selftest.mjs
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/
