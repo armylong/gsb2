@@ -1,0 +1,1706 @@
+{
+  "conditions": {
+    "network": "Fast 4G (throttled)",
+    "latencyMs": 150,
+    "downloadKbps": 1638,
+    "cpuThrottleRate": 4,
+    "runsPerCell": 5,
+    "userAgent": "159.0.8154.6"
+  },
+  "variants": {
+    "eager": {
+      "earliestClick": {
+        "runs": [
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 431,
+            "fcp": 416,
+            "lcp": null,
+            "expandedAt": null,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 431
+              }
+            ],
+            "focuses": [
+              {
+                "at": 429.19999999925494
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 1484,
+              "entry:hydrate-commit": 1485.4000000022352,
+              "entry:first-frame-after-hydrate": 1487.300000000745,
+              "island:hydrated": 1501.6000000014901
+            },
+            "parsed": [],
+            "panelHidden": true,
+            "ariaExpanded": "false",
+            "hash": "",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 1486.5,
+              "loadEvent": 1486.6000000014901,
+              "responseEnd": 181.40000000223517,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 158,
+                  "startMs": 173
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 173,
+                  "startMs": 173
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1283,
+                  "startMs": 173
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 441.30000000074506,
+            "fcp": 412,
+            "lcp": null,
+            "expandedAt": null,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 441.30000000074506
+              }
+            ],
+            "focuses": [
+              {
+                "at": 440.5
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 1484.5,
+              "entry:hydrate-commit": 1486.300000000745,
+              "entry:first-frame-after-hydrate": 1487.4000000022352,
+              "island:hydrated": 1499.5
+            },
+            "parsed": [],
+            "panelHidden": true,
+            "ariaExpanded": "false",
+            "hash": "",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 1486.5,
+              "loadEvent": 1486.5,
+              "responseEnd": 182.19999999925494,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 161,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 177,
+                  "startMs": 172
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1284,
+                  "startMs": 172
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 414.9000000022352,
+            "fcp": 420,
+            "lcp": null,
+            "expandedAt": null,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 414.9000000022352
+              }
+            ],
+            "focuses": [
+              {
+                "at": 414
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 1489.699999999255,
+              "entry:hydrate-commit": 1491.4000000022352,
+              "entry:first-frame-after-hydrate": 1493,
+              "island:hydrated": 1504
+            },
+            "parsed": [],
+            "panelHidden": true,
+            "ariaExpanded": "false",
+            "hash": "",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 1492.800000000745,
+              "loadEvent": 1492.800000000745,
+              "responseEnd": 183.90000000223517,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 182,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 176,
+                  "startMs": 172
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1292,
+                  "startMs": 172
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 417.0999999977648,
+            "fcp": 420,
+            "lcp": null,
+            "expandedAt": null,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 417.0999999977648
+              }
+            ],
+            "focuses": [
+              {
+                "at": 416.5999999977648
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 1490.199999999255,
+              "entry:hydrate-commit": 1491.5,
+              "entry:first-frame-after-hydrate": 1493.3999999985099,
+              "island:hydrated": 1503.300000000745
+            },
+            "parsed": [],
+            "panelHidden": true,
+            "ariaExpanded": "false",
+            "hash": "",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 1492.5,
+              "loadEvent": 1492.5999999977648,
+              "responseEnd": 183,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 169,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 184,
+                  "startMs": 172
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1292,
+                  "startMs": 172
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 413.8999999985099,
+            "fcp": 416,
+            "lcp": null,
+            "expandedAt": null,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 413.8999999985099
+              }
+            ],
+            "focuses": [
+              {
+                "at": 413.5999999977648
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 1482.5999999977648,
+              "entry:hydrate-commit": 1484.3999999985099,
+              "entry:first-frame-after-hydrate": 1485.699999999255,
+              "island:hydrated": 1496.2999999970198
+            },
+            "parsed": [],
+            "panelHidden": true,
+            "ariaExpanded": "false",
+            "hash": "",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 1484.5999999977648,
+              "loadEvent": 1484.5999999977648,
+              "responseEnd": 185.19999999925494,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 163,
+                  "startMs": 169
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 170,
+                  "startMs": 169
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1287,
+                  "startMs": 169
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          }
+        ],
+        "median": {
+          "fcp": 416,
+          "lcp": null,
+          "clickAt": 417.0999999977648,
+          "expandedAt": null,
+          "clickToExpand": null,
+          "fcpToExpand": null,
+          "hydratedMark": 1501.6000000014901,
+          "loadStartMark": null,
+          "loadEndMark": null,
+          "postClickLatency": null,
+          "honored": false,
+          "queuedClickCount": 1,
+          "totalJsTransferBytes": 232313,
+          "totalJsDecodedBytes": 231413
+        }
+      },
+      "postHydrationClick": {
+        "runs": [
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 1521.3999999985099,
+            "postClickLatency": 3.600000001490116,
+            "fcp": 436,
+            "lcp": 436,
+            "expandedAt": 1527.5,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 1521.5
+              }
+            ],
+            "focuses": [],
+            "marks": {
+              "entry:eval-start": 1486.1000000014901,
+              "entry:hydrate-commit": 1487.3999999985099,
+              "entry:first-frame-after-hydrate": 1489.3999999985099,
+              "island:hydrated": 1515.8999999985099
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": false,
+            "resources": {
+              "domContentLoaded": 1488.3999999985099,
+              "loadEvent": 1488.3999999985099,
+              "responseEnd": 182.39999999850988,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 160,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 167,
+                  "startMs": 173
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1284,
+                  "startMs": 173
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 1525.199999999255,
+            "postClickLatency": 5.699999999254942,
+            "fcp": 436,
+            "lcp": 436,
+            "expandedAt": 1533.5,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 1525.199999999255
+              }
+            ],
+            "focuses": [],
+            "marks": {
+              "entry:eval-start": 1490.5,
+              "entry:hydrate-commit": 1492.199999999255,
+              "entry:first-frame-after-hydrate": 1493.5,
+              "island:hydrated": 1519.5999999977648
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": false,
+            "resources": {
+              "domContentLoaded": 1493.3999999985099,
+              "loadEvent": 1493.5,
+              "responseEnd": 182.69999999925494,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 171,
+                  "startMs": 171
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 185,
+                  "startMs": 172
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1290,
+                  "startMs": 172
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 1522.300000000745,
+            "postClickLatency": 10.100000001490116,
+            "fcp": 440,
+            "lcp": 440,
+            "expandedAt": 1535.4000000022352,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 1523
+              }
+            ],
+            "focuses": [],
+            "marks": {
+              "entry:eval-start": 1491,
+              "entry:hydrate-commit": 1492.699999999255,
+              "entry:first-frame-after-hydrate": 1493.800000000745,
+              "island:hydrated": 1517.5
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": false,
+            "resources": {
+              "domContentLoaded": 1493.699999999255,
+              "loadEvent": 1493.699999999255,
+              "responseEnd": 185.10000000149012,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 169,
+                  "startMs": 173
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 183,
+                  "startMs": 173
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1291,
+                  "startMs": 173
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 1533.300000000745,
+            "postClickLatency": 5,
+            "fcp": 444,
+            "lcp": 444,
+            "expandedAt": 1541.1000000014901,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 1534.1000000014901
+              }
+            ],
+            "focuses": [],
+            "marks": {
+              "entry:eval-start": 1495.300000000745,
+              "entry:hydrate-commit": 1496.6000000014901,
+              "entry:first-frame-after-hydrate": 1498.199999999255,
+              "island:hydrated": 1525.5
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": false,
+            "resources": {
+              "domContentLoaded": 1497.5,
+              "loadEvent": 1498.199999999255,
+              "responseEnd": 182.80000000074506,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 170,
+                  "startMs": 171
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 178,
+                  "startMs": 171
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1294,
+                  "startMs": 171
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/eager/",
+            "variant": "eager",
+            "clickAt": 1516.300000000745,
+            "postClickLatency": 2.399999998509884,
+            "fcp": 432,
+            "lcp": 432,
+            "expandedAt": 1520.8999999985099,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 1516.300000000745
+              }
+            ],
+            "focuses": [],
+            "marks": {
+              "entry:eval-start": 1484.1000000014901,
+              "entry:hydrate-commit": 1485.699999999255,
+              "entry:first-frame-after-hydrate": 1486.699999999255,
+              "island:hydrated": 1511.8999999985099
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": false,
+            "resources": {
+              "domContentLoaded": 1485.8999999985099,
+              "loadEvent": 1485.8999999985099,
+              "responseEnd": 182.39999999850988,
+              "jsResources": [
+                {
+                  "file": "eager-Burp5oFm.js",
+                  "transferBytes": 613,
+                  "decodedBytes": 313,
+                  "durationMs": 159,
+                  "startMs": 174
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 167,
+                  "startMs": 174
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1283,
+                  "startMs": 174
+                }
+              ],
+              "totalJsTransferBytes": 232313,
+              "totalJsDecodedBytes": 231413
+            }
+          }
+        ],
+        "median": {
+          "fcp": 436,
+          "lcp": 436,
+          "clickAt": 1522.300000000745,
+          "expandedAt": 1533.5,
+          "clickToExpand": 7.800000000745058,
+          "fcpToExpand": 1095.4000000022352,
+          "hydratedMark": 1517.5,
+          "loadStartMark": null,
+          "loadEndMark": null,
+          "postClickLatency": 5,
+          "honored": true,
+          "queuedClickCount": 1,
+          "totalJsTransferBytes": 232313,
+          "totalJsDecodedBytes": 231413
+        }
+      }
+    },
+    "lazy": {
+      "earliestClick": {
+        "runs": [
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 507,
+            "fcp": 440,
+            "lcp": 440,
+            "expandedAt": 1818.8999999985099,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 507
+              }
+            ],
+            "focuses": [
+              {
+                "at": 506
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 431.3999999985099,
+              "queue:ready": 431.5999999977648,
+              "entry:pageshow": 432.3999999985099,
+              "entry:first-frame-after-entry": 435.5,
+              "island:load-start": 507.19999999925494,
+              "island:load-end": 1796.2999999970198,
+              "island:render-called": 1797.8999999985099,
+              "island:hydrated": 1810.3999999985099,
+              "island:expanded": 1819
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 431.5999999977648,
+              "loadEvent": 431.5999999977648,
+              "responseEnd": 185.09999999776483,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 199,
+                  "startMs": 171
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 162,
+                  "startMs": 171
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 206,
+                  "startMs": 171
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 161,
+                  "startMs": 508
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1260,
+                  "startMs": 509
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 457.79999999701977,
+            "fcp": 436,
+            "lcp": 436,
+            "expandedAt": 1768.3999999985099,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 457.79999999701977
+              }
+            ],
+            "focuses": [
+              {
+                "at": 457.69999999925494
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 432,
+              "queue:ready": 432.3999999985099,
+              "entry:pageshow": 432.79999999701977,
+              "entry:first-frame-after-entry": 437.5999999977648,
+              "island:load-start": 458.5,
+              "island:load-end": 1747.5,
+              "island:render-called": 1748.699999999255,
+              "island:hydrated": 1760.7999999970198,
+              "island:expanded": 1768.5
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 432.69999999925494,
+              "loadEvent": 432.69999999925494,
+              "responseEnd": 182.59999999776483,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 193,
+                  "startMs": 168
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 187,
+                  "startMs": 169
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 209,
+                  "startMs": 169
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 159,
+                  "startMs": 459
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1263,
+                  "startMs": 460
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 474.80000000074506,
+            "fcp": 444,
+            "lcp": 444,
+            "expandedAt": 1785.800000000745,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 474.80000000074506
+              }
+            ],
+            "focuses": [
+              {
+                "at": 474.30000000074506
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 438.6000000014901,
+              "queue:ready": 439.6000000014901,
+              "entry:pageshow": 439.9000000022352,
+              "entry:first-frame-after-entry": 451.30000000074506,
+              "island:load-start": 474.80000000074506,
+              "island:load-end": 1768.300000000745,
+              "island:render-called": 1769.199999999255,
+              "island:hydrated": 1781.699999999255,
+              "island:expanded": 1786.199999999255
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 439.6000000014901,
+              "loadEvent": 439.9000000022352,
+              "responseEnd": 184.60000000149012,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 197,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 189,
+                  "startMs": 172
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 212,
+                  "startMs": 172
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 166,
+                  "startMs": 476
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1266,
+                  "startMs": 476
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 508.19999999925494,
+            "fcp": 448,
+            "lcp": 448,
+            "expandedAt": 1817.300000000745,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 508.19999999925494
+              }
+            ],
+            "focuses": [
+              {
+                "at": 508.19999999925494
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 384,
+              "queue:ready": 384.8999999985099,
+              "entry:first-frame-after-entry": 386.8999999985099,
+              "entry:pageshow": 439,
+              "island:load-start": 508.30000000074506,
+              "island:load-end": 1794.3999999985099,
+              "island:render-called": 1795.800000000745,
+              "island:hydrated": 1807.3999999985099,
+              "island:expanded": 1817.3999999985099
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 384.8999999985099,
+              "loadEvent": 438.6000000014901,
+              "responseEnd": 183.5,
+              "jsResources": [
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 196,
+                  "startMs": 172
+                },
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 207,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 192,
+                  "startMs": 172
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 159,
+                  "startMs": 509
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1260,
+                  "startMs": 510
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "earliest-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 473.6000000014901,
+            "fcp": 448,
+            "lcp": 448,
+            "expandedAt": 1784,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 473.6000000014901
+              }
+            ],
+            "focuses": [
+              {
+                "at": 473.20000000298023
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 437.1000000014901,
+              "queue:ready": 438.20000000298023,
+              "entry:pageshow": 438.20000000298023,
+              "entry:first-frame-after-entry": 440.80000000074506,
+              "island:load-start": 473.70000000298023,
+              "island:load-end": 1767.300000000745,
+              "island:render-called": 1769,
+              "island:hydrated": 1781.7000000029802,
+              "island:expanded": 1784.1000000014901
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 438.20000000298023,
+              "loadEvent": 438.20000000298023,
+              "responseEnd": 183.90000000223517,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 191,
+                  "startMs": 171
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 184,
+                  "startMs": 172
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 196,
+                  "startMs": 172
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 167,
+                  "startMs": 475
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1267,
+                  "startMs": 475
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          }
+        ],
+        "median": {
+          "fcp": 444,
+          "lcp": 444,
+          "clickAt": 474.80000000074506,
+          "expandedAt": 1785.800000000745,
+          "clickToExpand": 1310.6000000014901,
+          "fcpToExpand": 1341.800000000745,
+          "hydratedMark": 1781.7000000029802,
+          "loadStartMark": 474.80000000074506,
+          "loadEndMark": 1768.300000000745,
+          "postClickLatency": null,
+          "honored": true,
+          "queuedClickCount": 1,
+          "totalJsTransferBytes": 236787,
+          "totalJsDecodedBytes": 235287
+        }
+      },
+      "postHydrationClick": {
+        "runs": [
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 1845,
+            "postClickLatency": 8.900000002235174,
+            "fcp": 448,
+            "lcp": 448,
+            "expandedAt": 1854,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 491
+              },
+              {
+                "at": 1839.5999999977648
+              },
+              {
+                "at": 1845
+              }
+            ],
+            "focuses": [
+              {
+                "at": 490.5
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 383.69999999925494,
+              "queue:ready": 383.8999999985099,
+              "entry:first-frame-after-entry": 386.29999999701977,
+              "entry:pageshow": 437.5999999977648,
+              "island:load-start": 491.0999999977648,
+              "island:load-end": 1785.0999999977648,
+              "island:render-called": 1786.0999999977648,
+              "island:hydrated": 1800.699999999255,
+              "island:expanded": 1804.5999999977648
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 383.8999999985099,
+              "loadEvent": 437.5,
+              "responseEnd": 182.69999999925494,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 205,
+                  "startMs": 172
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 189,
+                  "startMs": 172
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 198,
+                  "startMs": 172
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 163,
+                  "startMs": 492
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1265,
+                  "startMs": 493
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 1883.2000000029802,
+            "postClickLatency": 5.399999998509884,
+            "fcp": 480,
+            "lcp": 480,
+            "expandedAt": 1889,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 526.4000000022352
+              },
+              {
+                "at": 1877.1000000014901
+              },
+              {
+                "at": 1883.2000000029802
+              }
+            ],
+            "focuses": [
+              {
+                "at": 526.3000000007451
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 384.5,
+              "queue:ready": 385.5,
+              "entry:first-frame-after-entry": 387.6000000014901,
+              "entry:pageshow": 469,
+              "island:load-start": 526.5,
+              "island:load-end": 1817.800000000745,
+              "island:render-called": 1819.5,
+              "island:hydrated": 1833.4000000022352,
+              "island:expanded": 1836.9000000022352
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 385.5,
+              "loadEvent": 468.30000000074506,
+              "responseEnd": 182.40000000223517,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 195,
+                  "startMs": 174
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 188,
+                  "startMs": 175
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 201,
+                  "startMs": 175
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 162,
+                  "startMs": 528
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1264,
+                  "startMs": 528
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 1920.5999999977648,
+            "postClickLatency": 3.300000000745058,
+            "fcp": 496,
+            "lcp": 496,
+            "expandedAt": 1924,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 565
+              },
+              {
+                "at": 1913.199999999255
+              },
+              {
+                "at": 1920.5999999977648
+              }
+            ],
+            "focuses": [
+              {
+                "at": 564.8999999985099
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 387.19999999925494,
+              "queue:ready": 388.19999999925494,
+              "entry:first-frame-after-entry": 392.19999999925494,
+              "entry:pageshow": 480.69999999925494,
+              "island:load-start": 566,
+              "island:load-end": 1864.199999999255,
+              "island:render-called": 1865.800000000745,
+              "island:hydrated": 1881,
+              "island:expanded": 1881.0999999977648
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 388.19999999925494,
+              "loadEvent": 480.19999999925494,
+              "responseEnd": 181.80000000074506,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 197,
+                  "startMs": 173
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 190,
+                  "startMs": 174
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 202,
+                  "startMs": 174
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 168,
+                  "startMs": 567
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1267,
+                  "startMs": 567
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 1866.300000000745,
+            "postClickLatency": 7,
+            "fcp": 456,
+            "lcp": 456,
+            "expandedAt": 1873.300000000745,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 512.7000000029802
+              },
+              {
+                "at": 1860.2000000029802
+              },
+              {
+                "at": 1866.300000000745
+              }
+            ],
+            "focuses": [
+              {
+                "at": 512.4000000022352
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 386.1000000014901,
+              "queue:ready": 387.30000000074506,
+              "entry:first-frame-after-entry": 389.30000000074506,
+              "entry:pageshow": 445.70000000298023,
+              "island:load-start": 512.8000000007451,
+              "island:load-end": 1803.6000000014901,
+              "island:render-called": 1805,
+              "island:hydrated": 1817.9000000022352,
+              "island:expanded": 1821.1000000014901
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 387.30000000074506,
+              "loadEvent": 445.1000000014901,
+              "responseEnd": 181.90000000223517,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 196,
+                  "startMs": 174
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 187,
+                  "startMs": 174
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 202,
+                  "startMs": 174
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 163,
+                  "startMs": 514
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1263,
+                  "startMs": 514
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          },
+          {
+            "scenario": "post-hydration-click",
+            "path": "/pages/lazy/",
+            "variant": "lazy",
+            "clickAt": 1846.800000000745,
+            "postClickLatency": 6.799999997019768,
+            "fcp": 456,
+            "lcp": 456,
+            "expandedAt": 1854,
+            "collapseAt": null,
+            "clicks": [
+              {
+                "at": 508.20000000298023
+              },
+              {
+                "at": 1840.6000000014901
+              },
+              {
+                "at": 1846.800000000745
+              }
+            ],
+            "focuses": [
+              {
+                "at": 508.1000000014901
+              }
+            ],
+            "marks": {
+              "entry:eval-start": 447.6000000014901,
+              "queue:ready": 447.80000000074506,
+              "entry:pageshow": 448.80000000074506,
+              "entry:first-frame-after-entry": 449,
+              "island:load-start": 508.30000000074506,
+              "island:load-end": 1797,
+              "island:render-called": 1798.6000000014901,
+              "island:hydrated": 1811.2000000029802,
+              "island:expanded": 1818.300000000745
+            },
+            "parsed": [],
+            "panelHidden": false,
+            "ariaExpanded": "true",
+            "hash": "#sec-risk",
+            "hydrated": true,
+            "focusedIsToggle": true,
+            "resources": {
+              "domContentLoaded": 448.80000000074506,
+              "loadEvent": 448.80000000074506,
+              "responseEnd": 184.20000000298023,
+              "jsResources": [
+                {
+                  "file": "inline-queue.js",
+                  "transferBytes": 2181,
+                  "decodedBytes": 1881,
+                  "durationMs": 199,
+                  "startMs": 171
+                },
+                {
+                  "file": "styles-UO4kUWKk.js",
+                  "transferBytes": 1011,
+                  "decodedBytes": 711,
+                  "durationMs": 190,
+                  "startMs": 171
+                },
+                {
+                  "file": "lazy-BrO2L9T7.js",
+                  "transferBytes": 2284,
+                  "decodedBytes": 1984,
+                  "durationMs": 205,
+                  "startMs": 171
+                },
+                {
+                  "file": "island-29q8KCiF.js",
+                  "transferBytes": 622,
+                  "decodedBytes": 322,
+                  "durationMs": 159,
+                  "startMs": 510
+                },
+                {
+                  "file": "App-B7110pW2.js",
+                  "transferBytes": 230689,
+                  "decodedBytes": 230389,
+                  "durationMs": 1261,
+                  "startMs": 510
+                }
+              ],
+              "totalJsTransferBytes": 236787,
+              "totalJsDecodedBytes": 235287
+            }
+          }
+        ],
+        "median": {
+          "fcp": 456,
+          "lcp": 456,
+          "clickAt": 1866.300000000745,
+          "expandedAt": 1873.300000000745,
+          "clickToExpand": 7,
+          "fcpToExpand": 1409,
+          "hydratedMark": 1817.9000000022352,
+          "loadStartMark": 512.8000000007451,
+          "loadEndMark": 1803.6000000014901,
+          "postClickLatency": 6.799999997019768,
+          "honored": true,
+          "queuedClickCount": 3,
+          "totalJsTransferBytes": 236787,
+          "totalJsDecodedBytes": 235287
+        }
+      }
+    }
+  },
+  "functional": {
+    "eagerDeepLink": {
+      "scenario": "deep-link",
+      "path": "/pages/eager/#sec-risk",
+      "fcp": 448,
+      "lcp": 1548,
+      "expandedAt": 1537.300000000745,
+      "collapseAt": null,
+      "clicks": [],
+      "focuses": [
+        {
+          "at": 1528.5999999977648
+        }
+      ],
+      "marks": {
+        "entry:eval-start": 1494.3999999985099,
+        "entry:hydrate-commit": 1496.199999999255,
+        "entry:first-frame-after-hydrate": 1500.300000000745,
+        "island:hydrated": 1527.5999999977648,
+        "island:expanded": 1530.3999999985099
+      },
+      "parsed": [],
+      "panelHidden": false,
+      "ariaExpanded": "true",
+      "hash": "#sec-risk",
+      "hydrated": true,
+      "focusedIsToggle": true,
+      "resources": {
+        "domContentLoaded": 1497.0999999977648,
+        "loadEvent": 1499,
+        "responseEnd": 182.59999999776483,
+        "jsResources": [
+          {
+            "file": "eager-Burp5oFm.js",
+            "transferBytes": 613,
+            "decodedBytes": 313,
+            "durationMs": 182,
+            "startMs": 173
+          },
+          {
+            "file": "styles-UO4kUWKk.js",
+            "transferBytes": 1011,
+            "decodedBytes": 711,
+            "durationMs": 176,
+            "startMs": 174
+          },
+          {
+            "file": "App-B7110pW2.js",
+            "transferBytes": 230689,
+            "decodedBytes": 230389,
+            "durationMs": 1291,
+            "startMs": 174
+          }
+        ],
+        "totalJsTransferBytes": 232313,
+        "totalJsDecodedBytes": 231413
+      }
+    },
+    "lazyDeepLink": {
+      "scenario": "deep-link",
+      "path": "/pages/lazy/#sec-risk",
+      "fcp": 452,
+      "lcp": 1696,
+      "expandedAt": 1685.699999999255,
+      "collapseAt": null,
+      "clicks": [],
+      "focuses": [
+        {
+          "at": 1682.199999999255
+        }
+      ],
+      "marks": {
+        "entry:eval-start": 378.8999999985099,
+        "island:load-start": 379.5999999977648,
+        "queue:ready": 381.29999999701977,
+        "entry:first-frame-after-entry": 430.69999999925494,
+        "entry:pageshow": 441.29999999701977,
+        "island:load-end": 1669,
+        "island:render-called": 1670.199999999255,
+        "island:hydrated": 1681.0999999977648,
+        "island:expanded": 1685.699999999255
+      },
+      "parsed": [],
+      "panelHidden": false,
+      "ariaExpanded": "true",
+      "hash": "#sec-risk",
+      "hydrated": true,
+      "focusedIsToggle": true,
+      "resources": {
+        "domContentLoaded": 382.0999999977648,
+        "loadEvent": 440.69999999925494,
+        "responseEnd": 185.19999999925494,
+        "jsResources": [
+          {
+            "file": "inline-queue.js",
+            "transferBytes": 2181,
+            "decodedBytes": 1881,
+            "durationMs": 191,
+            "startMs": 171
+          },
+          {
+            "file": "styles-UO4kUWKk.js",
+            "transferBytes": 1011,
+            "decodedBytes": 711,
+            "durationMs": 177,
+            "startMs": 171
+          },
+          {
+            "file": "lazy-BrO2L9T7.js",
+            "transferBytes": 2284,
+            "decodedBytes": 1984,
+            "durationMs": 198,
+            "startMs": 171
+          },
+          {
+            "file": "island-29q8KCiF.js",
+            "transferBytes": 622,
+            "decodedBytes": 322,
+            "durationMs": 159,
+            "startMs": 381
+          },
+          {
+            "file": "App-B7110pW2.js",
+            "transferBytes": 230689,
+            "decodedBytes": 230389,
+            "durationMs": 1263,
+            "startMs": 381
+          }
+        ],
+        "totalJsTransferBytes": 236787,
+        "totalJsDecodedBytes": 235287
+      }
+    },
+    "lazyBfcache": {
+      "scenario": "bfcache",
+      "path": "/pages/lazy/",
+      "skipped": true,
+      "reason": "CDP Network.enable 禁用 bfcache；改用 npm run verify:bfcache 验证"
+    },
+    "eagerBfcache": {
+      "scenario": "bfcache",
+      "path": "/pages/eager/",
+      "skipped": true,
+      "reason": "CDP Network.enable 禁用 bfcache；改用 npm run verify:bfcache 验证"
+    },
+    "singleExpandGuard": {
+      "lazy": {
+        "queuedClickCount": 1,
+        "honoredAndExpanded": true,
+        "ariaExpanded": "true",
+        "hashAfter": "#sec-risk",
+        "focusedIsToggle": true
+      },
+      "eager": {
+        "clickCount": 1,
+        "expanded": false,
+        "note": "对照版无排队脚本，注水前的点击发生在未注水按钮上，React 不会收到该事件"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "chunks": [
+    {
+      "src": "_App-B7110pW2.js",
+      "file": "assets/App-B7110pW2.js",
+      "bytes": 230389,
+      "gzipBytes": 72839,
+      "imports": [],
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "kib": 224.99,
+      "gzipKiB": 71.13
+    },
+    {
+      "src": "pages/lazy/index.html",
+      "file": "assets/lazy-BrO2L9T7.js",
+      "bytes": 1984,
+      "gzipBytes": 1083,
+      "imports": [
+        "assets/styles-UO4kUWKk.js"
+      ],
+      "isEntry": true,
+      "isDynamicEntry": false,
+      "kib": 1.94,
+      "gzipKiB": 1.06
+    },
+    {
+      "src": "_styles-UO4kUWKk.js",
+      "file": "assets/styles-UO4kUWKk.js",
+      "bytes": 711,
+      "gzipBytes": 401,
+      "imports": [],
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "kib": 0.69,
+      "gzipKiB": 0.39
+    },
+    {
+      "src": "src/lazy/island.jsx",
+      "file": "assets/island-29q8KCiF.js",
+      "bytes": 322,
+      "gzipBytes": 273,
+      "imports": [
+        "assets/App-B7110pW2.js"
+      ],
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "kib": 0.31,
+      "gzipKiB": 0.27
+    },
+    {
+      "src": "pages/eager/index.html",
+      "file": "assets/eager-Burp5oFm.js",
+      "bytes": 313,
+      "gzipBytes": 230,
+      "imports": [
+        "assets/styles-UO4kUWKk.js",
+        "assets/App-B7110pW2.js"
+      ],
+      "isEntry": true,
+      "isDynamicEntry": false,
+      "kib": 0.31,
+      "gzipKiB": 0.22
+    }
+  ],
+  "eagerFirstScreen": {
+    "files": [
+      "assets/eager-Burp5oFm.js",
+      "assets/styles-UO4kUWKk.js",
+      "assets/App-B7110pW2.js"
+    ],
+    "totalBytes": 231413,
+    "gzipBytes": 73470,
+    "totalKiB": 225.99,
+    "gzipKiB": 71.75
+  },
+  "lazyFirstScreen": {
+    "files": [
+      "assets/lazy-BrO2L9T7.js",
+      "assets/styles-UO4kUWKk.js"
+    ],
+    "totalBytes": 2695,
+    "gzipBytes": 1484,
+    "totalKiB": 2.63,
+    "gzipKiB": 1.45
+  },
+  "lazyIslandAfterClick": {
+    "files": [
+      "assets/island-29q8KCiF.js",
+      "assets/App-B7110pW2.js"
+    ],
+    "totalBytes": 230711,
+    "gzipBytes": 73112,
+    "totalKiB": 225.3,
+    "gzipKiB": 71.4
+  }
+}

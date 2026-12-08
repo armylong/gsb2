@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天气预警说明页 · 首屏激活开销实验</title>
+  </head>
+  <body>
+    <main class="page">
+      <h1>暴雨橙色预警说明页 · 两版对照</h1>
+      <p>同一份预警说明、同一套静态正文，交互块（风险解释）采用两种激活策略：</p>
+      <div class="home-list">
+        <a class="home-card" href="/pages/eager/">
+          <strong>① 对照版（eager）</strong><br />
+          首屏即下载并激活全部功能，React 与所有组件随入口一起执行。
+        </a>
+        <a class="home-card" href="/pages/lazy/">
+          <strong>② 延迟版（lazy）</strong><br />
+          正文静态可读，交互块代码独立成 chunk，首次点击/深链时才加载，点击意图排队兑现。
+        </a>
+        <a class="home-card" href="/pages/lazy/#sec-risk">
+          <strong>③ 延迟版深链接（lazy + #sec-risk）</strong><br />
+          直接定位到风险解释段落，验证展开状态与焦点。
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
