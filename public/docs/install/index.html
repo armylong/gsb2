@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安装说明 · ZL-900 精密检漏仪</title>
+  <link rel="stylesheet" href="/docs/install/page.css">
+  <link rel="modulepreload" href="/docs/install/page.js">
+  <script type="module" src="/docs/install/page.js"></script>
+</head>
+<body data-doc="install" data-accent="#0f766e">
+  <a class="back" href="/">← 返回服务文档目录</a>
+
+  <header class="cover">
+    <p class="cover-kicker">第 1 章 / 安装与首次通电</p>
+    <h1>安装说明</h1>
+    <p class="cover-lead">从木箱取出到首次抽真空，含接口扭矩、气路检漏与上电检查。</p>
+    <dl class="cover-facts">
+      <div><dt>适用机型</dt><dd>ZL-900 精密检漏仪</dd></div>
+      <div><dt>版本</dt><dd>R4.2 · 2026-11-18</dd></div>
+      <div><dt>工序数</dt><dd id="fact-steps">读取中…</dd></div>
+      <div><dt>预计工时</dt><dd id="fact-minutes">读取中…</dd></div>
+    </dl>
+  </header>
+
+  <main class="doc">
+    <p class="loading-note" id="loading-note">正在读取安装数据…</p>
+
+    <section class="intro" id="intro" hidden></section>
+
+    <section class="figures" id="figures" hidden>
+      <figure class="figure wide">
+        <img src="/docs/install/assets/rig-layout.svg" width="600" height="400" alt="安装台架与气路布置">
+        <figcaption>图 1-1 台架与气路布置：主机、参考漏孔、真空泵与进出气路。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="/docs/install/assets/torque.svg" width="600" height="400" alt="接口扭矩分区">
+        <figcaption>图 1-2 接口扭矩分区，复紧顺序从参考漏孔开始。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="/docs/install/assets/vacuum-curve.svg" width="600" height="400" alt="首次抽真空曲线">
+        <figcaption>图 1-3 首次抽真空曲线与保压判定线。</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="steps-block" hidden>
+      <h2>安装工序</h2>
+      <p class="section-lead">按编号顺序执行；每道工序记录完成人，证据编号写入验收单。</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="block" id="torque-block" hidden>
+      <h2>接口扭矩表</h2>
+      <p class="section-lead">使用扭矩扳手，按对角顺序分两次拧紧；超过上限 10% 必须拆检。</p>
+      <div class="table-wrap">
+        <table class="torque">
+          <thead>
+            <tr><th>部位</th><th>规格</th><th>标称</th><th>下限</th><th>上限</th><th>材质</th><th>备注</th></tr>
+          </thead>
+          <tbody id="torque-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="leak-block" hidden>
+      <h2>保压检漏记录</h2>
+      <p class="section-lead">关闭泵阀保持 60 s，压升不超过 0.8 Pa 判定合格；复检记录用琥珀色标记。</p>
+      <div class="leak-summary" id="leak-summary"></div>
+      <div class="table-wrap tall">
+        <table class="leak">
+          <thead>
+            <tr><th>批次</th><th>真空度 Pa</th><th>60 s 压升 Pa</th><th>温度 °C</th><th>判定</th><th>操作人</th><th>时间</th></tr>
+          </thead>
+          <tbody id="leak-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="checklist-block" hidden>
+      <h2>验收清单</h2>
+      <p class="section-lead">18 项逐项确认；标记“待复核”的项目须由安装工程师签字。</p>
+      <div class="checklist" id="checklist"></div>
+    </section>
+
+    <section class="block" id="notes-block" hidden>
+      <h2>现场提示</h2>
+      <ol class="notes" id="notes"></ol>
+    </section>
+  </main>
+
+  <footer class="doc-foot">
+    <p>安装说明 R4.2 · 2026-11-18 · ZL-900 精密检漏仪</p>
+    <a href="/">返回目录</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保养说明 · ZL-900 精密检漏仪</title>
+  <link rel="stylesheet" href="/docs/maintenance/page.css">
+  <script type="module" src="/docs/maintenance/page.js"></script>
+</head>
+<body data-doc="maintenance" data-accent="#4338ca">
+  <a class="back" href="/">← 返回服务文档目录</a>
+
+  <header class="cover">
+    <nav class="crumbs" aria-label="章节">
+      <span>第 6 章</span><span>周检</span><span>耗材</span><span>点检路线</span>
+    </nav>
+    <h1>保养说明</h1>
+    <p class="cover-lead">按班次清洁进气口，按季度更换滤芯并核对真空泵油位。</p>
+    <div class="period-switch" id="period-switch">
+      <span class="period-label">时间范围</span>
+      <div class="period-btns" id="period-btns"></div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <p class="loading-note" id="loading-note">正在读取保养数据…</p>
+
+    <section class="timeline" id="timeline" hidden>
+      <div class="timeline-head">
+        <h2>保养排程</h2>
+        <p class="section-lead" id="timeline-sub"></p>
+      </div>
+      <div class="timeline-strip" id="timeline-strip"></div>
+      <div class="timeline-list" id="timeline-list"></div>
+    </section>
+
+    <section class="cards" id="cards" hidden>
+      <div class="card">
+        <h2>保存期限与耗材</h2>
+        <div class="consume-grid" id="consume-grid"></div>
+      </div>
+      <div class="card">
+        <h2>点检路线</h2>
+        <figure class="figure">
+          <img src="/docs/maintenance/assets/inspection.svg" width="600" height="400" alt="点检路线">
+          <figcaption>图 6-1 点检顺序：进气 → 真空 → 气路 → 电气 → 文件。</figcaption>
+        </figure>
+        <ol class="route" id="route"></ol>
+      </div>
+    </section>
+
+    <section class="block" id="ledger-block" hidden>
+      <div class="ledger-head">
+        <h2>耗材出入库台账</h2>
+        <div class="ledger-filter" id="ledger-filter"></div>
+      </div>
+      <p class="section-lead">按批次追溯滤芯、泵油与密封圈的领用；季度审核抽查批次与压差记录的对应关系。</p>
+      <div class="table-wrap tall">
+        <table class="ledger">
+          <thead>
+            <tr><th>批次</th><th>耗材</th><th>编号</th><th>数量</th><th>动作</th><th>日期</th><th>经办</th><th>库位</th></tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="figures" id="figures" hidden>
+      <figure class="figure">
+        <img src="/docs/maintenance/assets/service-schedule.svg" width="600" height="400" alt="保养周期板">
+        <figcaption>图 6-2 52 周保养周期板，深色为含季度耗材更换。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="/docs/maintenance/assets/filter-path.svg" width="600" height="400" alt="滤芯与气路走向">
+        <figcaption>图 6-3 滤芯与气路走向，更换前先关阀泄压。</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="notes-block" hidden>
+      <h2>保养提示</h2>
+      <ul class="notes" id="notes"></ul>
+    </section>
+  </main>
+
+  <footer class="doc-foot">
+    <p>保养说明 M3.6 · 2026-10-29 · ZL-900 精密检漏仪</p>
+    <a href="/">返回目录</a>
+  </footer>
+</body>
+</html>

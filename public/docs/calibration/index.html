@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校准说明 · ZL-900 精密检漏仪</title>
+  <link rel="stylesheet" href="/docs/calibration/page.css">
+  <script type="module" src="/docs/calibration/page.js"></script>
+</head>
+<body data-doc="calibration" data-accent="#b45309">
+  <a class="back" href="/">← 返回服务文档目录</a>
+
+  <header class="cover">
+    <div>
+      <p class="cover-kicker">第 4 章 / 计量校准</p>
+      <h1>校准说明</h1>
+      <p class="cover-lead">用参考漏孔建立响应曲线，记录零点、跨度与重复性偏差。</p>
+    </div>
+    <div class="cover-stamp">
+      <span class="stamp-label">本次校准</span>
+      <strong id="stamp-date">读取中…</strong>
+      <span id="stamp-verdict" class="stamp-verdict">—</span>
+    </div>
+  </header>
+
+  <main class="doc">
+    <p class="loading-note" id="loading-note">正在读取校准数据…</p>
+
+    <div class="summary-grid" id="summary-grid" hidden>
+      <div class="summary-card">
+        <span class="card-label">标准件</span>
+        <strong id="sum-standards">—</strong>
+        <em>在证书有效期内</em>
+      </div>
+      <div class="summary-card">
+        <span class="card-label">采样点</span>
+        <strong id="sum-points">—</strong>
+        <em>覆盖 10 个量程</em>
+      </div>
+      <div class="summary-card warn">
+        <span class="card-label">超差点</span>
+        <strong id="sum-out">—</strong>
+        <em>|误差| &gt; 0.5%</em>
+      </div>
+      <div class="summary-card">
+        <span class="card-label">扩展不确定度</span>
+        <strong id="sum-u">—</strong>
+        <em>k = 2 · 95%</em>
+      </div>
+    </div>
+
+    <section class="board" id="board" hidden>
+      <article class="board-main">
+        <figure class="figure">
+          <img src="/docs/calibration/assets/reference-curve.svg" width="600" height="400" alt="参考漏孔响应曲线">
+          <figcaption>图 4-1 响应曲线：红点为超差点，虚线为 ±0.5% 判定带。</figcaption>
+        </figure>
+        <h2>逐点记录</h2>
+        <div class="range-tabs" id="range-tabs"></div>
+        <div class="table-wrap">
+          <table class="points">
+            <thead>
+              <tr><th>编号</th><th>量程</th><th>参考值</th><th>读数</th><th>误差 %</th><th>重复性</th><th>温度 °C</th><th>判定</th></tr>
+            </thead>
+            <tbody id="points-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="board-side">
+        <h2>漂移板</h2>
+        <img class="side-figure" src="/docs/calibration/assets/drift-board.svg" width="600" height="400" alt="零点与跨度漂移板">
+        <p class="side-note">连续 3 天越过警戒线但未越控制线，第 4 天必须复校。</p>
+
+        <h2>不确定度</h2>
+        <img class="side-figure" src="/docs/calibration/assets/uncertainty.svg" width="600" height="400" alt="不确定度分量">
+        <ul class="uncertainty-list" id="uncertainty-list"></ul>
+        <p class="side-note" id="decision-rule"></p>
+      </aside>
+    </section>
+
+    <section class="block" id="standards-block" hidden>
+      <h2>标准件台账</h2>
+      <p class="section-lead">校准前核对证书编号与有效期；标准件温度偏离 23 °C 需记录修正。</p>
+      <div class="std-cards" id="std-cards"></div>
+    </section>
+
+    <section class="block" id="drift-block" hidden>
+      <h2>180 天漂移明细</h2>
+      <p class="section-lead">四个标准漏孔的每日偏差；零点与跨度单独列出，覆盖 180 天。</p>
+      <div class="table-wrap tall">
+        <table class="drift">
+          <thead id="drift-head"></thead>
+          <tbody id="drift-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="notes-block" hidden>
+      <h2>校准提示</h2>
+      <div class="notes" id="notes"></div>
+    </section>
+  </main>
+
+  <footer class="doc-foot">
+    <p>校准说明 C7.1 · 2026-12-02 · ZL-900 精密检漏仪</p>
+    <a href="/">返回目录</a>
+  </footer>
+</body>
+</html>

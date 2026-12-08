@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仪器说明站 · 服务文档目录</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ZL</span>
+        <div>
+          <p class="eyebrow">ZL-900 精密检漏仪 · 随机资料</p>
+          <h1>服务文档目录</h1>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <span>资料版本 2026.12</span>
+        <span>简体中文</span>
+        <span>离线可用</span>
+      </div>
+    </div>
+    <div class="hero">
+      <p class="hero-lead">按现场作业顺序编排。安装、校准、保养三册各自独立，可单独打开，也可从本页进入。</p>
+      <p class="hero-note" id="net-note">当前网络：读取中…</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">三册说明</h2>
+        <p>鼠标划过整行会触发预热；策略与限额在右侧面板可切换。</p>
+      </div>
+
+      <a class="doc-row" id="row-install" href="/docs/install/" data-doc="install" style="--accent:#0f766e;--accent-soft:#ccfbf1">
+        <span class="doc-index">01</span>
+        <div class="doc-main">
+          <h3>安装说明</h3>
+          <p class="doc-sub">开箱、就位与首次通电</p>
+          <p class="doc-desc">从木箱取出到首次抽真空，含接口扭矩、气路检漏与上电检查。</p>
+          <p class="doc-meta"><span>R4.2</span><span>2026-11-18</span><span data-bytes="install">—</span></p>
+        </div>
+        <div class="doc-side">
+          <span class="doc-state" data-state="install">未预热</span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="doc-row" id="row-calibration" href="/docs/calibration/" data-doc="calibration" style="--accent:#b45309;--accent-soft:#fef3c7">
+        <span class="doc-index">02</span>
+        <div class="doc-main">
+          <h3>校准说明</h3>
+          <p class="doc-sub">标准件比对与漂移判定</p>
+          <p class="doc-desc">用参考漏孔建立响应曲线，记录零点、跨度与重复性偏差。</p>
+          <p class="doc-meta"><span>C7.1</span><span>2026-12-02</span><span data-bytes="calibration">—</span></p>
+        </div>
+        <div class="doc-side">
+          <span class="doc-state" data-state="calibration">未预热</span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="doc-row" id="row-maintenance" href="/docs/maintenance/" data-doc="maintenance" style="--accent:#4338ca;--accent-soft:#e0e7ff">
+        <span class="doc-index">03</span>
+        <div class="doc-main">
+          <h3>保养说明</h3>
+          <p class="doc-sub">日检、周检与季度耗材</p>
+          <p class="doc-desc">按班次清洁进气口，按季度更换滤芯并核对真空泵油位。</p>
+          <p class="doc-meta"><span>M3.6</span><span>2026-10-29</span><span data-bytes="maintenance">—</span></p>
+        </div>
+        <div class="doc-side">
+          <span class="doc-state" data-state="maintenance">未预热</span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <div class="catalog-foot">
+        <p>三册合计 <strong id="total-bytes">—</strong>；单册在 48 KB/s 慢网下约需 4–6 秒完成预热。</p>
+        <p class="muted">点击任一行进入对应说明页。目录与用户导航始终优先于后台预热；<br>
+          同一块内容只会下载一次，预热失败后点击可恢复。</p>
+      </div>
+    </section>
+
+    <aside class="panel" aria-labelledby="panel-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="panel-title">预热控制台</h2>
+          <p class="panel-sub">本地页面 · 所有状态可在本机重放</p>
+        </div>
+        <span class="panel-badge idle" id="ready-badge">初始化…</span>
+      </div>
+
+      <fieldset class="control-group">
+        <legend>预热策略</legend>
+        <label class="strategy">
+          <input type="radio" name="strategy" value="off">
+          <span class="strategy-text"><strong>关闭预热</strong><em>只有点击后才开始下载，作为对照基线。</em></span>
+        </label>
+        <label class="strategy">
+          <input type="radio" name="strategy" value="eager">
+          <span class="strategy-text"><strong>划过即下载</strong><em>复现原问题：整行划过就全量下载，不限并发与总量。</em></span>
+        </label>
+        <label class="strategy">
+          <input type="radio" name="strategy" value="intent">
+          <span class="strategy-text"><strong>停留后预热 · 限额</strong><em>停留 150 ms 才预热；并发 2、最多 3 册、整册预占、总量 450 KB。</em></span>
+        </label>
+        <label class="strategy">
+          <input type="radio" name="strategy" value="shell">
+          <span class="strategy-text"><strong>外壳优先</strong><em>先取入口 HTML/CSS/JS；停满 700 ms 再取数据与插图。</em></span>
+        </label>
+      </fieldset>
+
+      <div class="control-group">
+        <label class="field" for="network">网络模拟</label>
+        <select id="network">
+          <option value="fast">本机直连</option>
+          <option value="slow">慢网 · 48 KB/s · 350 ms 延迟</option>
+          <option value="slow3g">极慢 · 24 KB/s · 700 ms 延迟</option>
+        </select>
+        <p class="field-hint">切换后自动重载；带宽由本机服务器统一令牌桶调度，所有页面共享。</p>
+      </div>
+
+      <div class="control-group">
+        <div class="limits" id="limits">
+          <h3>当前限额</h3>
+          <dl>
+            <div><dt>并发</dt><dd id="limit-concurrency">—</dd></div>
+            <div><dt>文档数</dt><dd id="limit-docs">—</dd></div>
+            <div><dt>字节预算</dt><dd id="limit-budget">—</dd></div>
+            <div><dt>触发延迟</dt><dd id="limit-dwell">—</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h3 class="stats-title">本次会话</h3>
+        <div class="stats" id="stats">
+          <div class="stat"><span class="stat-label">网络下载</span><strong id="stat-downloaded">—</strong></div>
+          <div class="stat"><span class="stat-label">缓存命中</span><strong id="stat-hits">—</strong></div>
+          <div class="stat"><span class="stat-label">未使用字节</span><strong id="stat-wasted">—</strong></div>
+          <div class="stat"><span class="stat-label">已预热</span><strong id="stat-prewarmed">0 / 3</strong></div>
+          <div class="stat"><span class="stat-label">并发峰值 / 当前</span><strong id="stat-concurrency">—</strong></div>
+          <div class="stat"><span class="stat-label">队列峰值</span><strong id="stat-queue">—</strong></div>
+          <div class="stat"><span class="stat-label">预算占用</span><strong id="stat-budget">—</strong></div>
+          <div class="stat"><span class="stat-label">失败 / 恢复</span><strong id="stat-recovery">0 / 0</strong></div>
+        </div>
+        <p class="stats-note" id="stats-note">未使用字节 = 已预热但页面从未真正请求的资源。</p>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" id="btn-reset" class="btn-secondary">重置缓存与统计</button>
+        <a href="/docs/install/?direct=1" class="btn-link" id="direct-link">直接打开安装说明 →</a>
+      </div>
+      <p class="panel-hint">自动化：<code>npm run test:e2e</code>；本机重放：<code>npm run replay</code></p>
+    </aside>
+  </main>
+
+  <footer class="site-foot">
+    <p>本页面与三册说明均为本地静态资源；预热队列、去重与恢复在 Service Worker 中实现，带宽调度与故障注入在本机服务器中实现。</p>
+    <p class="muted">实验入口：<code>npm start</code> · 自动化：<code>npm run test:e2e</code> · 路由清单：<code>/routes.json</code></p>
+  </footer>
+</body>
+</html>

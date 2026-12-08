@@ -42,3 +42,11 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本实验运行期产物 ----
+results/latest.json
+results/latest.md
+results/run-*.json
+results/run-*.md
+# 截图与历史快照不提交；README 引用的 latest 也按运行期产物处理
+results/screens/

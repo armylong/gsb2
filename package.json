@@ -1,0 +1,20 @@
+{
+  "name": "instrument-doc-prewarm-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "仪器说明站链接预热实验：可切换策略、可重放慢网、Chrome 实测",
+  "scripts": {
+    "start": "node server.js",
+    "content": "node tools/generate-content.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "replay": "node tools/replay.mjs",
+    "check:priority": "node tools/check-priority.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
