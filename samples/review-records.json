@@ -1,0 +1,9 @@
+{
+  "_说明": "二级页（批量复核）样例：两条记录带改值留痕，需要逐条确认。",
+  "records": [
+    { "id": "R-1", "station": "B-017", "observedAt": "2026-12-08T09:00", "variable": "气温", "value": 6.5, "edited": false },
+    { "id": "R-2", "station": "B-042", "observedAt": "2026-12-08T09:00", "variable": "气压", "value": 1002, "edited": true, "previousValue": 1000 },
+    { "id": "R-3", "station": "B-088", "observedAt": "2026-12-08T09:00", "variable": "浪高", "value": 1.4, "edited": false },
+    { "id": "R-4", "station": "B-042", "observedAt": "2026-12-07T21:00", "variable": "风速", "value": 12.2, "edited": true, "previousValue": 12.6 }
+  ]
+}

@@ -1,0 +1,3954 @@
+{
+  "generatedAt": "2026-12-08T19:15:50.213Z",
+  "chromeVersion": "Chrome/158.0.8127.108",
+  "variants": [
+    "ref",
+    "split"
+  ],
+  "scenarios": [
+    {
+      "id": "normal",
+      "title": "普通录入路径：冷开 → 填一条 → 打开导入并检查"
+    },
+    {
+      "id": "direct-secondary",
+      "title": "直接进入二级页（验证延后代码依然有用）"
+    }
+  ],
+  "loads": {
+    "ref": {
+      "cold": {
+        "chunks": [
+          {
+            "fileName": "assets/index-DFKUMFSt.js",
+            "bytes": 49358,
+            "sources": [
+              "src/app/domain.js",
+              "src/app/dom.js",
+              "src/app/samples.js",
+              "src/entry/index.js",
+              "node_modules/papaparse/papaparse.min.js",
+              "src/secondary/import.js",
+              "src/secondary/review.js",
+              "src/secondary/index.js",
+              "src/main.js"
+            ],
+            "injectedLines": 169,
+            "originalLines": 562
+          }
+        ],
+        "bytes": 49358,
+        "originalLines": 562
+      }
+    },
+    "split": {
+      "cold": {
+        "chunks": [
+          {
+            "fileName": "assets/index-D_AqITby.js",
+            "bytes": 10781,
+            "sources": [
+              "src/app/domain.js",
+              "src/app/samples.js",
+              "src/main.js"
+            ],
+            "injectedLines": 223,
+            "originalLines": 122
+          },
+          {
+            "fileName": "assets/entry-cKrAC38I.js",
+            "bytes": 6990,
+            "sources": [
+              "src/entry/index.js"
+            ],
+            "injectedLines": 6,
+            "originalLines": 188
+          },
+          {
+            "fileName": "assets/dom-BoYOk-6S.js",
+            "bytes": 647,
+            "sources": [
+              "src/app/dom.js"
+            ],
+            "injectedLines": 4,
+            "originalLines": 13
+          }
+        ],
+        "bytes": 18418,
+        "originalLines": 323
+      },
+      "import": {
+        "chunks": [
+          {
+            "fileName": "assets/secondary-ITyuNY4W.js",
+            "bytes": 34982,
+            "sources": [
+              "node_modules/papaparse/papaparse.min.js",
+              "src/secondary/import.js",
+              "src/secondary/review.js",
+              "src/secondary/index.js"
+            ],
+            "injectedLines": 41,
+            "originalLines": 239
+          }
+        ],
+        "bytes": 34982,
+        "originalLines": 239
+      }
+    }
+  },
+  "perPhase": {
+    "ref": {
+      "cold": {
+        "featureCoverage": 0.31478260869565217,
+        "coveredLines": 181,
+        "codeLines": 575,
+        "featuresFullyCovered": 14,
+        "featuresTouched": 19,
+        "featuresTotal": 57
+      },
+      "record": {
+        "featureCoverage": 0.46260869565217394,
+        "coveredLines": 266,
+        "codeLines": 575,
+        "featuresFullyCovered": 23,
+        "featuresTouched": 29,
+        "featuresTotal": 57
+      },
+      "import": {
+        "featureCoverage": 0.8834782608695653,
+        "coveredLines": 508,
+        "codeLines": 575,
+        "featuresFullyCovered": 42,
+        "featuresTouched": 53,
+        "featuresTotal": 57
+      }
+    },
+    "split": {
+      "cold": {
+        "featureCoverage": 0.31478260869565217,
+        "coveredLines": 181,
+        "codeLines": 575,
+        "featuresFullyCovered": 14,
+        "featuresTouched": 19,
+        "featuresTotal": 57
+      },
+      "record": {
+        "featureCoverage": 0.46260869565217394,
+        "coveredLines": 266,
+        "codeLines": 575,
+        "featuresFullyCovered": 23,
+        "featuresTouched": 29,
+        "featuresTotal": 57
+      },
+      "import": {
+        "featureCoverage": 0.8834782608695653,
+        "coveredLines": 508,
+        "codeLines": 575,
+        "featuresFullyCovered": 42,
+        "featuresTouched": 53,
+        "featuresTotal": 57
+      }
+    }
+  },
+  "classification": {
+    "ref": [
+      {
+        "file": "src/app/dom.js",
+        "tag": "dom-create",
+        "label": "export function h(tag, attrs = {}, children = []) {",
+        "startLine": 8,
+        "endLine": 21,
+        "codeLines": 12,
+        "coveredLines": 10,
+        "ratio": 0.8333333333333334,
+        "secondaryRatio": 0.8333333333333334,
+        "category": "partial"
+      },
+      {
+        "file": "src/app/dom.js",
+        "tag": "debounce",
+        "label": "// 即时校验用：输入停顿后再计算，避免每个按键都重跑规则。",
+        "startLine": 22,
+        "endLine": 34,
+        "codeLines": 10,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/app/dom.js",
+        "tag": "now-stamp",
+        "label": "export function nowStamp() {",
+        "startLine": 35,
+        "endLine": 41,
+        "codeLines": 5,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "validate-record",
+        "label": "// 单条记录的即时校验：返回问题码与可读说明。",
+        "startLine": 30,
+        "endLine": 54,
+        "codeLines": 22,
+        "coveredLines": 20,
+        "ratio": 0.9090909090909091,
+        "secondaryRatio": 0.9090909090909091,
+        "category": "partial"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "is-known-station",
+        "label": "export function isKnownStation(code) {",
+        "startLine": 98,
+        "endLine": 102,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/app/samples.js",
+        "tag": "samples-import",
+        "label": "export function getImportCsv() {",
+        "startLine": 12,
+        "endLine": 16,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/app/samples.js",
+        "tag": "samples-review",
+        "label": "export function getReviewRecords() {",
+        "startLine": 17,
+        "endLine": 21,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-render",
+        "label": "function buildPage(options = {}) {",
+        "startLine": 20,
+        "endLine": 63,
+        "codeLines": 42,
+        "coveredLines": 40,
+        "ratio": 0.9523809523809523,
+        "secondaryRatio": 0.9523809523809523,
+        "category": "partial"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-submit",
+        "label": "function onSubmit(event) {",
+        "startLine": 152,
+        "endLine": 169,
+        "codeLines": 16,
+        "coveredLines": 11,
+        "ratio": 0.6875,
+        "secondaryRatio": 0,
+        "category": "partial"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-list",
+        "label": "function renderList() {",
+        "startLine": 170,
+        "endLine": 181,
+        "codeLines": 10,
+        "coveredLines": 7,
+        "ratio": 0.7,
+        "secondaryRatio": 0,
+        "category": "partial"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-dead-undo",
+        "label": "export function undoLastInput() {",
+        "startLine": 225,
+        "endLine": 237,
+        "codeLines": 11,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-dead-export",
+        "label": "export function exportCurrentDraft() {",
+        "startLine": 238,
+        "endLine": 243,
+        "codeLines": 4,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot-secondary-route",
+        "label": "// 第二入口：可以来自一级页按钮，也可以由 URL 直接进入（?goto=secondary）。",
+        "startLine": 21,
+        "endLine": 35,
+        "codeLines": 12,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot-rules",
+        "label": "// 启动时把业务常量挂到 window，供测试脚本与报告读取（避免测试脚本硬编码量程）。",
+        "startLine": 36,
+        "endLine": 55,
+        "codeLines": 16,
+        "coveredLines": 8,
+        "ratio": 0.5,
+        "secondaryRatio": 0.9375,
+        "category": "partial"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-mount",
+        "label": "export function mount(root) {",
+        "startLine": 9,
+        "endLine": 15,
+        "codeLines": 5,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-render",
+        "label": "function buildPage() {",
+        "startLine": 16,
+        "endLine": 34,
+        "codeLines": 17,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-parse",
+        "label": "// CSV 解析单独一层，方便导入检测和批量复核共用解析细节。",
+        "startLine": 35,
+        "endLine": 41,
+        "codeLines": 4,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-sample",
+        "label": "function onLoadSample() {",
+        "startLine": 42,
+        "endLine": 47,
+        "codeLines": 4,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-detect",
+        "label": "// 逐行检测：复用一级页同一套 validateRecord，另加站号存在性检查。",
+        "startLine": 48,
+        "endLine": 59,
+        "codeLines": 9,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.8888888888888888,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-check-handler",
+        "label": "function onCheck(event) {",
+        "startLine": 60,
+        "endLine": 78,
+        "codeLines": 17,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.7647058823529411,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-render-result",
+        "label": "function renderResult() {",
+        "startLine": 79,
+        "endLine": 102,
+        "codeLines": 21,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-publish",
+        "label": "function publish() {",
+        "startLine": 103,
+        "endLine": 115,
+        "codeLines": 10,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/index.js",
+        "tag": "secondary-mount",
+        "label": "export function mount(root, options = {}) {",
+        "startLine": 7,
+        "endLine": 37,
+        "codeLines": 29,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.896551724137931,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/index.js",
+        "tag": "secondary-pane",
+        "label": "function showPane(which) {",
+        "startLine": 38,
+        "endLine": 46,
+        "codeLines": 7,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/index.js",
+        "tag": "secondary-sample",
+        "label": "// 允许 URL 携带 ?sample=review|import 直接进入对应面板，便于单独验证第二入口。",
+        "startLine": 47,
+        "endLine": 57,
+        "codeLines": 7,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-mount",
+        "label": "export function mount(root) {",
+        "startLine": 9,
+        "endLine": 15,
+        "codeLines": 5,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-render",
+        "label": "function buildPage() {",
+        "startLine": 16,
+        "endLine": 33,
+        "codeLines": 16,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-sample",
+        "label": "function onLoadSample() {",
+        "startLine": 34,
+        "endLine": 38,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-submit-handler",
+        "label": "function onSubmitBatch() {",
+        "startLine": 39,
+        "endLine": 52,
+        "codeLines": 12,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.75,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-load",
+        "label": "// 载入已保存记录并标出需要留痕的字段改动。",
+        "startLine": 53,
+        "endLine": 64,
+        "codeLines": 9,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-render-table",
+        "label": "function renderTable() {",
+        "startLine": 65,
+        "endLine": 97,
+        "codeLines": 30,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.9,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-decide",
+        "label": "function onDecision(event) {",
+        "startLine": 98,
+        "endLine": 110,
+        "codeLines": 11,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-submit",
+        "label": "// 批量提交：所有记录都已决策才允许。",
+        "startLine": 111,
+        "endLine": 124,
+        "codeLines": 11,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-publish",
+        "label": "function publish() {",
+        "startLine": 125,
+        "endLine": 136,
+        "codeLines": 9,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/app/dom.js",
+        "tag": "dom-query",
+        "label": "export function q(selector, scope = document) {",
+        "startLine": 3,
+        "endLine": 7,
+        "codeLines": 3,
+        "coveredLines": 3,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "domain-constants",
+        "label": "export const STATIONS = [",
+        "startLine": 4,
+        "endLine": 29,
+        "codeLines": 19,
+        "coveredLines": 19,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "coerce-value",
+        "label": "// 改值：按变量规则把输入归一化（取两位小数并截到量程内）。",
+        "startLine": 55,
+        "endLine": 68,
+        "codeLines": 11,
+        "coveredLines": 11,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "describe-problems",
+        "label": "// 把问题码翻译成表单提示。一级页即时展示，二级页导入检测结果也复用。",
+        "startLine": 69,
+        "endLine": 85,
+        "codeLines": 14,
+        "coveredLines": 14,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "field-labels",
+        "label": "export const FIELD_LABELS = {",
+        "startLine": 86,
+        "endLine": 94,
+        "codeLines": 6,
+        "coveredLines": 6,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "audited-fields",
+        "label": "export const AUDITED_FIELDS = ['value', 'observedAt', 'variable'];",
+        "startLine": 95,
+        "endLine": 97,
+        "codeLines": 1,
+        "coveredLines": 1,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "format-record",
+        "label": "export function formatRecord(record) {",
+        "startLine": 103,
+        "endLine": 107,
+        "codeLines": 3,
+        "coveredLines": 3,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/samples.js",
+        "tag": "samples",
+        "label": "export function getQuickSample(kind) {",
+        "startLine": 7,
+        "endLine": 11,
+        "codeLines": 3,
+        "coveredLines": 3,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-mount",
+        "label": "// options.openSecondary 由启动层注入：一级页只负责发起请求，具体实现属于第二入口。",
+        "startLine": 11,
+        "endLine": 19,
+        "codeLines": 6,
+        "coveredLines": 6,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-station",
+        "label": "function stationField() {",
+        "startLine": 64,
+        "endLine": 73,
+        "codeLines": 8,
+        "coveredLines": 8,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-time",
+        "label": "function timeField() {",
+        "startLine": 74,
+        "endLine": 80,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-variable",
+        "label": "function variableField() {",
+        "startLine": 81,
+        "endLine": 90,
+        "codeLines": 8,
+        "coveredLines": 8,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-value",
+        "label": "function valueField() {",
+        "startLine": 91,
+        "endLine": 98,
+        "codeLines": 6,
+        "coveredLines": 6,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-input",
+        "label": "function onInput(event) {",
+        "startLine": 99,
+        "endLine": 105,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-coerce",
+        "label": "// 改值发生在失焦时：把越界/多余小数位归一化，并回写输入框。",
+        "startLine": 106,
+        "endLine": 118,
+        "codeLines": 10,
+        "coveredLines": 10,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-highlight",
+        "label": "function flashField(el) {",
+        "startLine": 119,
+        "endLine": 125,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-refresh-hint",
+        "label": "function refreshHint() {",
+        "startLine": 126,
+        "endLine": 142,
+        "codeLines": 15,
+        "coveredLines": 15,
+        "ratio": 1,
+        "secondaryRatio": 0.8,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-mark-fields",
+        "label": "function markFields() {",
+        "startLine": 143,
+        "endLine": 151,
+        "codeLines": 7,
+        "coveredLines": 7,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-sample",
+        "label": "// 「载入样例」走与真实输入相同的处理路径（赋值 + input/change + blur），不绕过校验与改值。",
+        "startLine": 182,
+        "endLine": 190,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-fill",
+        "label": "// 供脚本注入样例：逐字段赋值并触发与真实控件相同的处理路径。",
+        "startLine": 191,
+        "endLine": 204,
+        "codeLines": 10,
+        "coveredLines": 10,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-state",
+        "label": "// 暴露表单状态，便于断言两版普通录入行为一致。",
+        "startLine": 205,
+        "endLine": 224,
+        "codeLines": 12,
+        "coveredLines": 12,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot",
+        "label": "// 启动路径只做最小工作：挂载一级页（录入）。",
+        "startLine": 7,
+        "endLine": 14,
+        "codeLines": 4,
+        "coveredLines": 4,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot-entry",
+        "label": "async function showEntry() {",
+        "startLine": 15,
+        "endLine": 20,
+        "codeLines": 4,
+        "coveredLines": 4,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      }
+    ],
+    "split": [
+      {
+        "file": "src/app/dom.js",
+        "tag": "dom-create",
+        "label": "export function h(tag, attrs = {}, children = []) {",
+        "startLine": 8,
+        "endLine": 21,
+        "codeLines": 12,
+        "coveredLines": 10,
+        "ratio": 0.8333333333333334,
+        "secondaryRatio": 0.8333333333333334,
+        "category": "partial"
+      },
+      {
+        "file": "src/app/dom.js",
+        "tag": "debounce",
+        "label": "// 即时校验用：输入停顿后再计算，避免每个按键都重跑规则。",
+        "startLine": 22,
+        "endLine": 34,
+        "codeLines": 10,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/app/dom.js",
+        "tag": "now-stamp",
+        "label": "export function nowStamp() {",
+        "startLine": 35,
+        "endLine": 41,
+        "codeLines": 5,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "validate-record",
+        "label": "// 单条记录的即时校验：返回问题码与可读说明。",
+        "startLine": 30,
+        "endLine": 54,
+        "codeLines": 22,
+        "coveredLines": 20,
+        "ratio": 0.9090909090909091,
+        "secondaryRatio": 0.9090909090909091,
+        "category": "partial"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "is-known-station",
+        "label": "export function isKnownStation(code) {",
+        "startLine": 98,
+        "endLine": 102,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/app/samples.js",
+        "tag": "samples-import",
+        "label": "export function getImportCsv() {",
+        "startLine": 12,
+        "endLine": 16,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/app/samples.js",
+        "tag": "samples-review",
+        "label": "export function getReviewRecords() {",
+        "startLine": 17,
+        "endLine": 21,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-render",
+        "label": "function buildPage(options = {}) {",
+        "startLine": 20,
+        "endLine": 63,
+        "codeLines": 42,
+        "coveredLines": 40,
+        "ratio": 0.9523809523809523,
+        "secondaryRatio": 0.9523809523809523,
+        "category": "partial"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-submit",
+        "label": "function onSubmit(event) {",
+        "startLine": 152,
+        "endLine": 169,
+        "codeLines": 16,
+        "coveredLines": 11,
+        "ratio": 0.6875,
+        "secondaryRatio": 0,
+        "category": "partial"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-list",
+        "label": "function renderList() {",
+        "startLine": 170,
+        "endLine": 181,
+        "codeLines": 10,
+        "coveredLines": 7,
+        "ratio": 0.7,
+        "secondaryRatio": 0,
+        "category": "partial"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-dead-undo",
+        "label": "export function undoLastInput() {",
+        "startLine": 225,
+        "endLine": 237,
+        "codeLines": 11,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-dead-export",
+        "label": "export function exportCurrentDraft() {",
+        "startLine": 238,
+        "endLine": 243,
+        "codeLines": 4,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0,
+        "category": "dead"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot-secondary-route",
+        "label": "// 第二入口：可以来自一级页按钮，也可以由 URL 直接进入（?goto=secondary）。",
+        "startLine": 21,
+        "endLine": 35,
+        "codeLines": 12,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot-rules",
+        "label": "// 启动时把业务常量挂到 window，供测试脚本与报告读取（避免测试脚本硬编码量程）。",
+        "startLine": 36,
+        "endLine": 55,
+        "codeLines": 16,
+        "coveredLines": 8,
+        "ratio": 0.5,
+        "secondaryRatio": 0.9375,
+        "category": "partial"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-mount",
+        "label": "export function mount(root) {",
+        "startLine": 9,
+        "endLine": 15,
+        "codeLines": 5,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-render",
+        "label": "function buildPage() {",
+        "startLine": 16,
+        "endLine": 34,
+        "codeLines": 17,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-parse",
+        "label": "// CSV 解析单独一层，方便导入检测和批量复核共用解析细节。",
+        "startLine": 35,
+        "endLine": 41,
+        "codeLines": 4,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-sample",
+        "label": "function onLoadSample() {",
+        "startLine": 42,
+        "endLine": 47,
+        "codeLines": 4,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-detect",
+        "label": "// 逐行检测：复用一级页同一套 validateRecord，另加站号存在性检查。",
+        "startLine": 48,
+        "endLine": 59,
+        "codeLines": 9,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.8888888888888888,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-check-handler",
+        "label": "function onCheck(event) {",
+        "startLine": 60,
+        "endLine": 78,
+        "codeLines": 17,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.7647058823529411,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-render-result",
+        "label": "function renderResult() {",
+        "startLine": 79,
+        "endLine": 102,
+        "codeLines": 21,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/import.js",
+        "tag": "import-publish",
+        "label": "function publish() {",
+        "startLine": 103,
+        "endLine": 115,
+        "codeLines": 10,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/index.js",
+        "tag": "secondary-mount",
+        "label": "export function mount(root, options = {}) {",
+        "startLine": 7,
+        "endLine": 37,
+        "codeLines": 29,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.896551724137931,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/index.js",
+        "tag": "secondary-pane",
+        "label": "function showPane(which) {",
+        "startLine": 38,
+        "endLine": 46,
+        "codeLines": 7,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/index.js",
+        "tag": "secondary-sample",
+        "label": "// 允许 URL 携带 ?sample=review|import 直接进入对应面板，便于单独验证第二入口。",
+        "startLine": 47,
+        "endLine": 57,
+        "codeLines": 7,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-mount",
+        "label": "export function mount(root) {",
+        "startLine": 9,
+        "endLine": 15,
+        "codeLines": 5,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-render",
+        "label": "function buildPage() {",
+        "startLine": 16,
+        "endLine": 33,
+        "codeLines": 16,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-sample",
+        "label": "function onLoadSample() {",
+        "startLine": 34,
+        "endLine": 38,
+        "codeLines": 3,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-submit-handler",
+        "label": "function onSubmitBatch() {",
+        "startLine": 39,
+        "endLine": 52,
+        "codeLines": 12,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.75,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-load",
+        "label": "// 载入已保存记录并标出需要留痕的字段改动。",
+        "startLine": 53,
+        "endLine": 64,
+        "codeLines": 9,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-render-table",
+        "label": "function renderTable() {",
+        "startLine": 65,
+        "endLine": 97,
+        "codeLines": 30,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 0.9,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-decide",
+        "label": "function onDecision(event) {",
+        "startLine": 98,
+        "endLine": 110,
+        "codeLines": 11,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-submit",
+        "label": "// 批量提交：所有记录都已决策才允许。",
+        "startLine": 111,
+        "endLine": 124,
+        "codeLines": 11,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/secondary/review.js",
+        "tag": "review-publish",
+        "label": "function publish() {",
+        "startLine": 125,
+        "endLine": 136,
+        "codeLines": 9,
+        "coveredLines": 0,
+        "ratio": 0,
+        "secondaryRatio": 1,
+        "category": "deferred"
+      },
+      {
+        "file": "src/app/dom.js",
+        "tag": "dom-query",
+        "label": "export function q(selector, scope = document) {",
+        "startLine": 3,
+        "endLine": 7,
+        "codeLines": 3,
+        "coveredLines": 3,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "domain-constants",
+        "label": "export const STATIONS = [",
+        "startLine": 4,
+        "endLine": 29,
+        "codeLines": 19,
+        "coveredLines": 19,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "coerce-value",
+        "label": "// 改值：按变量规则把输入归一化（取两位小数并截到量程内）。",
+        "startLine": 55,
+        "endLine": 68,
+        "codeLines": 11,
+        "coveredLines": 11,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "describe-problems",
+        "label": "// 把问题码翻译成表单提示。一级页即时展示，二级页导入检测结果也复用。",
+        "startLine": 69,
+        "endLine": 85,
+        "codeLines": 14,
+        "coveredLines": 14,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "field-labels",
+        "label": "export const FIELD_LABELS = {",
+        "startLine": 86,
+        "endLine": 94,
+        "codeLines": 6,
+        "coveredLines": 6,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "audited-fields",
+        "label": "export const AUDITED_FIELDS = ['value', 'observedAt', 'variable'];",
+        "startLine": 95,
+        "endLine": 97,
+        "codeLines": 1,
+        "coveredLines": 1,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/domain.js",
+        "tag": "format-record",
+        "label": "export function formatRecord(record) {",
+        "startLine": 103,
+        "endLine": 107,
+        "codeLines": 3,
+        "coveredLines": 3,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/app/samples.js",
+        "tag": "samples",
+        "label": "export function getQuickSample(kind) {",
+        "startLine": 7,
+        "endLine": 11,
+        "codeLines": 3,
+        "coveredLines": 3,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-mount",
+        "label": "// options.openSecondary 由启动层注入：一级页只负责发起请求，具体实现属于第二入口。",
+        "startLine": 11,
+        "endLine": 19,
+        "codeLines": 6,
+        "coveredLines": 6,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-station",
+        "label": "function stationField() {",
+        "startLine": 64,
+        "endLine": 73,
+        "codeLines": 8,
+        "coveredLines": 8,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-time",
+        "label": "function timeField() {",
+        "startLine": 74,
+        "endLine": 80,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-variable",
+        "label": "function variableField() {",
+        "startLine": 81,
+        "endLine": 90,
+        "codeLines": 8,
+        "coveredLines": 8,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-field-value",
+        "label": "function valueField() {",
+        "startLine": 91,
+        "endLine": 98,
+        "codeLines": 6,
+        "coveredLines": 6,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-input",
+        "label": "function onInput(event) {",
+        "startLine": 99,
+        "endLine": 105,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-coerce",
+        "label": "// 改值发生在失焦时：把越界/多余小数位归一化，并回写输入框。",
+        "startLine": 106,
+        "endLine": 118,
+        "codeLines": 10,
+        "coveredLines": 10,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-highlight",
+        "label": "function flashField(el) {",
+        "startLine": 119,
+        "endLine": 125,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-refresh-hint",
+        "label": "function refreshHint() {",
+        "startLine": 126,
+        "endLine": 142,
+        "codeLines": 15,
+        "coveredLines": 15,
+        "ratio": 1,
+        "secondaryRatio": 0.8,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-mark-fields",
+        "label": "function markFields() {",
+        "startLine": 143,
+        "endLine": 151,
+        "codeLines": 7,
+        "coveredLines": 7,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-sample",
+        "label": "// 「载入样例」走与真实输入相同的处理路径（赋值 + input/change + blur），不绕过校验与改值。",
+        "startLine": 182,
+        "endLine": 190,
+        "codeLines": 5,
+        "coveredLines": 5,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-fill",
+        "label": "// 供脚本注入样例：逐字段赋值并触发与真实控件相同的处理路径。",
+        "startLine": 191,
+        "endLine": 204,
+        "codeLines": 10,
+        "coveredLines": 10,
+        "ratio": 1,
+        "secondaryRatio": 0,
+        "category": "covered"
+      },
+      {
+        "file": "src/entry/index.js",
+        "tag": "entry-state",
+        "label": "// 暴露表单状态，便于断言两版普通录入行为一致。",
+        "startLine": 205,
+        "endLine": 224,
+        "codeLines": 12,
+        "coveredLines": 12,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot",
+        "label": "// 启动路径只做最小工作：挂载一级页（录入）。",
+        "startLine": 7,
+        "endLine": 14,
+        "codeLines": 4,
+        "coveredLines": 4,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      },
+      {
+        "file": "src/main.js",
+        "tag": "boot-entry",
+        "label": "async function showEntry() {",
+        "startLine": 15,
+        "endLine": 20,
+        "codeLines": 4,
+        "coveredLines": 4,
+        "ratio": 1,
+        "secondaryRatio": 1,
+        "category": "covered"
+      }
+    ]
+  },
+  "behaviorMatch": true,
+  "recordStates": {
+    "ref": {
+      "draft": {
+        "station": "B-017",
+        "observedAt": "2026-12-08T09:00",
+        "variable": "气温",
+        "value": "6.35"
+      },
+      "problems": [],
+      "saved": [
+        {
+          "station": "B-017",
+          "observedAt": "2026-12-08T09:00",
+          "variable": "气温",
+          "value": "6.35"
+        }
+      ],
+      "status": "已保存：B-017 2026-12-08T09:00 气温 6.35°C",
+      "hint": "校验通过，可以保存。"
+    },
+    "split": {
+      "draft": {
+        "station": "B-017",
+        "observedAt": "2026-12-08T09:00",
+        "variable": "气温",
+        "value": "6.35"
+      },
+      "problems": [],
+      "saved": [
+        {
+          "station": "B-017",
+          "observedAt": "2026-12-08T09:00",
+          "variable": "气温",
+          "value": "6.35"
+        }
+      ],
+      "status": "已保存：B-017 2026-12-08T09:00 气温 6.35°C",
+      "hint": "校验通过，可以保存。"
+    }
+  },
+  "pageErrors": [],
+  "deepDive": {
+    "primary": {
+      "ref": [
+        {
+          "file": "src/app/dom.js",
+          "tag": "dom-create",
+          "category": "partial",
+          "lineRatio": 0.8333333333333334,
+          "functionBodyExecuted": true,
+          "statements": 17,
+          "statementsExecuted": 14,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 12,
+              "snippet": "node.className = value;",
+              "executed": true
+            },
+            {
+              "arm": "if-else",
+              "line": 13,
+              "snippet": "if (key.startsWith('on') && typeof value === 'function') nod",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 13,
+              "snippet": "node.addEventListener(key.slice(2), value);",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 14,
+              "snippet": "if (value != null) node.setAttribute(key, value);",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 14,
+              "snippet": "node.setAttribute(key, value);",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "debounce",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 11,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 27,
+              "snippet": "clearTimeout(timer);",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "now-stamp",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 5,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "validate-record",
+          "category": "partial",
+          "lineRatio": 0.9090909090909091,
+          "functionBodyExecuted": true,
+          "statements": 25,
+          "statementsExecuted": 19,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 35,
+              "snippet": "problems.push({ field, code: 'required' });",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 37,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 39,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 41,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 48,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "problems.push({ field: 'observedAt', code: 'bad-time' });",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "is-known-station",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 3,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-import",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 3,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-review",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 3,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-render",
+          "category": "partial",
+          "lineRatio": 0.9523809523809523,
+          "functionBodyExecuted": true,
+          "statements": 13,
+          "statementsExecuted": 10,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "options.openSecondary();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-submit",
+          "category": "partial",
+          "lineRatio": 0.6875,
+          "functionBodyExecuted": true,
+          "statements": 16,
+          "statementsExecuted": 10,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 157,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-list",
+          "category": "partial",
+          "lineRatio": 0.7,
+          "functionBodyExecuted": true,
+          "statements": 14,
+          "statementsExecuted": 8,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 173,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 174,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-undo",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 13,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 228,
+              "snippet": "return false;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-export",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-secondary-route",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 6,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-rules",
+          "category": "partial",
+          "lineRatio": 0.5,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 8,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-parse",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 45,
+              "snippet": "box.value = getImportCsv();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-detect",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 10,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-check-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 17,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 66,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render-result",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 9,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 82,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 2,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 19,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 29,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 31,
+              "snippet": "options.onBack();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-pane",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 8,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 42,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 8,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "loadRecords(options.records);",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 51,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "box.value = options.csv;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 7,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 2,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 11,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 46,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-load",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 5,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render-table",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 13,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 68,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 69,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-decide",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 14,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 103,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 106,
+              "snippet": "row.classList.toggle('row-good', !!approve);",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 107,
+              "snippet": "row.classList.toggle('row-bad', !approve);",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 7,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 115,
+              "snippet": "return { ok: false, pending: pending.map((r) => r.id) };",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 2,
+          "statementsExecuted": 0,
+          "branches": []
+        }
+      ],
+      "split": [
+        {
+          "file": "src/app/dom.js",
+          "tag": "dom-create",
+          "category": "partial",
+          "lineRatio": 0.8333333333333334,
+          "functionBodyExecuted": true,
+          "statements": 17,
+          "statementsExecuted": 14,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 12,
+              "snippet": "node.className = value;",
+              "executed": true
+            },
+            {
+              "arm": "if-else",
+              "line": 13,
+              "snippet": "if (key.startsWith('on') && typeof value === 'function') nod",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 13,
+              "snippet": "node.addEventListener(key.slice(2), value);",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 14,
+              "snippet": "if (value != null) node.setAttribute(key, value);",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 14,
+              "snippet": "node.setAttribute(key, value);",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "debounce",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 11,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 27,
+              "snippet": "clearTimeout(timer);",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "now-stamp",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 5,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "validate-record",
+          "category": "partial",
+          "lineRatio": 0.9090909090909091,
+          "functionBodyExecuted": true,
+          "statements": 25,
+          "statementsExecuted": 19,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 35,
+              "snippet": "problems.push({ field, code: 'required' });",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 37,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 39,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 41,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 48,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "problems.push({ field: 'observedAt', code: 'bad-time' });",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "is-known-station",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 3,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-import",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 3,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-review",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 3,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-render",
+          "category": "partial",
+          "lineRatio": 0.9523809523809523,
+          "functionBodyExecuted": true,
+          "statements": 13,
+          "statementsExecuted": 10,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "options.openSecondary();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-submit",
+          "category": "partial",
+          "lineRatio": 0.6875,
+          "functionBodyExecuted": true,
+          "statements": 16,
+          "statementsExecuted": 10,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 157,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-list",
+          "category": "partial",
+          "lineRatio": 0.7,
+          "functionBodyExecuted": true,
+          "statements": 14,
+          "statementsExecuted": 8,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 173,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 174,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-undo",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 13,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 228,
+              "snippet": "return false;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-export",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-secondary-route",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 6,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-rules",
+          "category": "partial",
+          "lineRatio": 0.5,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 8,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-parse",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 45,
+              "snippet": "box.value = getImportCsv();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-detect",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 10,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-check-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 17,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 66,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render-result",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 9,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 82,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 2,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 19,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 29,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 31,
+              "snippet": "options.onBack();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-pane",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 8,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 42,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 8,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "loadRecords(options.records);",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 51,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "box.value = options.csv;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 7,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 2,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 11,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 46,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-load",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 5,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render-table",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 13,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 68,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 69,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-decide",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 14,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 103,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 106,
+              "snippet": "row.classList.toggle('row-good', !!approve);",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 107,
+              "snippet": "row.classList.toggle('row-bad', !approve);",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 7,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 115,
+              "snippet": "return { ok: false, pending: pending.map((r) => r.id) };",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 2,
+          "statementsExecuted": 0,
+          "branches": []
+        }
+      ]
+    },
+    "secondary": {
+      "ref": [
+        {
+          "file": "src/app/dom.js",
+          "tag": "dom-create",
+          "category": "partial",
+          "lineRatio": 0.8333333333333334,
+          "functionBodyExecuted": true,
+          "statements": 17,
+          "statementsExecuted": 14,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 12,
+              "snippet": "node.className = value;",
+              "executed": true
+            },
+            {
+              "arm": "if-else",
+              "line": 13,
+              "snippet": "if (key.startsWith('on') && typeof value === 'function') nod",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 13,
+              "snippet": "node.addEventListener(key.slice(2), value);",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 14,
+              "snippet": "if (value != null) node.setAttribute(key, value);",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 14,
+              "snippet": "node.setAttribute(key, value);",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "debounce",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 11,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 27,
+              "snippet": "clearTimeout(timer);",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "now-stamp",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 5,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "validate-record",
+          "category": "partial",
+          "lineRatio": 0.9090909090909091,
+          "functionBodyExecuted": true,
+          "statements": 25,
+          "statementsExecuted": 21,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 35,
+              "snippet": "problems.push({ field, code: 'required' });",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 37,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 39,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 41,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 48,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "problems.push({ field: 'observedAt', code: 'bad-time' });",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "is-known-station",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 3,
+          "statementsExecuted": 3,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-import",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 3,
+          "statementsExecuted": 3,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-review",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 3,
+          "statementsExecuted": 3,
+          "branches": []
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-render",
+          "category": "partial",
+          "lineRatio": 0.9523809523809523,
+          "functionBodyExecuted": true,
+          "statements": 13,
+          "statementsExecuted": 10,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "options.openSecondary();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-submit",
+          "category": "partial",
+          "lineRatio": 0.6875,
+          "functionBodyExecuted": false,
+          "statements": 16,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 157,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-list",
+          "category": "partial",
+          "lineRatio": 0.7,
+          "functionBodyExecuted": false,
+          "statements": 14,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 173,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 174,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-undo",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 13,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 228,
+              "snippet": "return false;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-export",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-secondary-route",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 6,
+          "statementsExecuted": 6,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-rules",
+          "category": "partial",
+          "lineRatio": 0.5,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 8,
+          "statementsExecuted": 8,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-parse",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 45,
+              "snippet": "box.value = getImportCsv();",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-detect",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 10,
+          "statementsExecuted": 9,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-check-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 17,
+          "statementsExecuted": 12,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 66,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render-result",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 9,
+          "statementsExecuted": 7,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 82,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 19,
+          "statementsExecuted": 15,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 29,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 31,
+              "snippet": "options.onBack();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-pane",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 8,
+          "statementsExecuted": 6,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 42,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 8,
+          "statementsExecuted": 7,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "loadRecords(options.records);",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 51,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "box.value = options.csv;",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 7,
+          "statementsExecuted": 7,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 11,
+          "statementsExecuted": 8,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-else",
+              "line": 46,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-load",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 5,
+          "statementsExecuted": 5,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render-table",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 13,
+          "statementsExecuted": 7,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 68,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 69,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-decide",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 14,
+          "statementsExecuted": 12,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 103,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 106,
+              "snippet": "row.classList.toggle('row-good', !!approve);",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 107,
+              "snippet": "row.classList.toggle('row-bad', !approve);",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 7,
+          "statementsExecuted": 5,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 115,
+              "snippet": "return { ok: false, pending: pending.map((r) => r.id) };",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        }
+      ],
+      "split": [
+        {
+          "file": "src/app/dom.js",
+          "tag": "dom-create",
+          "category": "partial",
+          "lineRatio": 0.8333333333333334,
+          "functionBodyExecuted": true,
+          "statements": 17,
+          "statementsExecuted": 14,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 12,
+              "snippet": "node.className = value;",
+              "executed": true
+            },
+            {
+              "arm": "if-else",
+              "line": 13,
+              "snippet": "if (key.startsWith('on') && typeof value === 'function') nod",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 13,
+              "snippet": "node.addEventListener(key.slice(2), value);",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 14,
+              "snippet": "if (value != null) node.setAttribute(key, value);",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 14,
+              "snippet": "node.setAttribute(key, value);",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "debounce",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 11,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 27,
+              "snippet": "clearTimeout(timer);",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/dom.js",
+          "tag": "now-stamp",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 5,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "validate-record",
+          "category": "partial",
+          "lineRatio": 0.9090909090909091,
+          "functionBodyExecuted": true,
+          "statements": 25,
+          "statementsExecuted": 21,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 35,
+              "snippet": "problems.push({ field, code: 'required' });",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 37,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 39,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-else",
+              "line": 41,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 48,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "problems.push({ field: 'observedAt', code: 'bad-time' });",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/app/domain.js",
+          "tag": "is-known-station",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 3,
+          "statementsExecuted": 3,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-import",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 3,
+          "statementsExecuted": 3,
+          "branches": []
+        },
+        {
+          "file": "src/app/samples.js",
+          "tag": "samples-review",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 3,
+          "statementsExecuted": 3,
+          "branches": []
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-render",
+          "category": "partial",
+          "lineRatio": 0.9523809523809523,
+          "functionBodyExecuted": true,
+          "statements": 13,
+          "statementsExecuted": 10,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "options.openSecondary();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-submit",
+          "category": "partial",
+          "lineRatio": 0.6875,
+          "functionBodyExecuted": false,
+          "statements": 16,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 157,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-list",
+          "category": "partial",
+          "lineRatio": 0.7,
+          "functionBodyExecuted": false,
+          "statements": 14,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 173,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 174,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-undo",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 13,
+          "statementsExecuted": 0,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 228,
+              "snippet": "return false;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/entry/index.js",
+          "tag": "entry-dead-export",
+          "category": "dead",
+          "lineRatio": 0,
+          "functionBodyExecuted": false,
+          "statements": 4,
+          "statementsExecuted": 0,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-secondary-route",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 6,
+          "statementsExecuted": 6,
+          "branches": []
+        },
+        {
+          "file": "src/main.js",
+          "tag": "boot-rules",
+          "category": "partial",
+          "lineRatio": 0.5,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 8,
+          "statementsExecuted": 8,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-parse",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 45,
+              "snippet": "box.value = getImportCsv();",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-detect",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 10,
+          "statementsExecuted": 9,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-check-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 17,
+          "statementsExecuted": 12,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 66,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-render-result",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 9,
+          "statementsExecuted": 7,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 82,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/import.js",
+          "tag": "import-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 19,
+          "statementsExecuted": 15,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 29,
+              "snippet": "{",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 31,
+              "snippet": "options.onBack();",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-pane",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 8,
+          "statementsExecuted": 6,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 42,
+              "snippet": "return;",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/index.js",
+          "tag": "secondary-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 8,
+          "statementsExecuted": 7,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 50,
+              "snippet": "loadRecords(options.records);",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 51,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 53,
+              "snippet": "box.value = options.csv;",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-mount",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 4,
+          "statementsExecuted": 4,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 7,
+          "statementsExecuted": 7,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-sample",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit-handler",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 11,
+          "statementsExecuted": 8,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 43,
+              "snippet": "{",
+              "executed": true
+            },
+            {
+              "arm": "if-else",
+              "line": 46,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-load",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 5,
+          "statementsExecuted": 5,
+          "branches": []
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-render-table",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 13,
+          "statementsExecuted": 7,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 68,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 69,
+              "snippet": "{",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-decide",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 14,
+          "statementsExecuted": 12,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 103,
+              "snippet": "return;",
+              "executed": false
+            },
+            {
+              "arm": "if-then",
+              "line": 106,
+              "snippet": "row.classList.toggle('row-good', !!approve);",
+              "executed": true
+            },
+            {
+              "arm": "if-then",
+              "line": 107,
+              "snippet": "row.classList.toggle('row-bad', !approve);",
+              "executed": true
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-submit",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 7,
+          "statementsExecuted": 5,
+          "branches": [
+            {
+              "arm": "if-then",
+              "line": 115,
+              "snippet": "return { ok: false, pending: pending.map((r) => r.id) };",
+              "executed": false
+            }
+          ]
+        },
+        {
+          "file": "src/secondary/review.js",
+          "tag": "review-publish",
+          "category": "deferred",
+          "lineRatio": 0,
+          "functionBodyExecuted": true,
+          "statements": 2,
+          "statementsExecuted": 2,
+          "branches": []
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "ref": [
+      {
+        "fileName": "assets/index-DFKUMFSt.js",
+        "isEntry": true,
+        "isDynamicEntry": false,
+        "bytes": 49358,
+        "sources": [
+          "src/app/domain.js",
+          "src/app/dom.js",
+          "src/app/samples.js",
+          "src/entry/index.js",
+          "node_modules/papaparse/papaparse.min.js",
+          "src/secondary/import.js",
+          "src/secondary/review.js",
+          "src/secondary/index.js",
+          "src/main.js"
+        ],
+        "originalLines": 562,
+        "injectedLines": 169
+      }
+    ],
+    "split": [
+      {
+        "fileName": "assets/index-D_AqITby.js",
+        "isEntry": true,
+        "isDynamicEntry": false,
+        "bytes": 10781,
+        "sources": [
+          "src/app/domain.js",
+          "src/app/samples.js",
+          "src/main.js"
+        ],
+        "originalLines": 122,
+        "injectedLines": 223
+      },
+      {
+        "fileName": "assets/dom-BoYOk-6S.js",
+        "isEntry": false,
+        "isDynamicEntry": false,
+        "bytes": 647,
+        "sources": [
+          "src/app/dom.js"
+        ],
+        "originalLines": 13,
+        "injectedLines": 4
+      },
+      {
+        "fileName": "assets/entry-cKrAC38I.js",
+        "isEntry": false,
+        "isDynamicEntry": true,
+        "bytes": 6990,
+        "sources": [
+          "src/entry/index.js"
+        ],
+        "originalLines": 188,
+        "injectedLines": 6
+      },
+      {
+        "fileName": "assets/secondary-ITyuNY4W.js",
+        "isEntry": false,
+        "isDynamicEntry": true,
+        "bytes": 34982,
+        "sources": [
+          "node_modules/papaparse/papaparse.min.js",
+          "src/secondary/import.js",
+          "src/secondary/review.js",
+          "src/secondary/index.js"
+        ],
+        "originalLines": 239,
+        "injectedLines": 41
+      }
+    ]
+  }
+}

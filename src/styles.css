@@ -1,0 +1,44 @@
+/* BUOY: styles */
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --border: #cfd6dd;
+  --muted: #5d6b7a;
+  --accent: #0b6e99;
+  --bad: #b3261e;
+  --good: #1e6b3a;
+  --bg-bad: #fdecea;
+  --bg-good: #e7f5ec;
+}
+body { margin: 0; background: #f6f8fa; color: #1c2733; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #33414f; }
+input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hint { font-size: 12px; min-height: 16px; color: var(--muted); }
+.hint.bad { color: var(--bad); }
+.hint.good { color: var(--good); }
+.hint.bad::before { content: '⛔ '; }
+.hint.good::before { content: '✓ '; }
+.data-bad { background: var(--bg-bad); border-color: var(--bad); }
+.data-good { background: var(--bg-good); border-color: var(--good); }
+button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.status { font-size: 13px; min-height: 18px; }
+.status.bad { color: var(--bad); }
+.status.good { color: var(--good); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+th { background: #eef2f6; }
+tr.row-bad td { background: var(--bg-bad); }
+tr.row-good td { background: var(--bg-good); }
+.ops { display: flex; flex-direction: column; gap: 6px; }
+.route-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eef2f6; color: var(--muted); }

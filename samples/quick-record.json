@@ -1,0 +1,20 @@
+{
+  "_说明": "一级页（录入）样例：type=valid 直接提交；type=invalid 用于观察即时校验；type=coerce 用于观察改值。",
+  "samples": [
+    {
+      "type": "valid",
+      "label": "合法记录",
+      "record": { "station": "B-017", "observedAt": "2026-12-08T09:00", "variable": "气温", "value": "6.5" }
+    },
+    {
+      "type": "invalid",
+      "label": "越界与非数字",
+      "record": { "station": "B-042", "observedAt": "2026-12-08T09:00", "variable": "浪高", "value": "88" }
+    },
+    {
+      "type": "coerce",
+      "label": "改值归一化",
+      "record": { "station": "B-088", "observedAt": "2026-12-08T09:00", "variable": "风速", "value": "12.3456" }
+    }
+  ]
+}

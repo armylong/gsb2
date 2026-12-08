@@ -1,0 +1,34 @@
+{
+  "name": "buoy-coverage-sample",
+  "version": "1.0.0",
+  "description": "浮标数据录入样例：参考版/拆分版生产包 + 真实 Chrome 覆盖率对照",
+  "main": "index.js",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "coverage": "node tools/run-all.mjs",
+    "report": "node tools/analyze.mjs",
+    "dev": "vite --config vite.config.mjs",
+    "test": "node tools/verify.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armylong/gsb2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/armylong/gsb2/issues"
+  },
+  "homepage": "https://github.com/armylong/gsb2#readme",
+  "dependencies": {
+    "@jridgewell/trace-mapping": "^0.3.31",
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "papaparse": "^5.7.1",
+    "puppeteer-core": "^25.19.0",
+    "vite": "^8.4.2"
+  },
+  "type": "module",
+  "private": true
+}
