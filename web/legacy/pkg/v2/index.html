@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>霜桥气象站 · 朴素发布通道（LEGACY v2 新包）</title>
+  <style>
+    :root { --ink:#0f2a30; --muted:#5d7c88; --line:#bfd8dd; --bg:#e9f2f4; --card:#f7fcfd;
+      --accent:#0e7c86; --bad:#c0392b; --bad-bg:#fbe4e1; --ok:#1f8a5b; --mono:ui-monospace,Menlo,Consolas,monospace; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 20px 50px; }
+    header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:14px; }
+    h1 { font-size:21px; margin:0; }
+    .legacy-badge { margin-left:auto; font-family:var(--mono); font-size:13px; font-weight:700; background:#0a5b63; color:#eafcfd; padding:7px 14px; border-radius:999px; }
+    .ok-strip { margin:14px 0; padding:10px 14px; border:1px solid var(--accent); border-radius:10px; background:#e0f5f7; font-size:13px; line-height:1.7; color:#1f5560; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-top:16px; box-shadow:0 10px 28px rgba(14,60,68,.12); }
+    h2 { font-size:17px; margin:0 0 8px; }
+    code { font-family:var(--mono); font-size:12px; background:#d2eef0; padding:1px 6px; border-radius:5px; word-break:break-all; }
+    textarea { width:100%; min-height:110px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:14px/1.7 inherit; background:#fff; resize:vertical; }
+    .hint { font-size:12.5px; color:var(--muted); line-height:1.7; margin:8px 0 0; }
+    button { font:inherit; font-size:14px; border-radius:11px; padding:10px 18px; cursor:pointer; border:1.5px solid var(--accent); background:linear-gradient(145deg,#14a3ad,#0a6b74); color:#eafcfd; font-weight:700; }
+    button.ghost { background:#fff; color:var(--accent); font-weight:400; }
+    button.danger { background:var(--bad); border-color:var(--bad); color:#fff; }
+    button:disabled { opacity:.55; }
+    #wind-status { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin:10px 0; white-space:pre-wrap; word-break:break-all; }
+    .err { margin-top:12px; border:1.5px solid var(--bad); background:var(--bad-bg); color:#8e2418; border-radius:14px; padding:14px 16px; font-size:14px; line-height:1.7; }
+    .err .btns { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+    .err button { font-size:13px; padding:8px 14px; }
+    .term { border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:12px 14px; margin-top:10px; background:#fff; }
+    .term b { font-size:16px; }
+    .term .meta { font-family:var(--mono); font-size:12px; color:var(--muted); margin:4px 0 6px; }
+    .term p { margin:0; font-size:13.5px; line-height:1.75; }
+    .log { margin-top:14px; border-top:1px dashed var(--line); padding-top:10px; max-height:180px; overflow:auto; }
+    .log-line { font-family:var(--mono); font-size:11.5px; color:var(--muted); line-height:1.8; white-space:pre-wrap; }
+    .log-line.bad { color:var(--bad); } .log-line.ok { color:var(--ok); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🌦️ 霜桥气象站 · 风向名词说明</h1>
+      <div class="hint" style="margin-top:2px">朴素发布通道 · 这是刷新后拿到的 <b>v2 新包</b>（十六方位现代术语）</div>
+    </div>
+    <span class="legacy-badge" id="legacy-badge">LEGACY v2</span>
+  </header>
+
+  <div class="ok-strip">
+    你现在看到的是发布 v2 后重新加载的外壳：入口包与按需 chunk 都指向 <code>/legacy/pkg/v2/</code>，
+    名词名称与解释已整体换成 2026 规范（「正北来流（N）」「风向突变」）。原题现象到此恢复——<b>刷新是这个朴素架构的唯一自救手段</b>。
+  </div>
+
+  <section class="card">
+    <h2>观测备注</h2>
+    <textarea id="notes" aria-label="观测备注"></textarea>
+    <p class="hint">备注仍在本机（<code>frostbridge.legacy.notes</code>）。注意：朴素通道的备注键与正规通道不同；正规通道演示跨版本保备注用的是 <code>frostbridge.station.notes</code>。</p>
+  </section>
+
+  <section class="card">
+    <h2>风向名词（按需加载的独立 chunk）</h2>
+    <p class="hint" style="margin:0 0 6px">
+      入口包：<code id="entry-pkg">/legacy/pkg/v2/app.v2.4b88e0.js</code><br>
+      本页硬编码的名词 chunk：<code id="chunk-pkg">/legacy/pkg/v2/chunks/wind-terms.v2.2c91e7.json</code>
+    </p>
+    <button id="wind-btn" type="button" data-action="open-wind">打开风向名词说明（v2 数据包）</button>
+    <div id="wind-status"></div>
+    <div class="err" id="wind-error" hidden>
+      <strong>❌ 风向名词说明加载失败</strong>
+      <p id="wind-error-text" style="margin:6px 0 0"></p>
+      <div class="btns">
+        <button class="ghost" id="btn-retry" type="button">重试</button>
+        <button class="danger" id="btn-refresh" type="button">刷新页面</button>
+      </div>
+    </div>
+    <div id="wind-cards"></div>
+    <div class="log" id="trace-log"></div>
+  </section>
+</div>
+<script src="/legacy/pkg/v2/app.v2.4b88e0.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>霜桥气象站 · 发布实验室控制台</title>
+<style>
+  :root {
+    --bg: #0f1720; --panel: #16222e; --panel-2: #1c2c3a; --line: #2c4052;
+    --text: #e6eef5; --muted: #93a8ba; --accent: #4cc2c8; --accent-2: #e0a458;
+    --ok: #57c98b; --bad: #ef6f6c; --warn: #e8c15a; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #1b3340 0%, var(--bg) 55%); color: var(--text); }
+  a { color: var(--accent); }
+  header { padding: 22px 28px 10px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header h1 { font-size: 22px; margin: 0; letter-spacing: .5px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .health { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .dot.off { background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+  main { padding: 10px 28px 40px; max-width: 1280px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .card { background: var(--panel);
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .card .desc { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0 0 14px; }
+  .big-state { font-family: var(--mono); font-size: 26px; font-weight: 700; margin: 6px 0 14px; }
+  .big-state .v1 { color: var(--accent-2); } .big-state .v2 { color: var(--accent); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; font-size: 13.5px; border-radius: 9px; border: 1px solid var(--line);
+    background: #223445; color: var(--text); padding: 8px 14px; cursor: pointer; transition: .15s; }
+  button:hover { border-color: var(--accent); transform: translateY(-1px); }
+  button.primary { background: var(--accent); color: #062226; border-color: var(--accent); font-weight: 700; }
+  button.warn { background: #3a2a16; border-color: #6b4d22; color: #f3c98b; }
+  button.danger { background: #3d1f20; border-color: #7a3436; color: #ffb4b2; }
+  button.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .links { margin-top: 12px; font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .trace-card { margin-top: 16px; }
+  .trace-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .trace-head h2 { margin: 0; }
+  .trace-head select, .trace-head label { font-size: 12.5px; color: var(--muted); }
+  .trace-head select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #223445; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+  td.path { font-family: var(--mono); word-break: break-all; }
+  .st { font-family: var(--mono); font-weight: 700; border-radius: 6px; padding: 1px 7px; font-size: 11.5px; white-space: nowrap; }
+  .st.s200 { background: #173524; color: var(--ok); }
+  .st.s404 { background: #3d1f20; color: var(--bad); }
+  .st.sDROP { background: #43260f; color: var(--warn); }
+  .st.ctrl { background: #16303a; color: var(--accent); }
+  .trace-wrap { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+  code { font-family: var(--mono); background: #0c1620; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+  .checklist { columns: 2; gap: 24px; }
+  @media (max-width: 720px) { .checklist { columns: 1; } }
+  .checklist li { margin-bottom: 6px; font-size: 13px; line-height: 1.6; }
+  .toast { position: fixed; right: 22px; bottom: 22px; background: #0c1620; border: 1px solid var(--accent);
+    color: var(--text); padding: 12px 16px; border-radius: 10px; font-size: 13px; opacity: 0; transform: translateY(8px);
+    transition: .25s; pointer-events: none; max-width: 380px; }
+  .toast.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌦️ 霜桥气象站 · 发布实验室控制台</h1>
+  <span class="sub">两版发布 · 按需风向名词包 · 缓存命中与断线</span>
+  <span class="health"><span id="health-dot" class="dot"></span><span id="health-text">连接中…</span></span>
+</header>
+
+<main>
+  <div class="grid">
+    <!-- 正规通道 -->
+    <section class="card">
+      <h2>① 正规版本通道 <span class="pill">版本钉死 + SW 缓存</span></h2>
+      <p class="desc">主说明页。页面版本烤进产物，<code>&lt;base&gt;</code> 把按需名词包钉在
+        <code>/station/releases/vX/</code>；旧包永久保留，Service Worker 对版本化包 cache-first。</p>
+      <div class="big-state">当前发布：<span id="station-state" class="v1">v1</span></div>
+      <div class="btn-row">
+        <button data-pub="station" data-ver="v1">发布 station v1</button>
+        <button data-pub="station" data-ver="v2" class="primary">发布 station v2</button>
+        <a href="/station/" target="_blank" rel="noopener"><button type="button">打开说明页 ↗</button></a>
+      </div>
+      <div class="links">
+        <a href="/station/" target="_blank">/station/</a>
+        <a href="/reports/timeline-report.md" target="_blank">最新 Chrome 时间线报告 ↗</a>
+      </div>
+    </section>
+
+    <!-- 朴素通道 -->
+    <section class="card">
+      <h2>② 朴素发布通道 <span class="pill">复现原题故障</span></h2>
+      <p class="desc">模拟「带哈希的按需 chunk + 新包发布后清理旧目录」。发布 v2 后，旧标签里硬编码的
+        v1 chunk 会收到 <b style="color:var(--bad)">404 PACKAGE_REMOVED</b>：第一次点开失败，刷新拿到新壳即恢复。</p>
+      <div class="big-state">当前发布：<span id="legacy-state" class="v1">v1</span></div>
+      <div class="btn-row">
+        <button data-pub="legacy" data-ver="v1">发布 legacy v1</button>
+        <button data-pub="legacy" data-ver="v2" class="warn">发布 legacy v2（触发故障）</button>
+        <a href="/legacy/" target="_blank" rel="noopener"><button type="button">打开故障复现页 ↗</button></a>
+      </div>
+    </section>
+
+    <!-- 网络与重置 -->
+    <section class="card">
+      <h2>③ 网络状态与反复重置</h2>
+      <p class="desc">「断线」对发布链路路径直接断连（控制面始终可用）。Chrome 自动时间线另用 CDP 真·离线。</p>
+      <div class="big-state">网络：<span id="net-state">online</span></div>
+      <div class="btn-row">
+        <button id="btn-net-off" class="danger">模拟断线</button>
+        <button id="btn-net-on" class="primary">恢复联网</button>
+        <button id="btn-reset" class="warn">一键重置全部</button>
+        <button id="btn-clear-trace">清空轨迹</button>
+      </div>
+      <p class="note">命令行等价操作（可反复执行）：<br>
+        <code>./lab.sh reset</code> 重置版本+网络+轨迹<br>
+        <code>./lab.sh net off</code> / <code>./lab.sh net on</code><br>
+        <code>./lab.sh timeline --headed</code> 跑完整 Chrome 时间线</p>
+    </section>
+  </div>
+
+  <!-- 轨迹 -->
+  <section class="card trace-card">
+    <div class="trace-head">
+      <h2>📡 服务器请求 / 控制轨迹</h2>
+      <label>过滤
+        <select id="trace-filter">
+          <option value="all">全部</option>
+          <option value="request">仅请求</option>
+          <option value="control">仅控制事件</option>
+          <option value="pkg">仅版本包</option>
+          <option value="bad">仅异常(404/DROP)</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="trace-auto" checked> 自动刷新</label>
+      <button id="btn-refresh-trace" type="button">立即刷新</button>
+      <span class="pill" id="trace-count"></span>
+    </div>
+    <div class="trace-wrap">
+      <table>
+        <thead><tr><th>#</th><th>时间</th><th>类型</th><th>状态</th><th>请求路径 / 动作</th><th>耗时</th><th>备注</th></tr></thead>
+        <tbody id="trace-body"></tbody>
+      </table>
+    </div>
+    <p class="note">
+      怎么读证据：浏览器 DevTools → Network 中 <code>Size</code> 列显示 <code>(ServiceWorker)</code> / <code>(disk cache)</code>
+      即缓存命中、请求<b>没有</b>到达本服务器（本表不会有对应行）；本表出现的路径就是浏览器实际请求并到达服务器的包，
+      404 行即被新包清理的旧版本 chunk。自动时间线报告已把两侧按时间对账。
+    </p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>🧪 建议手动时间线（约 3 分钟）</h2>
+    <ol class="checklist">
+      <li><code>./lab.sh reset</code> 后打开 <a href="/station/" target="_blank">/station/</a>，确认徽章为 <b>v1</b>，改几笔观测备注。</li>
+      <li>点开「风向名词说明」，看到 v1 传统八方位（含「朔风」「不周风」）；再点一次「重新请求名词包」，Network 里第二次应为 ServiceWorker 缓存。</li>
+      <li>控制台对 <b>station</b> 点「发布 v2」：旧标签不刷新，顶部出现新版本条；页面徽章仍写 v1（本页跑的是旧版）。</li>
+      <li>控制台「模拟断线」，在旧标签里重新请求名词包——v1 解释仍从 SW 缓存读出。</li>
+      <li>点「进入 v2」：v2 包从未下载 → 出现可恢复的阻断提示与缺失清单；恢复联网后自动预取并进入 v2，备注仍在、名词变成十六方位现代术语。</li>
+      <li>另开 <a href="/legacy/" target="_blank">/legacy/</a>，控制台把 <b>legacy</b> 发布 v2，回旧标签第一次点名词 → 404 失败提示；点「刷新进入新包」→ v2 恢复。</li>
+      <li>跑 <code>./lab.sh timeline --headed</code> 可让 Chrome 自动完成以上全部并生成带截图的对账报告。</li>
+    </ol>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const toastEl = $('#toast');
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.ok === false) throw new Error(data.error || res.status);
+  return data;
+}
+async function refreshState() {
+  try {
+    const r = await fetch('/api/state').then((x) => x.json());
+    const s = r.state;
+    $('#station-state').textContent = s.stationPublished;
+    $('#station-state').className = s.stationPublished;
+    $('#legacy-state').textContent = s.legacyPublished;
+    $('#legacy-state').className = s.legacyPublished;
+    $('#net-state').textContent = s.network;
+    $('#net-state').style.color = s.network === 'online' ? 'var(--ok)' : 'var(--bad)';
+    $('#health-dot').classList.toggle('off', false);
+    $('#health-text').textContent = '服务器在线 · ' + new Date(r.serverTime).toLocaleTimeString('zh-CN', { hour12: false });
+    document.querySelectorAll('[data-pub]').forEach((b) => {
+      const cur = s[b.dataset.pub + 'Published'];
+      b.classList.toggle('active', b.dataset.ver === cur);
+    });
+    $('#btn-net-off').classList.toggle('active', s.network === 'offline');
+    $('#btn-net-on').classList.toggle('active', s.network === 'online');
+  } catch (e) {
+    $('#health-dot').classList.add('off');
+    $('#health-text').textContent = '服务器不可达';
+  }
+}
+
+function fmtTime(t) {
+  return new Date(t).toLocaleTimeString('zh-CN', { hour12: false }) + '.' + String(new Date(t).getMilliseconds()).padStart(3, '0');
+}
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function rowMatches(r, filter) {
+  if (filter === 'all') return true;
+  if (filter === 'control') return r.kind === 'control';
+  if (filter === 'request') return r.kind !== 'control';
+  if (filter === 'pkg') return /\/(station\/releases|legacy\/pkg)\//.test(r.path || '');
+  if (filter === 'bad') return r.status === 404 || r.status === 'DROP' || r.status >= 500;
+  return true;
+}
+async function refreshTrace() {
+  const filter = $('#trace-filter').value;
+  const r = await fetch('/api/trace?limit=300').then((x) => x.json()).catch(() => ({ records: [] }));
+  const rows = r.records.filter((x) => rowMatches(x, filter)).slice(-160).reverse();
+  $('#trace-count').textContent = `共 ${r.records.length} 条，显示 ${rows.length} 条`;
+  $('#trace-body').innerHTML = rows.map((x) => {
+    if (x.kind === 'control') {
+      return `<tr><td>${x.id}</td><td>${fmtTime(x.t)}</td><td><span class="st ctrl">CONTROL</span></td>
+        <td>—</td><td class="path"><b>${escapeHtml(x.action)}</b> ${escapeHtml(JSON.stringify(x.detail || {}))}</td><td>—</td><td></td></tr>`;
+    }
+    const cls = x.status === 'DROP' ? 'sDROP' : x.status === 404 ? 's404' : x.status >= 500 ? 's404' : 's200';
+    return `<tr><td>${x.id}</td><td>${fmtTime(x.t)}</td><td>请求</td>
+      <td><span class="st ${cls}">${escapeHtml(String(x.status))}</span></td>
+      <td class="path">${escapeHtml(x.method)} ${escapeHtml(x.path)}</td>
+      <td>${x.ms ?? ''}</td><td>${escapeHtml(x.note || '')}</td></tr>`;
+  }).join('');
+}
+
+document.querySelectorAll('[data-pub]').forEach((b) => {
+  b.addEventListener('click', async () => {
+    try {
+      await api('/control/publish', { channel: b.dataset.pub, version: b.dataset.ver });
+      toast(`已发布 ${b.dataset.pub} ${b.dataset.ver}：已打开的旧标签不会自动换版`);
+      await Promise.all([refreshState(), refreshTrace()]);
+    } catch (e) { toast('发布失败：' + e.message); }
+  });
+});
+$('#btn-net-off').addEventListener('click', async () => {
+  await api('/control/net', { online: false }); toast('已模拟断线：发布链路请求将被断连');
+  refreshState(); refreshTrace();
+});
+$('#btn-net-on').addEventListener('click', async () => {
+  await api('/control/net', { online: true }); toast('网络已恢复');
+  refreshState(); refreshTrace();
+});
+$('#btn-reset').addEventListener('click', async () => {
+  await api('/control/reset'); toast('已重置：两通道 v1 / 在线 / 轨迹清空');
+  await Promise.all([refreshState(), refreshTrace()]);
+});
+$('#btn-clear-trace').addEventListener('click', async () => {
+  await api('/control/clear-trace'); refreshTrace(); toast('轨迹已清空');
+});
+$('#btn-refresh-trace').addEventListener('click', refreshTrace);
+$('#trace-filter').addEventListener('change', refreshTrace);
+
+refreshState();
+refreshTrace();
+setInterval(() => { if ($('#trace-auto').checked) refreshTrace(); }, 1000);
+setInterval(refreshState, 2500);
+</script>
+</body>
+</html>

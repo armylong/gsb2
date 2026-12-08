@@ -1,0 +1,20 @@
+{
+  "name": "frostbridge-weather-release-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "虚构霜桥气象站：两版发布 / 按需风向名词包 / 缓存与断线时间线实验室（零依赖）",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "reset": "node server/control-cli.mjs reset",
+    "publish:station:v1": "node server/control-cli.mjs publish station v1",
+    "publish:station:v2": "node server/control-cli.mjs publish station v2",
+    "publish:legacy:v1": "node server/control-cli.mjs publish legacy v1",
+    "publish:legacy:v2": "node server/control-cli.mjs publish legacy v2",
+    "net:off": "node server/control-cli.mjs net off",
+    "net:on": "node server/control-cli.mjs net on",
+    "trace": "node server/control-cli.mjs trace",
+    "timeline": "node scripts/timeline.mjs",
+    "timeline:headed": "node scripts/timeline.mjs --headed"
+  }
+}

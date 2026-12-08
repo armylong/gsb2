@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- v2 产物：base 钉在 v2 不可变目录。进入 v2 后，页面、脚本、名词包同属 v2 -->
+  <base href="/station/releases/v2/">
+  <title>霜桥气象站 · 风向名词说明（v2 十六方位现代规范）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-station-version="v2">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">霜</div>
+      <div>
+        <h1>霜桥气象站<span class="sub">北脊观测点 · 离线说明页</span></h1>
+        <p class="muted">虚构站点 · 本地两版发布 / 缓存 / 断线实验室 · 2026 修订规范</p>
+      </div>
+    </div>
+    <div class="version-chip" id="build-badge" data-build="v2">
+      <span class="chip-label">本页正在运行的版本（烤进产物）</span>
+      <strong id="build-version">v2</strong>
+      <span class="chip-id" id="build-id">v2-20261201 · 十六方位</span>
+    </div>
+  </header>
+
+  <section class="publish-bar" id="publish-bar" hidden aria-live="polite">
+    <div class="publish-text">
+      <strong id="published-text">服务器已发布新版本</strong>
+      <p id="published-detail"></p>
+    </div>
+    <div class="publish-actions">
+      <button id="btn-prefetch" class="btn secondary" type="button">预下载新版本资源</button>
+      <button id="btn-upgrade" class="btn primary" type="button">进入新版本（保留备注）</button>
+      <button id="btn-dismiss" class="btn ghost" type="button">留在本版</button>
+    </div>
+  </section>
+  <div class="upgrade-status" id="upgrade-status" hidden aria-live="polite"></div>
+
+  <main class="layout">
+    <section class="card notes-card" aria-labelledby="notes-title">
+      <div class="card-head">
+        <h2 id="notes-title">观测备注</h2>
+        <span class="tag">可即时修改 · 自动存本机 · 跨版本保留</span>
+        <span class="saved" id="notes-saved">尚未编辑</span>
+      </div>
+      <textarea id="notes" rows="9" spellcheck="false" aria-label="观测备注"></textarea>
+      <p class="hint">
+        备注保存在 <code>localStorage</code> 键 <code>frostbridge.station.notes</code>（键名<b>不带版本号</b>）。
+        你现在看到的 v2 页面会原样读出在 v1 里写下的备注——这就是「真要进入新版本时，保住备注」。
+      </p>
+    </section>
+
+    <section class="card wind-card" aria-labelledby="wind-title">
+      <div class="card-head">
+        <h2 id="wind-title">风向名词说明</h2>
+        <span class="tag">按需单独加载 · v2 十六方位数据包</span>
+        <span class="net-dot online" id="net-dot">在线</span>
+      </div>
+      <p class="hint">
+        名词表是独立包 <code id="terms-url-label">wind-terms.json</code>，完整地址由 <code>&lt;base&gt;</code>
+        钉死为 <code id="terms-url"></code>。v2 的名称与解释已按 2026 规范重写（「正北来流（N）」「风向突变」等），
+        与 v1 的「北风/朔风/不周风」一眼可辨。
+      </p>
+      <div class="wind-actions">
+        <button id="wind-btn" class="btn primary" type="button" data-action="open-wind">打开风向名词说明</button>
+        <button id="wind-reload" class="btn secondary" type="button" hidden>重新请求名词包（观察缓存）</button>
+      </div>
+      <div class="wind-meta" id="wind-meta" hidden></div>
+      <div class="error-box" id="wind-error" hidden></div>
+      <div class="term-grid" id="wind-cards" aria-live="polite"></div>
+    </section>
+
+    <section class="card cache-card" aria-labelledby="cache-title">
+      <div class="card-head">
+        <h2 id="cache-title">版本与缓存自检</h2>
+        <button id="btn-clear-cache" class="btn ghost small" type="button">注销 SW 并清缓存（保留备注）</button>
+      </div>
+      <div class="cache-info" id="cache-info">正在读取 Cache Storage …</div>
+      <div class="event-log" id="event-log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    霜桥气象站为虚构站点 · v2 产物（build v2-20261201）· 页面与解释同版本，版本化包由 Service Worker 隔离缓存
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

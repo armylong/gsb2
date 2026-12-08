@@ -1,0 +1,2081 @@
+{
+  "runId": "20261208165409",
+  "startedAt": "2026-12-08T16:54:09.271Z",
+  "mode": "headless=new",
+  "base": "http://127.0.0.1:8787",
+  "chromeVersion": "Chrome/158.0.8127.108",
+  "steps": [
+    {
+      "n": 1,
+      "act": "A 故障复现",
+      "title": "冷配置打开朴素通道 /legacy/（v1 旧页，缓存为空）",
+      "at": "2026-12-08T16:54:09.974Z",
+      "observations": [
+        {
+          "k": "badge",
+          "v": "LEGACY 运行版本 v1 · app.7d21.js"
+        },
+        {
+          "k": "chunkUrl",
+          "v": "/legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json"
+        }
+      ],
+      "requests": [],
+      "shots": [
+        "shots/20261208165409-A1-legacy-v1-shell.png"
+      ]
+    },
+    {
+      "n": 2,
+      "act": "A 故障复现",
+      "title": "发布前正常刷新一次旧页（观察哈希入口包的磁盘缓存行为）",
+      "at": "2026-12-08T16:54:10.954Z",
+      "observations": [],
+      "requests": [
+        {
+          "tab": "legacy",
+          "path": "/legacy/",
+          "status": 200,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748850956.814
+        },
+        {
+          "tab": "legacy",
+          "path": "/legacy/pkg/v1/app.v1.7d21.js",
+          "status": 200,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748850960.32
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-A2-legacy-prepublish-reload.png"
+      ]
+    },
+    {
+      "n": 3,
+      "act": "A 故障复现",
+      "title": "控制台把 legacy 发布到 v2（服务器模拟清理 /legacy/pkg/v1/）",
+      "at": "2026-12-08T16:54:11.912Z",
+      "observations": [
+        {
+          "k": "api",
+          "v": "v2"
+        }
+      ],
+      "requests": [],
+      "shots": []
+    },
+    {
+      "n": 4,
+      "act": "A 故障复现",
+      "title": "【原题】不刷新旧标签，第一次点开风向名词 → 旧 chunk 404",
+      "at": "2026-12-08T16:54:12.618Z",
+      "observations": [
+        {
+          "k": "lastLoad",
+          "v": {
+            "ok": false,
+            "kind": "http-error",
+            "status": 404,
+            "ms": 1,
+            "url": "/legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json",
+            "body": "{\"ok\":false,\"error\":\"PACKAGE_REMOVED\",\"channel\":\"legacy\",\"requestedPackage\":\"/legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json\",\"requestedVersion\":\"v1\",\"currentPublished\":\"v2\",\"hint\":\"旧版按需 chunk 已随新包发布从发布目录移除；旧标签页首次点击因此失败，刷新 /legacy/ 加载当前版本即可恢复。\"}"
+          }
+        },
+        {
+          "k": "errorVisible",
+          "v": true
+        },
+        {
+          "k": "errorText",
+          "v": "HTTP 404 PACKAGE_REMOVED：你正在看的旧页是 v1，它的按需 chunk wind-terms.v1.9f3a2c.json 已随新包发布被移除。这就是「发布新包后第一次点开风向名词失败、刷新又能开」的直接原因——刷新会重新拉取 /legacy/ 外壳，拿到当前版本的入口包与新 chunk 地址。"
+        }
+      ],
+      "requests": [
+        {
+          "tab": "legacy",
+          "path": "/legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json",
+          "status": 404,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748852619.489
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-A3-first-click-404.png"
+      ]
+    },
+    {
+      "n": 5,
+      "act": "A 故障复现",
+      "title": "点击「刷新页面，进入当前新包」→ 拿到 v2 外壳",
+      "at": "2026-12-08T16:54:13.085Z",
+      "observations": [
+        {
+          "k": "badge",
+          "v": "LEGACY 运行版本 v2 · app.4b88e0.js"
+        }
+      ],
+      "requests": [
+        {
+          "tab": "legacy",
+          "path": "/legacy/",
+          "status": 200,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748853087.281
+        },
+        {
+          "tab": "legacy",
+          "path": "/legacy/pkg/v2/app.v2.4b88e0.js",
+          "status": 200,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748853090.922
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-A4-legacy-after-refresh-v2.png"
+      ]
+    },
+    {
+      "n": 6,
+      "act": "A 故障复现",
+      "title": "刷新后的 v2 页打开风向名词 → 十六方位现代术语",
+      "at": "2026-12-08T16:54:13.739Z",
+      "observations": [
+        {
+          "k": "lastLoad",
+          "v": {
+            "ok": true,
+            "status": 200,
+            "ms": 1,
+            "url": "/legacy/pkg/v2/chunks/wind-terms.v2.2c91e7.json",
+            "version": "LEGACY v2 · 十六方位现代风场（chunk 2c91e7）",
+            "count": 18
+          }
+        },
+        {
+          "k": "firstTerm",
+          "v": "N · 正北来流（N）"
+        }
+      ],
+      "requests": [
+        {
+          "tab": "legacy",
+          "path": "/legacy/pkg/v2/chunks/wind-terms.v2.2c91e7.json",
+          "status": 200,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748853740.555
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-A5-legacy-v2-terms.png"
+      ]
+    },
+    {
+      "n": 7,
+      "act": "B 正规通道",
+      "title": "一键重置：station/legacy 回 v1、网络在线、清空轨迹",
+      "at": "2026-12-08T16:54:14.509Z",
+      "observations": [],
+      "requests": [],
+      "shots": []
+    },
+    {
+      "n": 8,
+      "act": "B 正规通道",
+      "title": "主标签打开 /station/ v1，等待 Service Worker 接管",
+      "at": "2026-12-08T16:54:14.913Z",
+      "observations": [
+        {
+          "k": "badge",
+          "v": "v1"
+        },
+        {
+          "k": "base",
+          "v": "http://127.0.0.1:8787/station/releases/v1/"
+        }
+      ],
+      "requests": [],
+      "shots": [
+        "shots/20261208165409-B1-station-v1.png"
+      ]
+    },
+    {
+      "n": 9,
+      "act": "B 正规通道",
+      "title": "即时修改观测备注，写入本次运行唯一标记",
+      "at": "2026-12-08T16:54:16.100Z",
+      "observations": [
+        {
+          "k": "markerInStorage",
+          "v": true
+        }
+      ],
+      "requests": [],
+      "shots": []
+    },
+    {
+      "n": 10,
+      "act": "B 正规通道",
+      "title": "主标签第一次打开 v1 风向名词（真实网络请求，SW 回填缓存）",
+      "at": "2026-12-08T16:54:16.402Z",
+      "observations": [
+        {
+          "k": "wind",
+          "v": {
+            "source": "network",
+            "count": 8,
+            "first": "北风",
+            "meta": "包: http://127.0.0.1:8787/station/releases/v1/wind-terms.json\n结果: 成功 · 8 条名词 · 来源: 网络到达服务器（响应已写入 SW 缓存） · 耗时 3ms"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/station/releases/v1/wind-terms.json",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748856402.979
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-B2-v1-terms-network.png"
+      ]
+    },
+    {
+      "n": 11,
+      "act": "B 正规通道",
+      "title": "再次请求 v1 名词包 → 应命中 Service Worker 缓存（无服务器请求）",
+      "at": "2026-12-08T16:54:17.083Z",
+      "observations": [
+        {
+          "k": "wind",
+          "v": {
+            "source": "service-worker-cache",
+            "ms": 1
+          }
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/station/releases/v1/wind-terms.json",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748857084.743
+        }
+      ],
+      "shots": []
+    },
+    {
+      "n": 12,
+      "act": "B 正规通道",
+      "title": "witness 旧标签打开同一 v1 页面并读名词（此后全程不导航）",
+      "at": "2026-12-08T16:54:17.688Z",
+      "observations": [
+        {
+          "k": "firstTerm",
+          "v": "北风"
+        }
+      ],
+      "requests": [],
+      "shots": [
+        "shots/20261208165409-B3-witness-v1-alive.png"
+      ]
+    },
+    {
+      "n": 13,
+      "act": "B 正规通道",
+      "title": "控制台发布 station v2；旧标签不刷新，轮询发现新版本条",
+      "at": "2026-12-08T16:54:18.101Z",
+      "observations": [
+        {
+          "k": "published",
+          "v": "v2"
+        },
+        {
+          "k": "barVisible",
+          "v": true
+        },
+        {
+          "k": "runningBadge",
+          "v": "v1"
+        }
+      ],
+      "requests": [],
+      "shots": [
+        "shots/20261208165409-B4-update-banner-v1-page.png"
+      ]
+    },
+    {
+      "n": 14,
+      "act": "B 正规通道",
+      "title": "中途断线：服务器发布链路闸门断连 + CDP 主标签离线（双保险，SW 子请求也会被拦）",
+      "at": "2026-12-08T16:54:19.589Z",
+      "observations": [
+        {
+          "k": "navigator.onLine",
+          "v": false
+        },
+        {
+          "k": "serverGate",
+          "v": "offline"
+        }
+      ],
+      "requests": [],
+      "shots": []
+    },
+    {
+      "n": 15,
+      "act": "B 正规通道",
+      "title": "断线中在旧 v1 页重新请求名词 → 旧资源已缓存，仍可读",
+      "at": "2026-12-08T16:54:20.091Z",
+      "observations": [
+        {
+          "k": "offlineWind",
+          "v": {
+            "status": "ok",
+            "source": "service-worker-cache",
+            "first": "北风"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/station/releases/v1/wind-terms.json",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748860092.0051
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-B5-offline-v1-still-readable.png"
+      ]
+    },
+    {
+      "n": 16,
+      "act": "B 正规通道",
+      "title": "断线中点击「进入 v2」→ v2 包从未下载，升级被可恢复地阻断",
+      "at": "2026-12-08T16:54:20.755Z",
+      "observations": [
+        {
+          "k": "blocked",
+          "v": {
+            "phase": "blocked",
+            "missing": [
+              "version.json",
+              "styles.css",
+              "app.js",
+              "wind-terms.json"
+            ],
+            "message": "当前发布链路不可达：v2 有 4/4 个包从未成功下载（见清单），不能在离线状态进入 v2。与此同时，本页 v1 的脚本与名词包已在 Service Worker 缓存中，旧版风向解释现在仍可离线打开。恢复联网后会自动按当前发布版本 v2 继续；也可点上方按钮重试。"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/version.json",
+          "status": null,
+          "cache": "FAILED(net::ERR_FAILED)",
+          "failed": "net::ERR_FAILED",
+          "wallMs": 1796748860756.293
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/styles.css",
+          "status": null,
+          "cache": "FAILED(net::ERR_FAILED)",
+          "failed": "net::ERR_FAILED",
+          "wallMs": 1796748860759.1309
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/app.js",
+          "status": null,
+          "cache": "FAILED(net::ERR_FAILED)",
+          "failed": "net::ERR_FAILED",
+          "wallMs": 1796748860760.081
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/wind-terms.json",
+          "status": null,
+          "cache": "FAILED(net::ERR_FAILED)",
+          "failed": "net::ERR_FAILED",
+          "wallMs": 1796748860760.8599
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-B6-offline-upgrade-blocked.png"
+      ]
+    },
+    {
+      "n": 17,
+      "act": "B 正规通道",
+      "title": "恢复联网（闸门+CDP）→ 页面按当前发布版本 v2 自动预取并进入（备注保留）",
+      "at": "2026-12-08T16:54:21.627Z",
+      "observations": [
+        {
+          "k": "badge",
+          "v": "v2"
+        },
+        {
+          "k": "base",
+          "v": "http://127.0.0.1:8787/station/releases/v2/"
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/api/release",
+          "status": 200,
+          "cache": "network",
+          "failed": null,
+          "wallMs": 1796748861628.8208
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/version.json",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748861630.105
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/styles.css",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748861632.571
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/app.js",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748861634.563
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/wind-terms.json",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748861639.073
+        },
+        {
+          "tab": "station",
+          "path": "/station/?entered=v2&t=1796748862845",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748862860.086
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/styles.css",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748862883.291
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/app.js",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748862883.369
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-B7-entered-v2-notes-kept.png"
+      ]
+    },
+    {
+      "n": 18,
+      "act": "B 正规通道",
+      "title": "在 v2 页打开风向名词 → 十六方位现代术语",
+      "at": "2026-12-08T16:54:24.012Z",
+      "observations": [
+        {
+          "k": "windV2",
+          "v": {
+            "source": "service-worker-cache",
+            "count": 18,
+            "first": "正北来流（N）",
+            "hasShift": true
+          }
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/wind-terms.json",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748864013.314
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-B8-v2-modern-terms.png"
+      ]
+    },
+    {
+      "n": 19,
+      "act": "B 正规通道",
+      "title": "【刷新复验】在 v2 上普通刷新：版本/备注/名词都应保持 v2",
+      "at": "2026-12-08T16:54:24.812Z",
+      "observations": [
+        {
+          "k": "afterRefresh",
+          "v": {
+            "badge": "v2",
+            "marker": true,
+            "first": "正北来流（N）",
+            "source": "service-worker-cache",
+            "barHidden": true
+          }
+        }
+      ],
+      "requests": [
+        {
+          "tab": "station",
+          "path": "/station/?entered=v2&t=1796748862845",
+          "status": 200,
+          "cache": "ServiceWorker",
+          "failed": null,
+          "wallMs": 1796748864814.417
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/styles.css",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748864818.418
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/app.js",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748864818.448
+        },
+        {
+          "tab": "station",
+          "path": "/station/releases/v2/wind-terms.json",
+          "status": 200,
+          "cache": "ServiceWorker+disk-cache",
+          "failed": null,
+          "wallMs": 1796748864823.3909
+        }
+      ],
+      "shots": [
+        "shots/20261208165409-B9-v2-after-refresh.png"
+      ]
+    },
+    {
+      "n": 20,
+      "act": "B 正规通道",
+      "title": "witness 旧标签终检：从未导航，仍运行 v1 且读得到同版本解释",
+      "at": "2026-12-08T16:54:24.913Z",
+      "observations": [
+        {
+          "k": "witnessFinal",
+          "v": {
+            "version": "v1",
+            "first": "北风",
+            "published": "v2",
+            "barHidden": false
+          }
+        }
+      ],
+      "requests": [],
+      "shots": [
+        "shots/20261208165409-B10-witness-still-v1.png"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "A1",
+      "desc": "旧 v1 按需 chunk 被实际请求且 CDP 记录 404",
+      "ok": true,
+      "evidence": "status=404 cache=network"
+    },
+    {
+      "id": "A2",
+      "desc": "页面给出可恢复提示且点明 PACKAGE_REMOVED/刷新",
+      "ok": true,
+      "evidence": "HTTP 404 PACKAGE_REMOVED：你正在看的旧页是 v1，它的按需 chunk wind-terms.v1.9f3a2c.json 已随新包发布被移除。这就是「发布新包后第一次点开风向名词失败、刷新又能开」的直接原因——刷新"
+    },
+    {
+      "id": "A3",
+      "desc": "刷新后 v2 chunk 实际请求并 200",
+      "ok": true,
+      "evidence": "network"
+    },
+    {
+      "id": "A4",
+      "desc": "v2 名词内容明显换成现代命名（正北来流）",
+      "ok": true,
+      "evidence": "N · 正北来流（N）"
+    },
+    {
+      "id": "A5",
+      "desc": "服务器轨迹对账：旧 chunk 404 到达过 Node 服务器",
+      "ok": true,
+      "evidence": "trace #10 /legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json"
+    },
+    {
+      "id": "A6",
+      "desc": "服务器轨迹对账：新 chunk 200",
+      "ok": true,
+      "evidence": "trace #14"
+    },
+    {
+      "id": "B1",
+      "desc": "正规页自报运行版本 v1",
+      "ok": true,
+      "evidence": "v1"
+    },
+    {
+      "id": "B2",
+      "desc": "页面 base 钉在 /station/releases/v1/",
+      "ok": true,
+      "evidence": "http://127.0.0.1:8787/station/releases/v1/"
+    },
+    {
+      "id": "B3",
+      "desc": "备注即时写入 localStorage（版本无关键）",
+      "ok": true,
+      "evidence": "TIMELINE-MARKER-20261208165409"
+    },
+    {
+      "id": "B4",
+      "desc": "v1 名词加载成功且首条为「北风」（传统八方位）",
+      "ok": true,
+      "evidence": "{\"count\":8,\"first\":\"北风\",\"source\":\"network\"}"
+    },
+    {
+      "id": "B5",
+      "desc": "第二次 v1 名词请求由缓存交付（CDP fromServiceWorker/fromDiskCache）",
+      "ok": true,
+      "evidence": "ServiceWorker+disk-cache /station/releases/v1/wind-terms.json"
+    },
+    {
+      "id": "B6",
+      "desc": "第二个旧标签独立读到同版本 v1 解释（北风）",
+      "ok": true,
+      "evidence": "北风"
+    },
+    {
+      "id": "B7",
+      "desc": "旧页自报「服务器发布 v2 / 本页仍运行 v1」",
+      "ok": true,
+      "evidence": "bar=true, badge=v1"
+    },
+    {
+      "id": "B8",
+      "desc": "断线时已下载的 v1 名词仍可从 SW 缓存读取",
+      "ok": true,
+      "evidence": "{\"status\":\"ok\",\"source\":\"service-worker-cache\",\"first\":\"北风\"} | reqs: ServiceWorker+disk-cache"
+    },
+    {
+      "id": "B9",
+      "desc": "阻断态区分「旧资源可读 / 新包从未下载」并列出 4 个缺失包",
+      "ok": true,
+      "evidence": "missing=[\"version.json\",\"styles.css\",\"app.js\",\"wind-terms.json\"]"
+    },
+    {
+      "id": "B10",
+      "desc": "CDP 抓到 v2 包在离线时的失败请求（ERR_INTERNET_DISCONNECTED 等）",
+      "ok": true,
+      "evidence": "/station/releases/v2/version.json -> FAILED(net::ERR_FAILED); /station/releases/v2/styles.css -> FAILED(net::ERR_FAILED); /station/releases/v2/app.js -> FAILED(net::ERR_FAILED); /station/releases/v2/wind-terms.json -> FAILED(net::ERR_FAILED)"
+    },
+    {
+      "id": "B11",
+      "desc": "恢复联网后自动进入当前发布版本 v2",
+      "ok": true,
+      "evidence": "v2 @ http://127.0.0.1:8787/station/releases/v2/"
+    },
+    {
+      "id": "B12",
+      "desc": "进入 v2 后备注标记仍在（跨版本保住备注）",
+      "ok": true,
+      "evidence": "textarea 长度=223"
+    },
+    {
+      "id": "B13",
+      "desc": "v2 解释为现代命名：首条「正北来流（N）」且含「风向突变」，共 18 条",
+      "ok": true,
+      "evidence": "{\"source\":\"service-worker-cache\",\"count\":18,\"first\":\"正北来流（N）\",\"hasShift\":true}"
+    },
+    {
+      "id": "B14",
+      "desc": "刷新后仍是 v2、备注标记在、v2 名词可读",
+      "ok": true,
+      "evidence": "{\"badge\":\"v2\",\"marker\":true,\"first\":\"正北来流（N）\",\"source\":\"service-worker-cache\",\"barHidden\":true}"
+    },
+    {
+      "id": "B18",
+      "desc": "进入同版本 v2 后「新版本发布条」正确隐藏（[hidden] 未被 display:flex 覆盖）",
+      "ok": true,
+      "evidence": "publish-bar.hidden=true"
+    },
+    {
+      "id": "B15",
+      "desc": "不关的旧标签全程保持 v1 并可读 v1 解释（即使服务器已发布 v2）",
+      "ok": true,
+      "evidence": "{\"version\":\"v1\",\"first\":\"北风\",\"published\":\"v2\",\"barHidden\":false}"
+    },
+    {
+      "id": "B16",
+      "desc": "服务器轨迹对账：恢复联网后实际请求了 v2 版本包（200）",
+      "ok": true,
+      "evidence": "4 条: /station/releases/v2/version.json | /station/releases/v2/styles.css | /station/releases/v2/app.js | /station/releases/v2/wind-terms.json"
+    },
+    {
+      "id": "B17",
+      "desc": "正规通道 v1 旧包在 v2 发布后仍保留可取（旧标签同版本解释的服务器侧保障）",
+      "ok": true,
+      "evidence": "traceB 中 v1 200 记录=有"
+    }
+  ],
+  "screenshots": [
+    {
+      "tab": "legacy",
+      "file": "shots/20261208165409-A1-legacy-v1-shell.png",
+      "step": 1
+    },
+    {
+      "tab": "legacy",
+      "file": "shots/20261208165409-A2-legacy-prepublish-reload.png",
+      "step": 2
+    },
+    {
+      "tab": "legacy",
+      "file": "shots/20261208165409-A3-first-click-404.png",
+      "step": 4
+    },
+    {
+      "tab": "legacy",
+      "file": "shots/20261208165409-A4-legacy-after-refresh-v2.png",
+      "step": 5
+    },
+    {
+      "tab": "legacy",
+      "file": "shots/20261208165409-A5-legacy-v2-terms.png",
+      "step": 6
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B1-station-v1.png",
+      "step": 8
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B2-v1-terms-network.png",
+      "step": 10
+    },
+    {
+      "tab": "witness",
+      "file": "shots/20261208165409-B3-witness-v1-alive.png",
+      "step": 12
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B4-update-banner-v1-page.png",
+      "step": 13
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B5-offline-v1-still-readable.png",
+      "step": 15
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B6-offline-upgrade-blocked.png",
+      "step": 16
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B7-entered-v2-notes-kept.png",
+      "step": 17
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B8-v2-modern-terms.png",
+      "step": 18
+    },
+    {
+      "tab": "station",
+      "file": "shots/20261208165409-B9-v2-after-refresh.png",
+      "step": 19
+    },
+    {
+      "tab": "witness",
+      "file": "shots/20261208165409-B10-witness-still-v1.png",
+      "step": 20
+    }
+  ],
+  "tabs": {
+    "legacy": {
+      "targetId": "E4A4609AF5D12930FDED6F055F28F13A"
+    },
+    "station": {
+      "targetId": "1AAB5BFD834D9819766869FDB462BA9A"
+    },
+    "witness": {
+      "targetId": "DDE6739B1103BF67DECC5324EB08CEE3"
+    }
+  },
+  "serverTraceA": [
+    {
+      "kind": "control",
+      "action": "reset",
+      "state": {
+        "stationPublished": "v1",
+        "legacyPublished": "v1",
+        "network": "online",
+        "startedAt": 1796748671533
+      },
+      "id": 1,
+      "t": 1796748849769
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/",
+      "status": 200,
+      "ms": 2,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 2,
+      "t": 1796748849976
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/pkg/v1/app.v1.7d21.js",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 3,
+      "t": 1796748849982
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 4,
+      "t": 1796748850004
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 5,
+      "t": 1796748850957
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 6,
+      "t": 1796748850964
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/control/publish",
+      "status": 200,
+      "ms": 1,
+      "ua": "node",
+      "id": 7,
+      "t": 1796748851913
+    },
+    {
+      "kind": "control",
+      "action": "publish",
+      "channel": "legacy",
+      "version": "v2",
+      "id": 8,
+      "t": 1796748851914
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/legacy",
+      "status": 200,
+      "ms": 0,
+      "ua": "node",
+      "id": 9,
+      "t": 1796748852618
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json",
+      "status": 404,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 10,
+      "t": 1796748852619
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 11,
+      "t": 1796748853088
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/pkg/v2/app.v2.4b88e0.js",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 12,
+      "t": 1796748853091
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 13,
+      "t": 1796748853094
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/legacy/pkg/v2/chunks/wind-terms.v2.2c91e7.json",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 14,
+      "t": 1796748853740
+    }
+  ],
+  "serverTraceB": [
+    {
+      "kind": "control",
+      "action": "reset",
+      "state": {
+        "stationPublished": "v1",
+        "legacyPublished": "v1",
+        "network": "online",
+        "startedAt": 1796748671533
+      },
+      "id": 1,
+      "t": 1796748854510
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/",
+      "status": 200,
+      "ms": 2,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 2,
+      "t": 1796748854915
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v1/styles.css",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 3,
+      "t": 1796748854922
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v1/app.js",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 4,
+      "t": 1796748854923
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/release",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 5,
+      "t": 1796748854927
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/sw.js",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 6,
+      "t": 1796748854942
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 7,
+      "t": 1796748854950
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v1/wind-terms.json",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 8,
+      "t": 1796748856403
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 9,
+      "t": 1796748857691
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/release",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 10,
+      "t": 1796748857700
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 11,
+      "t": 1796748857726
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/control/publish",
+      "status": 200,
+      "ms": 0,
+      "ua": "node",
+      "id": 12,
+      "t": 1796748858102
+    },
+    {
+      "kind": "control",
+      "action": "publish",
+      "channel": "station",
+      "version": "v2",
+      "id": 13,
+      "t": 1796748858102
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/release",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 14,
+      "t": 1796748858928
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/sw.js",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 15,
+      "t": 1796748859251
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/control/net",
+      "status": 200,
+      "ms": 1,
+      "ua": "node",
+      "id": 16,
+      "t": 1796748859590
+    },
+    {
+      "kind": "control",
+      "action": "network",
+      "network": "offline",
+      "id": 17,
+      "t": 1796748859590
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "ms": 0,
+      "ua": "node",
+      "id": 18,
+      "t": 1796748860091
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/version.json",
+      "status": "DROP",
+      "ms": 0,
+      "note": "network=offline 闸门直接断连",
+      "id": 19,
+      "t": 1796748860757
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/version.json",
+      "status": "DROP",
+      "ms": 0,
+      "note": "network=offline 闸门直接断连",
+      "id": 20,
+      "t": 1796748860757
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/version.json",
+      "status": "DROP",
+      "ms": 0,
+      "note": "network=offline 闸门直接断连",
+      "id": 21,
+      "t": 1796748860758
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/styles.css",
+      "status": "DROP",
+      "ms": 0,
+      "note": "network=offline 闸门直接断连",
+      "id": 22,
+      "t": 1796748860759
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/app.js",
+      "status": "DROP",
+      "ms": 0,
+      "note": "network=offline 闸门直接断连",
+      "id": 23,
+      "t": 1796748860760
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/wind-terms.json",
+      "status": "DROP",
+      "ms": 0,
+      "note": "network=offline 闸门直接断连",
+      "id": 24,
+      "t": 1796748860761
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/control/net",
+      "status": 200,
+      "ms": 1,
+      "ua": "node",
+      "id": 25,
+      "t": 1796748861627
+    },
+    {
+      "kind": "control",
+      "action": "network",
+      "network": "online",
+      "id": 26,
+      "t": 1796748861627
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/release",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 27,
+      "t": 1796748861629
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/version.json",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 28,
+      "t": 1796748861630
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/styles.css",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 29,
+      "t": 1796748861633
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/app.js",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 30,
+      "t": 1796748861635
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/releases/v2/wind-terms.json",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 31,
+      "t": 1796748861639
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/release",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 32,
+      "t": 1796748861702
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/?entered=v2&t=1796748862845",
+      "status": 200,
+      "ms": 2,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 33,
+      "t": 1796748862863
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 34,
+      "t": 1796748862897
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/sw.js",
+      "status": 200,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 35,
+      "t": 1796748864524
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/station/?entered=v2&t=1796748862845",
+      "status": 200,
+      "ms": 0,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 36,
+      "t": 1796748864815
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "ms": 1,
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrom",
+      "id": 37,
+      "t": 1796748864822
+    }
+  ],
+  "fatal": null,
+  "finishedAt": "2026-12-08T16:54:25.006Z",
+  "requests": [
+    {
+      "id": "2E5AC34192D8F73B501813DE9E7C56CB",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748849976.102,
+      "initiator": "other",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 5597
+    },
+    {
+      "id": "73358.2",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/pkg/v1/app.v1.7d21.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748849980.1782,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 6096
+    },
+    {
+      "id": "1CAEBF6E0B06FB09E5495AE0A9E8354D",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748850956.814,
+      "initiator": "other",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 5597
+    },
+    {
+      "id": "73358.6",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/pkg/v1/app.v1.7d21.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748850960.32,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73358.9",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/pkg/v1/chunks/wind-terms.v1.9f3a2c.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748852619.489,
+      "initiator": "script",
+      "status": 404,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 571
+    },
+    {
+      "id": "C5C31D54A2EDBACCD3E046D510E2D304",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748853087.281,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 5646
+    },
+    {
+      "id": "73358.11",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/pkg/v2/app.v2.4b88e0.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748853090.922,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 5951
+    },
+    {
+      "id": "73358.14",
+      "tab": "legacy",
+      "url": "http://127.0.0.1:8787/legacy/pkg/v2/chunks/wind-terms.v2.2c91e7.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748853740.555,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 8075
+    },
+    {
+      "id": "79B0D69EEF23CE12E2A9BA9FEF1AEB0A",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748854915.158,
+      "initiator": "other",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 4533
+    },
+    {
+      "id": "73357.2",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v1/styles.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "wallMs": 1796748854922.354,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/css",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 8903
+    },
+    {
+      "id": "73357.3",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v1/app.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748854922.432,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 21273
+    },
+    {
+      "id": "73357.6",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/api/release",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748854927.0671,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 709
+    },
+    {
+      "id": "73357.8",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v1/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748856402.979,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.9",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v1/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748857084.743,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "5E17671651D8BE3BA236DFDECB4DDADF",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/station/",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748857690.553,
+      "initiator": "other",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73359.2",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/station/releases/v1/styles.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "wallMs": 1796748857695.117,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/css",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73359.3",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/station/releases/v1/app.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748857695.24,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73359.6",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/api/release",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748857699.5908,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 709
+    },
+    {
+      "id": "73359.8",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/station/releases/v1/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748858028.603,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.10",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/api/release",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748858927.691,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 709
+    },
+    {
+      "id": "73357.11",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v1/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748860092.0051,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.12",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/version.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748860756.293,
+      "initiator": "script",
+      "status": null,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": null,
+      "failed": "net::ERR_FAILED",
+      "blocked": null,
+      "finished": false,
+      "encoded": null
+    },
+    {
+      "id": "73357.13",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/styles.css",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748860759.1309,
+      "initiator": "script",
+      "status": null,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": null,
+      "failed": "net::ERR_FAILED",
+      "blocked": null,
+      "finished": false,
+      "encoded": null
+    },
+    {
+      "id": "73357.14",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/app.js",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748860760.081,
+      "initiator": "script",
+      "status": null,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": null,
+      "failed": "net::ERR_FAILED",
+      "blocked": null,
+      "finished": false,
+      "encoded": null
+    },
+    {
+      "id": "73357.15",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748860760.8599,
+      "initiator": "script",
+      "status": null,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": null,
+      "failed": "net::ERR_FAILED",
+      "blocked": null,
+      "finished": false,
+      "encoded": null
+    },
+    {
+      "id": "73357.16",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/api/release",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748861628.8208,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 709
+    },
+    {
+      "id": "73357.17",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/version.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748861630.105,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.18",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/styles.css",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748861632.571,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/css",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.19",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/app.js",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748861634.563,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.20",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748861639.073,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73359.9",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/api/release",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748861701.9802,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": false,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 709
+    },
+    {
+      "id": "0D77D4B0D150742870F62EA2C7F5D1E1",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/?entered=v2&t=1796748862845",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748862860.086,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.22",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/styles.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "wallMs": 1796748862883.291,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/css",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.23",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/app.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748862883.369,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.27",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748864013.314,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "50293114BC2046D18AF6B9BCE24B7F13",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/?entered=v2&t=1796748862845",
+      "method": "GET",
+      "type": "Document",
+      "wallMs": 1796748864814.417,
+      "initiator": "other",
+      "status": 200,
+      "fromDiskCache": false,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/html",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.29",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/styles.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "wallMs": 1796748864818.418,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/css",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.30",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/app.js",
+      "method": "GET",
+      "type": "Script",
+      "wallMs": 1796748864818.448,
+      "initiator": "parser",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "text/javascript",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73357.34",
+      "tab": "station",
+      "url": "http://127.0.0.1:8787/station/releases/v2/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748864823.3909,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    },
+    {
+      "id": "73359.10",
+      "tab": "witness",
+      "url": "http://127.0.0.1:8787/station/releases/v1/wind-terms.json",
+      "method": "GET",
+      "type": "Fetch",
+      "wallMs": 1796748864914.402,
+      "initiator": "script",
+      "status": 200,
+      "fromDiskCache": true,
+      "fromSW": true,
+      "fromPrefetch": false,
+      "mime": "application/json",
+      "failed": null,
+      "blocked": null,
+      "finished": true,
+      "encoded": 0
+    }
+  ]
+}
