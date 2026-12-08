@@ -1,0 +1,17 @@
+{
+  "name": "ruler-teaching",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地标尺教学页 + 手势期间重复布局的对照与实测",
+  "type": "commonjs",
+  "scripts": {
+    "serve": "node tools/serve.cjs",
+    "bench": "node tools/bench.cjs",
+    "report": "node tools/make-report.cjs",
+    "verify": "node tools/verify.cjs",
+    "shots": "node tools/shot.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}
