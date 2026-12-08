@@ -1,0 +1,11 @@
+/* 共用组件样式 —— CSS Modules 哈希类名, 不会泄漏到宿主页面 */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ok { background: #e6f6ec; color: #177245; }
+.dry { background: #fdf0e4; color: #a35a00; }
+.wet { background: #e8f0fe; color: #1a56c4; }

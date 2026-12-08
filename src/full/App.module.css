@@ -1,0 +1,9 @@
+/* 完整站样式 —— 仅 full 入口加载 */
+.shell { max-width: 860px; margin: 0 auto; font-family: system-ui, sans-serif; color: #222; }
+.header { border-bottom: 2px solid #333; padding: 16px 0; display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.header h1 { font-size: 20px; margin: 0; }
+nav { display: flex; gap: 12px; }
+nav a { color: #1a56c4; text-decoration: none; padding: 4px 10px; border-radius: 6px; }
+nav a.active { background: #1a56c4; color: #fff; }
+.figure { width: 100%; border: 1px solid #ddd; border-radius: 8px; margin: 12px 0; background: #fafafa; }
+li { line-height: 1.9; }

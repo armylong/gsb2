@@ -1,0 +1,321 @@
+{
+  "base": "http://127.0.0.1:64216",
+  "results": [
+    {
+      "name": "full",
+      "url": "/full.html",
+      "requests": [
+        {
+          "url": "/full.html",
+          "type": "document",
+          "status": 200,
+          "bytes": 660
+        },
+        {
+          "url": "/assets/HumidityBadge-CAtsHj1h.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 248
+        },
+        {
+          "url": "/assets/full-CiBGa7Qa.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 528
+        },
+        {
+          "url": "/assets/HumidityBadge-OyqVzfrV.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1255
+        },
+        {
+          "url": "/assets/full-BW7gasuw.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 2248
+        },
+        {
+          "url": "/assets/vendor-DjsZe33h.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 218196
+        },
+        {
+          "url": "/assets/guitar-anatomy-0jxTa8SC.svg",
+          "type": "image",
+          "status": 200,
+          "bytes": 160686
+        },
+        {
+          "url": "/assets/piano-action-D4bpb21N.svg",
+          "type": "image",
+          "status": 200,
+          "bytes": 162632
+        },
+        {
+          "url": "/assets/wind-bore-Bercw67C.svg",
+          "type": "image",
+          "status": 200,
+          "bytes": 162589
+        }
+      ],
+      "checks": [
+        {
+          "name": "路由切换到钢琴章节并加载插图",
+          "pass": true
+        },
+        {
+          "name": "路由切换到管乐章节",
+          "pass": true
+        },
+        {
+          "name": "章节插图可见",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "embed",
+      "url": "/embed.html",
+      "requests": [
+        {
+          "url": "/embed.html",
+          "type": "document",
+          "status": 200,
+          "bytes": 741
+        },
+        {
+          "url": "/assets/embed-B26jeLQ6.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 135
+        },
+        {
+          "url": "/assets/HumidityBadge-CAtsHj1h.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 248
+        },
+        {
+          "url": "/assets/widget-DYDXmJ8c.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 641
+        },
+        {
+          "url": "/assets/HumidityBadge-OyqVzfrV.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1255
+        },
+        {
+          "url": "/assets/widget-Do07PjS6.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1514
+        },
+        {
+          "url": "/assets/vendor-DjsZe33h.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 218196
+        }
+      ],
+      "checks": [
+        {
+          "name": "渲染一条提示卡片",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "demo-single",
+      "url": "/demo-single.html",
+      "requests": [
+        {
+          "url": "/demo-single.html",
+          "type": "document",
+          "status": 200,
+          "bytes": 958
+        },
+        {
+          "url": "/assets/demo-single-BteXrpXq.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 135
+        },
+        {
+          "url": "/assets/HumidityBadge-CAtsHj1h.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 248
+        },
+        {
+          "url": "/assets/widget-DYDXmJ8c.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 641
+        },
+        {
+          "url": "/assets/HumidityBadge-OyqVzfrV.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1255
+        },
+        {
+          "url": "/assets/widget-Do07PjS6.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1514
+        },
+        {
+          "url": "/assets/vendor-DjsZe33h.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 218196
+        }
+      ],
+      "checks": [
+        {
+          "name": "宿主内容存在",
+          "pass": true
+        },
+        {
+          "name": "渲染一条提示卡片",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "demo-double",
+      "url": "/demo-double.html",
+      "requests": [
+        {
+          "url": "/demo-double.html",
+          "type": "document",
+          "status": 200,
+          "bytes": 748
+        },
+        {
+          "url": "/assets/demo-double-D2YufigX.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1231
+        },
+        {
+          "url": "/assets/HumidityBadge-CAtsHj1h.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 248
+        },
+        {
+          "url": "/assets/widget-DYDXmJ8c.css",
+          "type": "stylesheet",
+          "status": 200,
+          "bytes": 641
+        },
+        {
+          "url": "/assets/HumidityBadge-OyqVzfrV.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1255
+        },
+        {
+          "url": "/assets/widget-Do07PjS6.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 1514
+        },
+        {
+          "url": "/assets/vendor-DjsZe33h.js",
+          "type": "script",
+          "status": 200,
+          "bytes": 218196
+        }
+      ],
+      "checks": [
+        {
+          "name": "渲染两条提示卡片",
+          "pass": true
+        },
+        {
+          "name": "两个实例内容独立(维护提示 · 湿度 / 维护提示 · 琴弦)",
+          "pass": true
+        },
+        {
+          "name": "实例计数独立(实例1=知道了 (2), 实例2=知道了 (1))",
+          "pass": true
+        },
+        {
+          "name": "宿主已切换到页面 B",
+          "pass": true
+        },
+        {
+          "name": "宿主切换后实例1状态保留",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "url": "/assets/HumidityBadge-CAtsHj1h.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 248,
+      "entries": [
+        "full",
+        "embed",
+        "demo-single",
+        "demo-double"
+      ]
+    },
+    {
+      "url": "/assets/HumidityBadge-OyqVzfrV.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1255,
+      "entries": [
+        "full",
+        "embed",
+        "demo-single",
+        "demo-double"
+      ]
+    },
+    {
+      "url": "/assets/vendor-DjsZe33h.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 218196,
+      "entries": [
+        "full",
+        "embed",
+        "demo-single",
+        "demo-double"
+      ]
+    },
+    {
+      "url": "/assets/widget-DYDXmJ8c.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 641,
+      "entries": [
+        "embed",
+        "demo-single",
+        "demo-double"
+      ]
+    },
+    {
+      "url": "/assets/widget-Do07PjS6.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1514,
+      "entries": [
+        "embed",
+        "demo-single",
+        "demo-double"
+      ]
+    }
+  ]
+}
