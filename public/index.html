@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>词条读音 · 离线预存实验</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <h1>词条读音 · 离线预存</h1>
+          <div class="subtitle">
+            列表页冷开只取标题与简短释义。音标、例句与发音样本在点「保存离线」后才按组下载并写入本机缓存。逐条点词只取该条的详细读音，不预取同组其它条目。
+          </div>
+        </div>
+        <div class="group-meta" id="header-meta"></div>
+      </header>
+
+      <div class="net-banner" id="net-banner"></div>
+
+      <div class="grid">
+        <main id="library">
+          <div class="subtitle" id="loading">正在读取阅读资源…</div>
+        </main>
+
+        <aside class="meter" id="meter">
+          <h2>流量对照</h2>
+          <div class="hint">同一会话里，浏览读数与离线保存分开计量；缓存命中不计网络流量。</div>
+
+          <div class="lane browse">
+            <div class="lane-head">
+              <span class="lane-name">浏览 · 阅读</span>
+              <span class="lane-num" id="browse-num">0 次 · 0 B</span>
+            </div>
+            <div class="lane-bar"><span id="browse-bar"></span></div>
+            <div class="breakdown">
+              <span>含页面入口与列表</span><span id="browse-note">—</span>
+            </div>
+          </div>
+
+          <div class="lane save">
+            <div class="lane-head">
+              <span class="lane-name">离线保存</span>
+              <span class="lane-num" id="save-num">0 次 · 0 B</span>
+            </div>
+            <div class="lane-bar"><span id="save-bar"></span></div>
+            <div class="breakdown" id="save-breakdown">
+              <span>分组清单</span><span data-kind="manifest">—</span>
+              <span>阅读资源</span><span data-kind="reading">—</span>
+              <span>词条详情</span><span data-kind="detail">—</span>
+              <span>单词发音</span><span data-kind="word">—</span>
+              <span>例句发音</span><span data-kind="sentence">—</span>
+              <span>离线入口</span><span data-kind="shell">—</span>
+            </div>
+          </div>
+
+          <div class="cache-block">
+            <div class="lane-name">本机缓存占用</div>
+            <div id="cache-rows">
+              <div class="cache-row"><span>离线入口（页面/阅读）</span><span id="cache-shell">—</span></div>
+              <div class="cache-row"><span>词条详情</span><span id="cache-detail">—</span></div>
+              <div class="cache-row"><span>发音样本</span><span id="cache-audio">—</span></div>
+            </div>
+            <div class="cache-total">
+              <div class="cache-row"><span>合计</span><strong id="cache-total">—</strong></div>
+            </div>
+          </div>
+
+          <div class="meter-actions">
+            <button class="small-btn" id="refresh-cache">重读缓存</button>
+            <button class="small-btn danger" id="clear-all">清空本机离线数据</button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="note">
+        已确认的离线资源记录在本机数据库，且校验缓存里确实存在该字节；中断后重试只补齐缺失的部分。清除浏览数据会同时抹掉这两处。
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

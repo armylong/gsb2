@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>词条读音 · 详细读音</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="detail-wrap">
+      <a class="back" href="/">← 返回词条列表</a>
+
+      <div class="net-banner" id="net-banner"></div>
+
+      <article class="detail-card" id="card">
+        <div class="d-head">
+          <h1 class="d-word" id="d-word">…</h1>
+          <span class="d-pos" id="d-pos"></span>
+          <span class="d-offline-pill none" id="d-offline-pill">未保存离线</span>
+        </div>
+        <div class="d-gloss" id="d-gloss"></div>
+
+        <div class="light-reading" id="light-reading">
+          <span class="label">释义速览 · 仅阅读资源</span>
+          <div id="light-text">正在取阅读资源…</div>
+        </div>
+
+        <div class="detail-gate" id="detail-gate">
+          <p>
+            音标、例句与两条发音样本属于详细读音入口。<br />
+            它们不会随页面冷开自动下载，只有你点开后才取。
+          </p>
+          <div class="cost" id="detail-cost">预计约 — B（详细词条 + 2 条音频）</div>
+          <div class="audio-row" style="margin-top: 14px">
+            <button class="btn" id="open-detail">查看详细读音</button>
+            <button class="btn secondary" id="save-entry">保存本条离线</button>
+          </div>
+        </div>
+
+        <div class="full-detail" id="full-detail">
+          <div class="d-section">
+            <span class="label" style="font-size: 11px; letter-spacing: 0.08em; color: #77726a; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase">音标与释义</span>
+            <div class="phonetic" id="d-phonetic"></div>
+            <div class="meaning" id="d-meaning"></div>
+            <div class="reading-detail" id="d-reading-detail"></div>
+          </div>
+
+          <div class="d-section">
+            <div class="label" style="font-size: 11px; letter-spacing: 0.08em; color: #77726a; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase">例句</div>
+            <div class="example" id="d-example"></div>
+            <div class="translation" id="d-translation"></div>
+          </div>
+
+          <div class="d-section">
+            <div class="label" style="font-size: 11px; letter-spacing: 0.08em; color: #77726a; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase">发音样本</div>
+            <div class="audio-row" id="audio-row"></div>
+            <div class="audio-row" style="margin-top: 16px">
+              <button class="btn secondary" id="save-entry-detail">保存本条离线</button>
+            </div>
+          </div>
+
+          <div class="status-line" id="status-line"></div>
+        </div>
+
+        <div class="recover" id="recover">
+          <div id="recover-text"></div>
+          <div class="row">
+            <button id="retry">重试读取</button>
+            <a class="back" href="/" style="margin: 0">回到列表查看可离线条目</a>
+          </div>
+        </div>
+
+        <div class="meter-mini" id="meter-mini"></div>
+      </article>
+    </div>
+
+    <script type="module" src="/entry.js"></script>
+  </body>
+</html>

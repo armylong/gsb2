@@ -1,0 +1,15 @@
+{
+  "name": "offline-lexicon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local pronunciation-entry page with staged offline pre-cache",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/e2e.mjs && node scripts/report.mjs",
+    "audio": "node scripts/build-audio.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

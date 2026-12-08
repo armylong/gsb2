@@ -1,0 +1,2867 @@
+{
+  "base": "http://127.0.0.1:50416",
+  "startedAt": "2026-12-08T20:08:29.783Z",
+  "scenarios": {
+    "coldVisit": {
+      "serverRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 5,
+            "bytes": 34870
+          },
+          "save": {
+            "requests": 0,
+            "bytes": 0
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 32044,
+            "reading": 2826,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          }
+        },
+        "count": 5,
+        "paths": [
+          {
+            "path": "/",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 3692
+          },
+          {
+            "path": "/styles.css",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 10406
+          },
+          {
+            "path": "/app.js",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 13439
+          },
+          {
+            "path": "/meter.js",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 4507
+          },
+          {
+            "path": "/api/reading",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 2826
+          }
+        ]
+      },
+      "pageMeter": {
+        "browse": {
+          "requests": 5,
+          "bytes": 36070
+        },
+        "save": {
+          "requests": 0,
+          "bytes": 0,
+          "byKind": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0
+          }
+        },
+        "cacheHits": 0,
+        "failures": 0,
+        "seeded": true
+      },
+      "cache": {
+        "caches": [],
+        "totalBytes": 0,
+        "totalResources": 0,
+        "categories": {
+          "shell": {
+            "resources": 0,
+            "bytes": 0
+          },
+          "reading": {
+            "resources": 0,
+            "bytes": 0
+          },
+          "detail": {
+            "resources": 0,
+            "bytes": 0
+          },
+          "audio": {
+            "resources": 0,
+            "bytes": 0
+          }
+        },
+        "estimate": {
+          "usage": 0,
+          "quota": 10737418240
+        }
+      },
+      "indexedDbEntries": 0,
+      "serviceWorker": null,
+      "audioRequested": false,
+      "detailRequested": false
+    },
+    "lightEntry": {
+      "serverRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 5,
+            "bytes": 31332
+          },
+          "save": {
+            "requests": 0,
+            "bytes": 0
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 31017,
+            "reading": 315,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          }
+        },
+        "count": 5,
+        "paths": [
+          {
+            "path": "/entry.html?id=abaft",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 3386
+          },
+          {
+            "path": "/styles.css",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 10406
+          },
+          {
+            "path": "/entry.js",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 12718
+          },
+          {
+            "path": "/meter.js",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 4507
+          },
+          {
+            "path": "/api/entries/abaft/reading",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 315
+          }
+        ]
+      },
+      "pageMeter": {
+        "browse": {
+          "requests": 5,
+          "bytes": 32532
+        },
+        "save": {
+          "requests": 0,
+          "bytes": 0,
+          "byKind": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0
+          }
+        },
+        "cacheHits": 0,
+        "failures": 0,
+        "seeded": true
+      },
+      "audioRequested": false,
+      "detailRequested": false
+    },
+    "detailedEntry": {
+      "serverRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 1,
+            "bytes": 544
+          },
+          "save": {
+            "requests": 0,
+            "bytes": 0
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 544,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          }
+        },
+        "count": 1,
+        "paths": [
+          {
+            "path": "/api/entries/abaft",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 544
+          }
+        ]
+      },
+      "audioBytesRequested": 0
+    },
+    "groupSave": {
+      "group": "g1",
+      "serverRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 2,
+            "bytes": 17298
+          },
+          "save": {
+            "requests": 45,
+            "bytes": 274871
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 17298,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 62445,
+            "reading": 5525,
+            "manifest": 3204,
+            "detail": 4907,
+            "word": 71721,
+            "sentence": 127069,
+            "other": 0
+          }
+        },
+        "count": 47,
+        "paths": [
+          {
+            "path": "/offline-store.js",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 14297
+          },
+          {
+            "path": "/sw.js",
+            "lane": "browse",
+            "status": 200,
+            "bytes": 3001
+          },
+          {
+            "path": "/",
+            "lane": "save",
+            "status": 200,
+            "bytes": 3692
+          },
+          {
+            "path": "/entry.html",
+            "lane": "save",
+            "status": 200,
+            "bytes": 3386
+          },
+          {
+            "path": "/styles.css",
+            "lane": "save",
+            "status": 200,
+            "bytes": 10406
+          },
+          {
+            "path": "/app.js",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13439
+          },
+          {
+            "path": "/entry.js",
+            "lane": "save",
+            "status": 200,
+            "bytes": 12718
+          },
+          {
+            "path": "/offline-store.js",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14297
+          },
+          {
+            "path": "/meter.js",
+            "lane": "save",
+            "status": 200,
+            "bytes": 4507
+          },
+          {
+            "path": "/api/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 2826
+          },
+          {
+            "path": "/api/groups/g1",
+            "lane": "save",
+            "status": 200,
+            "bytes": 3204
+          },
+          {
+            "path": "/api/entries/abaft/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 315
+          },
+          {
+            "path": "/api/entries/abaft",
+            "lane": "save",
+            "status": 200,
+            "bytes": 544
+          },
+          {
+            "path": "/audio/abaft-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 7571
+          },
+          {
+            "path": "/audio/abaft-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 11514
+          },
+          {
+            "path": "/api/entries/ablation/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 329
+          },
+          {
+            "path": "/api/entries/ablation",
+            "lane": "save",
+            "status": 200,
+            "bytes": 590
+          },
+          {
+            "path": "/audio/ablation-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 7958
+          },
+          {
+            "path": "/audio/ablation-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 15546
+          },
+          {
+            "path": "/api/entries/abyssal/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 303
+          },
+          {
+            "path": "/api/entries/abyssal",
+            "lane": "save",
+            "status": 200,
+            "bytes": 543
+          },
+          {
+            "path": "/audio/abyssal-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 7590
+          },
+          {
+            "path": "/audio/abyssal-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14498
+          },
+          {
+            "path": "/api/entries/acarpous/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 294
+          },
+          {
+            "path": "/api/entries/acarpous",
+            "lane": "save",
+            "status": 200,
+            "bytes": 549
+          },
+          {
+            "path": "/audio/acarpous-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8619
+          },
+          {
+            "path": "/audio/acarpous-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13760
+          },
+          {
+            "path": "/api/entries/acicula/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 301
+          },
+          {
+            "path": "/api/entries/acicula",
+            "lane": "save",
+            "status": 200,
+            "bytes": 540
+          },
+          {
+            "path": "/audio/acicula-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8303
+          },
+          {
+            "path": "/audio/acicula-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13751
+          },
+          {
+            "path": "/api/entries/aglet/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 260
+          },
+          {
+            "path": "/api/entries/aglet",
+            "lane": "save",
+            "status": 200,
+            "bytes": 501
+          },
+          {
+            "path": "/audio/aglet-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 7476
+          },
+          {
+            "path": "/audio/aglet-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13895
+          },
+          {
+            "path": "/api/entries/apricate/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 281
+          },
+          {
+            "path": "/api/entries/apricate",
+            "lane": "save",
+            "status": 200,
+            "bytes": 510
+          },
+          {
+            "path": "/audio/apricate-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8063
+          },
+          {
+            "path": "/audio/apricate-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13650
+          },
+          {
+            "path": "/api/entries/auspicate/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 292
+          },
+          {
+            "path": "/api/entries/auspicate",
+            "lane": "save",
+            "status": 200,
+            "bytes": 548
+          },
+          {
+            "path": "/audio/auspicate-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8540
+          },
+          {
+            "path": "/audio/auspicate-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14283
+          },
+          {
+            "path": "/api/entries/aegis/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 324
+          },
+          {
+            "path": "/api/entries/aegis",
+            "lane": "save",
+            "status": 200,
+            "bytes": 582
+          },
+          {
+            "path": "/audio/aegis-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 7601
+          },
+          {
+            "path": "/audio/aegis-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 16172
+          }
+        ]
+      },
+      "pageMeter": {
+        "browse": {
+          "requests": 0,
+          "bytes": 0
+        },
+        "save": {
+          "requests": 45,
+          "bytes": 274871,
+          "byKind": {
+            "shell": 62445,
+            "reading": 5525,
+            "manifest": 3204,
+            "detail": 4907,
+            "word": 71721,
+            "sentence": 127069
+          }
+        },
+        "cacheHits": 0,
+        "failures": 0,
+        "seeded": true
+      },
+      "lastSave": {
+        "groupId": "g1",
+        "mode": "start",
+        "entries": 9,
+        "newBytes": 206396,
+        "reusedBytes": 0,
+        "elapsedMs": 2301
+      },
+      "cache": {
+        "caches": [
+          {
+            "name": "lex-offline-v1",
+            "resources": 44,
+            "bytes": 271667,
+            "files": [
+              {
+                "path": "/",
+                "bytes": 3692
+              },
+              {
+                "path": "/entry.html",
+                "bytes": 3386
+              },
+              {
+                "path": "/styles.css",
+                "bytes": 10406
+              },
+              {
+                "path": "/app.js",
+                "bytes": 13439
+              },
+              {
+                "path": "/entry.js",
+                "bytes": 12718
+              },
+              {
+                "path": "/offline-store.js",
+                "bytes": 14297
+              },
+              {
+                "path": "/meter.js",
+                "bytes": 4507
+              },
+              {
+                "path": "/api/reading",
+                "bytes": 2826
+              },
+              {
+                "path": "/api/entries/abaft/reading",
+                "bytes": 315
+              },
+              {
+                "path": "/api/entries/abaft",
+                "bytes": 544
+              },
+              {
+                "path": "/audio/abaft-word.m4a",
+                "bytes": 7571
+              },
+              {
+                "path": "/audio/abaft-sentence.m4a",
+                "bytes": 11514
+              },
+              {
+                "path": "/api/entries/ablation/reading",
+                "bytes": 329
+              },
+              {
+                "path": "/api/entries/ablation",
+                "bytes": 590
+              },
+              {
+                "path": "/audio/ablation-word.m4a",
+                "bytes": 7958
+              },
+              {
+                "path": "/audio/ablation-sentence.m4a",
+                "bytes": 15546
+              },
+              {
+                "path": "/api/entries/abyssal/reading",
+                "bytes": 303
+              },
+              {
+                "path": "/api/entries/abyssal",
+                "bytes": 543
+              },
+              {
+                "path": "/audio/abyssal-word.m4a",
+                "bytes": 7590
+              },
+              {
+                "path": "/audio/abyssal-sentence.m4a",
+                "bytes": 14498
+              },
+              {
+                "path": "/api/entries/acarpous/reading",
+                "bytes": 294
+              },
+              {
+                "path": "/api/entries/acarpous",
+                "bytes": 549
+              },
+              {
+                "path": "/audio/acarpous-word.m4a",
+                "bytes": 8619
+              },
+              {
+                "path": "/audio/acarpous-sentence.m4a",
+                "bytes": 13760
+              },
+              {
+                "path": "/api/entries/acicula/reading",
+                "bytes": 301
+              },
+              {
+                "path": "/api/entries/acicula",
+                "bytes": 540
+              },
+              {
+                "path": "/audio/acicula-word.m4a",
+                "bytes": 8303
+              },
+              {
+                "path": "/audio/acicula-sentence.m4a",
+                "bytes": 13751
+              },
+              {
+                "path": "/api/entries/aglet/reading",
+                "bytes": 260
+              },
+              {
+                "path": "/api/entries/aglet",
+                "bytes": 501
+              },
+              {
+                "path": "/audio/aglet-word.m4a",
+                "bytes": 7476
+              },
+              {
+                "path": "/audio/aglet-sentence.m4a",
+                "bytes": 13895
+              },
+              {
+                "path": "/api/entries/apricate/reading",
+                "bytes": 281
+              },
+              {
+                "path": "/api/entries/apricate",
+                "bytes": 510
+              },
+              {
+                "path": "/audio/apricate-word.m4a",
+                "bytes": 8063
+              },
+              {
+                "path": "/audio/apricate-sentence.m4a",
+                "bytes": 13650
+              },
+              {
+                "path": "/api/entries/auspicate/reading",
+                "bytes": 292
+              },
+              {
+                "path": "/api/entries/auspicate",
+                "bytes": 548
+              },
+              {
+                "path": "/audio/auspicate-word.m4a",
+                "bytes": 8540
+              },
+              {
+                "path": "/audio/auspicate-sentence.m4a",
+                "bytes": 14283
+              },
+              {
+                "path": "/api/entries/aegis/reading",
+                "bytes": 324
+              },
+              {
+                "path": "/api/entries/aegis",
+                "bytes": 582
+              },
+              {
+                "path": "/audio/aegis-word.m4a",
+                "bytes": 7601
+              },
+              {
+                "path": "/audio/aegis-sentence.m4a",
+                "bytes": 16172
+              }
+            ]
+          }
+        ],
+        "totalBytes": 271667,
+        "totalResources": 44,
+        "categories": {
+          "shell": {
+            "resources": 7,
+            "bytes": 62445
+          },
+          "reading": {
+            "resources": 1,
+            "bytes": 2826
+          },
+          "detail": {
+            "resources": 18,
+            "bytes": 7606
+          },
+          "audio": {
+            "resources": 18,
+            "bytes": 198790
+          }
+        },
+        "estimate": {
+          "usage": 369308,
+          "quota": 10737787548
+        }
+      },
+      "indexedDb": {
+        "entries": [
+          {
+            "id": "abaft",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "ablation",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "abyssal",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "acarpous",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "acicula",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "aegis",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "aglet",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "apricate",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          },
+          {
+            "id": "auspicate",
+            "status": "complete",
+            "confirmedKinds": [
+              "reading",
+              "detail",
+              "word",
+              "sentence"
+            ]
+          }
+        ],
+        "resourceCount": 36
+      }
+    },
+    "interruptedSave": {
+      "group": "g2",
+      "serverRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "save": {
+            "requests": 11,
+            "bytes": 48944
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 0,
+            "reading": 1080,
+            "manifest": 3285,
+            "detail": 1826,
+            "word": 16030,
+            "sentence": 26723,
+            "other": 0
+          }
+        },
+        "count": 11,
+        "paths": [
+          {
+            "path": "/api/groups/g2",
+            "lane": "save",
+            "status": 200,
+            "bytes": 3285
+          },
+          {
+            "path": "/api/entries/abhorrent/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 358
+          },
+          {
+            "path": "/api/entries/abhorrent",
+            "lane": "save",
+            "status": 200,
+            "bytes": 594
+          },
+          {
+            "path": "/audio/abhorrent-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 7616
+          },
+          {
+            "path": "/audio/abhorrent-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 12392
+          },
+          {
+            "path": "/api/entries/abnegate/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 345
+          },
+          {
+            "path": "/api/entries/abnegate",
+            "lane": "save",
+            "status": 200,
+            "bytes": 605
+          },
+          {
+            "path": "/audio/abnegate-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8414
+          },
+          {
+            "path": "/audio/abnegate-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14331
+          },
+          {
+            "path": "/api/entries/abstemious/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 377
+          },
+          {
+            "path": "/api/entries/abstemious",
+            "lane": "save",
+            "status": 200,
+            "bytes": 627
+          }
+        ]
+      },
+      "cacheBytesAfterStop": 317326,
+      "confirmedEntries": [
+        "abhorrent",
+        "abnegate"
+      ],
+      "partialEntries": [
+        {
+          "id": "abstemious",
+          "confirmedKinds": [
+            "reading",
+            "detail"
+          ],
+          "confirmedBytes": 1004,
+          "totalBytes": 22738
+        }
+      ],
+      "confirmedResources": [
+        {
+          "entryId": "abhorrent",
+          "kind": "detail",
+          "bytes": 594
+        },
+        {
+          "entryId": "abhorrent",
+          "kind": "reading",
+          "bytes": 358
+        },
+        {
+          "entryId": "abhorrent",
+          "kind": "sentence",
+          "bytes": 12392
+        },
+        {
+          "entryId": "abhorrent",
+          "kind": "word",
+          "bytes": 7616
+        },
+        {
+          "entryId": "abnegate",
+          "kind": "detail",
+          "bytes": 605
+        },
+        {
+          "entryId": "abnegate",
+          "kind": "reading",
+          "bytes": 345
+        },
+        {
+          "entryId": "abnegate",
+          "kind": "sentence",
+          "bytes": 14331
+        },
+        {
+          "entryId": "abnegate",
+          "kind": "word",
+          "bytes": 8414
+        },
+        {
+          "entryId": "abstemious",
+          "kind": "detail",
+          "bytes": 627
+        },
+        {
+          "entryId": "abstemious",
+          "kind": "reading",
+          "bytes": 377
+        }
+      ],
+      "visibleStates": [
+        {
+          "id": "abhorrent",
+          "state": "可离线"
+        },
+        {
+          "id": "abnegate",
+          "state": "可离线"
+        },
+        {
+          "id": "abstemious",
+          "state": "部分可用"
+        },
+        {
+          "id": "acerbic",
+          "state": "在线可读"
+        },
+        {
+          "id": "adamantine",
+          "state": "在线可读"
+        },
+        {
+          "id": "afflatus",
+          "state": "在线可读"
+        },
+        {
+          "id": "alacrity",
+          "state": "在线可读"
+        },
+        {
+          "id": "ambagious",
+          "state": "在线可读"
+        },
+        {
+          "id": "anodyne",
+          "state": "在线可读"
+        }
+      ],
+      "message": "已中断：已确认的资源保留，点「重试缺失」只会补齐缺的部分。"
+    },
+    "resumeSave": {
+      "group": "g2",
+      "confirmedBytesBefore": 45659,
+      "serverRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "save": {
+            "requests": 27,
+            "bytes": 163112
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 0,
+            "reading": 1769,
+            "manifest": 3285,
+            "detail": 3300,
+            "word": 58365,
+            "sentence": 96393,
+            "other": 0
+          }
+        },
+        "count": 27,
+        "paths": [
+          {
+            "path": "/api/groups/g2",
+            "lane": "save",
+            "status": 200,
+            "bytes": 3285
+          },
+          {
+            "path": "/audio/abstemious-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 9035
+          },
+          {
+            "path": "/audio/abstemious-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 12699
+          },
+          {
+            "path": "/api/entries/acerbic/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 288
+          },
+          {
+            "path": "/api/entries/acerbic",
+            "lane": "save",
+            "status": 200,
+            "bytes": 532
+          },
+          {
+            "path": "/audio/acerbic-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8167
+          },
+          {
+            "path": "/audio/acerbic-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 12725
+          },
+          {
+            "path": "/api/entries/adamantine/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 309
+          },
+          {
+            "path": "/api/entries/adamantine",
+            "lane": "save",
+            "status": 200,
+            "bytes": 582
+          },
+          {
+            "path": "/audio/adamantine-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8222
+          },
+          {
+            "path": "/audio/adamantine-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13924
+          },
+          {
+            "path": "/api/entries/afflatus/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 284
+          },
+          {
+            "path": "/api/entries/afflatus",
+            "lane": "save",
+            "status": 200,
+            "bytes": 535
+          },
+          {
+            "path": "/audio/afflatus-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8070
+          },
+          {
+            "path": "/audio/afflatus-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14494
+          },
+          {
+            "path": "/api/entries/alacrity/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 268
+          },
+          {
+            "path": "/api/entries/alacrity",
+            "lane": "save",
+            "status": 200,
+            "bytes": 516
+          },
+          {
+            "path": "/audio/alacrity-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8360
+          },
+          {
+            "path": "/audio/alacrity-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14221
+          },
+          {
+            "path": "/api/entries/ambagious/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 279
+          },
+          {
+            "path": "/api/entries/ambagious",
+            "lane": "save",
+            "status": 200,
+            "bytes": 537
+          },
+          {
+            "path": "/audio/ambagious-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8380
+          },
+          {
+            "path": "/audio/ambagious-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 13745
+          },
+          {
+            "path": "/api/entries/anodyne/reading",
+            "lane": "save",
+            "status": 200,
+            "bytes": 341
+          },
+          {
+            "path": "/api/entries/anodyne",
+            "lane": "save",
+            "status": 200,
+            "bytes": 598
+          },
+          {
+            "path": "/audio/anodyne-word.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 8131
+          },
+          {
+            "path": "/audio/anodyne-sentence.m4a",
+            "lane": "save",
+            "status": 200,
+            "bytes": 14585
+          }
+        ]
+      },
+      "pageMeter": {
+        "browse": {
+          "requests": 0,
+          "bytes": 0
+        },
+        "save": {
+          "requests": 27,
+          "bytes": 163112,
+          "byKind": {
+            "shell": 0,
+            "reading": 1769,
+            "manifest": 3285,
+            "detail": 3300,
+            "word": 58365,
+            "sentence": 96393
+          }
+        },
+        "cacheHits": 0,
+        "failures": 0,
+        "seeded": true
+      },
+      "lastSave": {
+        "groupId": "g2",
+        "mode": "resume",
+        "entries": 9,
+        "newBytes": 159827,
+        "reusedBytes": 45659,
+        "elapsedMs": 1780
+      },
+      "reRequestedConfirmedResources": [],
+      "cache": {
+        "caches": [
+          {
+            "name": "lex-offline-v1",
+            "resources": 80,
+            "bytes": 477153,
+            "files": [
+              {
+                "path": "/",
+                "bytes": 3692
+              },
+              {
+                "path": "/entry.html",
+                "bytes": 3386
+              },
+              {
+                "path": "/styles.css",
+                "bytes": 10406
+              },
+              {
+                "path": "/app.js",
+                "bytes": 13439
+              },
+              {
+                "path": "/entry.js",
+                "bytes": 12718
+              },
+              {
+                "path": "/offline-store.js",
+                "bytes": 14297
+              },
+              {
+                "path": "/meter.js",
+                "bytes": 4507
+              },
+              {
+                "path": "/api/reading",
+                "bytes": 2826
+              },
+              {
+                "path": "/api/entries/abaft/reading",
+                "bytes": 315
+              },
+              {
+                "path": "/api/entries/abaft",
+                "bytes": 544
+              },
+              {
+                "path": "/audio/abaft-word.m4a",
+                "bytes": 7571
+              },
+              {
+                "path": "/audio/abaft-sentence.m4a",
+                "bytes": 11514
+              },
+              {
+                "path": "/api/entries/ablation/reading",
+                "bytes": 329
+              },
+              {
+                "path": "/api/entries/ablation",
+                "bytes": 590
+              },
+              {
+                "path": "/audio/ablation-word.m4a",
+                "bytes": 7958
+              },
+              {
+                "path": "/audio/ablation-sentence.m4a",
+                "bytes": 15546
+              },
+              {
+                "path": "/api/entries/abyssal/reading",
+                "bytes": 303
+              },
+              {
+                "path": "/api/entries/abyssal",
+                "bytes": 543
+              },
+              {
+                "path": "/audio/abyssal-word.m4a",
+                "bytes": 7590
+              },
+              {
+                "path": "/audio/abyssal-sentence.m4a",
+                "bytes": 14498
+              },
+              {
+                "path": "/api/entries/acarpous/reading",
+                "bytes": 294
+              },
+              {
+                "path": "/api/entries/acarpous",
+                "bytes": 549
+              },
+              {
+                "path": "/audio/acarpous-word.m4a",
+                "bytes": 8619
+              },
+              {
+                "path": "/audio/acarpous-sentence.m4a",
+                "bytes": 13760
+              },
+              {
+                "path": "/api/entries/acicula/reading",
+                "bytes": 301
+              },
+              {
+                "path": "/api/entries/acicula",
+                "bytes": 540
+              },
+              {
+                "path": "/audio/acicula-word.m4a",
+                "bytes": 8303
+              },
+              {
+                "path": "/audio/acicula-sentence.m4a",
+                "bytes": 13751
+              },
+              {
+                "path": "/api/entries/aglet/reading",
+                "bytes": 260
+              },
+              {
+                "path": "/api/entries/aglet",
+                "bytes": 501
+              },
+              {
+                "path": "/audio/aglet-word.m4a",
+                "bytes": 7476
+              },
+              {
+                "path": "/audio/aglet-sentence.m4a",
+                "bytes": 13895
+              },
+              {
+                "path": "/api/entries/apricate/reading",
+                "bytes": 281
+              },
+              {
+                "path": "/api/entries/apricate",
+                "bytes": 510
+              },
+              {
+                "path": "/audio/apricate-word.m4a",
+                "bytes": 8063
+              },
+              {
+                "path": "/audio/apricate-sentence.m4a",
+                "bytes": 13650
+              },
+              {
+                "path": "/api/entries/auspicate/reading",
+                "bytes": 292
+              },
+              {
+                "path": "/api/entries/auspicate",
+                "bytes": 548
+              },
+              {
+                "path": "/audio/auspicate-word.m4a",
+                "bytes": 8540
+              },
+              {
+                "path": "/audio/auspicate-sentence.m4a",
+                "bytes": 14283
+              },
+              {
+                "path": "/api/entries/aegis/reading",
+                "bytes": 324
+              },
+              {
+                "path": "/api/entries/aegis",
+                "bytes": 582
+              },
+              {
+                "path": "/audio/aegis-word.m4a",
+                "bytes": 7601
+              },
+              {
+                "path": "/audio/aegis-sentence.m4a",
+                "bytes": 16172
+              },
+              {
+                "path": "/api/entries/abhorrent/reading",
+                "bytes": 358
+              },
+              {
+                "path": "/api/entries/abhorrent",
+                "bytes": 594
+              },
+              {
+                "path": "/audio/abhorrent-word.m4a",
+                "bytes": 7616
+              },
+              {
+                "path": "/audio/abhorrent-sentence.m4a",
+                "bytes": 12392
+              },
+              {
+                "path": "/api/entries/abnegate/reading",
+                "bytes": 345
+              },
+              {
+                "path": "/api/entries/abnegate",
+                "bytes": 605
+              },
+              {
+                "path": "/audio/abnegate-word.m4a",
+                "bytes": 8414
+              },
+              {
+                "path": "/audio/abnegate-sentence.m4a",
+                "bytes": 14331
+              },
+              {
+                "path": "/api/entries/abstemious/reading",
+                "bytes": 377
+              },
+              {
+                "path": "/api/entries/abstemious",
+                "bytes": 627
+              },
+              {
+                "path": "/audio/abstemious-word.m4a",
+                "bytes": 9035
+              },
+              {
+                "path": "/audio/abstemious-sentence.m4a",
+                "bytes": 12699
+              },
+              {
+                "path": "/api/entries/acerbic/reading",
+                "bytes": 288
+              },
+              {
+                "path": "/api/entries/acerbic",
+                "bytes": 532
+              },
+              {
+                "path": "/audio/acerbic-word.m4a",
+                "bytes": 8167
+              },
+              {
+                "path": "/audio/acerbic-sentence.m4a",
+                "bytes": 12725
+              },
+              {
+                "path": "/api/entries/adamantine/reading",
+                "bytes": 309
+              },
+              {
+                "path": "/api/entries/adamantine",
+                "bytes": 582
+              },
+              {
+                "path": "/audio/adamantine-word.m4a",
+                "bytes": 8222
+              },
+              {
+                "path": "/audio/adamantine-sentence.m4a",
+                "bytes": 13924
+              },
+              {
+                "path": "/api/entries/afflatus/reading",
+                "bytes": 284
+              },
+              {
+                "path": "/api/entries/afflatus",
+                "bytes": 535
+              },
+              {
+                "path": "/audio/afflatus-word.m4a",
+                "bytes": 8070
+              },
+              {
+                "path": "/audio/afflatus-sentence.m4a",
+                "bytes": 14494
+              },
+              {
+                "path": "/api/entries/alacrity/reading",
+                "bytes": 268
+              },
+              {
+                "path": "/api/entries/alacrity",
+                "bytes": 516
+              },
+              {
+                "path": "/audio/alacrity-word.m4a",
+                "bytes": 8360
+              },
+              {
+                "path": "/audio/alacrity-sentence.m4a",
+                "bytes": 14221
+              },
+              {
+                "path": "/api/entries/ambagious/reading",
+                "bytes": 279
+              },
+              {
+                "path": "/api/entries/ambagious",
+                "bytes": 537
+              },
+              {
+                "path": "/audio/ambagious-word.m4a",
+                "bytes": 8380
+              },
+              {
+                "path": "/audio/ambagious-sentence.m4a",
+                "bytes": 13745
+              },
+              {
+                "path": "/api/entries/anodyne/reading",
+                "bytes": 341
+              },
+              {
+                "path": "/api/entries/anodyne",
+                "bytes": 598
+              },
+              {
+                "path": "/audio/anodyne-word.m4a",
+                "bytes": 8131
+              },
+              {
+                "path": "/audio/anodyne-sentence.m4a",
+                "bytes": 14585
+              }
+            ]
+          }
+        ],
+        "totalBytes": 477153,
+        "totalResources": 80,
+        "categories": {
+          "shell": {
+            "resources": 7,
+            "bytes": 62445
+          },
+          "reading": {
+            "resources": 1,
+            "bytes": 2826
+          },
+          "detail": {
+            "resources": 36,
+            "bytes": 15581
+          },
+          "audio": {
+            "resources": 36,
+            "bytes": 396301
+          }
+        },
+        "estimate": {
+          "usage": 594181,
+          "quota": 10738012421
+        }
+      },
+      "allEntriesComplete": true
+    },
+    "offlineRead": {
+      "list": {
+        "rows": [
+          {
+            "id": "abaft",
+            "state": "可离线"
+          },
+          {
+            "id": "ablation",
+            "state": "可离线"
+          },
+          {
+            "id": "abyssal",
+            "state": "可离线"
+          },
+          {
+            "id": "acarpous",
+            "state": "可离线"
+          },
+          {
+            "id": "acicula",
+            "state": "可离线"
+          },
+          {
+            "id": "aegis",
+            "state": "可离线"
+          },
+          {
+            "id": "aglet",
+            "state": "可离线"
+          },
+          {
+            "id": "apricate",
+            "state": "可离线"
+          },
+          {
+            "id": "auspicate",
+            "state": "可离线"
+          },
+          {
+            "id": "abhorrent",
+            "state": "可离线"
+          },
+          {
+            "id": "abnegate",
+            "state": "可离线"
+          },
+          {
+            "id": "abstemious",
+            "state": "可离线"
+          },
+          {
+            "id": "acerbic",
+            "state": "可离线"
+          },
+          {
+            "id": "adamantine",
+            "state": "可离线"
+          },
+          {
+            "id": "afflatus",
+            "state": "可离线"
+          },
+          {
+            "id": "alacrity",
+            "state": "可离线"
+          },
+          {
+            "id": "ambagious",
+            "state": "可离线"
+          },
+          {
+            "id": "anodyne",
+            "state": "可离线"
+          },
+          {
+            "id": "abscission",
+            "state": "在线可读"
+          },
+          {
+            "id": "accipitrine",
+            "state": "在线可读"
+          },
+          {
+            "id": "adumbrate",
+            "state": "在线可读"
+          },
+          {
+            "id": "aleatory",
+            "state": "在线可读"
+          },
+          {
+            "id": "argute",
+            "state": "在线可读"
+          },
+          {
+            "id": "assiduous",
+            "state": "在线可读"
+          },
+          {
+            "id": "atrabilious",
+            "state": "在线可读"
+          },
+          {
+            "id": "aureate",
+            "state": "在线可读"
+          }
+        ],
+        "banner": "离线状态：下面标为「可离线」的词条及其音频都能打开；其它条目保留状态，联网后可继续。",
+        "meter": {
+          "browse": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "save": {
+            "requests": 0,
+            "bytes": 0,
+            "byKind": {
+              "shell": 0,
+              "reading": 0,
+              "manifest": 0,
+              "detail": 0,
+              "word": 0,
+              "sentence": 0
+            }
+          },
+          "cacheHits": 1,
+          "failures": 0,
+          "seeded": true
+        }
+      },
+      "listRequests": {
+        "byLane": {
+          "browse": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "save": {
+            "requests": 0,
+            "bytes": 0
+          }
+        },
+        "byKind": {
+          "browse": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          },
+          "save": {
+            "shell": 0,
+            "reading": 0,
+            "manifest": 0,
+            "detail": 0,
+            "word": 0,
+            "sentence": 0,
+            "other": 0
+          }
+        },
+        "count": 0,
+        "paths": [],
+        "content": {
+          "count": 0,
+          "bytes": 0,
+          "paths": []
+        }
+      },
+      "savedEntry": {
+        "word": "abaft",
+        "phonetic": "/əˈbæft/",
+        "example": "The wind was abaft the beam.",
+        "audioButtons": [
+          {
+            "label": "单词朗读",
+            "size": "7.4 KB · 已存"
+          },
+          {
+            "label": "例句朗读",
+            "size": "11.2 KB · 已存"
+          }
+        ],
+        "recoverVisible": false,
+        "banner": "离线状态：仅显示本机已保存的内容。未保存部分保留状态，联网后可继续。",
+        "audio": {
+          "played": true,
+          "duration": 1.671837,
+          "source": "offline-cache"
+        },
+        "requests": {
+          "byLane": {
+            "browse": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "save": {
+              "requests": 0,
+              "bytes": 0
+            }
+          },
+          "byKind": {
+            "browse": {
+              "shell": 0,
+              "reading": 0,
+              "manifest": 0,
+              "detail": 0,
+              "word": 0,
+              "sentence": 0,
+              "other": 0
+            },
+            "save": {
+              "shell": 0,
+              "reading": 0,
+              "manifest": 0,
+              "detail": 0,
+              "word": 0,
+              "sentence": 0,
+              "other": 0
+            }
+          },
+          "count": 0,
+          "paths": [],
+          "content": {
+            "count": 0,
+            "bytes": 0,
+            "paths": []
+          }
+        }
+      },
+      "unsavedEntry": {
+        "lightText": "阅读资源暂时取不到。",
+        "recoverVisible": true,
+        "recoverText": "轻量阅读未能加载：可能离线且本条尚未保存。回到列表可选择已保存词条，联网后可重试。",
+        "banner": "离线状态：仅显示本机已保存的内容。未保存部分保留状态，联网后可继续。",
+        "requests": {
+          "byLane": {
+            "browse": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "save": {
+              "requests": 0,
+              "bytes": 0
+            }
+          },
+          "byKind": {
+            "browse": {
+              "shell": 0,
+              "reading": 0,
+              "manifest": 0,
+              "detail": 0,
+              "word": 0,
+              "sentence": 0,
+              "other": 0
+            },
+            "save": {
+              "shell": 0,
+              "reading": 0,
+              "manifest": 0,
+              "detail": 0,
+              "word": 0,
+              "sentence": 0,
+              "other": 0
+            }
+          },
+          "count": 0,
+          "paths": [],
+          "content": {
+            "count": 0,
+            "bytes": 0,
+            "paths": []
+          }
+        }
+      },
+      "serviceWorkerUpdateChecks": 0
+    },
+    "finalCache": {
+      "caches": [
+        {
+          "name": "lex-offline-v1",
+          "resources": 80,
+          "bytes": 477153,
+          "files": [
+            {
+              "path": "/",
+              "bytes": 3692
+            },
+            {
+              "path": "/entry.html",
+              "bytes": 3386
+            },
+            {
+              "path": "/styles.css",
+              "bytes": 10406
+            },
+            {
+              "path": "/app.js",
+              "bytes": 13439
+            },
+            {
+              "path": "/entry.js",
+              "bytes": 12718
+            },
+            {
+              "path": "/offline-store.js",
+              "bytes": 14297
+            },
+            {
+              "path": "/meter.js",
+              "bytes": 4507
+            },
+            {
+              "path": "/api/reading",
+              "bytes": 2826
+            },
+            {
+              "path": "/api/entries/abaft/reading",
+              "bytes": 315
+            },
+            {
+              "path": "/api/entries/abaft",
+              "bytes": 544
+            },
+            {
+              "path": "/audio/abaft-word.m4a",
+              "bytes": 7571
+            },
+            {
+              "path": "/audio/abaft-sentence.m4a",
+              "bytes": 11514
+            },
+            {
+              "path": "/api/entries/ablation/reading",
+              "bytes": 329
+            },
+            {
+              "path": "/api/entries/ablation",
+              "bytes": 590
+            },
+            {
+              "path": "/audio/ablation-word.m4a",
+              "bytes": 7958
+            },
+            {
+              "path": "/audio/ablation-sentence.m4a",
+              "bytes": 15546
+            },
+            {
+              "path": "/api/entries/abyssal/reading",
+              "bytes": 303
+            },
+            {
+              "path": "/api/entries/abyssal",
+              "bytes": 543
+            },
+            {
+              "path": "/audio/abyssal-word.m4a",
+              "bytes": 7590
+            },
+            {
+              "path": "/audio/abyssal-sentence.m4a",
+              "bytes": 14498
+            },
+            {
+              "path": "/api/entries/acarpous/reading",
+              "bytes": 294
+            },
+            {
+              "path": "/api/entries/acarpous",
+              "bytes": 549
+            },
+            {
+              "path": "/audio/acarpous-word.m4a",
+              "bytes": 8619
+            },
+            {
+              "path": "/audio/acarpous-sentence.m4a",
+              "bytes": 13760
+            },
+            {
+              "path": "/api/entries/acicula/reading",
+              "bytes": 301
+            },
+            {
+              "path": "/api/entries/acicula",
+              "bytes": 540
+            },
+            {
+              "path": "/audio/acicula-word.m4a",
+              "bytes": 8303
+            },
+            {
+              "path": "/audio/acicula-sentence.m4a",
+              "bytes": 13751
+            },
+            {
+              "path": "/api/entries/aglet/reading",
+              "bytes": 260
+            },
+            {
+              "path": "/api/entries/aglet",
+              "bytes": 501
+            },
+            {
+              "path": "/audio/aglet-word.m4a",
+              "bytes": 7476
+            },
+            {
+              "path": "/audio/aglet-sentence.m4a",
+              "bytes": 13895
+            },
+            {
+              "path": "/api/entries/apricate/reading",
+              "bytes": 281
+            },
+            {
+              "path": "/api/entries/apricate",
+              "bytes": 510
+            },
+            {
+              "path": "/audio/apricate-word.m4a",
+              "bytes": 8063
+            },
+            {
+              "path": "/audio/apricate-sentence.m4a",
+              "bytes": 13650
+            },
+            {
+              "path": "/api/entries/auspicate/reading",
+              "bytes": 292
+            },
+            {
+              "path": "/api/entries/auspicate",
+              "bytes": 548
+            },
+            {
+              "path": "/audio/auspicate-word.m4a",
+              "bytes": 8540
+            },
+            {
+              "path": "/audio/auspicate-sentence.m4a",
+              "bytes": 14283
+            },
+            {
+              "path": "/api/entries/aegis/reading",
+              "bytes": 324
+            },
+            {
+              "path": "/api/entries/aegis",
+              "bytes": 582
+            },
+            {
+              "path": "/audio/aegis-word.m4a",
+              "bytes": 7601
+            },
+            {
+              "path": "/audio/aegis-sentence.m4a",
+              "bytes": 16172
+            },
+            {
+              "path": "/api/entries/abhorrent/reading",
+              "bytes": 358
+            },
+            {
+              "path": "/api/entries/abhorrent",
+              "bytes": 594
+            },
+            {
+              "path": "/audio/abhorrent-word.m4a",
+              "bytes": 7616
+            },
+            {
+              "path": "/audio/abhorrent-sentence.m4a",
+              "bytes": 12392
+            },
+            {
+              "path": "/api/entries/abnegate/reading",
+              "bytes": 345
+            },
+            {
+              "path": "/api/entries/abnegate",
+              "bytes": 605
+            },
+            {
+              "path": "/audio/abnegate-word.m4a",
+              "bytes": 8414
+            },
+            {
+              "path": "/audio/abnegate-sentence.m4a",
+              "bytes": 14331
+            },
+            {
+              "path": "/api/entries/abstemious/reading",
+              "bytes": 377
+            },
+            {
+              "path": "/api/entries/abstemious",
+              "bytes": 627
+            },
+            {
+              "path": "/audio/abstemious-word.m4a",
+              "bytes": 9035
+            },
+            {
+              "path": "/audio/abstemious-sentence.m4a",
+              "bytes": 12699
+            },
+            {
+              "path": "/api/entries/acerbic/reading",
+              "bytes": 288
+            },
+            {
+              "path": "/api/entries/acerbic",
+              "bytes": 532
+            },
+            {
+              "path": "/audio/acerbic-word.m4a",
+              "bytes": 8167
+            },
+            {
+              "path": "/audio/acerbic-sentence.m4a",
+              "bytes": 12725
+            },
+            {
+              "path": "/api/entries/adamantine/reading",
+              "bytes": 309
+            },
+            {
+              "path": "/api/entries/adamantine",
+              "bytes": 582
+            },
+            {
+              "path": "/audio/adamantine-word.m4a",
+              "bytes": 8222
+            },
+            {
+              "path": "/audio/adamantine-sentence.m4a",
+              "bytes": 13924
+            },
+            {
+              "path": "/api/entries/afflatus/reading",
+              "bytes": 284
+            },
+            {
+              "path": "/api/entries/afflatus",
+              "bytes": 535
+            },
+            {
+              "path": "/audio/afflatus-word.m4a",
+              "bytes": 8070
+            },
+            {
+              "path": "/audio/afflatus-sentence.m4a",
+              "bytes": 14494
+            },
+            {
+              "path": "/api/entries/alacrity/reading",
+              "bytes": 268
+            },
+            {
+              "path": "/api/entries/alacrity",
+              "bytes": 516
+            },
+            {
+              "path": "/audio/alacrity-word.m4a",
+              "bytes": 8360
+            },
+            {
+              "path": "/audio/alacrity-sentence.m4a",
+              "bytes": 14221
+            },
+            {
+              "path": "/api/entries/ambagious/reading",
+              "bytes": 279
+            },
+            {
+              "path": "/api/entries/ambagious",
+              "bytes": 537
+            },
+            {
+              "path": "/audio/ambagious-word.m4a",
+              "bytes": 8380
+            },
+            {
+              "path": "/audio/ambagious-sentence.m4a",
+              "bytes": 13745
+            },
+            {
+              "path": "/api/entries/anodyne/reading",
+              "bytes": 341
+            },
+            {
+              "path": "/api/entries/anodyne",
+              "bytes": 598
+            },
+            {
+              "path": "/audio/anodyne-word.m4a",
+              "bytes": 8131
+            },
+            {
+              "path": "/audio/anodyne-sentence.m4a",
+              "bytes": 14585
+            }
+          ]
+        }
+      ],
+      "totalBytes": 477153,
+      "totalResources": 80,
+      "categories": {
+        "shell": {
+          "resources": 7,
+          "bytes": 62445
+        },
+        "reading": {
+          "resources": 1,
+          "bytes": 2826
+        },
+        "detail": {
+          "resources": 36,
+          "bytes": 15581
+        },
+        "audio": {
+          "resources": 36,
+          "bytes": 396301
+        }
+      },
+      "estimate": {
+        "usage": 594181,
+        "quota": 10738012421
+      }
+    },
+    "offlineSaveTraffic": {
+      "firstGroupSave": {
+        "group": "g1",
+        "newBytes": 206396,
+        "saveLane": {
+          "requests": 45,
+          "bytes": 274871
+        },
+        "breakdown": {
+          "shell": 62445,
+          "reading": 5525,
+          "manifest": 3204,
+          "detail": 4907,
+          "word": 71721,
+          "sentence": 127069,
+          "other": 0
+        }
+      },
+      "resumedSave": {
+        "group": "g2",
+        "alreadyConfirmedBeforeResume": 45659,
+        "reusedBytes": 45659,
+        "newBytes": 159827,
+        "saveLane": {
+          "requests": 27,
+          "bytes": 163112
+        },
+        "breakdown": {
+          "shell": 0,
+          "reading": 1769,
+          "manifest": 3285,
+          "detail": 3300,
+          "word": 58365,
+          "sentence": 96393,
+          "other": 0
+        },
+        "reDownloadedConfirmedResources": []
+      },
+      "note": "离线保存流量单独计量：只有带 x-offline-fetch 头的请求记入这一条线；已确认的资源在重试时不再请求。"
+    },
+    "perPathTraffic": [
+      {
+        "path": "/offline-store.js",
+        "lane": "browse",
+        "requests": 2,
+        "bytes": 28594
+      },
+      {
+        "path": "/sw.js",
+        "lane": "browse",
+        "requests": 1,
+        "bytes": 3001
+      },
+      {
+        "path": "/audio/aegis-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 16172
+      },
+      {
+        "path": "/audio/ablation-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 15546
+      },
+      {
+        "path": "/audio/anodyne-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 14585
+      },
+      {
+        "path": "/audio/abyssal-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 14498
+      },
+      {
+        "path": "/audio/afflatus-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 14494
+      },
+      {
+        "path": "/audio/auspicate-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 14283
+      },
+      {
+        "path": "/audio/alacrity-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 14221
+      },
+      {
+        "path": "/audio/adamantine-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13924
+      },
+      {
+        "path": "/audio/aglet-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13895
+      },
+      {
+        "path": "/audio/acarpous-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13760
+      },
+      {
+        "path": "/audio/acicula-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13751
+      },
+      {
+        "path": "/audio/ambagious-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13745
+      },
+      {
+        "path": "/audio/apricate-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13650
+      },
+      {
+        "path": "/app.js",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 13439
+      },
+      {
+        "path": "/audio/acerbic-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 12725
+      },
+      {
+        "path": "/entry.js",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 12718
+      },
+      {
+        "path": "/audio/abstemious-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 12699
+      },
+      {
+        "path": "/audio/abaft-sentence.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 11514
+      },
+      {
+        "path": "/styles.css",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 10406
+      },
+      {
+        "path": "/audio/abstemious-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 9035
+      },
+      {
+        "path": "/audio/acarpous-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8619
+      },
+      {
+        "path": "/audio/auspicate-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8540
+      },
+      {
+        "path": "/audio/ambagious-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8380
+      },
+      {
+        "path": "/audio/alacrity-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8360
+      },
+      {
+        "path": "/audio/acicula-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8303
+      },
+      {
+        "path": "/audio/adamantine-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8222
+      },
+      {
+        "path": "/audio/acerbic-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8167
+      },
+      {
+        "path": "/audio/anodyne-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8131
+      },
+      {
+        "path": "/audio/afflatus-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8070
+      },
+      {
+        "path": "/audio/apricate-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 8063
+      },
+      {
+        "path": "/audio/ablation-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 7958
+      },
+      {
+        "path": "/audio/aegis-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 7601
+      },
+      {
+        "path": "/audio/abyssal-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 7590
+      },
+      {
+        "path": "/audio/abaft-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 7571
+      },
+      {
+        "path": "/audio/aglet-word.m4a",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 7476
+      },
+      {
+        "path": "/meter.js",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 4507
+      },
+      {
+        "path": "/",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 3692
+      },
+      {
+        "path": "/entry.html",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 3386
+      },
+      {
+        "path": "/api/groups/g2",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 3285
+      },
+      {
+        "path": "/api/groups/g1",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 3204
+      },
+      {
+        "path": "/api/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 2826
+      },
+      {
+        "path": "/api/entries/anodyne",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 598
+      },
+      {
+        "path": "/api/entries/ablation",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 590
+      },
+      {
+        "path": "/api/entries/aegis",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 582
+      },
+      {
+        "path": "/api/entries/adamantine",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 582
+      },
+      {
+        "path": "/api/entries/acarpous",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 549
+      },
+      {
+        "path": "/api/entries/auspicate",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 548
+      },
+      {
+        "path": "/api/entries/abaft",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 544
+      },
+      {
+        "path": "/api/entries/abyssal",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 543
+      },
+      {
+        "path": "/api/entries/acicula",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 540
+      },
+      {
+        "path": "/api/entries/ambagious",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 537
+      },
+      {
+        "path": "/api/entries/afflatus",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 535
+      },
+      {
+        "path": "/api/entries/acerbic",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 532
+      },
+      {
+        "path": "/api/entries/alacrity",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 516
+      },
+      {
+        "path": "/api/entries/apricate",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 510
+      },
+      {
+        "path": "/api/entries/aglet",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 501
+      },
+      {
+        "path": "/api/entries/anodyne/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 341
+      },
+      {
+        "path": "/api/entries/ablation/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 329
+      },
+      {
+        "path": "/api/entries/aegis/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 324
+      },
+      {
+        "path": "/api/entries/abaft/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 315
+      },
+      {
+        "path": "/api/entries/adamantine/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 309
+      },
+      {
+        "path": "/api/entries/abyssal/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 303
+      },
+      {
+        "path": "/api/entries/acicula/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 301
+      },
+      {
+        "path": "/api/entries/acarpous/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 294
+      },
+      {
+        "path": "/api/entries/auspicate/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 292
+      },
+      {
+        "path": "/api/entries/acerbic/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 288
+      },
+      {
+        "path": "/api/entries/afflatus/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 284
+      },
+      {
+        "path": "/api/entries/apricate/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 281
+      },
+      {
+        "path": "/api/entries/ambagious/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 279
+      },
+      {
+        "path": "/api/entries/alacrity/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 268
+      },
+      {
+        "path": "/api/entries/aglet/reading",
+        "lane": "save",
+        "requests": 1,
+        "bytes": 260
+      }
+    ]
+  },
+  "notes": [
+    {
+      "step": "cold-visit",
+      "browseBytes": 36070,
+      "saveBytes": 0,
+      "cacheBytes": 0
+    },
+    {
+      "step": "light-entry",
+      "browseBytes": 32532,
+      "audioRequested": false
+    },
+    {
+      "step": "detailed-entry",
+      "requests": 1
+    },
+    {
+      "step": "group-save",
+      "newBytes": 206396,
+      "reusedBytes": 0,
+      "saveLaneBytes": 274871
+    },
+    {
+      "step": "interrupted-save",
+      "confirmed": 2,
+      "partial": 1,
+      "requests": 11,
+      "bytes": 48944
+    },
+    {
+      "step": "resume-save",
+      "reusedBytes": 45659,
+      "newBytes": 159827,
+      "reRequestedConfirmed": 0
+    },
+    {
+      "step": "offline-read",
+      "savedEntryLoads": true,
+      "audioPlayed": true,
+      "unsavedHasRecover": true
+    }
+  ]
+}
