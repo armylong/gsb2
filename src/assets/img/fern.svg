@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="蕨类植物插图">
+  <defs>
+    <linearGradient id="fernBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef6ec"/>
+      <stop offset="1" stop-color="#dcebd6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#fernBg)"/>
+  <g fill="none" stroke="#2f6b3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 主叶轴 -->
+    <path d="M100 178 C98 140 100 96 104 40"/>
+    <!-- 羽片（左右成对） -->
+    <path d="M101 158 C84 154 66 146 52 132 C70 132 88 140 101 150 Z" fill="#5b9a63" stroke="#2f6b3f"/>
+    <path d="M101 158 C118 154 136 146 150 132 C132 132 114 140 101 150 Z" fill="#5b9a63" stroke="#2f6b3f"/>
+    <path d="M101 138 C86 134 70 126 58 113 C74 113 90 121 101 131 Z" fill="#67a86e" stroke="#2f6b3f"/>
+    <path d="M102 138 C117 134 133 126 145 113 C129 113 113 121 102 131 Z" fill="#67a86e" stroke="#2f6b3f"/>
+    <path d="M102 118 C89 114 76 107 66 96 C80 96 94 103 102 111 Z" fill="#74b37a" stroke="#2f6b3f"/>
+    <path d="M103 118 C116 114 129 107 139 96 C125 96 111 103 103 111 Z" fill="#74b37a" stroke="#2f6b3f"/>
+    <path d="M103 98 C92 95 81 89 73 80 C85 80 97 86 103 92 Z" fill="#82bf87" stroke="#2f6b3f"/>
+    <path d="M104 98 C115 95 126 89 134 80 C122 80 110 86 104 92 Z" fill="#82bf87" stroke="#2f6b3f"/>
+    <path d="M104 78 C96 76 88 71 82 64 C91 64 100 69 104 73 Z" fill="#90cb93" stroke="#2f6b3f"/>
+    <path d="M105 78 C113 76 121 71 127 64 C118 64 109 69 105 73 Z" fill="#90cb93" stroke="#2f6b3f"/>
+    <path d="M104 58 C100 54 99 48 104 40 C109 48 108 54 104 58 Z" fill="#9ed7a1" stroke="#2f6b3f"/>
+    <!-- 孢子囊群小点 -->
+    <g fill="#8a5a2b" stroke="none">
+      <circle cx="78" cy="140" r="2.1"/><circle cx="88" cy="144" r="2.1"/>
+      <circle cx="124" cy="140" r="2.1"/><circle cx="114" cy="144" r="2.1"/>
+      <circle cx="82" cy="122" r="1.9"/><circle cx="92" cy="126" r="1.9"/>
+      <circle cx="122" cy="122" r="1.9"/><circle cx="112" cy="126" r="1.9"/>
+      <circle cx="88" cy="104" r="1.7"/><circle cx="118" cy="104" r="1.7"/>
+    </g>
+    <!-- 根状茎 -->
+    <path d="M84 178 C92 172 108 172 116 178" stroke="#6b4a2b" stroke-width="5"/>
+    <path d="M90 176 l-6 8 M100 175 l0 9 M110 176 l6 8" stroke="#6b4a2b" stroke-width="1.8"/>
+  </g>
+</svg>

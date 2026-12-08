@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-flora-base="{{BASE}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PAGE_TITLE}} · {{SITE_TITLE}}</title>
+  <meta name="description" content="{{FEATURE_DESCRIPTION}}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e4efe2'/%3E%3Cpath d='M16 26V8M16 16c-5-1-8-4-9-9 5 1 8 4 9 9zm0 3c5-1 8-4 9-9-5 1-8 4-9 9z' stroke='%232f6b3f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{BASE}}assets/css/base.css">
+  <script>window.FLORA_BASE = "{{BASE}}";</script>
+</head>
+<body data-page="feature" data-category="{{CATEGORY_SLUG}}" data-feature="{{FEATURE_KEY}}">
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="{{BASE}}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2f6b3f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21 C12 15 12 9 12 4"/>
+            <path d="M12 12 C8 11 5 8 4 4 C9 5 12 8 12 12 Z"/>
+            <path d="M12 15 C16 14 19 11 20 7 C15 8 12 11 12 15 Z"/>
+          </svg>
+        </span>
+        <span>{{SITE_TITLE}}<small>FLORA · {{FEATURE_LABEL}}独立页</small></span>
+      </a>
+      <nav class="site-nav" aria-label="分类导航">
+        {{NAV_LINKS}}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{{BASE}}">首页</a>
+      <span class="sep">/</span>
+      <a href="{{BACK_HREF}}">{{CATEGORY_NAME}}</a>
+      <span class="sep">/</span>
+      <span aria-current="page">{{FEATURE_LABEL}}</span>
+    </nav>
+
+    <a class="back-link" href="{{BACK_HREF}}">← 返回{{CATEGORY_NAME}}分类页</a>
+
+    <section class="standalone-shell">
+      <h1 style="margin:0 0 6px;font-size:1.45rem;color:var(--green-dark)">{{FEATURE_HEADING}}</h1>
+      <p class="page-sub">{{FEATURE_DESCRIPTION}}</p>
+      <div id="{{SLOT_ID}}" class="standalone-tool-slot" data-standalone-slot="{{FEATURE_KEY}}">
+        <div class="feature-loading">
+          <div class="spinner" aria-hidden="true"></div>
+          正在加载{{FEATURE_LABEL}}按需脚本、样式与辅助数据…
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>{{SITE_TITLE}} · {{FEATURE_LABEL}}深链接可收藏、可直接刷新</span>
+      <span>挂载 base=<code>{{BASE}}</code> · 本页入口 <code>assets/js/{{FEATURE_ENTRY}}.js</code></span>
+    </div>
+  </footer>
+
+  <script type="module" src="{{BASE}}assets/js/app.js"></script>
+  <script type="module" src="{{BASE}}assets/js/{{FEATURE_ENTRY}}.js"></script>
+</body>
+</html>

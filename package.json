@@ -1,0 +1,26 @@
+{
+  "name": "flora-static-release-sample",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "植物志静态站发布样例：同一份源码构建根目录/子目录两种挂载，含故意损坏样例与真实浏览器按需资源检查报告",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:root": "node scripts/build.mjs --base=/ --out=dist/root",
+    "build:sub": "node scripts/build.mjs --base=/flora/ --out=dist/sub",
+    "make:broken": "node scripts/make-broken.mjs",
+    "serve:root": "node scripts/serve.mjs dist/root --port 8788",
+    "serve:sub": "node scripts/serve.mjs dist/sub --mount /flora --port 8789",
+    "serve:broken": "node scripts/serve.mjs samples/broken-release --mount /archive/flora --port 8790",
+    "serve:all": "node scripts/serve-all.mjs",
+    "check": "node scripts/check.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

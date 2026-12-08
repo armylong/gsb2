@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "测量工具辅助数据：图解 SVG 视图坐标与实际长度的换算预设。单位为 SVG 用户单位/厘米。",
+  "defaultPreset": "diagram-standard",
+  "presets": [
+    {
+      "id": "diagram-standard",
+      "name": "图解标准比例",
+      "unitsPerCm": 100,
+      "note": "标准形态图解：100 个绘图单位 ≈ 1 cm"
+    },
+    {
+      "id": "leaf-closeup",
+      "name": "叶片特写比例",
+      "unitsPerCm": 60,
+      "note": "局部特写：60 个绘图单位 ≈ 1 cm（同一距离读数更大）"
+    },
+    {
+      "id": "specimen-wide",
+      "name": "标本全景比例",
+      "unitsPerCm": 180,
+      "note": "整株全景：180 个绘图单位 ≈ 1 cm"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="苔藓植物插图">
+  <defs>
+    <linearGradient id="mossBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0f7e9"/>
+      <stop offset="1" stop-color="#d9e8cf"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#mossBg)"/>
+  <!-- 藓层基底 -->
+  <path d="M30 168 C60 150 140 150 170 168 C140 182 60 182 30 168 Z" fill="#7fae6a" stroke="#4a7a3c" stroke-width="2"/>
+  <g stroke="#3f6b34" stroke-width="2" stroke-linecap="round" fill="none">
+    <!-- 苔藓茎与叶 -->
+    <g>
+      <path d="M62 166 C60 150 62 138 66 126"/>
+      <path d="M66 138 l-10 -6 M66 132 l10 -6 M64 150 l-11 -4 M64 146 l11 -5" stroke-width="3" stroke="#5f9448"/>
+    </g>
+    <g>
+      <path d="M100 168 C99 148 100 132 102 116"/>
+      <path d="M102 128 l-12 -7 M102 122 l12 -7 M101 142 l-12 -5 M101 138 l12 -6 M100 156 l-11 -4 M100 152 l11 -5" stroke-width="3" stroke="#6fa354"/>
+    </g>
+    <g>
+      <path d="M138 166 C140 150 138 138 134 126"/>
+      <path d="M134 138 l-10 -6 M134 132 l10 -6 M136 150 l-11 -4 M136 146 l11 -5" stroke-width="3" stroke="#5f9448"/>
+    </g>
+    <!-- 孢蒴柄与孢蒴（葫芦藓式） -->
+    <path d="M84 166 C82 130 78 96 74 66" stroke="#8a6a3a" stroke-width="2.2"/>
+    <path d="M118 166 C122 132 128 104 132 78" stroke="#8a6a3a" stroke-width="2.2"/>
+    <path d="M100 168 C100 128 100 92 100 58" stroke="#8a6a3a" stroke-width="2.2"/>
+  </g>
+  <g stroke="#6e4f24" stroke-width="1.6">
+    <path d="M74 66 C66 62 62 54 66 48 C74 44 82 50 80 58 C79 62 77 65 74 66 Z" fill="#b98a45"/>
+    <path d="M132 78 C124 74 120 66 124 60 C132 56 140 62 138 70 C137 74 135 77 132 78 Z" fill="#c79a52"/>
+    <path d="M100 58 C92 54 90 44 96 38 C104 34 112 42 108 50 C107 54 104 57 100 58 Z" fill="#b98a45"/>
+  </g>
+  <!-- 金发藓式高茎 -->
+  <g stroke="#3f6b34" stroke-width="2" stroke-linecap="round">
+    <path d="M156 168 C156 140 158 118 162 96"/>
+    <path d="M162 104 l-8 -8 M162 104 l8 -8 M160 120 l-9 -7 M160 120 l9 -7 M158 138 l-9 -6 M158 138 l9 -6 M157 154 l-8 -5 M157 154 l8 -5" stroke="#7fb063" stroke-width="3"/>
+    <rect x="157" y="84" width="10" height="14" rx="3" fill="#c9a86a" stroke="#6e4f24"/>
+  </g>
+</svg>

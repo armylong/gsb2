@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-flora-base="/archive/flora/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>秦岭植物志 · 本地发布样例 · 分类深链接 / 图解 / 测量工具</title>
+  <meta name="description" content="一份可在根目录或档案网站子目录发布的植物志静态站。首页、分类深链接、可单独打开的例图与测量工具均为真实页面与按需资源。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e4efe2'/%3E%3Cpath d='M16 26V8M16 16c-5-1-8-4-9-9 5 1 8 4 9 9zm0 3c5-1 8-4 9-9-5 1-8 4-9 9z' stroke='%232f6b3f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/archive/flora/assets/css/base.css">
+  <script>window.FLORA_BASE = "/archive/flora/";</script>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="/archive/flora/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2f6b3f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21 C12 15 12 9 12 4"/>
+            <path d="M12 12 C8 11 5 8 4 4 C9 5 12 8 12 12 Z"/>
+            <path d="M12 15 C16 14 19 11 20 7 C15 8 12 11 12 15 Z"/>
+          </svg>
+        </span>
+        <span>秦岭植物志<small>FLORA · 本地发布样例</small></span>
+      </a>
+      <nav class="site-nav" aria-label="分类导航">
+        <a href="/archive/flora/" data-nav="home">首页</a>
+        <a href="/archive/flora/categories/fern/" data-nav="fern">蕨类</a>
+        <a href="/archive/flora/categories/moss/" data-nav="moss">苔藓</a>
+        <a href="/archive/flora/categories/conifer/" data-nav="conifer">裸子</a>
+        <a href="/archive/flora/categories/orchid/" data-nav="orchid">兰科</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>秦岭植物志 · 按需资源发布样例</h1>
+      <p>首页与分类页为静态产物；「图解」与「测量工具」的脚本、样式和辅助数据在点击或打开独立深链接时才按需加载。
+         同一份源码可构建到站点根目录，也可构建到档案网站的一层子目录。</p>
+      <div class="hero-meta">
+        <span class="chip">构建挂载基线 <code style="background:rgba(255,255,255,.18);color:#fff">/archive/flora/</code></span>
+        <span class="chip">4 个分类 · 12 个标本</span>
+        <span class="chip">分类深链接可收藏 / 可刷新</span>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>植物分类</h2>
+      <span>点击卡片进入分类页；每个标本均可打开图解与测量工具</span>
+    </div>
+    <section class="cat-grid" aria-label="分类列表">
+      
+      <a class="cat-card" href="/archive/flora/categories/fern/">
+        <div class="cat-thumb">
+          <img src="/archive/flora/assets/img/fern.svg" alt="蕨类植物门插图" width="200" height="125" loading="lazy">
+        </div>
+        <div class="cat-card-body">
+          <h3>蕨类植物门</h3>
+          <p class="latin">Pteridophyta</p>
+          <p class="summary">喜阴湿的维管植物，以孢子繁殖，叶片多为羽状复叶；常见于林下、溪谷与岩缝。</p>
+          <span class="cat-meta">3 种标本 · 图解 / 测量工具</span>
+        </div>
+      </a>
+
+      <a class="cat-card" href="/archive/flora/categories/moss/">
+        <div class="cat-thumb">
+          <img src="/archive/flora/assets/img/moss.svg" alt="苔藓植物门插图" width="200" height="125" loading="lazy">
+        </div>
+        <div class="cat-card-body">
+          <h3>苔藓植物门</h3>
+          <p class="latin">Bryophyta</p>
+          <p class="summary">体型矮小的非维管植物，无真正的根，靠假根附着；对湿度与空气质量敏感，是良好的环境指示类群。</p>
+          <span class="cat-meta">3 种标本 · 图解 / 测量工具</span>
+        </div>
+      </a>
+
+      <a class="cat-card" href="/archive/flora/categories/conifer/">
+        <div class="cat-thumb">
+          <img src="/archive/flora/assets/img/conifer.svg" alt="裸子植物门插图" width="200" height="125" loading="lazy">
+        </div>
+        <div class="cat-card-body">
+          <h3>裸子植物门</h3>
+          <p class="latin">Gymnospermae</p>
+          <p class="summary">种子裸露、无子房包被的木本植物；多为常绿针叶树，是山地森林的主要建群种。</p>
+          <span class="cat-meta">3 种标本 · 图解 / 测量工具</span>
+        </div>
+      </a>
+
+      <a class="cat-card" href="/archive/flora/categories/orchid/">
+        <div class="cat-thumb">
+          <img src="/archive/flora/assets/img/orchid.svg" alt="被子植物 · 兰科插图" width="200" height="125" loading="lazy">
+        </div>
+        <div class="cat-card-body">
+          <h3>被子植物 · 兰科</h3>
+          <p class="latin">Orchidaceae</p>
+          <p class="summary">花结构高度特化的虫媒大科：具合蕊柱与唇瓣，种子极细小；很多种类与真菌共生，对生境要求苛刻。</p>
+          <span class="cat-meta">3 种标本 · 图解 / 测量工具</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="section-title">
+      <h2>发布与检查</h2>
+      <span>交付前运行 <code>npm run verify</code>，由真实浏览器遍历两种挂载位置并生成资源报告</span>
+    </div>
+    <section class="standalone-shell">
+      <p class="page-sub" style="margin-bottom:8px">本样例刻意覆盖了任务中的故障模型：</p>
+      <ul style="margin:0;padding-left:20px;color:var(--ink-soft);font-size:.94rem">
+        <li><strong>好版本</strong>：根目录构建（<code>/</code>）与子目录构建（<code>/archive/flora/</code>）共用源码，所有按需 URL 经 <code>window.FLORA_BASE</code> 解析。</li>
+        <li><strong>损坏样例</strong>：<code>samples/broken-release/</code> 保留了「懒加载脚本硬编码 <code>/assets/…</code>」的错误，检查器会定位到具体访问路径与错误请求地址。</li>
+        <li><strong>报告</strong>：<code>reports/resource-report.md</code> 与 <code>reports/broken-diagnosis.md</code> 记录每条请求的完整地址、功能归属与通过情况。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>秦岭植物志 · 样例数据仅供发布流程验证，不构成分类鉴定依据</span>
+      <span>构建 base=<code>/archive/flora/</code> · 静态多页 + ESM 按需加载</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/archive/flora/assets/js/app.js"></script>
+</body>
+</html>

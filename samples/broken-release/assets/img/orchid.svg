@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="兰科花卉插图">
+  <defs>
+    <radialGradient id="orchBg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#fbf4f7"/>
+      <stop offset="1" stop-color="#ecd9e2"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#orchBg)"/>
+  <!-- 叶 -->
+  <g fill="none" stroke="#3c7a4e" stroke-width="3" stroke-linecap="round">
+    <path d="M100 178 C78 160 60 140 48 112 C74 124 92 146 100 178 Z" fill="#5c9a6b" stroke="#3c7a4e"/>
+    <path d="M100 178 C122 160 140 140 152 112 C126 124 108 146 100 178 Z" fill="#6aa878" stroke="#3c7a4e"/>
+    <path d="M100 178 C96 150 96 128 100 104" />
+  </g>
+  <!-- 花茎 -->
+  <path d="M100 176 C100 150 100 128 100 108" fill="none" stroke="#3c7a4e" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- 花朵 -->
+  <g transform="translate(100 82)">
+    <!-- 萼片与花瓣 -->
+    <ellipse cx="0" cy="-34" rx="13" ry="26" fill="#f3e6ee" stroke="#9a5f86" stroke-width="2"/>
+    <ellipse cx="-30" cy="-12" rx="13" ry="25" transform="rotate(-42 -30 -12)" fill="#f7eef4" stroke="#9a5f86" stroke-width="2"/>
+    <ellipse cx="30" cy="-12" rx="13" ry="25" transform="rotate(42 30 -12)" fill="#f7eef4" stroke="#9a5f86" stroke-width="2"/>
+    <ellipse cx="-22" cy="16" rx="12" ry="22" transform="rotate(24 -22 16)" fill="#efe0ea" stroke="#9a5f86" stroke-width="2"/>
+    <ellipse cx="22" cy="16" rx="12" ry="22" transform="rotate(-24 22 16)" fill="#efe0ea" stroke="#9a5f86" stroke-width="2"/>
+    <!-- 唇瓣 -->
+    <path d="M0 6 C-16 10 -20 30 -8 40 C-3 45 3 45 8 40 C20 30 16 10 0 6 Z" fill="#c96a9b" stroke="#7d3560" stroke-width="2"/>
+    <g fill="#7d3560">
+      <circle cx="-5" cy="24" r="2.4"/><circle cx="4" cy="22" r="2.2"/><circle cx="0" cy="31" r="2.4"/><circle cx="-7" cy="33" r="1.8"/><circle cx="7" cy="33" r="1.8"/>
+    </g>
+    <!-- 合蕊柱 -->
+    <ellipse cx="0" cy="2" rx="6" ry="10" fill="#f6e2b8" stroke="#8a6a2b" stroke-width="1.8"/>
+    <circle cx="0" cy="-6" r="3.4" fill="#e8c878" stroke="#8a6a2b" stroke-width="1.4"/>
+  </g>
+  <!-- 小花苞 -->
+  <g transform="translate(138 128)">
+    <path d="M0 0 C-8 -4 -10 -16 -2 -22 C6 -16 8 -4 0 0 Z" fill="#e9d3e2" stroke="#9a5f86" stroke-width="1.8"/>
+    <path d="M0 0 L0 10" stroke="#3c7a4e" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

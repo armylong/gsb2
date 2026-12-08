@@ -1,0 +1,26 @@
+{
+  "sampleId": "broken-release",
+  "intendedMount": "/archive/flora/",
+  "originNote": "由同一源码以 base=/archive/flora/ 构建后注入路径故障",
+  "injectedFile": "assets/js/app.js",
+  "mutations": [
+    {
+      "feature": "diagram",
+      "resource": "assets/js/diagram.js",
+      "codeBefore": "url = asset('assets/js/diagram.js');",
+      "codeAfter": "url = '/assets/js/diagram.js';",
+      "wrongRequestPath": "/assets/js/diagram.js",
+      "correctRequestPath": "/archive/flora/assets/js/diagram.js",
+      "why": "图解按需脚本被硬编码为站点根绝对路径，丢失 /archive/flora/ 挂载前缀"
+    },
+    {
+      "feature": "measure",
+      "resource": "assets/js/measure.js",
+      "codeBefore": "url = asset('assets/js/measure.js');",
+      "codeAfter": "url = '/assets/js/measure.js';",
+      "wrongRequestPath": "/assets/js/measure.js",
+      "correctRequestPath": "/archive/flora/assets/js/measure.js",
+      "why": "测量工具按需脚本被硬编码为站点根绝对路径，丢失 /archive/flora/ 挂载前缀"
+    }
+  ]
+}

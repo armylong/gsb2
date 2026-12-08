@@ -1,0 +1,44 @@
+/*
+ * diagram-art.css —— 形态绘图共享样式（按需）
+ *
+ * diagram-render.js 生成的 SVG 底图同时被「图解」(svg.diagram-svg) 与
+ * 「测量工具」(svg.measure-svg) 复用。把 .d-* 绘图元素的着色/描边集中在
+ * 本文件，由 diagram.js 与 measure.js 在挂载时各自注入，
+ * 避免测量工具只加载 tool.css 时底图退回 SVG 默认黑填充。
+ */
+
+.diagram-svg .d-part,
+.measure-svg .d-part {
+  fill: none;
+  stroke: #2f6b3f;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram-svg .d-fill-leaf,
+.measure-svg .d-fill-leaf { fill: #6fa354; stroke: #2f6b3f; }
+
+.diagram-svg .d-fill-leaf-light,
+.measure-svg .d-fill-leaf-light { fill: #8fbf7a; stroke: #2f6b3f; }
+
+.diagram-svg .d-stem,
+.measure-svg .d-stem { stroke: #4a6b3a; }
+
+.diagram-svg .d-woody,
+.measure-svg .d-woody { stroke: #6b4a2b; }
+
+.diagram-svg .d-organ,
+.measure-svg .d-organ { fill: #c99a52; stroke: #6e4f24; }
+
+.diagram-svg .d-spore,
+.measure-svg .d-spore { fill: #8a5a2b; stroke: none; }
+
+.diagram-svg .d-petal,
+.measure-svg .d-petal { fill: #f3e6ee; stroke: #9a5f86; }
+
+.diagram-svg .d-lip,
+.measure-svg .d-lip { fill: #c96a9b; stroke: #7d3560; }
+
+.diagram-svg .d-column,
+.measure-svg .d-column { fill: #f6e2b8; stroke: #8a6a2b; }

@@ -1,0 +1,40 @@
+{
+  "site": "秦岭植物志",
+  "base": "/archive/flora/",
+  "builtBy": "scripts/build.mjs",
+  "pages": [
+    "categories/conifer/diagram.html",
+    "categories/conifer/index.html",
+    "categories/conifer/measure.html",
+    "categories/fern/diagram.html",
+    "categories/fern/index.html",
+    "categories/fern/measure.html",
+    "categories/moss/diagram.html",
+    "categories/moss/index.html",
+    "categories/moss/measure.html",
+    "categories/orchid/diagram.html",
+    "categories/orchid/index.html",
+    "categories/orchid/measure.html",
+    "index.html"
+  ],
+  "assets": [
+    "assets/css/base.css",
+    "assets/css/diagram-art.css",
+    "assets/css/diagram.css",
+    "assets/css/tool.css",
+    "assets/data/diagrams.json",
+    "assets/data/flora.json",
+    "assets/data/measure-presets.json",
+    "assets/img/conifer.svg",
+    "assets/img/fern.svg",
+    "assets/img/moss.svg",
+    "assets/img/orchid.svg",
+    "assets/js/app.js",
+    "assets/js/base.js",
+    "assets/js/diagram-page.js",
+    "assets/js/diagram-render.js",
+    "assets/js/diagram.js",
+    "assets/js/measure-page.js",
+    "assets/js/measure.js"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "秦岭植物志",
+    "subtitle": "本地发布样例 · 分类深链接 / 图解 / 测量工具",
+    "edition": "样例数据（非真实鉴定依据）",
+    "description": "一份可在根目录或档案网站子目录发布的植物志静态站。首页、分类深链接、可单独打开的例图与测量工具均为真实页面与按需资源。"
+  },
+  "categories": [
+    {
+      "slug": "fern",
+      "name": "蕨类植物门",
+      "latin": "Pteridophyta",
+      "illustration": "assets/img/fern.svg",
+      "summary": "喜阴湿的维管植物，以孢子繁殖，叶片多为羽状复叶；常见于林下、溪谷与岩缝。",
+      "specimens": [
+        {
+          "id": "fern-01",
+          "name": "贯众",
+          "latin": "Cyrtomium fortunei",
+          "habitat": "林下阴湿处、石灰岩缝",
+          "description": "根状茎短而直立，密被褐色鳞片；一回羽状复叶，羽片镰状披针形，孢子囊群圆形，整齐排列于羽片背面。"
+        },
+        {
+          "id": "fern-02",
+          "name": "肾蕨",
+          "latin": "Nephrolepis cordifolia",
+          "habitat": "溪旁石隙、林缘",
+          "description": "匍匐茎上生有块茎；羽片多数、覆瓦状排列，肾形孢子囊群着生于小脉顶端。"
+        },
+        {
+          "id": "fern-03",
+          "name": "井栏边草",
+          "latin": "Pteris multifida",
+          "habitat": "井边、墙缝、路旁",
+          "description": "叶二型：不育叶羽片较宽，能育叶羽片狭线形；孢子囊群沿叶缘连续着生，为反卷叶缘所覆盖。"
+        }
+      ]
+    },
+    {
+      "slug": "moss",
+      "name": "苔藓植物门",
+      "latin": "Bryophyta",
+      "illustration": "assets/img/moss.svg",
+      "summary": "体型矮小的非维管植物，无真正的根，靠假根附着；对湿度与空气质量敏感，是良好的环境指示类群。",
+      "specimens": [
+        {
+          "id": "moss-01",
+          "name": "葫芦藓",
+          "latin": "Funaria hygrometrica",
+          "habitat": "墙脚、火烧迹地、花盆",
+          "description": "丛集生长，叶舌形、疏松排列；孢蒴梨形、垂倾，蒴柄细长，干燥时蒴齿扭转帮助散播孢子。"
+        },
+        {
+          "id": "moss-02",
+          "name": "大灰藓",
+          "latin": "Hypnum plumaeforme",
+          "habitat": "树干、腐木、岩面",
+          "description": "植物体黄绿色，羽状分枝如羽毛；叶镰刀状弯曲，中肋短弱，常形成大片柔软藓层。"
+        },
+        {
+          "id": "moss-03",
+          "name": "金发藓",
+          "latin": "Polytrichum commune",
+          "habitat": "湿润土坡、林缘草地",
+          "description": "茎直立粗壮，叶线状披针形、具明显栉片；孢蒴四棱形，蒴帽密布金黄色毛茸。"
+        }
+      ]
+    },
+    {
+      "slug": "conifer",
+      "name": "裸子植物门",
+      "latin": "Gymnospermae",
+      "illustration": "assets/img/conifer.svg",
+      "summary": "种子裸露、无子房包被的木本植物；多为常绿针叶树，是山地森林的主要建群种。",
+      "specimens": [
+        {
+          "id": "conifer-01",
+          "name": "油松",
+          "latin": "Pinus tabuliformis",
+          "habitat": "山地阳坡、山脊",
+          "description": "针叶二针一束，粗硬坚挺，叶鞘宿存；球果卵形，鳞盾肥厚隆起，成熟后宿存枝头数年。"
+        },
+        {
+          "id": "conifer-02",
+          "name": "白皮松",
+          "latin": "Pinus bungeana",
+          "habitat": "石灰岩山地、庭园",
+          "description": "树皮不规则薄片脱落，露出白褐相间的斑驳内皮；针叶三针一束，粗硬；球果单生或成对。"
+        },
+        {
+          "id": "conifer-03",
+          "name": "侧柏",
+          "latin": "Platycladus orientalis",
+          "habitat": "干旱山坡、古建筑旁",
+          "description": "小枝扁平、排成一平面；鳞叶交互对生；球果近卵圆形，熟时木质化、鳞背具反曲尖头。"
+        }
+      ]
+    },
+    {
+      "slug": "orchid",
+      "name": "被子植物 · 兰科",
+      "latin": "Orchidaceae",
+      "illustration": "assets/img/orchid.svg",
+      "summary": "花结构高度特化的虫媒大科：具合蕊柱与唇瓣，种子极细小；很多种类与真菌共生，对生境要求苛刻。",
+      "specimens": [
+        {
+          "id": "orchid-01",
+          "name": "春兰",
+          "latin": "Cymbidium goeringii",
+          "habitat": "林下、灌丛、溪谷",
+          "description": "叶线形、弓形下垂；花单生，淡黄绿色，唇瓣具紫褐色斑点，香气清幽，花期早春。"
+        },
+        {
+          "id": "orchid-02",
+          "name": "石斛",
+          "latin": "Dendrobium nobile",
+          "habitat": "树干或岩石附生",
+          "description": "茎丛生、直立稍扁、具节；叶矩圆形；总状花序具花一至数朵，花大，萼片与花瓣白色带紫端，唇瓣中央具深紫斑块。"
+        },
+        {
+          "id": "orchid-03",
+          "name": "天麻",
+          "latin": "Gastrodia elata",
+          "habitat": "腐殖质深厚的林下",
+          "description": "腐生兰，无绿叶，靠与蜜环菌共生获取养分；块茎肥厚，茎直立黄褐色，总状花序具多数黄白色花。"
+        }
+      ]
+    }
+  ]
+}

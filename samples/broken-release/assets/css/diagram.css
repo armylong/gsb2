@@ -1,0 +1,124 @@
+/* 图解功能按需样式 diagram.css —— 仅在打开「图解」时由 diagram.js 注入 */
+
+.diagram-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .diagram-viewer { grid-template-columns: 1fr; }
+}
+
+.diagram-stage {
+  background: #fff;
+  border: 1px solid var(--line, #d8ded4);
+  border-radius: 12px;
+  padding: 10px;
+  position: relative;
+}
+.diagram-stage svg.diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    linear-gradient(#fdfcf8, #f4f7f1);
+  border-radius: 8px;
+}
+
+/* 绘图元素 .d-* 的共享着色已抽到 diagram-art.css（diagram.js 与 measure.js 共同注入）。 */
+
+/* 标注 */
+.diagram-svg .anno-line {
+  stroke: var(--accent, #b07a2c);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+.diagram-svg .anno-dot { fill: var(--accent, #b07a2c); stroke: #fff; stroke-width: 1.2; }
+.diagram-svg .anno-label {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #5c4216;
+  paint-order: stroke;
+  stroke: #fdfcf8;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.diagram-svg .anno-group { transition: opacity 0.15s ease; }
+.diagram-svg .anno-group.is-highlight .anno-line { stroke-width: 2.6; }
+.diagram-svg .anno-group.is-highlight .anno-dot { r: 5; }
+.diagram-svg.labels-off .anno-group { opacity: 0; pointer-events: none; }
+
+.diagram-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 6px 2px;
+  font-size: 0.84rem;
+  color: var(--muted, #6c7a70);
+}
+
+.diagram-side { display: flex; flex-direction: column; gap: 14px; }
+
+.diagram-photo-card {
+  border: 1px solid var(--line, #d8ded4);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px;
+  text-align: center;
+}
+.diagram-photo-card img { width: 100%; max-width: 200px; height: auto; }
+.diagram-photo-card figcaption { font-size: 0.82rem; color: var(--muted, #6c7a70); margin-top: 6px; }
+
+.anno-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line, #d8ded4);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.anno-list li { border-bottom: 1px solid #eef1ea; }
+.anno-list li:last-child { border-bottom: none; }
+.anno-list button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink, #1f2d24);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.anno-list button::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent, #b07a2c);
+  flex: none;
+}
+.anno-list button:hover,
+.anno-list button.is-active { background: var(--green-soft, #e4efe2); color: var(--green-dark, #234f2e); }
+
+.diagram-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+.diagram-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--muted, #6c7a70);
+}
+.diagram-meta-row .tag {
+  background: #eef1ea;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
