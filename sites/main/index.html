@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>展馆票务说明 · 江城规划展览馆</title>
+  <meta name="description" content="江城规划展览馆票务说明：票种价格、开放时间、预约与退改规则；楼层导览由独立楼层站提供，接近时按需加载。" />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/main.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="江城规划展览馆首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="7" fill="#9a3412"/><path d="M9 11h14M9 16h14M9 21h9" stroke="#fdf6ec" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>江城规划展览馆</strong>
+          <small>JIANGCHENG URBAN PLANNING MUSEUM</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">切换导航</span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主站导航">
+        <a href="#tickets">票种票价</a>
+        <a href="#hours">开放时间</a>
+        <a href="#booking">预约购票</a>
+        <a href="#refund">退改规则</a>
+        <a href="#notice">参观须知</a>
+        <a href="#floor-guide" class="nav-cta">楼层导览</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ 首屏：主站自己的票务说明，直接可读 ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">TICKETING GUIDE · 2026 年度开放</p>
+        <h1>展馆票务说明</h1>
+        <p class="lead">
+          本页是主站的票务说明，票种、价格、开放时间与退改规则均可直接阅读，不依赖任何嵌入内容。
+          页面下方的「楼层导览」由另一个本地站点（楼层导览站 <code>:8102</code>）独立提供，
+          只有当你快滚动到该区块时才会加载它的入口与楼层详情。
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip">周二至周日 9:00–17:00</span>
+          <span class="meta-chip">16:00 停止入馆</span>
+          <span class="meta-chip">周一闭馆（法定节假日除外）</span>
+          <a class="btn btn-primary" href="#tickets">查看票种与价格</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>常设展厅</dt><dd>3 层</dd></div>
+          <div><dt>展项总数</dt><dd>656</dd></div>
+          <div><dt>建议参观时长</dt><dd>2–3 小时</dd></div>
+          <div><dt>全价票</dt><dd>¥60</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="tickets">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">01 · TICKETS</p>
+          <h2>票种与价格</h2>
+          <p>所有票种均含常设展厅参观；特展与 VR 体验需按现场规则另行预约或取号。价格单位为人民币元/人。</p>
+        </header>
+        <div class="ticket-grid">
+          <article class="ticket-card ticket-featured">
+            <div class="ticket-tag">最常用</div>
+            <h3>全价票</h3>
+            <p class="ticket-price"><span>¥</span>60</p>
+            <ul>
+              <li>含一至三层全部常设展厅</li>
+              <li>含序厅整点灯光展演</li>
+              <li>可免费预约当日人工讲解（名额有限）</li>
+              <li>当日一次入馆有效</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#booking">预约全价票</a>
+          </article>
+          <article class="ticket-card">
+            <h3>优惠票</h3>
+            <p class="ticket-price"><span>¥</span>30</p>
+            <ul>
+              <li>全日制大中小学生（凭学生证）</li>
+              <li>60–69 周岁老年人（凭有效证件）</li>
+              <li>现役军人、消防救援人员（凭证件）</li>
+              <li>需与本人证件同时核验</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="#booking">预约优惠票</a>
+          </article>
+          <article class="ticket-card">
+            <h3>免票人群</h3>
+            <p class="ticket-price"><span>¥</span>0</p>
+            <ul>
+              <li>1.2 米以下儿童（须成人陪同）</li>
+              <li>70 周岁以上老年人</li>
+              <li>残疾人（含一名陪护人员）</li>
+              <li>免票也需提前实名预约时段</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="#booking">预约免票时段</a>
+          </article>
+          <article class="ticket-card">
+            <h3>团体票</h3>
+            <p class="ticket-price"><span>¥</span>45<small>/人</small></p>
+            <ul>
+              <li>20 人及以上成团，需提前 3 天申请</li>
+              <li>含团体讲解一场（约 45 分钟）</li>
+              <li>学校与社区团体可申请教育专员</li>
+              <li>咨询电话 027-8888-0199（演示号码）</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="#booking">团体预约说明</a>
+          </article>
+        </div>
+        <p class="fine-print">* 本页面为本地嵌入演示，场馆、价格与电话均为虚构数据，仅用于排版与加载行为验证。</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="hours">
+      <div class="container hours-grid">
+        <div>
+          <header class="section-head left">
+            <p class="section-kicker">02 · OPEN HOURS</p>
+            <h2>开放时间</h2>
+          </header>
+          <table class="hours-table">
+            <tbody>
+              <tr><th>周二至周五</th><td>9:00 – 17:00</td><td>16:00 停止入馆</td></tr>
+              <tr><th>周六、周日</th><td>9:00 – 18:00</td><td>17:00 停止入馆</td></tr>
+              <tr><th>周一</th><td>闭馆</td><td>法定节假日逢周一照常开放</td></tr>
+              <tr><th>法定节假日</th><td>9:00 – 18:00</td><td>节后首日闭馆检修</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="notice-card">
+          <h3>入馆提示</h3>
+          <p>建议提前 15 分钟到达，凭预约二维码与有效证件从正门东侧入馆。</p>
+          <p>三层环幕影院与二层 VR 体验需在楼层现场取号，不含在门票预约内。</p>
+          <p>如遇极端天气或重大活动，开放时间可能临时调整，请以主站公告为准。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">03 · BOOKING</p>
+          <h2>预约与购票流程</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="step-no">1</span>
+            <h3>实名选择票种</h3>
+            <p>在主站票务频道选择全价 / 优惠 / 免票 / 团体票，填写每位参观人的姓名与证件号。</p>
+          </li>
+          <li>
+            <span class="step-no">2</span>
+            <h3>选择到访时段</h3>
+            <p>每个时段限流，建议选择上午 9:00–11:00 或下午 14:00–16:00，团队可预约讲解。</p>
+          </li>
+          <li>
+            <span class="step-no">3</span>
+            <h3>支付并获取二维码</h3>
+            <p>支付成功后二维码发送至预留手机与邮箱；免票人群提交证件信息后直接生成预约码。</p>
+          </li>
+          <li>
+            <span class="step-no">4</span>
+            <h3>到场核验入馆</h3>
+            <p>正门东侧扫码核验，优惠票与免票请同时出示有效证件，儿童须由成人陪同。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="refund">
+      <div class="container refund-grid">
+        <div>
+          <header class="section-head left">
+            <p class="section-kicker">04 · REFUND</p>
+            <h2>退改规则</h2>
+          </header>
+          <ul class="rule-list">
+            <li><strong>可退：</strong>参观日前一天 18:00 前可在订单页申请全额退款，款项 1–3 个工作日原路退回。</li>
+            <li><strong>可改：</strong>同一订单可免费改期一次，限原票种与有余票的时段；改期后不可再次改期。</li>
+            <li><strong>逾期：</strong>参观日前一天 18:00 后至参观当日，不支持退票，可在当日闭馆前改签一次（视余票）。</li>
+            <li><strong>未使用：</strong>预约时段结束后未核销的订单自动失效，不予退款；极端天气导致闭馆的订单自动全额退回。</li>
+            <li><strong>团体票：</strong>需提前 1 个工作日联系团体通道调整人数，最少成团人数按 20 人计。</li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <h3>需要帮助？</h3>
+          <p>票务咨询（演示）<br /><strong>027-8888-0199</strong></p>
+          <p>服务时间 9:00–17:00（周一闭馆日除外）</p>
+          <p>邮箱 tickets@example-museum.local</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notice">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">05 · NOTICE</p>
+          <h2>参观须知</h2>
+        </header>
+        <div class="notice-grid">
+          <div class="notice-item"><h3>禁带物品</h3><p>易燃易爆、管制器具、横幅标语、专业摄像三脚架及宠物（导盲犬除外）谢绝入馆。</p></div>
+          <div class="notice-item"><h3>拍摄约定</h3><p>常设展允许手持拍照与闪光关闭；特展与影院内禁止拍摄，请勿使用闪光灯与稳定器。</p></div>
+          <div class="notice-item"><h3>讲解服务</h3><p>免费人工讲解每日 10:00、14:00 在一层序厅集合；团体讲解请提前 3 天预约。</p></div>
+          <div class="notice-item"><h3>无障碍</h3><p>各层均有无障碍电梯与卫生间，服务台可租借轮椅；视障观众可预约触摸导览。</p></div>
+          <div class="notice-item"><h3>儿童与安全</h3><p>12 岁以下儿童须成人陪同；互动展项请按说明操作，VR 体验有身高与年龄限制。</p></div>
+          <div class="notice-item"><h3>文明参观</h3><p>馆内禁止饮食（饮水点除外）、大声喧哗与触摸展项；请将垃圾投入分类回收桶。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 跨站嵌入区：接近时才加载楼层站入口 ============ -->
+    <section class="section floor-section" id="floor-guide" aria-labelledby="floorGuideTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">06 · FLOOR GUIDE · EMBEDDED FROM :8102</p>
+          <h2 id="floorGuideTitle">楼层导览（独立来源）</h2>
+          <p>
+            这一段由另一个本地站点「楼层导览站」提供，以跨站 iframe 嵌入。
+            外页在你快滚动到这里时才创建嵌入入口；进入后切换楼层，才按需请求对应楼层详情。
+            等待期间由主站给出<strong>高度稳定的占位</strong>；若来源站超时，这里会切换为主站自带的备选文字，并可单独重试楼层区。
+          </p>
+        </header>
+
+        <div class="embed-shell" id="floor-embed-slot" aria-busy="false">
+          <!-- 稳定占位：高度由 CSS 变量锁定，加载慢也不会把下一段挤走 -->
+          <div class="embed-placeholder" id="embedPlaceholder" aria-hidden="true">
+            <div class="sk-head">
+              <div class="sk-logo"></div>
+              <div class="sk-head-lines"><div class="sk-line w60"></div><div class="sk-line w35"></div></div>
+              <div class="sk-dens"><span></span><span></span></div>
+            </div>
+            <div class="sk-tabs"><span></span><span></span><span></span></div>
+            <div class="sk-hero">
+              <div class="sk-badge"></div>
+              <div class="sk-hero-lines">
+                <div class="sk-line w40"></div>
+                <div class="sk-line w75"></div>
+                <div class="sk-line w95"></div>
+                <div class="sk-chips"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="sk-plan"></div>
+            <div class="sk-grid">
+              <div class="sk-card"><div class="sk-icon"></div><div class="sk-line w70"></div><div class="sk-line"></div><div class="sk-line w90"></div><div class="sk-tags"><span></span><span></span></div></div>
+              <div class="sk-card"><div class="sk-icon"></div><div class="sk-line w55"></div><div class="sk-line w90"></div><div class="sk-line"></div><div class="sk-tags"><span></span><span></span></div></div>
+              <div class="sk-card"><div class="sk-icon"></div><div class="sk-line w80"></div><div class="sk-line"></div><div class="sk-line w75"></div><div class="sk-tags"><span></span><span></span></div></div>
+              <div class="sk-card"><div class="sk-icon"></div><div class="sk-line w60"></div><div class="sk-line w85"></div><div class="sk-line w50"></div><div class="sk-tags"><span></span><span></span></div></div>
+            </div>
+            <p class="sk-note">
+              <span class="sk-spinner" aria-hidden="true"></span>
+              正在接近楼层导览站（127.0.0.1:8102），加载嵌入入口与首层详情…
+            </p>
+          </div>
+
+          <!-- 超时后的主站备选文字：不依赖嵌入站即可继续阅读 -->
+          <div class="embed-fallback" id="embedFallback" hidden>
+            <div class="fallback-head">
+              <h3>楼层简表（主站备选文字）</h3>
+              <span class="fallback-badge">OFFLINE FALLBACK</span>
+            </div>
+            <p class="fallback-intro">楼层交互版暂时无法接入，以下为主站整理的楼层概览，可先按此规划参观：</p>
+            <ul class="fallback-floors">
+              <li><strong>1F 序厅 · 城市记忆特展</strong>：18 米沿革浮雕与整点灯光展演、城市记忆老照片展、临展「江畔人家」；服务台、存包与母婴室在本层。</li>
+              <li><strong>2F 城市规划综合展厅</strong>：1:500 全域规划大沙盘（每 20 分钟灯光推演）、交通互动区、产业光影墙、亲子规划师工作台与 VR 江桥飞行。</li>
+              <li><strong>3F 未来城市厅 · 环幕影院</strong>：「2049 江城」沉浸场景、180° 环幕影片《江城 2049》、屋顶观景平台、文创店与纪念章。</li>
+            </ul>
+            <div class="fallback-actions">
+              <button type="button" class="btn btn-primary" id="embedRetry">重试加载楼层区</button>
+              <span class="fallback-hint">重试只重建本嵌入区，不会刷新或重置主站页面。</span>
+            </div>
+          </div>
+
+          <!-- iframe 由 main.bundle.js 在接近时创建；高度由 postMessage 实测回传 -->
+        </div>
+
+        <p class="embed-status" id="embedStatus" role="status" aria-live="polite">
+          楼层区尚未加载：向下滚动接近本节时自动接入（预取边距 600px）。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 嵌入区之后的内容：位移核对的哨兵 ============ -->
+    <section class="section section-alt tips-section" id="afterFloor" aria-labelledby="tipsTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">07 · VISIT TIPS</p>
+          <h2 id="tipsTitle">参观贴士与交通</h2>
+          <p>这一段位于嵌入楼层区之后。录制时以本区块顶部的文档坐标作为位移哨兵，核对嵌入加载前后是否被突然挤动。</p>
+        </header>
+        <div class="tips-grid">
+          <article class="tip-card">
+            <h3>轨道交通</h3>
+            <p>地铁 2 号线「市民中心」站 B 口出，沿江步行约 400 米；或乘公交 12 路 / 36 路至「规划展览馆」站。</p>
+          </article>
+          <article class="tip-card">
+            <h3>自驾与停车</h3>
+            <p>馆区地下停车场约 320 个车位，参观凭预约码可享 4 小时停车优惠；节假日 10:00–15:00 建议公共交通出行。</p>
+          </article>
+          <article class="tip-card">
+            <h3>寄存与行李</h3>
+            <p>一层服务台旁设免费存包柜，最大可容纳 20 寸行李箱；超大行李请联系服务台人工寄存。</p>
+          </article>
+          <article class="tip-card">
+            <h3>讲解与团队</h3>
+            <p>免费定时讲解见开放时间公告；20 人以上团体请通过团体通道提前 3 天预约，可配教育专员。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 江城规划展览馆（演示虚构场馆） · 本页面为「跨站嵌入 + 延迟加载 + 高度同步」本地演示</p>
+      <p class="footer-origins">主站 origin：<code id="mainOriginLabel"></code> ｜ 楼层站 origin：<code>http://127.0.0.1:8102</code></p>
+    </div>
+  </footer>
+
+  <script src="/assets/main.bundle.js" defer></script>
+</body>
+</html>

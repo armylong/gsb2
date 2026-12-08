@@ -1,0 +1,476 @@
+{
+  "checkpoints": [
+    {
+      "label": "00-超时后主站备选文字",
+      "t": 2960.1,
+      "scrollY": 3434,
+      "afterY": 4249.44,
+      "slotH": 350.92,
+      "frameH": null,
+      "frameStyleH": null,
+      "placeholderHidden": true,
+      "fallbackHidden": false,
+      "phase": "timeout",
+      "currentFloor": null,
+      "density": null,
+      "appliedHeight": null,
+      "lastSeq": -1,
+      "droppedStale": 0,
+      "timeoutCount": 1,
+      "retryCount": 0,
+      "reserve": 1370,
+      "cls": 0.0949,
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      }
+    },
+    {
+      "label": "01-重试后楼层区恢复",
+      "t": 3189.1,
+      "scrollY": 3434,
+      "afterY": 5301.52,
+      "slotH": 1403,
+      "frameH": 1365,
+      "frameStyleH": "1365px",
+      "placeholderHidden": true,
+      "fallbackHidden": true,
+      "phase": "ready",
+      "currentFloor": "1",
+      "density": "compact",
+      "appliedHeight": 1365,
+      "lastSeq": 2,
+      "droppedStale": 0,
+      "timeoutCount": 1,
+      "retryCount": 1,
+      "reserve": 1370,
+      "cls": 0.0949,
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      }
+    }
+  ],
+  "frameMetrics": {
+    "innerW": 994,
+    "innerH": 1365,
+    "contentH": 1365,
+    "rootScrollH": 1365,
+    "floor": "1",
+    "density": "compact",
+    "seq": 2,
+    "contentReady": true,
+    "zones": 4,
+    "activeTab": "1",
+    "extraDisplay": "none"
+  },
+  "timeoutEvent": {
+    "t": 2547.5,
+    "ev": "embed-timeout",
+    "data": {
+      "gen": 1,
+      "elapsedMs": 2502,
+      "timeoutMs": 2500
+    }
+  },
+  "retryEvent": {
+    "t": 3046.9,
+    "ev": "load-start",
+    "data": {
+      "reason": "retry",
+      "gen": 2,
+      "floorOrigin": "http://127.0.0.1:8102",
+      "src": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+      "reserve": 1370,
+      "timeoutMs": 2500
+    }
+  },
+  "fallbackTextHead": "楼层简表（主站备选文字）\nOFFLINE FALLBACK\n\n楼层交互版暂时无法接入，以下为主站整理的楼层概览，可先按此规划参观：\n\n1F 序厅 · 城市记忆特展：18 米沿革浮雕与整点灯光展演、城市记忆老照片展、临展「江畔人家」；服务台、",
+  "entryDocs": [
+    {
+      "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750447173",
+      "method": "GET",
+      "rtype": "Document",
+      "status": null,
+      "failed": "net::ERR_ABORTED blocked=None",
+      "startRelMs": 47.5,
+      "durationMs": null,
+      "encodedBytes": null,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+      "method": "GET",
+      "rtype": "Document",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3047.8,
+      "durationMs": 1.1,
+      "encodedBytes": 3334,
+      "segment": "embed-entry"
+    }
+  ],
+  "events": [
+    {
+      "t": 31.4,
+      "ev": "observer-armed",
+      "data": {
+        "rootMargin": "600px 0px"
+      }
+    },
+    {
+      "t": 32,
+      "ev": "main-bundle-ready",
+      "data": {
+        "mode": "stable",
+        "viewport": {
+          "w": 1280,
+          "h": 900
+        },
+        "reserve": 1370,
+        "floorOrigin": "http://127.0.0.1:8102"
+      }
+    },
+    {
+      "t": 45.5,
+      "ev": "approach-trigger",
+      "data": {
+        "intersectionRatio": 0.791739821434021,
+        "rootMargin": "600px 0px"
+      }
+    },
+    {
+      "t": 45.9,
+      "ev": "load-start",
+      "data": {
+        "reason": "approach",
+        "gen": 1,
+        "floorOrigin": "http://127.0.0.1:8102",
+        "src": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750447173",
+        "reserve": 1370,
+        "timeoutMs": 2500
+      }
+    },
+    {
+      "t": 2547.5,
+      "ev": "embed-timeout",
+      "data": {
+        "gen": 1,
+        "elapsedMs": 2502,
+        "timeoutMs": 2500
+      }
+    },
+    {
+      "t": 3046.9,
+      "ev": "load-start",
+      "data": {
+        "reason": "retry",
+        "gen": 2,
+        "floorOrigin": "http://127.0.0.1:8102",
+        "src": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+        "reserve": 1370,
+        "timeoutMs": 2500
+      }
+    },
+    {
+      "t": 3085.9,
+      "ev": "iframe-load-event",
+      "data": {
+        "gen": 2
+      }
+    },
+    {
+      "t": 3112.9,
+      "ev": "embed-ready",
+      "data": {
+        "gen": 2,
+        "floor": "1",
+        "density": "compact",
+        "height": 1365,
+        "seq": 1,
+        "elapsedMs": 66
+      }
+    },
+    {
+      "t": 3144.9,
+      "ev": "height-update",
+      "data": {
+        "floor": "1",
+        "prevFloor": "1",
+        "density": "compact",
+        "height": 1365,
+        "seq": 2,
+        "reason": "window-resize-width"
+      }
+    }
+  ],
+  "resourceTiming": {
+    "mainFrame": [
+      {
+        "name": "http://127.0.0.1:8101/assets/main.css",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 21038
+      },
+      {
+        "name": "http://127.0.0.1:8101/assets/main.bundle.js",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 16296
+      },
+      {
+        "name": "http://127.0.0.1:8101/favicon.svg",
+        "startMs": 39,
+        "durMs": 1,
+        "bytes": 513
+      },
+      {
+        "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+        "startMs": 3047,
+        "durMs": 39,
+        "bytes": 0
+      }
+    ],
+    "floorFrame": {
+      "nav": [
+        {
+          "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+          "durMs": 39
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.css",
+          "startMs": 4,
+          "durMs": 1,
+          "bytes": 12879
+        },
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "startMs": 4,
+          "durMs": 1,
+          "bytes": 16292
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 38,
+          "durMs": 2,
+          "bytes": 2818
+        }
+      ]
+    }
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:8101/?embedTimeout=2500",
+      "method": "GET",
+      "rtype": "Document",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 0.0,
+      "durationMs": 1.1,
+      "encodedBytes": 18212,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8101/assets/main.css",
+      "method": "GET",
+      "rtype": "Stylesheet",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3.4,
+      "durationMs": 3.0,
+      "encodedBytes": 20946,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8101/assets/main.bundle.js",
+      "method": "GET",
+      "rtype": "Script",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3.5,
+      "durationMs": 3.0,
+      "encodedBytes": 16211,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8101/favicon.svg",
+      "method": "GET",
+      "rtype": "Other",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 38.6,
+      "durationMs": 1.0,
+      "encodedBytes": 424,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750447173",
+      "method": "GET",
+      "rtype": "Document",
+      "status": null,
+      "failed": "net::ERR_ABORTED blocked=None",
+      "startRelMs": 47.5,
+      "durationMs": null,
+      "encodedBytes": null,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+      "method": "GET",
+      "rtype": "Document",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3047.8,
+      "durationMs": 1.1,
+      "encodedBytes": 3334,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/assets/entry.css",
+      "method": "GET",
+      "rtype": "Stylesheet",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3050.9,
+      "durationMs": 1.1,
+      "encodedBytes": 12787,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/assets/entry.bundle.js",
+      "method": "GET",
+      "rtype": "Script",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3051.0,
+      "durationMs": 1.1,
+      "encodedBytes": 16207,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/api/floor/1",
+      "method": "GET",
+      "rtype": "Fetch",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3084.8,
+      "durationMs": 1.7,
+      "encodedBytes": 2733,
+      "segment": "floor-data"
+    }
+  ],
+  "segmentSummary": {
+    "main-site": {
+      "count": 4,
+      "bytes": 55793,
+      "firstStartMs": 0.0,
+      "lastEndMs": 39.6,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8101/?embedTimeout=2500",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 0.0,
+          "durationMs": 1.1,
+          "encodedBytes": 18212
+        },
+        {
+          "url": "http://127.0.0.1:8101/assets/main.css",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3.4,
+          "durationMs": 3.0,
+          "encodedBytes": 20946
+        },
+        {
+          "url": "http://127.0.0.1:8101/assets/main.bundle.js",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3.5,
+          "durationMs": 3.0,
+          "encodedBytes": 16211
+        },
+        {
+          "url": "http://127.0.0.1:8101/favicon.svg",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 38.6,
+          "durationMs": 1.0,
+          "encodedBytes": 424
+        }
+      ]
+    },
+    "embed-entry": {
+      "count": 4,
+      "bytes": 32328,
+      "firstStartMs": 47.5,
+      "lastEndMs": 3052.1,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750447173",
+          "method": "GET",
+          "status": null,
+          "failed": "net::ERR_ABORTED blocked=None",
+          "startRelMs": 47.5,
+          "durationMs": null,
+          "encodedBytes": null
+        },
+        {
+          "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3047.8,
+          "durationMs": 1.1,
+          "encodedBytes": 3334
+        },
+        {
+          "url": "http://127.0.0.1:8102/assets/entry.css",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3050.9,
+          "durationMs": 1.1,
+          "encodedBytes": 12787
+        },
+        {
+          "url": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3051.0,
+          "durationMs": 1.1,
+          "encodedBytes": 16207
+        }
+      ]
+    },
+    "floor-data": {
+      "count": 1,
+      "bytes": 2733,
+      "firstStartMs": 3084.8,
+      "lastEndMs": 3086.5,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8102/api/floor/1",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3084.8,
+          "durationMs": 1.7,
+          "encodedBytes": 2733
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "screenshots/timeout-retry-01-timeout-fallback.png",
+    "screenshots/timeout-retry-02-after-retry.png"
+  ],
+  "jsErrors": []
+}

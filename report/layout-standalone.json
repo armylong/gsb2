@@ -1,0 +1,172 @@
+{
+  "metrics": {
+    "f1CompactWide": {
+      "innerW": 1280,
+      "contentH": 1365,
+      "floor": "1",
+      "density": "compact",
+      "zones": 4,
+      "activeTab": "1"
+    },
+    "f2Compact": {
+      "floor": "2",
+      "zones": 5,
+      "contentH": 1365
+    },
+    "f2Comfortable": {
+      "density": "comfortable",
+      "extra": "grid",
+      "contentH": 1789
+    },
+    "narrow": {
+      "innerW": 390,
+      "contentH": 2972
+    }
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:8102/floor.html",
+      "method": "GET",
+      "rtype": "Document",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 0.0,
+      "durationMs": 1.2,
+      "encodedBytes": 3334,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/assets/entry.css",
+      "method": "GET",
+      "rtype": "Stylesheet",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 4.5,
+      "durationMs": 4.3,
+      "encodedBytes": 12787,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/assets/entry.bundle.js",
+      "method": "GET",
+      "rtype": "Script",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 4.7,
+      "durationMs": 4.4,
+      "encodedBytes": 16207,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/api/floor/1",
+      "method": "GET",
+      "rtype": "Fetch",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 28.2,
+      "durationMs": 5.9,
+      "encodedBytes": 2733,
+      "segment": "floor-data"
+    },
+    {
+      "url": "http://127.0.0.1:8102/favicon.svg",
+      "method": "GET",
+      "rtype": "Other",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 35.3,
+      "durationMs": 1.8,
+      "encodedBytes": 503,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/api/floor/2",
+      "method": "GET",
+      "rtype": "Fetch",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 527.2,
+      "durationMs": 1.3,
+      "encodedBytes": 3125,
+      "segment": "floor-data"
+    }
+  ],
+  "segmentSummary": {
+    "embed-entry": {
+      "count": 4,
+      "bytes": 32831,
+      "firstStartMs": 0.0,
+      "lastEndMs": 37.099999999999994,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8102/floor.html",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 0.0,
+          "durationMs": 1.2,
+          "encodedBytes": 3334
+        },
+        {
+          "url": "http://127.0.0.1:8102/assets/entry.css",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 4.5,
+          "durationMs": 4.3,
+          "encodedBytes": 12787
+        },
+        {
+          "url": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 4.7,
+          "durationMs": 4.4,
+          "encodedBytes": 16207
+        },
+        {
+          "url": "http://127.0.0.1:8102/favicon.svg",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 35.3,
+          "durationMs": 1.8,
+          "encodedBytes": 503
+        }
+      ]
+    },
+    "floor-data": {
+      "count": 2,
+      "bytes": 5858,
+      "firstStartMs": 28.2,
+      "lastEndMs": 528.5,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8102/api/floor/1",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 28.2,
+          "durationMs": 5.9,
+          "encodedBytes": 2733
+        },
+        {
+          "url": "http://127.0.0.1:8102/api/floor/2",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 527.2,
+          "durationMs": 1.3,
+          "encodedBytes": 3125
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "screenshots/standalone-01-wide-1f.png",
+    "screenshots/standalone-02-f2-comfortable.png",
+    "screenshots/standalone-03-narrow.png"
+  ],
+  "jsErrors": []
+}

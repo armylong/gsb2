@@ -1,0 +1,17 @@
+{
+  "name": "museum-floor-embed-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "展馆票务说明 + 跨站楼层嵌入演示：双本地站点、接近懒加载、稳定占位、高度同步、超时备选与真实 Chrome 录制",
+  "type": "module",
+  "scripts": {
+    "serve": "node server/serve.mjs",
+    "start": "bash scripts/start.sh",
+    "stop": "bash scripts/stop.sh",
+    "record": "python3 scripts/record_chrome.py",
+    "all": "bash scripts/run_all.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

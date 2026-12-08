@@ -1,0 +1,543 @@
+{
+  "checkpoints": [
+    {
+      "label": "00-首屏加载完成(票务主内容)",
+      "t": 353.9,
+      "scrollY": 0,
+      "afterY": 8694.03,
+      "slotH": 1976,
+      "frameH": null,
+      "frameStyleH": null,
+      "placeholderHidden": false,
+      "fallbackHidden": true,
+      "phase": "idle",
+      "currentFloor": null,
+      "density": null,
+      "appliedHeight": null,
+      "lastSeq": -1,
+      "droppedStale": 0,
+      "timeoutCount": 0,
+      "retryCount": 0,
+      "reserve": 1950,
+      "cls": 0,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "label": "01-主站内容滚动中",
+      "t": 1123.6,
+      "scrollY": 900,
+      "afterY": 8694.03,
+      "slotH": 1976,
+      "frameH": null,
+      "frameStyleH": null,
+      "placeholderHidden": false,
+      "fallbackHidden": true,
+      "phase": "idle",
+      "currentFloor": null,
+      "density": null,
+      "appliedHeight": null,
+      "lastSeq": -1,
+      "droppedStale": 0,
+      "timeoutCount": 0,
+      "retryCount": 0,
+      "reserve": 1950,
+      "cls": 0,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "label": "02-嵌入入口等待中(稳定占位)",
+      "t": 1939.5,
+      "scrollY": 6180,
+      "afterY": 8694.03,
+      "slotH": 1976,
+      "frameH": 1950,
+      "frameStyleH": "1950px",
+      "placeholderHidden": false,
+      "fallbackHidden": true,
+      "phase": "loading",
+      "currentFloor": null,
+      "density": null,
+      "appliedHeight": null,
+      "lastSeq": -1,
+      "droppedStale": 0,
+      "timeoutCount": 0,
+      "retryCount": 0,
+      "reserve": 1950,
+      "cls": 0,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "label": "03-首层已接入(窄屏实测高度同步)",
+      "t": 4639.1,
+      "scrollY": 6180,
+      "afterY": 8691.03,
+      "slotH": 1973,
+      "frameH": 1947,
+      "frameStyleH": "1947px",
+      "placeholderHidden": true,
+      "fallbackHidden": true,
+      "phase": "ready",
+      "currentFloor": "1",
+      "density": "compact",
+      "appliedHeight": 1947,
+      "lastSeq": 2,
+      "droppedStale": 0,
+      "timeoutCount": 0,
+      "retryCount": 0,
+      "reserve": 1950,
+      "cls": 0,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "label": "04-舒展高度",
+      "t": 5429.6,
+      "scrollY": 6180,
+      "afterY": 9621.03,
+      "slotH": 2903,
+      "frameH": 2877,
+      "frameStyleH": "2877px",
+      "placeholderHidden": true,
+      "fallbackHidden": true,
+      "phase": "ready",
+      "currentFloor": "1",
+      "density": "comfortable",
+      "appliedHeight": 2877,
+      "lastSeq": 4,
+      "droppedStale": 0,
+      "timeoutCount": 0,
+      "retryCount": 0,
+      "reserve": 1950,
+      "cls": 0,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  ],
+  "frameMetrics": {
+    "readyCompact": {
+      "innerW": 332,
+      "innerH": 1947,
+      "contentH": 1947,
+      "rootScrollH": 1947,
+      "floor": "1",
+      "density": "compact",
+      "seq": 2,
+      "contentReady": true,
+      "zones": 4,
+      "activeTab": "1",
+      "extraDisplay": "none"
+    },
+    "comfortable": {
+      "innerW": 332,
+      "innerH": 2877,
+      "contentH": 2877,
+      "rootScrollH": 2877,
+      "floor": "1",
+      "density": "comfortable",
+      "seq": 4,
+      "contentReady": true,
+      "zones": 4,
+      "activeTab": "1",
+      "extraDisplay": "grid"
+    },
+    "backCompact": {
+      "innerW": 332,
+      "innerH": 1947,
+      "contentH": 1947,
+      "rootScrollH": 1947,
+      "floor": "1",
+      "density": "compact",
+      "seq": 5,
+      "contentReady": true,
+      "zones": 4,
+      "activeTab": "1",
+      "extraDisplay": "none"
+    }
+  },
+  "traceMetrics": {
+    "yAtTrigger": 8694.03,
+    "yBeforeReady": 8694.03,
+    "yAtReadyAfter": 8674.03,
+    "pendingWindowShiftMaxPx": 0.0,
+    "readyCorrectionPx": -20.0,
+    "tracePoints": 27
+  },
+  "events": [
+    {
+      "t": 20.1,
+      "ev": "observer-armed",
+      "data": {
+        "rootMargin": "600px 0px"
+      }
+    },
+    {
+      "t": 20.4,
+      "ev": "main-bundle-ready",
+      "data": {
+        "mode": "stable",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "reserve": 1950,
+        "floorOrigin": "http://127.0.0.1:8102"
+      }
+    },
+    {
+      "t": 1140.6,
+      "ev": "approach-trigger",
+      "data": {
+        "intersectionRatio": 0.5597286224365234,
+        "rootMargin": "600px 0px"
+      }
+    },
+    {
+      "t": 1141.2,
+      "ev": "load-start",
+      "data": {
+        "reason": "approach",
+        "gen": 1,
+        "floorOrigin": "http://127.0.0.1:8102",
+        "src": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+        "reserve": 1950,
+        "timeoutMs": 7000
+      }
+    },
+    {
+      "t": 3506.8,
+      "ev": "iframe-load-event",
+      "data": {
+        "gen": 1
+      }
+    },
+    {
+      "t": 4443.2,
+      "ev": "embed-ready",
+      "data": {
+        "gen": 1,
+        "floor": "1",
+        "density": "compact",
+        "height": 1930,
+        "seq": 1,
+        "elapsedMs": 3302
+      }
+    },
+    {
+      "t": 4491.7,
+      "ev": "height-update",
+      "data": {
+        "floor": "1",
+        "prevFloor": "1",
+        "density": "compact",
+        "height": 1947,
+        "seq": 2,
+        "reason": "resize-observer"
+      }
+    },
+    {
+      "t": 4815.1,
+      "ev": "height-update",
+      "data": {
+        "floor": "1",
+        "prevFloor": "1",
+        "density": "comfortable",
+        "height": 2857,
+        "seq": 3,
+        "reason": "density-toggle"
+      }
+    },
+    {
+      "t": 4841.8,
+      "ev": "height-update",
+      "data": {
+        "floor": "1",
+        "prevFloor": "1",
+        "density": "comfortable",
+        "height": 2877,
+        "seq": 4,
+        "reason": "resize-observer"
+      }
+    },
+    {
+      "t": 5592.2,
+      "ev": "height-update",
+      "data": {
+        "floor": "1",
+        "prevFloor": "1",
+        "density": "compact",
+        "height": 1947,
+        "seq": 5,
+        "reason": "density-toggle"
+      }
+    }
+  ],
+  "resourceTiming": {
+    "mainFrame": [
+      {
+        "name": "http://127.0.0.1:8101/assets/main.css",
+        "startMs": 5,
+        "durMs": 5,
+        "bytes": 21038
+      },
+      {
+        "name": "http://127.0.0.1:8101/assets/main.bundle.js",
+        "startMs": 6,
+        "durMs": 5,
+        "bytes": 16296
+      },
+      {
+        "name": "http://127.0.0.1:8101/favicon.svg",
+        "startMs": 42,
+        "durMs": 1,
+        "bytes": 513
+      },
+      {
+        "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+        "startMs": 1141,
+        "durMs": 2366,
+        "bytes": 0
+      }
+    ],
+    "floorFrame": {
+      "nav": [
+        {
+          "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+          "durMs": 2365
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.css",
+          "startMs": 2207,
+          "durMs": 153,
+          "bytes": 12879
+        },
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "startMs": 2208,
+          "durMs": 153,
+          "bytes": 16292
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 2364,
+          "durMs": 903,
+          "bytes": 2818
+        }
+      ]
+    }
+  },
+  "cls": {
+    "cls": 0,
+    "entries": []
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:8101/?embedTimeout=7000",
+      "method": "GET",
+      "rtype": "Document",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 0.0,
+      "durationMs": 2.5,
+      "encodedBytes": 18212,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8101/assets/main.css",
+      "method": "GET",
+      "rtype": "Stylesheet",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 5.0,
+      "durationMs": 5.3,
+      "encodedBytes": 20946,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8101/assets/main.bundle.js",
+      "method": "GET",
+      "rtype": "Script",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 5.2,
+      "durationMs": 5.4,
+      "encodedBytes": 16211,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8101/favicon.svg",
+      "method": "GET",
+      "rtype": "Other",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 41.8,
+      "durationMs": 1.4,
+      "encodedBytes": 424,
+      "segment": "main-site"
+    },
+    {
+      "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+      "method": "GET",
+      "rtype": "Document",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 1142.7,
+      "durationMs": 2203.1,
+      "encodedBytes": 3334,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/assets/entry.css",
+      "method": "GET",
+      "rtype": "Stylesheet",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3348.9,
+      "durationMs": 152.5,
+      "encodedBytes": 12787,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/assets/entry.bundle.js",
+      "method": "GET",
+      "rtype": "Script",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3349.0,
+      "durationMs": 152.6,
+      "encodedBytes": 16207,
+      "segment": "embed-entry"
+    },
+    {
+      "url": "http://127.0.0.1:8102/api/floor/1",
+      "method": "GET",
+      "rtype": "Fetch",
+      "status": 200,
+      "failed": null,
+      "startRelMs": 3505.2,
+      "durationMs": 903.3,
+      "encodedBytes": 2733,
+      "segment": "floor-data"
+    }
+  ],
+  "segmentSummary": {
+    "main-site": {
+      "count": 4,
+      "bytes": 55793,
+      "firstStartMs": 0.0,
+      "lastEndMs": 43.199999999999996,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8101/?embedTimeout=7000",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 0.0,
+          "durationMs": 2.5,
+          "encodedBytes": 18212
+        },
+        {
+          "url": "http://127.0.0.1:8101/assets/main.css",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 5.0,
+          "durationMs": 5.3,
+          "encodedBytes": 20946
+        },
+        {
+          "url": "http://127.0.0.1:8101/assets/main.bundle.js",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 5.2,
+          "durationMs": 5.4,
+          "encodedBytes": 16211
+        },
+        {
+          "url": "http://127.0.0.1:8101/favicon.svg",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 41.8,
+          "durationMs": 1.4,
+          "encodedBytes": 424
+        }
+      ]
+    },
+    "embed-entry": {
+      "count": 3,
+      "bytes": 32328,
+      "firstStartMs": 1142.7,
+      "lastEndMs": 3501.6,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 1142.7,
+          "durationMs": 2203.1,
+          "encodedBytes": 3334
+        },
+        {
+          "url": "http://127.0.0.1:8102/assets/entry.css",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3348.9,
+          "durationMs": 152.5,
+          "encodedBytes": 12787
+        },
+        {
+          "url": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3349.0,
+          "durationMs": 152.6,
+          "encodedBytes": 16207
+        }
+      ]
+    },
+    "floor-data": {
+      "count": 1,
+      "bytes": 2733,
+      "firstStartMs": 3505.2,
+      "lastEndMs": 4408.5,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8102/api/floor/1",
+          "method": "GET",
+          "status": 200,
+          "failed": null,
+          "startRelMs": 3505.2,
+          "durationMs": 903.3,
+          "encodedBytes": 2733
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "screenshots/stable-narrow-01-first-screen.png",
+    "screenshots/stable-narrow-02-main-content-reading.png",
+    "screenshots/stable-narrow-03-pending-placeholder.png",
+    "screenshots/stable-narrow-04-ready-compact.png",
+    "screenshots/stable-narrow-05-comfortable.png"
+  ],
+  "jsErrors": []
+}

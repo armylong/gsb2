@@ -1,0 +1,396 @@
+[
+  {
+    "scenario": "stable-narrow",
+    "check": "主站段包含首页/main.css/main.bundle.js 且均 200",
+    "ok": true,
+    "detail": [
+      "/:200",
+      "/assets/main.css:200",
+      "/assets/main.bundle.js:200",
+      "/favicon.svg:200"
+    ]
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "嵌入入口段包含 floor.html 与 entry.bundle.js",
+    "ok": true,
+    "detail": [
+      "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+      "http://127.0.0.1:8102/assets/entry.css",
+      "http://127.0.0.1:8102/assets/entry.bundle.js"
+    ]
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "楼层段包含 /api/floor/1（首层详情按需加载）",
+    "ok": true,
+    "detail": [
+      "/api/floor/1:200 903.3ms"
+    ]
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "懒加载时机：嵌入入口在主站包完成之后才发起",
+    "ok": true,
+    "detail": "main.bundle end≈11ms; floor.html start=1142.7ms"
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "等待期占位高度恒定且下一段哨兵位移≈0",
+    "ok": true,
+    "detail": "pendingWindowShiftMax=0.0px"
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "窄屏最终高度精确回写外页(iframe样式/矩形=嵌入实测)",
+    "ok": true,
+    "detail": "outer=1947 frameContent=1947 frameRect=1947 style=1947px"
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "预留值接近首层实测，首次同步校正量小(≤250px)",
+    "ok": true,
+    "detail": "readyCorrection=-20.0px reserve=1950 final=1947"
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "紧凑/舒展两种高度均可切换且不同",
+    "ok": true,
+    "detail": "compact=1947 comfortable=2877 backCompact=1947"
+  },
+  {
+    "scenario": "stable-narrow",
+    "check": "无页面 JS 错误",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "宽屏三段网络齐全",
+    "ok": true,
+    "detail": {
+      "main-site": 4,
+      "embed-entry": 3,
+      "floor-data": 4
+    }
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "竞态：慢的旧 1F 响应被嵌入站令牌丢弃",
+    "ok": true,
+    "detail": {
+      "id": "1",
+      "token": 2,
+      "currentToken": 3,
+      "currentFloor": "3",
+      "ms": 1806
+    }
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "竞态结束后渲染/上报的是当前 3F",
+    "ok": true,
+    "detail": {
+      "frame": {
+        "innerW": 994,
+        "innerH": 1340,
+        "contentH": 1340,
+        "rootScrollH": 1340,
+        "floor": "3",
+        "density": "compact",
+        "seq": 5,
+        "contentReady": true,
+        "zones": 4,
+        "activeTab": "3",
+        "extraDisplay": "none"
+      },
+      "outerFloor": "3"
+    }
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "旧消息防护：低 seq 假高度(99999)被外页丢弃，真实高度不变",
+    "ok": true,
+    "detail": {
+      "before": 1340,
+      "afterApplied": 1340,
+      "dropped": 1,
+      "ignoredEvent": true,
+      "outerSeq": 5
+    }
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "宽屏密度切换高度变化且同步",
+    "ok": true,
+    "detail": {
+      "compact": 1365,
+      "comfortable": 1731
+    }
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "宽→窄后窄屏高度重新测量并精确同步",
+    "ok": true,
+    "detail": {
+      "cp": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "appliedHeight": 1923,
+        "frameH": 1923,
+        "frameStyleH": "1923px"
+      },
+      "frame": {
+        "innerW": 332,
+        "innerH": 1923,
+        "contentH": 1923,
+        "rootScrollH": 1923,
+        "floor": "3",
+        "density": "compact",
+        "seq": 6,
+        "contentReady": true,
+        "zones": 4,
+        "activeTab": "3",
+        "extraDisplay": "none"
+      }
+    }
+  },
+  {
+    "scenario": "wide-stable",
+    "check": "无页面 JS 错误",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "scenario": "naive-narrow",
+    "check": "naive 模式复现大幅位移(跳变≥800px)",
+    "ok": true,
+    "detail": "afterY 6981.36 -> 8751.36，jump=1770.0px；上报高度=1930"
+  },
+  {
+    "scenario": "naive-narrow",
+    "check": "naive 嵌入随主站立即发起(早于滚动)",
+    "ok": true,
+    "detail": "floor.html Chrome事件发起≈32.3ms，goto返回≈32ms，滚动在goto之后"
+  },
+  {
+    "scenario": "naive-narrow",
+    "check": "naive 最终高度仍与嵌入实测一致",
+    "ok": true,
+    "detail": {
+      "outer": 1930,
+      "frame": 1930,
+      "rect": 1930
+    }
+  },
+  {
+    "scenario": "naive-narrow",
+    "check": "naive 无稳定占位元素参与(placeholder不存在于流程)",
+    "ok": true,
+    "detail": {
+      "label": "00-naive等待期(iframe仅160px)",
+      "t": 1103.7,
+      "scrollY": 6314,
+      "afterY": 6981.36,
+      "slotH": 263.33,
+      "frameH": 160,
+      "frameStyleH": "160px",
+      "placeholderHidden": null,
+      "fallbackHidden": null,
+      "phase": "naive",
+      "currentFloor": null,
+      "density": null,
+      "appliedHeight": null,
+      "lastSeq": -1,
+      "droppedStale": 0,
+      "timeoutCount": 0,
+      "retryCount": 0,
+      "reserve": 1950,
+      "cls": 0,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  {
+    "scenario": "naive-narrow",
+    "check": "无页面 JS 错误",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "超时事件在约 2.5s 阈值后触发",
+    "ok": true,
+    "detail": {
+      "gen": 1,
+      "elapsedMs": 2502,
+      "timeoutMs": 2500
+    }
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "超时后外页备选文字与重试按钮可见",
+    "ok": true,
+    "detail": {
+      "fallbackVisible": true,
+      "retryVisible": true
+    }
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "超时后旧 iframe 被移除且其入口请求中止",
+    "ok": true,
+    "detail": {
+      "phase": "timeout",
+      "entryDocs": 2,
+      "aborted": [
+        "net::ERR_ABORTED blocked=None"
+      ]
+    }
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "重试单独恢复楼层区：retry 轮次就绪且备选隐藏",
+    "ok": true,
+    "detail": {
+      "label": "01-重试后楼层区恢复",
+      "t": 3189.1,
+      "scrollY": 3434,
+      "afterY": 5301.52,
+      "slotH": 1403,
+      "frameH": 1365,
+      "frameStyleH": "1365px",
+      "placeholderHidden": true,
+      "fallbackHidden": true,
+      "phase": "ready",
+      "currentFloor": "1",
+      "density": "compact",
+      "appliedHeight": 1365,
+      "lastSeq": 2,
+      "droppedStale": 0,
+      "timeoutCount": 1,
+      "retryCount": 1,
+      "reserve": 1370,
+      "cls": 0.0949,
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      }
+    }
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "重试产生第二次嵌入入口请求（楼层区独立重建）",
+    "ok": true,
+    "detail": [
+      {
+        "start": 47.5,
+        "status": null,
+        "failed": "net::ERR_ABORTED blocked=None"
+      },
+      {
+        "start": 3047.8,
+        "status": 200,
+        "failed": null
+      }
+    ]
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "恢复后楼层数据正常渲染",
+    "ok": true,
+    "detail": {
+      "innerW": 994,
+      "innerH": 1365,
+      "contentH": 1365,
+      "rootScrollH": 1365,
+      "floor": "1",
+      "density": "compact",
+      "seq": 2,
+      "contentReady": true,
+      "zones": 4,
+      "activeTab": "1",
+      "extraDisplay": "none"
+    }
+  },
+  {
+    "scenario": "timeout-retry",
+    "check": "无页面 JS 错误",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "scenario": "standalone",
+    "check": "独立访问返回楼层页且渲染 3 个楼层标签",
+    "ok": true,
+    "detail": 3
+  },
+  {
+    "scenario": "standalone",
+    "check": "首层详情自动加载(4 个区域)",
+    "ok": true,
+    "detail": {
+      "innerW": 1280,
+      "contentH": 1365,
+      "floor": "1",
+      "density": "compact",
+      "zones": 4,
+      "activeTab": "1"
+    }
+  },
+  {
+    "scenario": "standalone",
+    "check": "独立页切换楼层正常(2F 5 区域)",
+    "ok": true,
+    "detail": {
+      "floor": "2",
+      "zones": 5,
+      "contentH": 1365
+    }
+  },
+  {
+    "scenario": "standalone",
+    "check": "独立页两种高度切换生效(舒展显示动线区且更高)",
+    "ok": true,
+    "detail": {
+      "compactF2": {
+        "floor": "2",
+        "zones": 5,
+        "contentH": 1365
+      },
+      "comfortableF2": {
+        "density": "comfortable",
+        "extra": "grid",
+        "contentH": 1789
+      }
+    }
+  },
+  {
+    "scenario": "standalone",
+    "check": "窄屏独立访问高度正常",
+    "ok": true,
+    "detail": {
+      "innerW": 390,
+      "contentH": 2972
+    }
+  },
+  {
+    "scenario": "standalone",
+    "check": "独立访问同样记录入口+楼层两段网络",
+    "ok": true,
+    "detail": {
+      "embed-entry": 4,
+      "floor-data": 2
+    }
+  },
+  {
+    "scenario": "standalone",
+    "check": "无页面 JS 错误",
+    "ok": true,
+    "detail": []
+  }
+]

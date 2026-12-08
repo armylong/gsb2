@@ -1,0 +1,245 @@
+{
+  "stable-narrow": {
+    "mainFrame": [
+      {
+        "name": "http://127.0.0.1:8101/assets/main.css",
+        "startMs": 5,
+        "durMs": 5,
+        "bytes": 21038
+      },
+      {
+        "name": "http://127.0.0.1:8101/assets/main.bundle.js",
+        "startMs": 6,
+        "durMs": 5,
+        "bytes": 16296
+      },
+      {
+        "name": "http://127.0.0.1:8101/favicon.svg",
+        "startMs": 42,
+        "durMs": 1,
+        "bytes": 513
+      },
+      {
+        "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+        "startMs": 1141,
+        "durMs": 2366,
+        "bytes": 0
+      }
+    ],
+    "floorFrame": {
+      "nav": [
+        {
+          "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750429086",
+          "durMs": 2365
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.css",
+          "startMs": 2207,
+          "durMs": 153,
+          "bytes": 12879
+        },
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "startMs": 2208,
+          "durMs": 153,
+          "bytes": 16292
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 2364,
+          "durMs": 903,
+          "bytes": 2818
+        }
+      ]
+    }
+  },
+  "wide-stable": {
+    "mainFrame": [
+      {
+        "name": "http://127.0.0.1:8101/assets/main.css",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 21038
+      },
+      {
+        "name": "http://127.0.0.1:8101/assets/main.bundle.js",
+        "startMs": 4,
+        "durMs": 4,
+        "bytes": 16296
+      },
+      {
+        "name": "http://127.0.0.1:8101/favicon.svg",
+        "startMs": 40,
+        "durMs": 1,
+        "bytes": 513
+      },
+      {
+        "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750434302",
+        "startMs": 131,
+        "durMs": 1762,
+        "bytes": 0
+      }
+    ],
+    "floorFrame": {
+      "nav": [
+        {
+          "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=1&t=1796750434302",
+          "durMs": 1762
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.css",
+          "startMs": 1605,
+          "durMs": 153,
+          "bytes": 12879
+        },
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "startMs": 1605,
+          "durMs": 153,
+          "bytes": 16292
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 1761,
+          "durMs": 654,
+          "bytes": 2818
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 3906,
+          "durMs": 1805,
+          "bytes": 2818
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/3",
+          "startMs": 3938,
+          "durMs": 154,
+          "bytes": 2889
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/3",
+          "startMs": 7354,
+          "durMs": 153,
+          "bytes": 2889
+        }
+      ]
+    }
+  },
+  "naive-narrow": {
+    "mainFrame": [
+      {
+        "name": "http://127.0.0.1:8101/assets/main.css",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 21038
+      },
+      {
+        "name": "http://127.0.0.1:8101/assets/main.bundle.js",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 16296
+      },
+      {
+        "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&mode=naive&t=1796750441967",
+        "startMs": 30,
+        "durMs": 3719,
+        "bytes": 0
+      },
+      {
+        "name": "http://127.0.0.1:8101/favicon.svg",
+        "startMs": 3755,
+        "durMs": 1,
+        "bytes": 513
+      }
+    ],
+    "floorFrame": {
+      "nav": [
+        {
+          "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&mode=naive&t=1796750441967",
+          "durMs": 3719
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.css",
+          "startMs": 3510,
+          "durMs": 205,
+          "bytes": 12879
+        },
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "startMs": 3510,
+          "durMs": 205,
+          "bytes": 16292
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 3718,
+          "durMs": 1204,
+          "bytes": 2818
+        }
+      ]
+    }
+  },
+  "timeout-retry": {
+    "mainFrame": [
+      {
+        "name": "http://127.0.0.1:8101/assets/main.css",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 21038
+      },
+      {
+        "name": "http://127.0.0.1:8101/assets/main.bundle.js",
+        "startMs": 4,
+        "durMs": 3,
+        "bytes": 16296
+      },
+      {
+        "name": "http://127.0.0.1:8101/favicon.svg",
+        "startMs": 39,
+        "durMs": 1,
+        "bytes": 513
+      },
+      {
+        "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+        "startMs": 3047,
+        "durMs": 39,
+        "bytes": 0
+      }
+    ],
+    "floorFrame": {
+      "nav": [
+        {
+          "name": "http://127.0.0.1:8102/floor.html?embed=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A8101&session=2&t=1796750450174",
+          "durMs": 39
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.css",
+          "startMs": 4,
+          "durMs": 1,
+          "bytes": 12879
+        },
+        {
+          "name": "http://127.0.0.1:8102/assets/entry.bundle.js",
+          "startMs": 4,
+          "durMs": 1,
+          "bytes": 16292
+        },
+        {
+          "name": "http://127.0.0.1:8102/api/floor/1",
+          "startMs": 38,
+          "durMs": 2,
+          "bytes": 2818
+        }
+      ]
+    }
+  },
+  "standalone": null
+}

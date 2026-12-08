@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>楼层导览 · 江城规划展览馆（嵌入来源站 :8102）</title>
+  <meta name="description" content="楼层导览独立站点：可切换 1F/2F/3F 与紧凑/舒展两种内容高度，可单独访问，也可被主站跨站 iframe 嵌入并回传实测高度。" />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/entry.css" />
+</head>
+<body data-density="compact">
+  <div class="floor-page" id="floorPage">
+    <header class="floor-topbar">
+      <div class="floor-topbar-inner">
+        <a class="floor-brand" href="/floor.html" aria-label="楼层导览首页">
+          <span class="floor-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="7" fill="#0e7490"/><path d="M7 22l6-7 4 4 8-9" fill="none" stroke="#e6f7fb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.2" fill="#e6f7fb"/></svg>
+          </span>
+          <span class="floor-brand-text">
+            <strong>楼层导览</strong>
+            <small>FLOOR GUIDE · 来源站点 B · 127.0.0.1:8102</small>
+          </span>
+        </a>
+        <div class="density-switch" role="group" aria-label="内容高度模式">
+          <button type="button" class="density-btn is-active" data-density-set="compact" aria-pressed="true">紧凑高度</button>
+          <button type="button" class="density-btn" data-density-set="comfortable" aria-pressed="false">舒展高度</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="floor-main">
+      <nav class="floor-tabs" id="floorTabs" role="tablist" aria-label="选择楼层">
+        <!-- 楼层按钮由 entry.bundle.js（嵌入入口包）按接近/切换时机逻辑渲染 -->
+      </nav>
+
+      <section class="floor-detail" id="floorDetail" aria-live="polite">
+        <div class="floor-skeleton" aria-hidden="true">
+          <div class="fs-hero"><div class="fs-bar w40"></div><div class="fs-bar w70"></div><div class="fs-bar w90"></div></div>
+          <div class="fs-grid">
+            <div class="fs-card"><div class="fs-bar w60"></div><div class="fs-bar"></div><div class="fs-bar w80"></div></div>
+            <div class="fs-card"><div class="fs-bar w50"></div><div class="fs-bar w90"></div><div class="fs-bar"></div></div>
+            <div class="fs-card"><div class="fs-bar w70"></div><div class="fs-bar"></div><div class="fs-bar w65"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="floor-foot">
+        <span id="heightReadout" class="height-readout" title="本页实测内容高度，会通过 postMessage 回传外页">实测高度：— px</span>
+        <span class="floor-foot-note">楼层详情来自 <code>/api/floor/:id</code>，切换楼层时按需加载 · 本页可在本机单独访问</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/entry.bundle.js" defer></script>
+</body>
+</html>
