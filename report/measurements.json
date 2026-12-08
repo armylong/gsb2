@@ -1,0 +1,643 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-08T16:57:02.875Z",
+    "platform": "darwin arm64",
+    "node": "v22.23.5",
+    "chrome": "158.0.8127.108",
+    "playwrightCore": "1.65.2",
+    "ruleCount": 700,
+    "handbookSourceBytes": 712776,
+    "method": "Playwright Core 驱动系统 Google Chrome（headless，1440x900，zh-CN，每场景全新 BrowserContext 且无缓存）；字节取自 Resource Timing（transferSize/encodedBodySize/decodedBodySize，服务器 gzip level 6）并与发布包文件 + zlib 复核；脚本执行取自 CDP Performance.getMetrics 的 ScriptDuration（首屏为稳定后累计值，开手册为点击前后同页采样差值）。"
+  },
+  "buildStats": {
+    "optimized": {
+      "dist": "dist",
+      "files": [
+        {
+          "rel": "assets/manual-CjEf1LWn.js",
+          "bytes": 569500,
+          "gzipBytes": 50225
+        },
+        {
+          "rel": "assets/index-DpjbStYk.js",
+          "bytes": 16351,
+          "gzipBytes": 6824
+        },
+        {
+          "rel": "assets/style-BWpTg9MR.css",
+          "bytes": 12260,
+          "gzipBytes": 3360
+        },
+        {
+          "rel": "index.html",
+          "bytes": 473,
+          "gzipBytes": 350
+        }
+      ],
+      "js": {
+        "raw": 585851,
+        "gzip": 57049,
+        "files": [
+          {
+            "rel": "assets/manual-CjEf1LWn.js",
+            "bytes": 569500,
+            "gzipBytes": 50225
+          },
+          {
+            "rel": "assets/index-DpjbStYk.js",
+            "bytes": 16351,
+            "gzipBytes": 6824
+          }
+        ]
+      },
+      "css": {
+        "raw": 12260,
+        "gzip": 3360,
+        "files": [
+          {
+            "rel": "assets/style-BWpTg9MR.css",
+            "bytes": 12260,
+            "gzipBytes": 3360
+          }
+        ]
+      },
+      "html": {
+        "raw": 473,
+        "gzip": 350,
+        "files": [
+          {
+            "rel": "index.html",
+            "bytes": 473,
+            "gzipBytes": 350
+          }
+        ]
+      }
+    },
+    "bundle-all": {
+      "dist": "dist-bundleall",
+      "files": [
+        {
+          "rel": "assets/index.bundleall-DrFWvy1k.js",
+          "bytes": 584794,
+          "gzipBytes": 56821
+        },
+        {
+          "rel": "assets/style-BWpTg9MR.css",
+          "bytes": 12260,
+          "gzipBytes": 3360
+        },
+        {
+          "rel": "index.bundleall.html",
+          "bytes": 483,
+          "gzipBytes": 355
+        }
+      ],
+      "js": {
+        "raw": 584794,
+        "gzip": 56821,
+        "files": [
+          {
+            "rel": "assets/index.bundleall-DrFWvy1k.js",
+            "bytes": 584794,
+            "gzipBytes": 56821
+          }
+        ]
+      },
+      "css": {
+        "raw": 12260,
+        "gzip": 3360,
+        "files": [
+          {
+            "rel": "assets/style-BWpTg9MR.css",
+            "bytes": 12260,
+            "gzipBytes": 3360
+          }
+        ]
+      },
+      "html": {
+        "raw": 483,
+        "gzip": 355,
+        "files": [
+          {
+            "rel": "index.bundleall.html",
+            "bytes": 483,
+            "gzipBytes": 355
+          }
+        ]
+      }
+    }
+  },
+  "scenarios": {
+    "optimized": {
+      "build": "optimized",
+      "port": 4180,
+      "chromeVersion": "158.0.8127.108",
+      "firstScreen": {
+        "metrics": {
+          "scriptMs": 1.591,
+          "taskMs": 38.324999999999996,
+          "layoutMs": 18.201999999999998,
+          "recalcStyleMs": 0.785,
+          "jsHeapUsedBytes": 3003988,
+          "jsHeapTotalBytes": 4096000
+        },
+        "rows": [
+          {
+            "url": "http://127.0.0.1:4180/",
+            "path": "/",
+            "name": "/",
+            "kind": "document",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 650,
+            "encodedBodySize": 350,
+            "decodedBodySize": 473,
+            "durationMs": 16
+          },
+          {
+            "url": "http://127.0.0.1:4180/assets/index-DpjbStYk.js",
+            "path": "/assets/index-DpjbStYk.js",
+            "name": "index-DpjbStYk.js",
+            "kind": "script",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 7124,
+            "encodedBodySize": 6824,
+            "decodedBodySize": 16351,
+            "durationMs": 6
+          },
+          {
+            "url": "http://127.0.0.1:4180/assets/style-BWpTg9MR.css",
+            "path": "/assets/style-BWpTg9MR.css",
+            "name": "style-BWpTg9MR.css",
+            "kind": "stylesheet",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 3660,
+            "encodedBodySize": 3360,
+            "decodedBodySize": 12260,
+            "durationMs": 6.6
+          },
+          {
+            "url": "http://127.0.0.1:4180/__fault/state",
+            "path": "/__fault/state",
+            "name": "state",
+            "kind": "other",
+            "status": 200,
+            "encoding": "identity",
+            "transferSize": 315,
+            "encodedBodySize": 15,
+            "decodedBodySize": 15,
+            "durationMs": 1.3
+          }
+        ],
+        "totals": {
+          "requests": 4,
+          "transferSize": 11749,
+          "encodedBodySize": 10549,
+          "decodedBodySize": 29099,
+          "scriptTransfer": 7124,
+          "scriptEncoded": 6824,
+          "scriptDecoded": 16351,
+          "cssTransfer": 3660,
+          "documentTransfer": 650
+        },
+        "appPerf": {
+          "measures": {
+            "lab-entry-to-first-render": 1.2
+          },
+          "marks": {
+            "lab:entry:start": 13.9,
+            "lab:first-render": 15.1
+          },
+          "now": 667.8
+        }
+      },
+      "openManual": {
+        "wallMs": 468,
+        "scriptDeltaMs": 1.1660000000000004,
+        "taskDeltaMs": 31.075000000000003,
+        "layoutDeltaMs": 6.165999999999997,
+        "rows": [
+          {
+            "url": "http://127.0.0.1:4180/assets/manual-CjEf1LWn.js",
+            "path": "/assets/manual-CjEf1LWn.js",
+            "name": "manual-CjEf1LWn.js",
+            "kind": "script",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 50525,
+            "encodedBodySize": 50225,
+            "decodedBodySize": 569500,
+            "durationMs": 4.9
+          }
+        ],
+        "totals": {
+          "requests": 1,
+          "transferSize": 50525,
+          "encodedBodySize": 50225,
+          "decodedBodySize": 569500,
+          "scriptTransfer": 50525,
+          "scriptEncoded": 50225,
+          "scriptDecoded": 569500,
+          "cssTransfer": 0,
+          "documentTransfer": 0
+        },
+        "ruleCount": 700,
+        "appPerf": {
+          "measures": {
+            "lab-entry-to-first-render": 1.2,
+            "manual-open-total": 28.9,
+            "handbook-data-eval": 0.2
+          },
+          "marks": {
+            "lab:entry:start": 13.9,
+            "lab:first-render": 15.1,
+            "manual:open:start": 847.5,
+            "handbook-data:eval-start": 863.7,
+            "handbook-data:eval-end": 863.9,
+            "manual:open:rendered": 876.4
+          },
+          "now": 1293.8
+        },
+        "search": {
+          "query": "psi",
+          "countText": "搜索“psi”：命中 14 / 700 条",
+          "visibleRules": 14
+        }
+      },
+      "consistency": {
+        "snapshotChars": 413,
+        "equalWhileOpen": true,
+        "equalAfterClose": true
+      },
+      "functional": {
+        "t2401C": "21.57",
+        "t2401F": "70.82",
+        "l1102Mm": "25.40",
+        "l1102In": "1.0000",
+        "demo0125": "0.13",
+        "demo99996": "100.00"
+      }
+    },
+    "bundle-all": {
+      "build": "bundle-all",
+      "port": 4181,
+      "chromeVersion": "158.0.8127.108",
+      "firstScreen": {
+        "metrics": {
+          "scriptMs": 3.236,
+          "taskMs": 40.082,
+          "layoutMs": 18.106,
+          "recalcStyleMs": 0.921,
+          "jsHeapUsedBytes": 3536512,
+          "jsHeapTotalBytes": 4620288
+        },
+        "rows": [
+          {
+            "url": "http://127.0.0.1:4181/",
+            "path": "/",
+            "name": "/",
+            "kind": "document",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 655,
+            "encodedBodySize": 355,
+            "decodedBodySize": 483,
+            "durationMs": 23.8
+          },
+          {
+            "url": "http://127.0.0.1:4181/assets/index.bundleall-DrFWvy1k.js",
+            "path": "/assets/index.bundleall-DrFWvy1k.js",
+            "name": "index.bundleall-DrFWvy1k.js",
+            "kind": "script",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 57121,
+            "encodedBodySize": 56821,
+            "decodedBodySize": 584794,
+            "durationMs": 10.4
+          },
+          {
+            "url": "http://127.0.0.1:4181/assets/style-BWpTg9MR.css",
+            "path": "/assets/style-BWpTg9MR.css",
+            "name": "style-BWpTg9MR.css",
+            "kind": "stylesheet",
+            "status": 200,
+            "encoding": "gzip",
+            "transferSize": 3660,
+            "encodedBodySize": 3360,
+            "decodedBodySize": 12260,
+            "durationMs": 5.6
+          },
+          {
+            "url": "http://127.0.0.1:4181/__fault/state",
+            "path": "/__fault/state",
+            "name": "state",
+            "kind": "other",
+            "status": 200,
+            "encoding": "identity",
+            "transferSize": 315,
+            "encodedBodySize": 15,
+            "decodedBodySize": 15,
+            "durationMs": 0.9
+          }
+        ],
+        "totals": {
+          "requests": 4,
+          "transferSize": 61751,
+          "encodedBodySize": 60551,
+          "decodedBodySize": 597552,
+          "scriptTransfer": 57121,
+          "scriptEncoded": 56821,
+          "scriptDecoded": 584794,
+          "cssTransfer": 3660,
+          "documentTransfer": 655
+        },
+        "appPerf": {
+          "measures": {
+            "handbook-data-eval": 0.3,
+            "lab-entry-to-first-render": 2.7
+          },
+          "marks": {
+            "handbook-data:eval-start": 20.1,
+            "handbook-data:eval-end": 20.4,
+            "lab:entry:start": 20.4,
+            "lab:first-render": 23
+          },
+          "now": 669.2
+        }
+      },
+      "openManual": {
+        "wallMs": 453,
+        "scriptDeltaMs": 7.306000000000002,
+        "taskDeltaMs": 27.238,
+        "layoutDeltaMs": 6.104000000000003,
+        "rows": [],
+        "totals": {
+          "requests": 0,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "scriptTransfer": 0,
+          "scriptEncoded": 0,
+          "scriptDecoded": 0,
+          "cssTransfer": 0,
+          "documentTransfer": 0
+        },
+        "ruleCount": 700,
+        "appPerf": {
+          "measures": {
+            "handbook-data-eval": 0.3,
+            "lab-entry-to-first-render": 2.7,
+            "manual-open-total": 12.6
+          },
+          "marks": {
+            "handbook-data:eval-start": 20.1,
+            "handbook-data:eval-end": 20.4,
+            "lab:entry:start": 20.4,
+            "lab:first-render": 23,
+            "manual:open:start": 866.1,
+            "manual:open:rendered": 878.6
+          },
+          "now": 1294.4
+        },
+        "search": {
+          "query": "psi",
+          "countText": "搜索“psi”：命中 14 / 700 条",
+          "visibleRules": 14
+        }
+      },
+      "consistency": {
+        "snapshotChars": 413,
+        "equalWhileOpen": true,
+        "equalAfterClose": true
+      },
+      "functional": {
+        "t2401C": "21.57",
+        "t2401F": "70.82",
+        "l1102Mm": "25.40",
+        "l1102In": "1.0000",
+        "demo0125": "0.13",
+        "demo99996": "100.00"
+      }
+    },
+    "fault": {
+      "port": 4180,
+      "errorDetail": "Failed to fetch dynamically imported module: http://127.0.0.1:4180/assets/manual-CjEf1LWn.js",
+      "attempts": [
+        {
+          "url": "manual-CjEf1LWn.js",
+          "status": 404,
+          "encoding": "identity",
+          "contentLength": 41
+        },
+        {
+          "url": "manual-CjEf1LWn.js",
+          "status": 404,
+          "encoding": "identity",
+          "contentLength": 41
+        },
+        {
+          "url": "manual-CjEf1LWn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "contentLength": 50225
+        }
+      ],
+      "ruleCount": 700,
+      "consistency": {
+        "equalAcrossRecovery": true,
+        "kUnchanged": true,
+        "snapshotChars": 410
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "[optimized] 温度°C 精度舍入 T-2401 21.5678 → 21.57",
+      "ok": true,
+      "detail": "actual=21.57"
+    },
+    {
+      "name": "[optimized] 温度换算 °C→°F T-2401 → 70.82",
+      "ok": true,
+      "detail": "actual=70.82"
+    },
+    {
+      "name": "[optimized] 长度 mm 补零 L-1102 25.4 → 25.40",
+      "ok": true,
+      "detail": "actual=25.40"
+    },
+    {
+      "name": "[optimized] 长度 mm→in L-1102 25.4mm → 1.0000in",
+      "ok": true,
+      "detail": "actual=1.0000"
+    },
+    {
+      "name": "[optimized] 舍入示例 0.125 保留2位 → 0.13",
+      "ok": true,
+      "detail": "actual=0.13"
+    },
+    {
+      "name": "[optimized] 舍入示例 99.996 保留2位连续进位 → 100.00",
+      "ok": true,
+      "detail": "actual=100.00"
+    },
+    {
+      "name": "[optimized] 读数快照钩子返回真实表格文本（>100 字符）",
+      "ok": true,
+      "detail": "len=413"
+    },
+    {
+      "name": "[optimized] 首次开手册新增 1 个 manual chunk 且 200",
+      "ok": true,
+      "detail": "/assets/manual-CjEf1LWn.js:200"
+    },
+    {
+      "name": "[optimized] 手册渲染 700 条规则卡片",
+      "ok": true,
+      "detail": "count=700"
+    },
+    {
+      "name": "[optimized] 手册数据模块求值耗时打点在开手册后可读（懒求值）",
+      "ok": true,
+      "detail": "handbook-data-eval=0.2ms"
+    },
+    {
+      "name": "[optimized] 首屏阶段手册数据尚未求值（无 handbook-data-eval 打点）",
+      "ok": true,
+      "detail": "firstScreen=undefined"
+    },
+    {
+      "name": "[optimized] 手册搜索 “psi” 命中规则",
+      "ok": true,
+      "detail": "搜索“psi”：命中 14 / 700 条"
+    },
+    {
+      "name": "[optimized] 手册打开期间主读数快照与打开前完全一致",
+      "ok": true,
+      "detail": "before=413 chars while=413 chars"
+    },
+    {
+      "name": "[optimized] 手册关闭后主读数快照仍一致",
+      "ok": true,
+      "detail": "after=413 chars"
+    },
+    {
+      "name": "[bundle-all] 温度°C 精度舍入 T-2401 21.5678 → 21.57",
+      "ok": true,
+      "detail": "actual=21.57"
+    },
+    {
+      "name": "[bundle-all] 温度换算 °C→°F T-2401 → 70.82",
+      "ok": true,
+      "detail": "actual=70.82"
+    },
+    {
+      "name": "[bundle-all] 长度 mm 补零 L-1102 25.4 → 25.40",
+      "ok": true,
+      "detail": "actual=25.40"
+    },
+    {
+      "name": "[bundle-all] 长度 mm→in L-1102 25.4mm → 1.0000in",
+      "ok": true,
+      "detail": "actual=1.0000"
+    },
+    {
+      "name": "[bundle-all] 舍入示例 0.125 保留2位 → 0.13",
+      "ok": true,
+      "detail": "actual=0.13"
+    },
+    {
+      "name": "[bundle-all] 舍入示例 99.996 保留2位连续进位 → 100.00",
+      "ok": true,
+      "detail": "actual=100.00"
+    },
+    {
+      "name": "[bundle-all] 读数快照钩子返回真实表格文本（>100 字符）",
+      "ok": true,
+      "detail": "len=413"
+    },
+    {
+      "name": "[bundle-all] 首次开手册零新增脚本请求（手册已在首包）",
+      "ok": true,
+      "detail": "new scripts=0"
+    },
+    {
+      "name": "[bundle-all] 手册渲染 700 条规则卡片",
+      "ok": true,
+      "detail": "count=700"
+    },
+    {
+      "name": "[bundle-all] 手册数据模块求值在首屏已完成并打点（静态进首包）",
+      "ok": true,
+      "detail": "handbook-data-eval@first=0.3ms"
+    },
+    {
+      "name": "[bundle-all] 手册搜索 “psi” 命中规则",
+      "ok": true,
+      "detail": "搜索“psi”：命中 14 / 700 条"
+    },
+    {
+      "name": "[bundle-all] 手册打开期间主读数快照与打开前完全一致",
+      "ok": true,
+      "detail": "before=413 chars while=413 chars"
+    },
+    {
+      "name": "[bundle-all] 手册关闭后主读数快照仍一致",
+      "ok": true,
+      "detail": "after=413 chars"
+    },
+    {
+      "name": "[fault] 故障前长度读数 L-1101 12.3456 → 12.35",
+      "ok": true,
+      "detail": "actual=12.35"
+    },
+    {
+      "name": "[fault] 手册资源请求真实返回 404",
+      "ok": true,
+      "detail": "[{\"url\":\"manual-CjEf1LWn.js\",\"status\":404,\"encoding\":\"identity\",\"contentLength\":41}]"
+    },
+    {
+      "name": "[fault] 故障期间切回温度组，T-2402 36.5678 → 36.57",
+      "ok": true,
+      "detail": "actual=36.57"
+    },
+    {
+      "name": "[fault] 故障期间切开尔文单位 T-2401 294.7178 → 294.72",
+      "ok": true,
+      "detail": "actual=294.72"
+    },
+    {
+      "name": "[fault] 故障场景读数快照钩子可用（>100 字符）",
+      "ok": true,
+      "detail": "len=410"
+    },
+    {
+      "name": "[fault] 恢复后重试成功渲染 700 条规则",
+      "ok": true,
+      "detail": "count=700"
+    },
+    {
+      "name": "[fault] 恢复后 manual chunk 出现 200 请求",
+      "ok": true,
+      "detail": "[{\"url\":\"manual-CjEf1LWn.js\",\"status\":404,\"encoding\":\"identity\",\"contentLength\":41},{\"url\":\"manual-CjEf1LWn.js\",\"status\":404,\"encoding\":\"identity\",\"contentLength\":41},{\"url\":\"manual-CjEf1LWn.js\",\"status\":200,\"encoding\":\"gzip\",\"contentLength\":50225}]"
+    },
+    {
+      "name": "[fault] 两次失败均为 404 且恢复后 200",
+      "ok": true,
+      "detail": "[{\"url\":\"manual-CjEf1LWn.js\",\"status\":404,\"encoding\":\"identity\",\"contentLength\":41},{\"url\":\"manual-CjEf1LWn.js\",\"status\":404,\"encoding\":\"identity\",\"contentLength\":41},{\"url\":\"manual-CjEf1LWn.js\",\"status\":200,\"encoding\":\"gzip\",\"contentLength\":50225}]"
+    },
+    {
+      "name": "[fault] 重试成功前后主读数快照不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[fault] 恢复后开尔文读数保持 294.72",
+      "ok": true,
+      "detail": "actual=294.72"
+    }
+  ]
+}

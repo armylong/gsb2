@@ -20,6 +20,11 @@ data.json
 *.sqlite3
 tmp/
 
+# 本任务的对照构建输出
+dist-bundleall/
+# 浏览器测量的中间 JSON 保留作为证据；截图目录保留
+# report/measurements.json 纳入版本管理
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/
