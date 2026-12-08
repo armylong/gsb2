@@ -20,6 +20,9 @@ data.json
 *.sqlite3
 tmp/
 
+# 测量原始 trace 体积大，只保留 summary/JSON 结论；需要时用 npm run measure 重新生成
+reports/*-trace.json
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/

@@ -1,0 +1,224 @@
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --line: #e3e6ea;
+  --accent: #2f6fdd;
+  --danger: #c0392b;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 4px 12px rgba(16, 24, 40, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.topbar h1 {
+  font-size: 17px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+.strategy-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.strategy-switch button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.strategy-switch button.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+main#app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---------- 浅览：批次卡 ---------- */
+.overview {
+  display: grid;
+  gap: 16px;
+}
+.batch-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.batch-card h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.batch-card .sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.cover-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.batch-actions {
+  display: flex;
+  gap: 10px;
+}
+.btn {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: #fff;
+  color: var(--accent);
+}
+
+/* ---------- 展开：批次全看 ---------- */
+.batch-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.batch-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- 照片卡：骨架先占位，宽高比固定，图片加载不引起位移 ---------- */
+photo-card {
+  /* 自定义元素默认 display:inline，会导致内部 aspect-ratio 塌缩，必须显式块级化 */
+  display: block;
+}
+.photo-card,
+photo-card.photo-card {
+  background: var(--panel);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.photo-card .ph {
+  position: relative;
+  width: 100%;
+  /* 骨架自身按图片真实宽高比占位：图片成败、加载前后盒子尺寸不变 */
+  aspect-ratio: var(--ar, 4 / 3);
+  height: auto;
+  background: #eef0f3;
+  overflow: hidden;
+}
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #eceef1 30%, #f7f8fa 50%, #eceef1 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.photo-card img.is-loaded {
+  opacity: 1;
+}
+.photo-card.is-loaded .skeleton {
+  display: none;
+}
+.error-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 245, 244, 0.96);
+  color: var(--danger);
+  font-size: 12px;
+  text-align: center;
+  padding: 8px;
+}
+.error-overlay[hidden] {
+  display: none;
+}
+.error-overlay button {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--danger);
+  background: #fff;
+  color: var(--danger);
+  cursor: pointer;
+}
+.photo-card .meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  max-width: 320px;
+  background: rgba(20, 24, 33, 0.92);
+  color: #d7dce5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+}

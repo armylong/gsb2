@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "flaky 卡首次加载进入 error 态",
+      "ok": true,
+      "detail": "{\"id\":\"batch-a-10\",\"seq\":23,\"state\":\"error\",\"started\":true,\"displayed\":true,\"mode\":\"lazy\",\"token\":1}"
+    },
+    {
+      "name": "flaky 卡第一次重试仍失败（第 2 次请求 500）",
+      "ok": true,
+      "detail": "{\"id\":\"batch-a-10\",\"seq\":23,\"state\":\"error\",\"started\":true,\"displayed\":true,\"mode\":\"lazy\",\"token\":1}"
+    },
+    {
+      "name": "flaky 卡第二次重试成功",
+      "ok": true,
+      "detail": "{\"id\":\"batch-a-10\",\"seq\":23,\"state\":\"loaded\",\"started\":true,\"displayed\":true,\"mode\":\"lazy\",\"token\":1}"
+    },
+    {
+      "name": "missing 卡重试后保持 error 态",
+      "ok": true,
+      "detail": "{\"id\":\"batch-a-16\",\"seq\":29,\"state\":\"error\",\"started\":true,\"displayed\":true,\"mode\":\"lazy\",\"token\":1}"
+    },
+    {
+      "name": "换批次后 DOM 中只剩当前批次卡片",
+      "ok": true,
+      "detail": "count=72"
+    },
+    {
+      "name": "至少一条过期回调被丢弃（stale:drop）",
+      "ok": true,
+      "detail": "1 events"
+    },
+    {
+      "name": "当前批次卡片未被旧批次结果污染",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

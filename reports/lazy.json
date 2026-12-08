@@ -1,0 +1,386 @@
+{
+  "strategy": "lazy",
+  "url": "http://localhost:62591/?strategy=lazy",
+  "phases": {
+    "marks": {
+      "expand": 1118.2,
+      "scrollStart": 2329.3,
+      "scrollEnd": 5341.9
+    },
+    "imageRequests": {
+      "entry": 8,
+      "expand": 31,
+      "scroll": 61,
+      "after": 0
+    },
+    "imageBytes": {
+      "entry": 36392,
+      "expand": 113192,
+      "scroll": 232698,
+      "after": 0
+    }
+  },
+  "entryPhase": {
+    "scripts": [
+      "/js/main.js",
+      "/js/store.js",
+      "/js/overview.js",
+      "/js/debug.js",
+      "/js/hud.js",
+      "/js/photo-card.js",
+      "/js/lazy-loader.js"
+    ],
+    "images": [
+      "/samples/batch-a/000.png",
+      "/samples/batch-a/001.png",
+      "/samples/batch-a/002.png",
+      "/samples/batch-a/003.png",
+      "/samples/batch-b/000.png",
+      "/samples/batch-b/001.png",
+      "/samples/batch-b/002.png",
+      "/samples/batch-b/003.png"
+    ],
+    "other": [
+      "/?strategy=lazy [Document]",
+      "/styles.css [Stylesheet]",
+      "/data/manifest.json [Fetch]",
+      "/favicon.ico [Other]"
+    ]
+  },
+  "network": {
+    "imagePathsRequested": 100,
+    "totalImageBytes": 382282,
+    "status404": [
+      "/samples/batch-a/016.png",
+      "/samples/batch-a/033.png",
+      "/samples/batch-a/050.png",
+      "/samples/batch-a/067.png",
+      "/samples/batch-a/084.png"
+    ],
+    "status500": [
+      "/samples/batch-a/010.png",
+      "/samples/batch-a/021.png",
+      "/samples/batch-a/032.png",
+      "/samples/batch-a/043.png",
+      "/samples/batch-a/054.png",
+      "/samples/batch-a/065.png",
+      "/samples/batch-a/076.png",
+      "/samples/batch-a/087.png"
+    ],
+    "retriedPaths": []
+  },
+  "decode": {
+    "traceEventNames": [
+      "Decode Image",
+      "ImageDecodeTask"
+    ],
+    "decodeImageEvents": 87,
+    "decodeTaskEvents": 87,
+    "decodeMsTotal": 8.5,
+    "byPhase": {
+      "events": {
+        "entry": 8,
+        "expand": 14,
+        "scroll": 65,
+        "after": 0
+      },
+      "ms": {
+        "entry": 1.1,
+        "expand": 1.4,
+        "scroll": 6,
+        "after": 0
+      }
+    },
+    "beforeScroll": 22,
+    "duringScroll": 65
+  },
+  "frames": {
+    "drawFramesInScroll": 192,
+    "droppedFrameEvents": 2,
+    "gapMsP50": 16.7,
+    "gapMsP95": 18.9,
+    "gapMsMax": 19.6,
+    "rafP95": 18.6,
+    "longTasks": 0,
+    "longTaskMsTotal": 0,
+    "cls": 0.0058
+  },
+  "classification": {
+    "neverRequested": {
+      "count": 0,
+      "ids": []
+    },
+    "fetchedNotShown": {
+      "count": 0,
+      "ids": []
+    },
+    "shownLoadingOrError": {
+      "count": 13,
+      "ids": [
+        "batch-a-10",
+        "batch-a-16",
+        "batch-a-21",
+        "batch-a-32",
+        "batch-a-33",
+        "batch-a-43",
+        "batch-a-50",
+        "batch-a-54",
+        "batch-a-65",
+        "batch-a-67",
+        "batch-a-76",
+        "batch-a-84",
+        "batch-a-87"
+      ]
+    },
+    "shownLoaded": {
+      "count": 83,
+      "ids": [
+        "batch-a-0",
+        "batch-a-1",
+        "batch-a-2",
+        "batch-a-3",
+        "batch-a-4",
+        "batch-a-5",
+        "batch-a-6",
+        "batch-a-7",
+        "batch-a-8",
+        "batch-a-9",
+        "batch-a-11",
+        "batch-a-12",
+        "batch-a-13",
+        "batch-a-14",
+        "batch-a-15",
+        "batch-a-17",
+        "batch-a-18",
+        "batch-a-19",
+        "batch-a-20",
+        "batch-a-22",
+        "batch-a-23",
+        "batch-a-24",
+        "batch-a-25",
+        "batch-a-26",
+        "batch-a-27",
+        "batch-a-28",
+        "batch-a-29",
+        "batch-a-30",
+        "batch-a-31",
+        "batch-a-34",
+        "batch-a-35",
+        "batch-a-36",
+        "batch-a-37",
+        "batch-a-38",
+        "batch-a-39",
+        "batch-a-40",
+        "batch-a-41",
+        "batch-a-42",
+        "batch-a-44",
+        "batch-a-45",
+        "batch-a-46",
+        "batch-a-47",
+        "batch-a-48",
+        "batch-a-49",
+        "batch-a-51",
+        "batch-a-52",
+        "batch-a-53",
+        "batch-a-55",
+        "batch-a-56",
+        "batch-a-57",
+        "batch-a-58",
+        "batch-a-59",
+        "batch-a-60",
+        "batch-a-61",
+        "batch-a-62",
+        "batch-a-63",
+        "batch-a-64",
+        "batch-a-66",
+        "batch-a-68",
+        "batch-a-69",
+        "batch-a-70",
+        "batch-a-71",
+        "batch-a-72",
+        "batch-a-73",
+        "batch-a-74",
+        "batch-a-75",
+        "batch-a-77",
+        "batch-a-78",
+        "batch-a-79",
+        "batch-a-80",
+        "batch-a-81",
+        "batch-a-82",
+        "batch-a-83",
+        "batch-a-85",
+        "batch-a-86",
+        "batch-a-88",
+        "batch-a-89",
+        "batch-a-90",
+        "batch-a-91",
+        "batch-a-92",
+        "batch-a-93",
+        "batch-a-94",
+        "batch-a-95"
+      ]
+    },
+    "errors": {
+      "count": 13,
+      "ids": [
+        "batch-a-10",
+        "batch-a-16",
+        "batch-a-21",
+        "batch-a-32",
+        "batch-a-33",
+        "batch-a-43",
+        "batch-a-50",
+        "batch-a-54",
+        "batch-a-65",
+        "batch-a-67",
+        "batch-a-76",
+        "batch-a-84",
+        "batch-a-87"
+      ]
+    }
+  },
+  "preScrollClassification": {
+    "neverRequested": {
+      "count": 61,
+      "ids": [
+        "batch-a-35",
+        "batch-a-36",
+        "batch-a-37",
+        "batch-a-38",
+        "batch-a-39",
+        "batch-a-40",
+        "batch-a-41",
+        "batch-a-42",
+        "batch-a-43",
+        "batch-a-44",
+        "batch-a-45",
+        "batch-a-46",
+        "batch-a-47",
+        "batch-a-48",
+        "batch-a-49",
+        "batch-a-50",
+        "batch-a-51",
+        "batch-a-52",
+        "batch-a-53",
+        "batch-a-54",
+        "batch-a-55",
+        "batch-a-56",
+        "batch-a-57",
+        "batch-a-58",
+        "batch-a-59",
+        "batch-a-60",
+        "batch-a-61",
+        "batch-a-62",
+        "batch-a-63",
+        "batch-a-64",
+        "batch-a-65",
+        "batch-a-66",
+        "batch-a-67",
+        "batch-a-68",
+        "batch-a-69",
+        "batch-a-70",
+        "batch-a-71",
+        "batch-a-72",
+        "batch-a-73",
+        "batch-a-74",
+        "batch-a-75",
+        "batch-a-76",
+        "batch-a-77",
+        "batch-a-78",
+        "batch-a-79",
+        "batch-a-80",
+        "batch-a-81",
+        "batch-a-82",
+        "batch-a-83",
+        "batch-a-84",
+        "batch-a-85",
+        "batch-a-86",
+        "batch-a-87",
+        "batch-a-88",
+        "batch-a-89",
+        "batch-a-90",
+        "batch-a-91",
+        "batch-a-92",
+        "batch-a-93",
+        "batch-a-94",
+        "batch-a-95"
+      ]
+    },
+    "fetchedNotShown": {
+      "count": 20,
+      "ids": [
+        "batch-a-15",
+        "batch-a-16",
+        "batch-a-17",
+        "batch-a-18",
+        "batch-a-19",
+        "batch-a-20",
+        "batch-a-21",
+        "batch-a-22",
+        "batch-a-23",
+        "batch-a-24",
+        "batch-a-25",
+        "batch-a-26",
+        "batch-a-27",
+        "batch-a-28",
+        "batch-a-29",
+        "batch-a-30",
+        "batch-a-31",
+        "batch-a-32",
+        "batch-a-33",
+        "batch-a-34"
+      ]
+    },
+    "shownLoadingOrError": {
+      "count": 1,
+      "ids": [
+        "batch-a-10"
+      ]
+    },
+    "shownLoaded": {
+      "count": 14,
+      "ids": [
+        "batch-a-0",
+        "batch-a-1",
+        "batch-a-2",
+        "batch-a-3",
+        "batch-a-4",
+        "batch-a-5",
+        "batch-a-6",
+        "batch-a-7",
+        "batch-a-8",
+        "batch-a-9",
+        "batch-a-11",
+        "batch-a-12",
+        "batch-a-13",
+        "batch-a-14"
+      ]
+    },
+    "errors": {
+      "count": 5,
+      "ids": [
+        "batch-a-10",
+        "batch-a-16",
+        "batch-a-21",
+        "batch-a-32",
+        "batch-a-33"
+      ]
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ]
+}

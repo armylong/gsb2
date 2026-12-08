@@ -1,0 +1,16 @@
+{
+  "name": "photo-picker-lazyload-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "乐器老师选片小样：浅览/展开批次、懒加载对比、真实 Chrome 网络与解码测量",
+  "scripts": {
+    "gen": "node tools/generate-samples.mjs",
+    "serve": "node tools/server.mjs",
+    "measure": "node tools/measure.mjs",
+    "shots": "node tools/screenshots.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

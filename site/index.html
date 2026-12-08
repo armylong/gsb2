@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>选片小样 · 懒加载对照</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- 入口只加载浅览所需脚本；批次视图在展开时动态 import（见 js/main.js） -->
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>乐器课照片选片小样</h1>
+      <div class="strategy-switch" id="strategy-switch" hidden>
+        <label>缩略图加载策略：</label>
+        <button data-strategy="lazy" class="is-active">懒加载（展开后按进入视口才取图）</button>
+        <button data-strategy="eager">全量立即加载（对照版）</button>
+      </div>
+    </header>
+    <main id="app"></main>
+
+    <!-- 运行期计数 HUD，方便人工核对；完整数据由测量脚本导出 -->
+    <aside class="hud" id="hud">
+      <div id="hud-body">等待记录…</div>
+    </aside>
+  </body>
+</html>
