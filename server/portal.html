@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水清工具站 · 资源请求详情面板入口</title>
+<style>
+  :root {
+    --ink:#16263a; --ink2:#33485f; --muted:#5f7185; --line:#d8e6f0;
+    --water-800:#0c4a74; --water-700:#0e6ba8; --water-600:#1283c4; --water-500:#1f9bd8;
+    --water-100:#e3f4fc; --water-50:#f2f9fd; --bg:#f3f8fb; --card:#fff;
+    --good:#0f9d58; --critical:#cf3a3a;
+    --font:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(1100px 420px at 85% -120px,var(--water-100),transparent 60%),var(--bg);line-height:1.7}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px 60px}
+  header{padding:26px 0 8px;display:flex;align-items:center;gap:12px}
+  .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--water-500),var(--water-800));display:grid;place-items:center}
+  h1{font-size:26px;margin:0;color:#082f49;letter-spacing:-.01em}
+  .sub{color:var(--ink2);margin:6px 0 26px;max-width:760px}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);margin-bottom:22px}
+  .status .dot{width:9px;height:9px;border-radius:50%;background:#c3c2b7}
+  .status.ok .dot{background:var(--good);box-shadow:0 0 0 4px rgba(15,157,88,.15)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 1px 2px rgba(11,58,91,.06),0 8px 24px -12px rgba(11,58,91,.18);display:flex;flex-direction:column;gap:10px}
+  .card h2{margin:0;font-size:19px;color:#082f49;display:flex;align-items:center;gap:10px}
+  .tag{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--water-100);color:var(--water-800);border:1px solid #c2e6f8}
+  .tag.warn{background:#fdf3dd;color:#b97a00;border-color:#f0dfb4}
+  .tag.good{background:#e6f6ee;color:#0a7a44;border-color:#bfe6d2}
+  .card p{margin:0;color:var(--ink2);font-size:14.5px}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  a.btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 17px;border-radius:10px;border:1px solid transparent}
+  a.btn-primary{background:linear-gradient(180deg,var(--water-600),var(--water-700));color:#fff;box-shadow:0 6px 16px -6px rgba(14,107,168,.55)}
+  a.btn-ghost{background:#fff;color:var(--water-800);border-color:var(--line)}
+  a.btn-ghost:hover{border-color:var(--water-500);background:var(--water-50)}
+  code{font-family:var(--mono);font-size:12.5px;background:var(--water-50);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--water-800)}
+  .flow{margin-top:26px;background:#0d1b2a;color:#d7e6f5;border-radius:16px;padding:22px 26px;font-family:var(--mono);font-size:13px;line-height:2;overflow-x:auto}
+  .flow b{color:#7fd0ff}
+  .flow .bad{color:#ff9c9c}
+  .foot{margin-top:26px;color:var(--muted);font-size:13px}
+  .cmd{background:#0d1b2a;color:#cfe8ff;border-radius:10px;padding:14px 18px;font-family:var(--mono);font-size:13px;overflow-x:auto;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.6 4.1 6.2 7.4 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 10.6 8.4 7.3 12 3.2Z" fill="#fff" opacity=".95"/></svg>
+    </span>
+    <h1>水清工具站 · 资源请求详情面板</h1>
+  </header>
+  <p class="sub">
+    样例场景：打开浊度说明页，进入交互检视页并点击「开始检视」后，一个文件名只有内容哈希的脚本
+    被另一段代码动态带入，它再带出样式和数据。下面两套生产包都已用真实 Chrome + 本地慢请求采集，
+    面板可按浏览器真实触发链查看依赖顺序、等待/失败状态、多入口回查与缓存分列。
+  </p>
+  <div class="status" id="status"><span class="dot"></span><span id="status-text">正在检查本地服务…</span></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>资源请求详情面板 <span class="tag">核心交付</span></h2>
+      <p>依赖树 / 瀑布时间线 / 同一脚本多入口回查 / 实际请求与缓存分列 / 首屏等待关键路径；可切换两版构建，操作完全一致，也支持连接真实 Chrome 实时跟随。</p>
+      <div class="links">
+        <a class="btn btn-primary" href="/panel/?build=legacy">打开面板（串联版数据）</a>
+        <a class="btn btn-ghost" href="/panel/?build=improved">打开面板（改进版数据）</a>
+        <a class="btn btn-ghost" href="/panel/?mode=live">实时跟随模式</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>串联等待构建 legacy <span class="tag warn">串行链 · 慢</span></h2>
+      <p>点击 → 动态 chunk（约 1.3s）→ 注入并等待面板 CSS（约 0.85s）→ 分析数据（约 1.6s）→ 首个可见结果。三段真实请求首尾相接。</p>
+      <div class="links">
+        <a class="btn btn-primary" href="/legacy/explain/turbidity.html">打开浊度说明页</a>
+        <a class="btn btn-ghost" href="/legacy/inspect/index.html?indicator=turbidity">直接进检视页</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>改进产物 improved <span class="tag good">预加载 · 并行</span></h2>
+      <p>核心 chunk 被 HTML preload、面板 CSS 直接链接，页面打开阶段并行下载；点击后关键路径只剩分析数据请求，两版在面板里的查看操作相同。</p>
+      <div class="links">
+        <a class="btn btn-primary" href="/improved/explain/turbidity.html">打开浊度说明页</a>
+        <a class="btn btn-ghost" href="/improved/inspect/index.html?indicator=turbidity">直接进检视页</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>真实 Chrome 复现 <span class="tag">CDP</span></h2>
+      <p>重新采集两版 trace、截图与结论（会启动本机 Google Chrome，无头模式，使用独立临时配置目录）：</p>
+      <div class="cmd">npm run repro&nbsp;&nbsp;# 采集 traces/*.json + screenshots/ + 报告<br>npm run live&nbsp;&nbsp;&nbsp;# 启动带调试端口的真实 Chrome，面板实时看</div>
+      <p style="font-size:13px">慢请求延迟可通过 <code>WQ_DELAY_SCALE=0.05 npm start</code> 整体缩放（自动化测试用）。故障样本：检视页选择「废弃排污口」。</p>
+    </section>
+  </div>
+
+  <div class="flow" aria-label="串联链路示意">
+    <b>[点击 开始检视]</b><br>
+    &nbsp;&nbsp;└─ inject <b>assets/chunk-&lt;hash&gt;.js</b> （CDP initiator 指向 inspect-app）&nbsp;≈1300ms<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ inject/await <b>assets/inspect-panel-&lt;hash&gt;.css</b> （initiator 指向 chunk）&nbsp;≈850ms<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ fetch <b>/api/wq/analysis?sample=qinghe-01</b> （initiator 指向 chunk）&nbsp;≈1600ms<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ 渲染指标/图表 → <b>first-visible-result</b>
+  </div>
+
+  <p class="foot">
+    所有数据均为本地模拟；面板读取 <code>/api/trace/legacy</code> 与 <code>/api/trace/improved</code>。
+    若 trace 尚未采集，面板会提示先运行 <code>npm run repro</code>。
+  </p>
+</div>
+<script>
+  fetch('/api/health').then(r=>r.json()).then(h=>{
+    const el=document.getElementById('status');
+    el.classList.add('ok');
+    document.getElementById('status-text').textContent='本地服务正常 · 端口 '+h.port+' · 延迟缩放 ×'+h.delayScale+' · 构建 '+h.builds.join(' / ');
+  }).catch(()=>{ document.getElementById('status-text').textContent='服务未启动：请先运行 npm start'; });
+</script>
+</body>
+</html>

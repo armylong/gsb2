@@ -1,0 +1,4309 @@
+{
+  "schema": "wq-resource-trace/1",
+  "build": "legacy",
+  "buildLabel": "串联等待构建",
+  "capturedAt": "2026-12-08T21:53:21.139Z",
+  "chrome": {
+    "browser": "Google Chrome",
+    "version": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdpProtocol": "1.3"
+  },
+  "server": {
+    "baseUrl": "http://127.0.0.1:8090",
+    "port": 8090,
+    "delayScale": 1,
+    "cdpPort": 9333
+  },
+  "manifest": {
+    "schema": "wq-build-manifest/1",
+    "variant": "legacy",
+    "label": "串联等待构建",
+    "builtAt": "2026-12-08T21:52:53.685Z",
+    "tool": "esbuild",
+    "strategy": {
+      "trigger": "click -> inject classic chunk",
+      "coreChunk": "injected on click, real network first time",
+      "panelCss": "injected by chunk, load awaited before data",
+      "data": "fetched after css load (serial)",
+      "preloadCore": false,
+      "parallelCssData": false
+    },
+    "assets": {
+      "siteCss": {
+        "role": "站点公共样式",
+        "source": "src/site/assets/site.css",
+        "path": "assets/site-PNVSO2YE.css"
+      },
+      "wqCommonJs": {
+        "role": "公共脚本（说明页 + 检视页两处引用，同一哈希产物）",
+        "source": "src/site/assets/wq-common.js",
+        "path": "assets/wq-common-E2G7ODVL.js"
+      },
+      "panelCss": {
+        "role": "检视结果面板样式（延迟核心带来的样式）",
+        "source": "src/site/inspect/inspect-panel.css",
+        "path": "assets/inspect-panel-N2I2NQ45.css"
+      },
+      "coreChunk": {
+        "role": "检视核心延迟 chunk（点击后由 inspect-app 动态注入；哈希文件名不体现用途）",
+        "source": "src/site/inspect/inspect-core.js",
+        "path": "assets/chunk-ZVEN4X6C.js",
+        "sourceMap": "assets/chunk-ZVEN4X6C.js.map"
+      },
+      "inspectAppJs": {
+        "role": "检视页主程序（含两个引用核心的入口：开始检视 / 高级比对）",
+        "source": "src/site/inspect/app.js",
+        "path": "assets/inspect-app-JZV5VX57.js",
+        "sourceMap": "assets/inspect-app-JZV5VX57.js.map"
+      }
+    },
+    "pages": {
+      "home": "index.html",
+      "explain": "explain/turbidity.html",
+      "inspect": "inspect/index.html"
+    }
+  },
+  "steps": [
+    {
+      "id": "explain-open",
+      "label": "打开浊度说明页（冷启动）",
+      "kind": "navigation",
+      "anchorKind": "navigation",
+      "anchorPerfMs": 0,
+      "startedAt": "2026-12-08T21:53:21.140Z",
+      "result": null,
+      "screenshot": "screenshots/legacy/01-explain-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766801141.6,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 7.100000001490116,
+              "duration": 133.10000000149012,
+              "initiatorType": "link",
+              "transferSize": 9909,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 9.700000002980232,
+              "responseStart": 139.60000000149012,
+              "responseEnd": 140.20000000298023,
+              "connectStart": 7.100000001490116,
+              "connectEnd": 7.100000001490116,
+              "domainLookupStart": 7.100000001490116,
+              "domainLookupEnd": 7.100000001490116,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 7.100000001490116,
+              "duration": 134.60000000149012,
+              "initiatorType": "script",
+              "transferSize": 1951,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 9.800000004470348,
+              "responseStart": 141.60000000149012,
+              "responseEnd": 141.70000000298023,
+              "connectStart": 7.100000001490116,
+              "connectEnd": 7.100000001490116,
+              "domainLookupStart": 7.100000001490116,
+              "domainLookupEnd": 7.100000001490116,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 164.10000000149012,
+              "duration": 0.5,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 164.30000000447035,
+              "responseStart": 164.5,
+              "responseEnd": 164.60000000149012,
+              "connectStart": 164.10000000149012,
+              "connectEnd": 164.10000000149012,
+              "domainLookupStart": 164.10000000149012,
+              "domainLookupEnd": 164.10000000149012,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": []
+    },
+    {
+      "id": "inspect-open",
+      "label": "CTA 进入检视页 · 首屏资源加载（共享脚本跨页缓存）",
+      "kind": "navigation",
+      "anchorKind": "navigation",
+      "anchorPerfMs": 0,
+      "startedAt": "2026-12-08T21:53:21.876Z",
+      "result": null,
+      "screenshot": "screenshots/legacy/02-inspect-loaded-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766801876.3,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "startTime": 3.7999999970197678,
+              "duration": 198.10000000149012,
+              "initiatorType": "script",
+              "transferSize": 7080,
+              "encodedBodySize": 6780,
+              "decodedBodySize": 6780,
+              "requestStart": 4.0999999940395355,
+              "responseStart": 201.19999999552965,
+              "responseEnd": 201.89999999850988,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 204.89999999850988,
+              "duration": 0.6999999955296516,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 205.19999999552965,
+              "responseStart": 205.39999999850988,
+              "responseEnd": 205.59999999403954,
+              "connectStart": 204.89999999850988,
+              "connectEnd": 204.89999999850988,
+              "domainLookupStart": 204.89999999850988,
+              "domainLookupEnd": 204.89999999850988,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "name": "app:ready",
+          "t": 202.7,
+          "at": "2026-12-08T21:53:22.079Z",
+          "extra": {
+            "variant": "legacy",
+            "sample": "qinghe-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "analyze",
+      "label": "点击「开始检视」（主依赖链）",
+      "kind": "action",
+      "anchorKind": "click",
+      "anchorPerfMs": 942.5999999940395,
+      "startedAt": "2026-12-08T21:53:22.818Z",
+      "result": {
+        "status": "ok",
+        "ttvrMs": 4005.3,
+        "clickT0": 942.5999999940395,
+        "firstVisibleMarks": [
+          {
+            "name": "wq:first-visible-result",
+            "startTime": 4948
+          }
+        ]
+      },
+      "screenshot": "screenshots/legacy/03-result-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766801876.3,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "startTime": 3.7999999970197678,
+              "duration": 198.10000000149012,
+              "initiatorType": "script",
+              "transferSize": 7080,
+              "encodedBodySize": 6780,
+              "decodedBodySize": 6780,
+              "requestStart": 4.0999999940395355,
+              "responseStart": 201.19999999552965,
+              "responseEnd": 201.89999999850988,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 204.89999999850988,
+              "duration": 0.6999999955296516,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 205.19999999552965,
+              "responseStart": 205.39999999850988,
+              "responseEnd": 205.59999999403954,
+              "connectStart": 204.89999999850988,
+              "connectEnd": 204.89999999850988,
+              "domainLookupStart": 204.89999999850988,
+              "domainLookupEnd": 204.89999999850988,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "startTime": 943.0999999940395,
+              "duration": 1413.4000000059605,
+              "initiatorType": "script",
+              "transferSize": 7526,
+              "encodedBodySize": 7226,
+              "decodedBodySize": 7226,
+              "requestStart": 943.5,
+              "responseStart": 2355.1999999955297,
+              "responseEnd": 2356.5,
+              "connectStart": 943.0999999940395,
+              "connectEnd": 943.0999999940395,
+              "domainLookupStart": 943.0999999940395,
+              "domainLookupEnd": 943.0999999940395,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+              "startTime": 2357.89999999851,
+              "duration": 923,
+              "initiatorType": "link",
+              "transferSize": 4655,
+              "encodedBodySize": 4355,
+              "decodedBodySize": 4355,
+              "requestStart": 2358.2999999970198,
+              "responseStart": 3279.89999999851,
+              "responseEnd": 3280.89999999851,
+              "connectStart": 2357.89999999851,
+              "connectEnd": 2357.89999999851,
+              "domainLookupStart": 2357.89999999851,
+              "domainLookupEnd": 2357.89999999851,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+              "startTime": 3282.1999999955297,
+              "duration": 1638,
+              "initiatorType": "fetch",
+              "transferSize": 1190,
+              "encodedBodySize": 890,
+              "decodedBodySize": 890,
+              "requestStart": 3282.5999999940395,
+              "responseStart": 4919.69999999553,
+              "responseEnd": 4920.19999999553,
+              "connectStart": 3282.1999999955297,
+              "connectEnd": 3282.1999999955297,
+              "domainLookupStart": 3282.1999999955297,
+              "domainLookupEnd": 3282.1999999955297,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "name": "ui:analyze-click",
+          "t": 942.7,
+          "at": "2026-12-08T21:53:22.819Z",
+          "extra": {
+            "sample": "qinghe-01",
+            "variant": "legacy"
+          }
+        },
+        {
+          "name": "app:load-core",
+          "t": 942.7,
+          "at": "2026-12-08T21:53:22.819Z",
+          "extra": {
+            "entry": "analyze-primary",
+            "file": "chunk-ZVEN4X6C.js"
+          }
+        },
+        {
+          "name": "script-inject:start",
+          "t": 942.7,
+          "at": "2026-12-08T21:53:22.819Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary"
+          }
+        },
+        {
+          "name": "core:executed",
+          "t": 2357.2,
+          "at": "2026-12-08T21:53:24.233Z",
+          "extra": {
+            "variant": "legacy",
+            "file": "chunk-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "script-inject:load",
+          "t": 2357.3,
+          "at": "2026-12-08T21:53:24.233Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary",
+            "reusedElement": false
+          }
+        },
+        {
+          "name": "panel-css:ensure",
+          "t": 2357.4,
+          "at": "2026-12-08T21:53:24.233Z",
+          "extra": {
+            "variant": "legacy",
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "panel-css:loaded",
+          "t": 3281.8,
+          "at": "2026-12-08T21:53:25.158Z",
+          "extra": {
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "data:fetch-start",
+          "t": 3281.9,
+          "at": "2026-12-08T21:53:25.158Z",
+          "extra": {
+            "url": "/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy"
+          }
+        },
+        {
+          "name": "data:response",
+          "t": 4921,
+          "at": "2026-12-08T21:53:26.797Z",
+          "extra": {
+            "status": 200
+          }
+        },
+        {
+          "name": "data:parsed",
+          "t": 4921.9,
+          "at": "2026-12-08T21:53:26.798Z",
+          "extra": {
+            "keys": [
+              "ok",
+              "schema",
+              "indicator",
+              "sampleId",
+              "sampleName",
+              "location"
+            ]
+          }
+        },
+        {
+          "name": "result:rendered",
+          "t": 4923,
+          "at": "2026-12-08T21:53:26.799Z",
+          "extra": {
+            "sample": "qinghe-01"
+          }
+        },
+        {
+          "name": "first-visible-result",
+          "t": 4948,
+          "at": "2026-12-08T21:53:26.824Z",
+          "extra": {
+            "ttvrMs": 4005.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "点击「高级比对」（同一核心脚本的第二个引用入口）",
+      "kind": "action",
+      "anchorKind": "click",
+      "anchorPerfMs": 942.5999999940395,
+      "startedAt": "2026-12-08T21:53:27.660Z",
+      "result": {
+        "status": "ok"
+      },
+      "screenshot": "screenshots/legacy/04-compare-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766801876.3,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "startTime": 3.7999999970197678,
+              "duration": 198.10000000149012,
+              "initiatorType": "script",
+              "transferSize": 7080,
+              "encodedBodySize": 6780,
+              "decodedBodySize": 6780,
+              "requestStart": 4.0999999940395355,
+              "responseStart": 201.19999999552965,
+              "responseEnd": 201.89999999850988,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 204.89999999850988,
+              "duration": 0.6999999955296516,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 205.19999999552965,
+              "responseStart": 205.39999999850988,
+              "responseEnd": 205.59999999403954,
+              "connectStart": 204.89999999850988,
+              "connectEnd": 204.89999999850988,
+              "domainLookupStart": 204.89999999850988,
+              "domainLookupEnd": 204.89999999850988,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "startTime": 943.0999999940395,
+              "duration": 1413.4000000059605,
+              "initiatorType": "script",
+              "transferSize": 7526,
+              "encodedBodySize": 7226,
+              "decodedBodySize": 7226,
+              "requestStart": 943.5,
+              "responseStart": 2355.1999999955297,
+              "responseEnd": 2356.5,
+              "connectStart": 943.0999999940395,
+              "connectEnd": 943.0999999940395,
+              "domainLookupStart": 943.0999999940395,
+              "domainLookupEnd": 943.0999999940395,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+              "startTime": 2357.89999999851,
+              "duration": 923,
+              "initiatorType": "link",
+              "transferSize": 4655,
+              "encodedBodySize": 4355,
+              "decodedBodySize": 4355,
+              "requestStart": 2358.2999999970198,
+              "responseStart": 3279.89999999851,
+              "responseEnd": 3280.89999999851,
+              "connectStart": 2357.89999999851,
+              "connectEnd": 2357.89999999851,
+              "domainLookupStart": 2357.89999999851,
+              "domainLookupEnd": 2357.89999999851,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+              "startTime": 3282.1999999955297,
+              "duration": 1638,
+              "initiatorType": "fetch",
+              "transferSize": 1190,
+              "encodedBodySize": 890,
+              "decodedBodySize": 890,
+              "requestStart": 3282.5999999940395,
+              "responseStart": 4919.69999999553,
+              "responseEnd": 4920.19999999553,
+              "connectStart": 3282.1999999955297,
+              "connectEnd": 3282.1999999955297,
+              "domainLookupStart": 3282.1999999955297,
+              "domainLookupEnd": 3282.1999999955297,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/compare?a=qinghe-01&b=reservoir-02&variant=legacy",
+              "startTime": 5785.39999999851,
+              "duration": 1167.8999999985099,
+              "initiatorType": "fetch",
+              "transferSize": 929,
+              "encodedBodySize": 629,
+              "decodedBodySize": 629,
+              "requestStart": 5785.5999999940395,
+              "responseStart": 6952.89999999851,
+              "responseEnd": 6953.29999999702,
+              "connectStart": 5785.39999999851,
+              "connectEnd": 5785.39999999851,
+              "domainLookupStart": 5785.39999999851,
+              "domainLookupEnd": 5785.39999999851,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "name": "ui:analyze-click",
+          "t": 942.7,
+          "at": "2026-12-08T21:53:22.819Z",
+          "extra": {
+            "sample": "qinghe-01",
+            "variant": "legacy"
+          }
+        },
+        {
+          "name": "app:load-core",
+          "t": 942.7,
+          "at": "2026-12-08T21:53:22.819Z",
+          "extra": {
+            "entry": "analyze-primary",
+            "file": "chunk-ZVEN4X6C.js"
+          }
+        },
+        {
+          "name": "script-inject:start",
+          "t": 942.7,
+          "at": "2026-12-08T21:53:22.819Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary"
+          }
+        },
+        {
+          "name": "core:executed",
+          "t": 2357.2,
+          "at": "2026-12-08T21:53:24.233Z",
+          "extra": {
+            "variant": "legacy",
+            "file": "chunk-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "script-inject:load",
+          "t": 2357.3,
+          "at": "2026-12-08T21:53:24.233Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary",
+            "reusedElement": false
+          }
+        },
+        {
+          "name": "panel-css:ensure",
+          "t": 2357.4,
+          "at": "2026-12-08T21:53:24.233Z",
+          "extra": {
+            "variant": "legacy",
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "panel-css:loaded",
+          "t": 3281.8,
+          "at": "2026-12-08T21:53:25.158Z",
+          "extra": {
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "data:fetch-start",
+          "t": 3281.9,
+          "at": "2026-12-08T21:53:25.158Z",
+          "extra": {
+            "url": "/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy"
+          }
+        },
+        {
+          "name": "data:response",
+          "t": 4921,
+          "at": "2026-12-08T21:53:26.797Z",
+          "extra": {
+            "status": 200
+          }
+        },
+        {
+          "name": "data:parsed",
+          "t": 4921.9,
+          "at": "2026-12-08T21:53:26.798Z",
+          "extra": {
+            "keys": [
+              "ok",
+              "schema",
+              "indicator",
+              "sampleId",
+              "sampleName",
+              "location"
+            ]
+          }
+        },
+        {
+          "name": "result:rendered",
+          "t": 4923,
+          "at": "2026-12-08T21:53:26.799Z",
+          "extra": {
+            "sample": "qinghe-01"
+          }
+        },
+        {
+          "name": "first-visible-result",
+          "t": 4948,
+          "at": "2026-12-08T21:53:26.824Z",
+          "extra": {
+            "ttvrMs": 4005.3
+          }
+        },
+        {
+          "name": "ui:compare-click",
+          "t": 5784.9,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "variant": "legacy"
+          }
+        },
+        {
+          "name": "app:load-core",
+          "t": 5785,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "entry": "compare-secondary",
+            "file": "chunk-ZVEN4X6C.js"
+          }
+        },
+        {
+          "name": "script-inject:start",
+          "t": 5785,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "compare-secondary"
+          }
+        },
+        {
+          "name": "core:executed",
+          "t": 5785.1,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "variant": "legacy",
+            "file": "chunk-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "script-inject:load",
+          "t": 5785.3,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "compare-secondary",
+            "reusedElement": true
+          }
+        },
+        {
+          "name": "panel-css:ensure",
+          "t": 5785.3,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "variant": "legacy",
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "panel-css:already-linked",
+          "t": 5785.3,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": null
+        },
+        {
+          "name": "data:fetch-start",
+          "t": 5785.3,
+          "at": "2026-12-08T21:53:27.661Z",
+          "extra": {
+            "url": "/compare?a=qinghe-01&b=reservoir-02&variant=legacy"
+          }
+        },
+        {
+          "name": "data:response",
+          "t": 6953.5,
+          "at": "2026-12-08T21:53:28.829Z",
+          "extra": {
+            "status": 200
+          }
+        },
+        {
+          "name": "data:parsed",
+          "t": 6953.8,
+          "at": "2026-12-08T21:53:28.830Z",
+          "extra": {
+            "keys": [
+              "ok",
+              "schema",
+              "aName",
+              "bName",
+              "pairs",
+              "note"
+            ]
+          }
+        },
+        {
+          "name": "compare:rendered",
+          "t": 6954.3,
+          "at": "2026-12-08T21:53:28.830Z",
+          "extra": null
+        },
+        {
+          "name": "compare:first-visible",
+          "t": 6980.1,
+          "at": "2026-12-08T21:53:28.856Z",
+          "extra": null
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "label": "选择「废弃排污口」并检视（接口 500）",
+      "kind": "action",
+      "anchorKind": "click",
+      "anchorPerfMs": 7846.29999999702,
+      "startedAt": "2026-12-08T21:53:29.519Z",
+      "result": {
+        "status": "error",
+        "ttvrMs": 4005.3
+      },
+      "screenshot": "screenshots/legacy/05-failure-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766801876.3,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 3.7999999970197678,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 3.7999999970197678,
+              "responseStart": 3.7999999970197678,
+              "responseEnd": 3.7999999970197678,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "startTime": 3.7999999970197678,
+              "duration": 198.10000000149012,
+              "initiatorType": "script",
+              "transferSize": 7080,
+              "encodedBodySize": 6780,
+              "decodedBodySize": 6780,
+              "requestStart": 4.0999999940395355,
+              "responseStart": 201.19999999552965,
+              "responseEnd": 201.89999999850988,
+              "connectStart": 3.7999999970197678,
+              "connectEnd": 3.7999999970197678,
+              "domainLookupStart": 3.7999999970197678,
+              "domainLookupEnd": 3.7999999970197678,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 204.89999999850988,
+              "duration": 0.6999999955296516,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 205.19999999552965,
+              "responseStart": 205.39999999850988,
+              "responseEnd": 205.59999999403954,
+              "connectStart": 204.89999999850988,
+              "connectEnd": 204.89999999850988,
+              "domainLookupStart": 204.89999999850988,
+              "domainLookupEnd": 204.89999999850988,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "startTime": 943.0999999940395,
+              "duration": 1413.4000000059605,
+              "initiatorType": "script",
+              "transferSize": 7526,
+              "encodedBodySize": 7226,
+              "decodedBodySize": 7226,
+              "requestStart": 943.5,
+              "responseStart": 2355.1999999955297,
+              "responseEnd": 2356.5,
+              "connectStart": 943.0999999940395,
+              "connectEnd": 943.0999999940395,
+              "domainLookupStart": 943.0999999940395,
+              "domainLookupEnd": 943.0999999940395,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+              "startTime": 2357.89999999851,
+              "duration": 923,
+              "initiatorType": "link",
+              "transferSize": 4655,
+              "encodedBodySize": 4355,
+              "decodedBodySize": 4355,
+              "requestStart": 2358.2999999970198,
+              "responseStart": 3279.89999999851,
+              "responseEnd": 3280.89999999851,
+              "connectStart": 2357.89999999851,
+              "connectEnd": 2357.89999999851,
+              "domainLookupStart": 2357.89999999851,
+              "domainLookupEnd": 2357.89999999851,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+              "startTime": 3282.1999999955297,
+              "duration": 1638,
+              "initiatorType": "fetch",
+              "transferSize": 1190,
+              "encodedBodySize": 890,
+              "decodedBodySize": 890,
+              "requestStart": 3282.5999999940395,
+              "responseStart": 4919.69999999553,
+              "responseEnd": 4920.19999999553,
+              "connectStart": 3282.1999999955297,
+              "connectEnd": 3282.1999999955297,
+              "domainLookupStart": 3282.1999999955297,
+              "domainLookupEnd": 3282.1999999955297,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/compare?a=qinghe-01&b=reservoir-02&variant=legacy",
+              "startTime": 5785.39999999851,
+              "duration": 1167.8999999985099,
+              "initiatorType": "fetch",
+              "transferSize": 929,
+              "encodedBodySize": 629,
+              "decodedBodySize": 629,
+              "requestStart": 5785.5999999940395,
+              "responseStart": 6952.89999999851,
+              "responseEnd": 6953.29999999702,
+              "connectStart": 5785.39999999851,
+              "connectEnd": 5785.39999999851,
+              "domainLookupStart": 5785.39999999851,
+              "domainLookupEnd": 5785.39999999851,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/analysis?sample=broken&indicator=turbidity&variant=legacy",
+              "startTime": 7847.5,
+              "duration": 703.3999999985099,
+              "initiatorType": "fetch",
+              "transferSize": 476,
+              "encodedBodySize": 176,
+              "decodedBodySize": 176,
+              "requestStart": 7847.79999999702,
+              "responseStart": 8550.5,
+              "responseEnd": 8550.89999999851,
+              "connectStart": 7847.5,
+              "connectEnd": 7847.5,
+              "domainLookupStart": 7847.5,
+              "domainLookupEnd": 7847.5,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "name": "ui:analyze-click",
+          "t": 7846.5,
+          "at": "2026-12-08T21:53:29.722Z",
+          "extra": {
+            "sample": "broken",
+            "variant": "legacy"
+          }
+        },
+        {
+          "name": "app:load-core",
+          "t": 7846.5,
+          "at": "2026-12-08T21:53:29.722Z",
+          "extra": {
+            "entry": "analyze-primary",
+            "file": "chunk-ZVEN4X6C.js"
+          }
+        },
+        {
+          "name": "script-inject:start",
+          "t": 7846.5,
+          "at": "2026-12-08T21:53:29.722Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary"
+          }
+        },
+        {
+          "name": "core:executed",
+          "t": 7847.4,
+          "at": "2026-12-08T21:53:29.723Z",
+          "extra": {
+            "variant": "legacy",
+            "file": "chunk-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "script-inject:load",
+          "t": 7847.4,
+          "at": "2026-12-08T21:53:29.723Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary",
+            "reusedElement": true
+          }
+        },
+        {
+          "name": "panel-css:ensure",
+          "t": 7847.4,
+          "at": "2026-12-08T21:53:29.723Z",
+          "extra": {
+            "variant": "legacy",
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "panel-css:already-linked",
+          "t": 7847.4,
+          "at": "2026-12-08T21:53:29.723Z",
+          "extra": null
+        },
+        {
+          "name": "data:fetch-start",
+          "t": 7847.4,
+          "at": "2026-12-08T21:53:29.723Z",
+          "extra": {
+            "url": "/analysis?sample=broken&indicator=turbidity&variant=legacy"
+          }
+        },
+        {
+          "name": "data:response",
+          "t": 8551.1,
+          "at": "2026-12-08T21:53:30.427Z",
+          "extra": {
+            "status": 500
+          }
+        },
+        {
+          "name": "result:error",
+          "t": 8552,
+          "at": "2026-12-08T21:53:30.428Z",
+          "extra": {
+            "message": "采样数据服务暂时不可用（演练故障样本 broken）",
+            "status": 500
+          }
+        }
+      ]
+    },
+    {
+      "id": "reopen-nav",
+      "label": "重新打开检视页（新文档，哈希资源走缓存）",
+      "kind": "navigation",
+      "anchorKind": "navigation",
+      "anchorPerfMs": 0,
+      "startedAt": "2026-12-08T21:53:31.098Z",
+      "result": null,
+      "screenshot": "screenshots/legacy/06-reopen-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766811100.5,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 2.7000000029802322,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 2.7000000029802322,
+              "responseStart": 2.7000000029802322,
+              "responseEnd": 2.7000000029802322,
+              "connectStart": 2.7000000029802322,
+              "connectEnd": 2.7000000029802322,
+              "domainLookupStart": 2.7000000029802322,
+              "domainLookupEnd": 2.7000000029802322,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 2.8000000044703484,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 2.8000000044703484,
+              "responseStart": 2.8000000044703484,
+              "responseEnd": 2.8000000044703484,
+              "connectStart": 2.8000000044703484,
+              "connectEnd": 2.8000000044703484,
+              "domainLookupStart": 2.8000000044703484,
+              "domainLookupEnd": 2.8000000044703484,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "startTime": 2.8000000044703484,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 6780,
+              "decodedBodySize": 6780,
+              "requestStart": 2.8000000044703484,
+              "responseStart": 2.8000000044703484,
+              "responseEnd": 2.8000000044703484,
+              "connectStart": 2.8000000044703484,
+              "connectEnd": 2.8000000044703484,
+              "domainLookupStart": 2.8000000044703484,
+              "domainLookupEnd": 2.8000000044703484,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 8.200000002980232,
+              "duration": 1,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 8.900000005960464,
+              "responseStart": 9.100000001490116,
+              "responseEnd": 9.200000002980232,
+              "connectStart": 8.200000002980232,
+              "connectEnd": 8.200000002980232,
+              "domainLookupStart": 8.200000002980232,
+              "domainLookupEnd": 8.200000002980232,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "name": "app:ready",
+          "t": 4,
+          "at": "2026-12-08T21:53:31.104Z",
+          "extra": {
+            "variant": "legacy",
+            "sample": "qinghe-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reopen-analyze",
+      "label": "重开后点击「开始检视」（同一 chunk 的缓存引用）",
+      "kind": "action",
+      "anchorKind": "click",
+      "anchorPerfMs": 1002,
+      "startedAt": "2026-12-08T21:53:32.102Z",
+      "result": {
+        "status": "ok",
+        "ttvrMs": 1653.7
+      },
+      "screenshot": "screenshots/legacy/07-reopen-result-legacy.png",
+      "perfSnapshots": [
+        {
+          "timeOrigin": 1796766811100.5,
+          "entries": [
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+              "startTime": 2.7000000029802322,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 9609,
+              "decodedBodySize": 9609,
+              "requestStart": 2.7000000029802322,
+              "responseStart": 2.7000000029802322,
+              "responseEnd": 2.7000000029802322,
+              "connectStart": 2.7000000029802322,
+              "connectEnd": 2.7000000029802322,
+              "domainLookupStart": 2.7000000029802322,
+              "domainLookupEnd": 2.7000000029802322,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+              "startTime": 2.8000000044703484,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 1651,
+              "decodedBodySize": 1651,
+              "requestStart": 2.8000000044703484,
+              "responseStart": 2.8000000044703484,
+              "responseEnd": 2.8000000044703484,
+              "connectStart": 2.8000000044703484,
+              "connectEnd": 2.8000000044703484,
+              "domainLookupStart": 2.8000000044703484,
+              "domainLookupEnd": 2.8000000044703484,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "startTime": 2.8000000044703484,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 6780,
+              "decodedBodySize": 6780,
+              "requestStart": 2.8000000044703484,
+              "responseStart": 2.8000000044703484,
+              "responseEnd": 2.8000000044703484,
+              "connectStart": 2.8000000044703484,
+              "connectEnd": 2.8000000044703484,
+              "domainLookupStart": 2.8000000044703484,
+              "domainLookupEnd": 2.8000000044703484,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/favicon.ico",
+              "startTime": 8.200000002980232,
+              "duration": 1,
+              "initiatorType": "other",
+              "transferSize": 300,
+              "encodedBodySize": 0,
+              "decodedBodySize": 0,
+              "requestStart": 8.900000005960464,
+              "responseStart": 9.100000001490116,
+              "responseEnd": 9.200000002980232,
+              "connectStart": 8.200000002980232,
+              "connectEnd": 8.200000002980232,
+              "domainLookupStart": 8.200000002980232,
+              "domainLookupEnd": 8.200000002980232,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "startTime": 1002.3000000044703,
+              "duration": 0,
+              "initiatorType": "script",
+              "transferSize": 0,
+              "encodedBodySize": 7226,
+              "decodedBodySize": 7226,
+              "requestStart": 1002.3000000044703,
+              "responseStart": 1002.3000000044703,
+              "responseEnd": 1002.3000000044703,
+              "connectStart": 1002.3000000044703,
+              "connectEnd": 1002.3000000044703,
+              "domainLookupStart": 1002.3000000044703,
+              "domainLookupEnd": 1002.3000000044703,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+              "startTime": 1002.5,
+              "duration": 0,
+              "initiatorType": "link",
+              "transferSize": 0,
+              "encodedBodySize": 4355,
+              "decodedBodySize": 4355,
+              "requestStart": 1002.5,
+              "responseStart": 1002.5,
+              "responseEnd": 1002.5,
+              "connectStart": 1002.5,
+              "connectEnd": 1002.5,
+              "domainLookupStart": 1002.5,
+              "domainLookupEnd": 1002.5,
+              "secureConnectionStart": 0
+            },
+            {
+              "name": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+              "startTime": 1002.7000000029802,
+              "duration": 1624.2999999970198,
+              "initiatorType": "fetch",
+              "transferSize": 1190,
+              "encodedBodySize": 890,
+              "decodedBodySize": 890,
+              "requestStart": 1002.8000000044703,
+              "responseStart": 2626.7000000029802,
+              "responseEnd": 2627,
+              "connectStart": 1002.7000000029802,
+              "connectEnd": 1002.7000000029802,
+              "domainLookupStart": 1002.7000000029802,
+              "domainLookupEnd": 1002.7000000029802,
+              "secureConnectionStart": 0
+            }
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "name": "ui:analyze-click",
+          "t": 1002.1,
+          "at": "2026-12-08T21:53:32.102Z",
+          "extra": {
+            "sample": "qinghe-01",
+            "variant": "legacy"
+          }
+        },
+        {
+          "name": "app:load-core",
+          "t": 1002.2,
+          "at": "2026-12-08T21:53:32.102Z",
+          "extra": {
+            "entry": "analyze-primary",
+            "file": "chunk-ZVEN4X6C.js"
+          }
+        },
+        {
+          "name": "script-inject:start",
+          "t": 1002.2,
+          "at": "2026-12-08T21:53:32.102Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary"
+          }
+        },
+        {
+          "name": "core:executed",
+          "t": 1002.4,
+          "at": "2026-12-08T21:53:32.102Z",
+          "extra": {
+            "variant": "legacy",
+            "file": "chunk-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "script-inject:load",
+          "t": 1002.4,
+          "at": "2026-12-08T21:53:32.102Z",
+          "extra": {
+            "url": "chunk-ZVEN4X6C.js",
+            "entry": "analyze-primary",
+            "reusedElement": false
+          }
+        },
+        {
+          "name": "panel-css:ensure",
+          "t": 1002.4,
+          "at": "2026-12-08T21:53:32.102Z",
+          "extra": {
+            "variant": "legacy",
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "panel-css:loaded",
+          "t": 1002.5,
+          "at": "2026-12-08T21:53:32.103Z",
+          "extra": {
+            "url": "inspect-panel-N2I2NQ45.css"
+          }
+        },
+        {
+          "name": "data:fetch-start",
+          "t": 1002.5,
+          "at": "2026-12-08T21:53:32.103Z",
+          "extra": {
+            "url": "/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy"
+          }
+        },
+        {
+          "name": "data:response",
+          "t": 2627.4,
+          "at": "2026-12-08T21:53:33.727Z",
+          "extra": {
+            "status": 200
+          }
+        },
+        {
+          "name": "data:parsed",
+          "t": 2627.8,
+          "at": "2026-12-08T21:53:33.728Z",
+          "extra": {
+            "keys": [
+              "ok",
+              "schema",
+              "indicator",
+              "sampleId",
+              "sampleName",
+              "location"
+            ]
+          }
+        },
+        {
+          "name": "result:rendered",
+          "t": 2628.2,
+          "at": "2026-12-08T21:53:33.728Z",
+          "extra": {
+            "sample": "qinghe-01"
+          }
+        },
+        {
+          "name": "first-visible-result",
+          "t": 2655.7,
+          "at": "2026-12-08T21:53:33.756Z",
+          "extra": {
+            "ttvrMs": 1653.7
+          }
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "url": "http://127.0.0.1:8090/legacy/explain/turbidity.html",
+      "name": "turbidity.html",
+      "method": "GET",
+      "resourceType": "Document",
+      "stepId": "explain-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "initiator": {
+        "type": "other",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.149599,
+        "wallTime": 1796766801.142284
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/html",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Cache-Control": "no-cache",
+          "Connection": "keep-alive",
+          "Content-Type": "text/html; charset=utf-8",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "timing": {
+          "requestTime": 36908.150122,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.171,
+          "sendEnd": 0.203,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 2.722,
+          "receiveHeadersEnd": 2.796
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.153312,
+        "encodedDataLength": 6893
+      },
+      "failed": null,
+      "rt": null,
+      "timeline": {
+        "origin": "cdp",
+        "startRelMs": null,
+        "endRelMs": null,
+        "durMs": 4
+      },
+      "state": "done",
+      "role": null,
+      "cacheInferred": null,
+      "initiatorMapped": null
+    },
+    {
+      "id": "65620.2",
+      "url": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+      "name": "site-PNVSO2YE.css",
+      "method": "GET",
+      "resourceType": "Stylesheet",
+      "stepId": "explain-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/explain/turbidity.html",
+        "line": 7,
+        "column": 60,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.155966,
+        "wallTime": 1796766801.148665
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/css",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Content-Type": "text/css; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.158271,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.343,
+          "sendEnd": 0.396,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 130.309,
+          "receiveHeadersEnd": 130.362
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.289023,
+        "encodedDataLength": 9844
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 7.1,
+        "duration": 133.1,
+        "transferSize": 9909,
+        "encodedBodySize": 9609,
+        "decodedBodySize": 9609,
+        "initiatorType": "link",
+        "requestStart": 9.700000002980232,
+        "responseStart": 139.60000000149012,
+        "responseEnd": 140.20000000298023,
+        "connectStart": 7.100000001490116,
+        "connectEnd": 7.100000001490116,
+        "domainLookupStart": 7.100000001490116,
+        "domainLookupEnd": 7.100000001490116,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 7.1,
+        "endRelMs": 140.2,
+        "durMs": 133.1
+      },
+      "state": "done",
+      "role": "siteCss",
+      "cacheInferred": null,
+      "initiatorMapped": null,
+      "edgeParentId": "CAAAB8535AB0A91C7A66D163F1B6BAC5"
+    },
+    {
+      "id": "65620.3",
+      "url": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+      "name": "wq-common-E2G7ODVL.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "explain-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/explain/turbidity.html",
+        "line": 122,
+        "column": 48,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.156066,
+        "wallTime": 1796766801.148749
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.158474,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.219,
+          "sendEnd": 0.238,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 132.034,
+          "receiveHeadersEnd": 132.061
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.290636,
+        "encodedDataLength": 1892
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 7.1,
+        "duration": 134.6,
+        "transferSize": 1951,
+        "encodedBodySize": 1651,
+        "decodedBodySize": 1651,
+        "initiatorType": "script",
+        "requestStart": 9.800000004470348,
+        "responseStart": 141.60000000149012,
+        "responseEnd": 141.70000000298023,
+        "connectStart": 7.100000001490116,
+        "connectEnd": 7.100000001490116,
+        "domainLookupStart": 7.100000001490116,
+        "domainLookupEnd": 7.100000001490116,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 7.1,
+        "endRelMs": 141.7,
+        "durMs": 134.6
+      },
+      "state": "done",
+      "role": "wqCommonJs",
+      "cacheInferred": null,
+      "initiatorMapped": null,
+      "edgeParentId": "CAAAB8535AB0A91C7A66D163F1B6BAC5"
+    },
+    {
+      "id": "65620.6",
+      "url": "http://127.0.0.1:8090/favicon.ico",
+      "name": "favicon.ico",
+      "method": "GET",
+      "resourceType": "Other",
+      "stepId": "explain-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "initiator": {
+        "type": "other",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.312986,
+        "wallTime": 1796766801.30568
+      },
+      "cache": null,
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "mimeType": "text/plain",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5"
+        },
+        "timing": {
+          "requestTime": 36908.313144,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.107,
+          "sendEnd": 0.126,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 0.288,
+          "receiveHeadersEnd": 0.312
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.313531,
+        "encodedDataLength": 111
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 164.1,
+        "duration": 0.5,
+        "transferSize": 300,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "initiatorType": "other",
+        "requestStart": 164.30000000447035,
+        "responseStart": 164.5,
+        "responseEnd": 164.60000000149012,
+        "connectStart": 164.10000000149012,
+        "connectEnd": 164.10000000149012,
+        "domainLookupStart": 164.10000000149012,
+        "domainLookupEnd": 164.10000000149012,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 164.1,
+        "endRelMs": 164.6,
+        "durMs": 0.5
+      },
+      "state": "done",
+      "role": null,
+      "cacheInferred": null,
+      "initiatorMapped": null
+    },
+    {
+      "id": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01",
+      "name": "index.html",
+      "method": "GET",
+      "resourceType": "Document",
+      "stepId": "inspect-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "(anonymous)",
+              "url": "",
+              "line": 0,
+              "column": 62
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36908.885315,
+        "wallTime": 1796766801.878008
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/html",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Cache-Control": "no-cache",
+          "Connection": "keep-alive",
+          "Content-Type": "text/html; charset=utf-8",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "timing": {
+          "requestTime": 36908.885569,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.079,
+          "sendEnd": 0.095,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 0.475,
+          "receiveHeadersEnd": 0.5
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.886326,
+        "encodedDataLength": 6463
+      },
+      "failed": null,
+      "rt": null,
+      "timeline": {
+        "origin": "cdp",
+        "startRelMs": null,
+        "endRelMs": null,
+        "durMs": 1
+      },
+      "state": "done",
+      "role": null,
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "",
+          "genLine": 0,
+          "genColumn": 62,
+          "sourceRel": null,
+          "sourceAbs": null,
+          "line": null,
+          "column": null,
+          "mappedName": null
+        }
+      ]
+    },
+    {
+      "id": "65620.8",
+      "url": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+      "name": "site-PNVSO2YE.css",
+      "method": "GET",
+      "resourceType": "Stylesheet",
+      "stepId": "inspect-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01",
+        "line": 7,
+        "column": 60,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.887445,
+        "wallTime": 1796766801.880136
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/css",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Content-Type": "text/css; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.158271,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.343,
+          "sendEnd": 0.396,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 130.309,
+          "receiveHeadersEnd": 130.362
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.887471,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 3.8,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 9609,
+        "decodedBodySize": 9609,
+        "initiatorType": "link",
+        "requestStart": 3.7999999970197678,
+        "responseStart": 3.7999999970197678,
+        "responseEnd": 3.7999999970197678,
+        "connectStart": 3.7999999970197678,
+        "connectEnd": 3.7999999970197678,
+        "domainLookupStart": 3.7999999970197678,
+        "domainLookupEnd": 3.7999999970197678,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 3.8,
+        "endRelMs": 3.8,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "siteCss",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": null,
+      "edgeParentId": "3DA84CCD1926C38522E9AC135DD30D9E"
+    },
+    {
+      "id": "65620.9",
+      "url": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+      "name": "wq-common-E2G7ODVL.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "inspect-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01",
+        "line": 122,
+        "column": 48,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.88749,
+        "wallTime": 1796766801.880175
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.158474,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.219,
+          "sendEnd": 0.238,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 132.034,
+          "receiveHeadersEnd": 132.061
+        }
+      },
+      "finished": {
+        "cdpTs": 36908.887502,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 3.8,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 1651,
+        "decodedBodySize": 1651,
+        "initiatorType": "script",
+        "requestStart": 3.7999999970197678,
+        "responseStart": 3.7999999970197678,
+        "responseEnd": 3.7999999970197678,
+        "connectStart": 3.7999999970197678,
+        "connectEnd": 3.7999999970197678,
+        "domainLookupStart": 3.7999999970197678,
+        "domainLookupEnd": 3.7999999970197678,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 3.8,
+        "endRelMs": 3.8,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "wqCommonJs",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": null,
+      "edgeParentId": "3DA84CCD1926C38522E9AC135DD30D9E"
+    },
+    {
+      "id": "65620.10",
+      "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+      "name": "inspect-app-JZV5VX57.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "inspect-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01",
+        "line": 121,
+        "column": 50,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36908.887523,
+        "wallTime": 1796766801.880211
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:22 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.887735,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.072,
+          "sendEnd": 0.092,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 197.261,
+          "receiveHeadersEnd": 197.316
+        }
+      },
+      "finished": {
+        "cdpTs": 36909.085574,
+        "encodedDataLength": 7022
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 3.8,
+        "duration": 198.1,
+        "transferSize": 7080,
+        "encodedBodySize": 6780,
+        "decodedBodySize": 6780,
+        "initiatorType": "script",
+        "requestStart": 4.0999999940395355,
+        "responseStart": 201.19999999552965,
+        "responseEnd": 201.89999999850988,
+        "connectStart": 3.7999999970197678,
+        "connectEnd": 3.7999999970197678,
+        "domainLookupStart": 3.7999999970197678,
+        "domainLookupEnd": 3.7999999970197678,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 3.8,
+        "endRelMs": 201.9,
+        "durMs": 198.1
+      },
+      "state": "done",
+      "role": "inspectAppJs",
+      "cacheInferred": null,
+      "initiatorMapped": null,
+      "edgeParentId": "3DA84CCD1926C38522E9AC135DD30D9E"
+    },
+    {
+      "id": "65620.14",
+      "url": "http://127.0.0.1:8090/favicon.ico",
+      "name": "favicon.ico",
+      "method": "GET",
+      "resourceType": "Other",
+      "stepId": "inspect-open",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "other",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36909.088568,
+        "wallTime": 1796766802.081272
+      },
+      "cache": null,
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "mimeType": "text/plain",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Date": "Tue, 08 Dec 2026 21:53:22 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5"
+        },
+        "timing": {
+          "requestTime": 36909.088751,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.122,
+          "sendEnd": 0.145,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 0.442,
+          "receiveHeadersEnd": 0.472
+        }
+      },
+      "finished": {
+        "cdpTs": 36909.089319,
+        "encodedDataLength": 111
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 204.9,
+        "duration": 0.7,
+        "transferSize": 300,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "initiatorType": "other",
+        "requestStart": 205.19999999552965,
+        "responseStart": 205.39999999850988,
+        "responseEnd": 205.59999999403954,
+        "connectStart": 204.89999999850988,
+        "connectEnd": 204.89999999850988,
+        "domainLookupStart": 204.89999999850988,
+        "domainLookupEnd": 204.89999999850988,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 204.9,
+        "endRelMs": 205.6,
+        "durMs": 0.7
+      },
+      "state": "done",
+      "role": null,
+      "cacheInferred": null,
+      "initiatorMapped": null
+    },
+    {
+      "id": "65620.15",
+      "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+      "name": "chunk-ZVEN4X6C.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "analyze",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 0,
+              "column": 904
+            },
+            {
+              "functionName": "k",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 0,
+              "column": 233
+            },
+            {
+              "functionName": "g",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 0,
+              "column": 1054
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 1,
+              "column": 1491
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "",
+              "line": 2,
+              "column": 9
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "",
+              "line": 3,
+              "column": 6
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36909.826665,
+        "wallTime": 1796766802.819464
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:24 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36909.826987,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.157,
+          "sendEnd": 0.181,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 1411.907,
+          "receiveHeadersEnd": 1412.003
+        }
+      },
+      "finished": {
+        "cdpTs": 36911.240212,
+        "encodedDataLength": 7468
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 943.1,
+        "duration": 1413.4,
+        "transferSize": 7526,
+        "encodedBodySize": 7226,
+        "decodedBodySize": 7226,
+        "initiatorType": "script",
+        "requestStart": 943.5,
+        "responseStart": 2355.1999999955297,
+        "responseEnd": 2356.5,
+        "connectStart": 943.0999999940395,
+        "connectEnd": 943.0999999940395,
+        "domainLookupStart": 943.0999999940395,
+        "domainLookupEnd": 943.0999999940395,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 942.5999999940395,
+        "startRelMs": 0.5,
+        "endRelMs": 1413.9,
+        "durMs": 1413.4
+      },
+      "state": "done",
+      "role": "coreChunk",
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 0,
+          "genColumn": 904,
+          "sourceRel": "src/site/inspect/loader.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/loader.js",
+          "line": 56,
+          "column": 18,
+          "mappedName": null
+        },
+        {
+          "functionName": "k",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 0,
+          "genColumn": 233,
+          "sourceRel": "src/site/inspect/loader.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/loader.js",
+          "line": 20,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "g",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 0,
+          "genColumn": 1054,
+          "sourceRel": "src/site/inspect/core-client.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/core-client.js",
+          "line": 14,
+          "column": 9,
+          "mappedName": "injectClassicScript"
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 1,
+          "genColumn": 1491,
+          "sourceRel": "src/site/inspect/app.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/app.js",
+          "line": 119,
+          "column": 4,
+          "mappedName": "loadInspectCore"
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "",
+          "genLine": 2,
+          "genColumn": 9,
+          "sourceRel": null,
+          "sourceAbs": null,
+          "line": null,
+          "column": null,
+          "mappedName": null
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "",
+          "genLine": 3,
+          "genColumn": 6,
+          "sourceRel": null,
+          "sourceAbs": null,
+          "line": null,
+          "column": null,
+          "mappedName": null
+        }
+      ],
+      "edgeParentId": "65620.10"
+    },
+    {
+      "id": "65620.16",
+      "url": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+      "name": "inspect-panel-N2I2NQ45.css",
+      "method": "GET",
+      "resourceType": "Stylesheet",
+      "stepId": "analyze",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 817
+            },
+            {
+              "functionName": "f",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 355
+            },
+            {
+              "functionName": "Q",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 5972
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 1,
+              "column": 1621
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36911.241432,
+        "wallTime": 1796766804.234261
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/css",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:25 GMT",
+          "Content-Type": "text/css; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36911.241844,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.17,
+          "sendEnd": 0.204,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 921.77,
+          "receiveHeadersEnd": 921.844
+        }
+      },
+      "finished": {
+        "cdpTs": 36912.16469,
+        "encodedDataLength": 4590
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 2357.9,
+        "duration": 923,
+        "transferSize": 4655,
+        "encodedBodySize": 4355,
+        "decodedBodySize": 4355,
+        "initiatorType": "link",
+        "requestStart": 2358.2999999970198,
+        "responseStart": 3279.89999999851,
+        "responseEnd": 3280.89999999851,
+        "connectStart": 2357.89999999851,
+        "connectEnd": 2357.89999999851,
+        "domainLookupStart": 2357.89999999851,
+        "domainLookupEnd": 2357.89999999851,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 942.5999999940395,
+        "startRelMs": 1415.3,
+        "endRelMs": 2338.3,
+        "durMs": 923
+      },
+      "state": "done",
+      "role": "panelCss",
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 817,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 57,
+          "column": 18,
+          "mappedName": null
+        },
+        {
+          "functionName": "f",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 355,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 30,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "Q",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 5972,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 197,
+          "column": 17,
+          "mappedName": "ensurePanelCss"
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 1,
+          "genColumn": 1621,
+          "sourceRel": "src/site/inspect/app.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/app.js",
+          "line": 122,
+          "column": 20,
+          "mappedName": null
+        }
+      ],
+      "edgeParentId": "65620.15"
+    },
+    {
+      "id": "65620.17",
+      "url": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+      "name": "analysis",
+      "method": "GET",
+      "resourceType": "Fetch",
+      "stepId": "analyze",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "h",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 911
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 6226
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36912.16587,
+        "wallTime": 1796766805.158612
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "application/json",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "no-store",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "X-WQ-Delay-Role": "analysis-api",
+          "Date": "Tue, 08 Dec 2026 21:53:26 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "X-WQ-Delay-Ms": "1633"
+        },
+        "timing": {
+          "requestTime": 36912.166147,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.151,
+          "sendEnd": 0.185,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 1637.333,
+          "receiveHeadersEnd": 1637.44
+        }
+      },
+      "finished": {
+        "cdpTs": 36913.803946,
+        "encodedDataLength": 1157
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 3282.2,
+        "duration": 1638,
+        "transferSize": 1190,
+        "encodedBodySize": 890,
+        "decodedBodySize": 890,
+        "initiatorType": "fetch",
+        "requestStart": 3282.5999999940395,
+        "responseStart": 4919.69999999553,
+        "responseEnd": 4920.19999999553,
+        "connectStart": 3282.1999999955297,
+        "connectEnd": 3282.1999999955297,
+        "domainLookupStart": 3282.1999999955297,
+        "domainLookupEnd": 3282.1999999955297,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 942.5999999940395,
+        "startRelMs": 2339.6,
+        "endRelMs": 3977.6,
+        "durMs": 1638
+      },
+      "state": "done",
+      "role": "analysisApi",
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "h",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 911,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 63,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 6226,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 208,
+          "column": 46,
+          "mappedName": "fetchJson"
+        }
+      ],
+      "edgeParentId": "65620.15"
+    },
+    {
+      "id": "65620.19",
+      "url": "http://127.0.0.1:8090/api/wq/compare?a=qinghe-01&b=reservoir-02&variant=legacy",
+      "name": "compare",
+      "method": "GET",
+      "resourceType": "Fetch",
+      "stepId": "compare",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "h",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 911
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 6743
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36914.669078,
+        "wallTime": 1796766807.661802
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "application/json",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "no-store",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "X-WQ-Delay-Role": "compare-api",
+          "Date": "Tue, 08 Dec 2026 21:53:28 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "X-WQ-Delay-Ms": "1164"
+        },
+        "timing": {
+          "requestTime": 36914.669281,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.097,
+          "sendEnd": 0.116,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 1167.32,
+          "receiveHeadersEnd": 1167.392
+        }
+      },
+      "finished": {
+        "cdpTs": 36915.836925,
+        "encodedDataLength": 895
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 5785.4,
+        "duration": 1167.9,
+        "transferSize": 929,
+        "encodedBodySize": 629,
+        "decodedBodySize": 629,
+        "initiatorType": "fetch",
+        "requestStart": 5785.5999999940395,
+        "responseStart": 6952.89999999851,
+        "responseEnd": 6953.29999999702,
+        "connectStart": 5785.39999999851,
+        "connectEnd": 5785.39999999851,
+        "domainLookupStart": 5785.39999999851,
+        "domainLookupEnd": 5785.39999999851,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 942.5999999940395,
+        "startRelMs": 4842.8,
+        "endRelMs": 6010.7,
+        "durMs": 1167.9
+      },
+      "state": "done",
+      "role": "compareApi",
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "h",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 911,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 63,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 6743,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 234,
+          "column": 46,
+          "mappedName": "fetchJson"
+        }
+      ],
+      "edgeParentId": "65620.15"
+    },
+    {
+      "id": "65620.21",
+      "url": "http://127.0.0.1:8090/api/wq/analysis?sample=broken&indicator=turbidity&variant=legacy",
+      "name": "analysis",
+      "method": "GET",
+      "resourceType": "Fetch",
+      "stepId": "failure",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "h",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 911
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 6226
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36916.731211,
+        "wallTime": 1796766809.723943
+      },
+      "cache": null,
+      "response": {
+        "status": 500,
+        "statusText": "Internal Server Error",
+        "mimeType": "application/json",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "no-store",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "X-WQ-Delay-Role": "broken-sample",
+          "Date": "Tue, 08 Dec 2026 21:53:30 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "X-WQ-Delay-Ms": "700"
+        },
+        "timing": {
+          "requestTime": 36916.731395,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.096,
+          "sendEnd": 0.117,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 702.783,
+          "receiveHeadersEnd": 702.862
+        }
+      },
+      "finished": {
+        "cdpTs": 36917.434543,
+        "encodedDataLength": 461
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 7847.5,
+        "duration": 703.4,
+        "transferSize": 476,
+        "encodedBodySize": 176,
+        "decodedBodySize": 176,
+        "initiatorType": "fetch",
+        "requestStart": 7847.79999999702,
+        "responseStart": 8550.5,
+        "responseEnd": 8550.89999999851,
+        "connectStart": 7847.5,
+        "connectEnd": 7847.5,
+        "domainLookupStart": 7847.5,
+        "domainLookupEnd": 7847.5,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 7846.29999999702,
+        "startRelMs": 1.2,
+        "endRelMs": 704.6,
+        "durMs": 703.4
+      },
+      "state": "http-error",
+      "role": "analysisApi",
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "h",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 911,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 63,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 6226,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 208,
+          "column": 46,
+          "mappedName": "fetchJson"
+        }
+      ],
+      "edgeParentId": "65620.15"
+    },
+    {
+      "id": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1",
+      "name": "index.html",
+      "method": "GET",
+      "resourceType": "Document",
+      "stepId": "reopen-nav",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "other",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36918.108027,
+        "wallTime": 1796766811.100751
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/html",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Cache-Control": "no-cache",
+          "Connection": "keep-alive",
+          "Content-Type": "text/html; charset=utf-8",
+          "Date": "Tue, 08 Dec 2026 21:53:31 GMT",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "timing": {
+          "requestTime": 36918.108296,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.109,
+          "sendEnd": 0.128,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 0.468,
+          "receiveHeadersEnd": 0.496
+        }
+      },
+      "finished": {
+        "cdpTs": 36918.109091,
+        "encodedDataLength": 6463
+      },
+      "failed": null,
+      "rt": null,
+      "timeline": {
+        "origin": "cdp",
+        "startRelMs": null,
+        "endRelMs": null,
+        "durMs": 1
+      },
+      "state": "done",
+      "role": null,
+      "cacheInferred": null,
+      "initiatorMapped": null
+    },
+    {
+      "id": "65620.23",
+      "url": "http://127.0.0.1:8090/legacy/assets/site-PNVSO2YE.css",
+      "name": "site-PNVSO2YE.css",
+      "method": "GET",
+      "resourceType": "Stylesheet",
+      "stepId": "reopen-nav",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1",
+        "line": 7,
+        "column": 60,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36918.110537,
+        "wallTime": 1796766811.103267
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/css",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Content-Type": "text/css; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.158271,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.343,
+          "sendEnd": 0.396,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 130.309,
+          "receiveHeadersEnd": 130.362
+        }
+      },
+      "finished": {
+        "cdpTs": 36918.110565,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 2.7,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 9609,
+        "decodedBodySize": 9609,
+        "initiatorType": "link",
+        "requestStart": 2.7000000029802322,
+        "responseStart": 2.7000000029802322,
+        "responseEnd": 2.7000000029802322,
+        "connectStart": 2.7000000029802322,
+        "connectEnd": 2.7000000029802322,
+        "domainLookupStart": 2.7000000029802322,
+        "domainLookupEnd": 2.7000000029802322,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 2.7,
+        "endRelMs": 2.7,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "siteCss",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": null,
+      "edgeParentId": "85E453A5BDB4E0FBDD41F4761CFA9B6E"
+    },
+    {
+      "id": "65620.24",
+      "url": "http://127.0.0.1:8090/legacy/assets/wq-common-E2G7ODVL.js",
+      "name": "wq-common-E2G7ODVL.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "reopen-nav",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1",
+        "line": 122,
+        "column": 48,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36918.110581,
+        "wallTime": 1796766811.103304
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:21 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.158474,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.219,
+          "sendEnd": 0.238,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 132.034,
+          "receiveHeadersEnd": 132.061
+        }
+      },
+      "finished": {
+        "cdpTs": 36918.110594,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 2.8,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 1651,
+        "decodedBodySize": 1651,
+        "initiatorType": "script",
+        "requestStart": 2.8000000044703484,
+        "responseStart": 2.8000000044703484,
+        "responseEnd": 2.8000000044703484,
+        "connectStart": 2.8000000044703484,
+        "connectEnd": 2.8000000044703484,
+        "domainLookupStart": 2.8000000044703484,
+        "domainLookupEnd": 2.8000000044703484,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 2.8,
+        "endRelMs": 2.8,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "wqCommonJs",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": null,
+      "edgeParentId": "85E453A5BDB4E0FBDD41F4761CFA9B6E"
+    },
+    {
+      "id": "65620.25",
+      "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+      "name": "inspect-app-JZV5VX57.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "reopen-nav",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1",
+        "line": 121,
+        "column": 50,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36918.110602,
+        "wallTime": 1796766811.103325
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:22 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36908.887735,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.072,
+          "sendEnd": 0.092,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 197.261,
+          "receiveHeadersEnd": 197.316
+        }
+      },
+      "finished": {
+        "cdpTs": 36918.110614,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 2.8,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 6780,
+        "decodedBodySize": 6780,
+        "initiatorType": "script",
+        "requestStart": 2.8000000044703484,
+        "responseStart": 2.8000000044703484,
+        "responseEnd": 2.8000000044703484,
+        "connectStart": 2.8000000044703484,
+        "connectEnd": 2.8000000044703484,
+        "domainLookupStart": 2.8000000044703484,
+        "domainLookupEnd": 2.8000000044703484,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 2.8,
+        "endRelMs": 2.8,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "inspectAppJs",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": null,
+      "edgeParentId": "85E453A5BDB4E0FBDD41F4761CFA9B6E"
+    },
+    {
+      "id": "65620.29",
+      "url": "http://127.0.0.1:8090/favicon.ico",
+      "name": "favicon.ico",
+      "method": "GET",
+      "resourceType": "Other",
+      "stepId": "reopen-nav",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "other",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": null
+      },
+      "sent": {
+        "cdpTs": 36918.116066,
+        "wallTime": 1796766811.108801
+      },
+      "cache": null,
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "mimeType": "text/plain",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Date": "Tue, 08 Dec 2026 21:53:31 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5"
+        },
+        "timing": {
+          "requestTime": 36918.116544,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.095,
+          "sendEnd": 0.112,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 0.311,
+          "receiveHeadersEnd": 0.342
+        }
+      },
+      "finished": {
+        "cdpTs": 36918.116966,
+        "encodedDataLength": 111
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 8.2,
+        "duration": 1,
+        "transferSize": 300,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "initiatorType": "other",
+        "requestStart": 8.900000005960464,
+        "responseStart": 9.100000001490116,
+        "responseEnd": 9.200000002980232,
+        "connectStart": 8.200000002980232,
+        "connectEnd": 8.200000002980232,
+        "domainLookupStart": 8.200000002980232,
+        "domainLookupEnd": 8.200000002980232,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "navigation",
+        "anchorPerfMs": 0,
+        "startRelMs": 8.2,
+        "endRelMs": 9.2,
+        "durMs": 1
+      },
+      "state": "done",
+      "role": null,
+      "cacheInferred": null,
+      "initiatorMapped": null
+    },
+    {
+      "id": "65620.30",
+      "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+      "name": "chunk-ZVEN4X6C.js",
+      "method": "GET",
+      "resourceType": "Script",
+      "stepId": "reopen-analyze",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 0,
+              "column": 904
+            },
+            {
+              "functionName": "k",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 0,
+              "column": 233
+            },
+            {
+              "functionName": "g",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 0,
+              "column": 1054
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 1,
+              "column": 1491
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "",
+              "line": 2,
+              "column": 9
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "",
+              "line": 3,
+              "column": 6
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36919.110059,
+        "wallTime": 1796766812.10281
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/javascript",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:24 GMT",
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36909.826987,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.157,
+          "sendEnd": 0.181,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 1411.907,
+          "receiveHeadersEnd": 1412.003
+        }
+      },
+      "finished": {
+        "cdpTs": 36919.110109,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 1002.3,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 7226,
+        "decodedBodySize": 7226,
+        "initiatorType": "script",
+        "requestStart": 1002.3000000044703,
+        "responseStart": 1002.3000000044703,
+        "responseEnd": 1002.3000000044703,
+        "connectStart": 1002.3000000044703,
+        "connectEnd": 1002.3000000044703,
+        "domainLookupStart": 1002.3000000044703,
+        "domainLookupEnd": 1002.3000000044703,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 1002,
+        "startRelMs": 0.3,
+        "endRelMs": 0.3,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "coreChunk",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": [
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 0,
+          "genColumn": 904,
+          "sourceRel": "src/site/inspect/loader.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/loader.js",
+          "line": 56,
+          "column": 18,
+          "mappedName": null
+        },
+        {
+          "functionName": "k",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 0,
+          "genColumn": 233,
+          "sourceRel": "src/site/inspect/loader.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/loader.js",
+          "line": 20,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "g",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 0,
+          "genColumn": 1054,
+          "sourceRel": "src/site/inspect/core-client.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/core-client.js",
+          "line": 14,
+          "column": 9,
+          "mappedName": "injectClassicScript"
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 1,
+          "genColumn": 1491,
+          "sourceRel": "src/site/inspect/app.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/app.js",
+          "line": 119,
+          "column": 4,
+          "mappedName": "loadInspectCore"
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "",
+          "genLine": 2,
+          "genColumn": 9,
+          "sourceRel": null,
+          "sourceAbs": null,
+          "line": null,
+          "column": null,
+          "mappedName": null
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "",
+          "genLine": 3,
+          "genColumn": 6,
+          "sourceRel": null,
+          "sourceAbs": null,
+          "line": null,
+          "column": null,
+          "mappedName": null
+        }
+      ],
+      "edgeParentId": "65620.25"
+    },
+    {
+      "id": "65620.31",
+      "url": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+      "name": "inspect-panel-N2I2NQ45.css",
+      "method": "GET",
+      "resourceType": "Stylesheet",
+      "stepId": "reopen-analyze",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 817
+            },
+            {
+              "functionName": "f",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 355
+            },
+            {
+              "functionName": "Q",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 5972
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+              "line": 1,
+              "column": 1621
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36919.110284,
+        "wallTime": 1796766812.103016
+      },
+      "cache": {
+        "source": "cdp-request-served-from-cache",
+        "type": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "text/css",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Keep-Alive": "timeout=5",
+          "Date": "Tue, 08 Dec 2026 21:53:25 GMT",
+          "Content-Type": "text/css; charset=utf-8",
+          "Connection": "keep-alive"
+        },
+        "timing": {
+          "requestTime": 36911.241844,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.17,
+          "sendEnd": 0.204,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 921.77,
+          "receiveHeadersEnd": 921.844
+        }
+      },
+      "finished": {
+        "cdpTs": 36919.110303,
+        "encodedDataLength": 0
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 1002.5,
+        "duration": 0,
+        "transferSize": 0,
+        "encodedBodySize": 4355,
+        "decodedBodySize": 4355,
+        "initiatorType": "link",
+        "requestStart": 1002.5,
+        "responseStart": 1002.5,
+        "responseEnd": 1002.5,
+        "connectStart": 1002.5,
+        "connectEnd": 1002.5,
+        "domainLookupStart": 1002.5,
+        "domainLookupEnd": 1002.5,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 1002,
+        "startRelMs": 0.5,
+        "endRelMs": 0.5,
+        "durMs": 0
+      },
+      "state": "done",
+      "role": "panelCss",
+      "cacheInferred": {
+        "source": "cdp",
+        "type": null
+      },
+      "initiatorMapped": [
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 817,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 57,
+          "column": 18,
+          "mappedName": null
+        },
+        {
+          "functionName": "f",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 355,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 30,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "Q",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 5972,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 197,
+          "column": 17,
+          "mappedName": "ensurePanelCss"
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/inspect-app-JZV5VX57.js",
+          "genLine": 1,
+          "genColumn": 1621,
+          "sourceRel": "src/site/inspect/app.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/app.js",
+          "line": 122,
+          "column": 20,
+          "mappedName": null
+        }
+      ],
+      "edgeParentId": "65620.30"
+    },
+    {
+      "id": "65620.32",
+      "url": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+      "name": "analysis",
+      "method": "GET",
+      "resourceType": "Fetch",
+      "stepId": "reopen-analyze",
+      "frameId": "7FD9009EA99754C8D1E196A3F2917818",
+      "loaderId": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "initiator": {
+        "type": "script",
+        "url": "",
+        "line": null,
+        "column": null,
+        "stack": {
+          "frames": [
+            {
+              "functionName": "h",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 911
+            },
+            {
+              "functionName": "(anonymous)",
+              "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+              "line": 0,
+              "column": 6226
+            }
+          ],
+          "parent": null
+        }
+      },
+      "sent": {
+        "cdpTs": 36919.110409,
+        "wallTime": 1796766812.10314
+      },
+      "cache": null,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "mimeType": "application/json",
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "protocol": "http/1.1",
+        "headers": {
+          "Transfer-Encoding": "chunked",
+          "Cache-Control": "no-store",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "X-WQ-Delay-Role": "analysis-api",
+          "Date": "Tue, 08 Dec 2026 21:53:33 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "X-WQ-Delay-Ms": "1621"
+        },
+        "timing": {
+          "requestTime": 36919.110547,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.091,
+          "sendEnd": 0.11,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 1623.962,
+          "receiveHeadersEnd": 1624.03
+        }
+      },
+      "finished": {
+        "cdpTs": 36920.734825,
+        "encodedDataLength": 1157
+      },
+      "failed": null,
+      "rt": {
+        "startTime": 1002.7,
+        "duration": 1624.3,
+        "transferSize": 1190,
+        "encodedBodySize": 890,
+        "decodedBodySize": 890,
+        "initiatorType": "fetch",
+        "requestStart": 1002.8000000044703,
+        "responseStart": 2626.7000000029802,
+        "responseEnd": 2627,
+        "connectStart": 1002.7000000029802,
+        "connectEnd": 1002.7000000029802,
+        "domainLookupStart": 1002.7000000029802,
+        "domainLookupEnd": 1002.7000000029802,
+        "secureConnectionStart": 0
+      },
+      "timeline": {
+        "origin": "click",
+        "anchorPerfMs": 1002,
+        "startRelMs": 0.7,
+        "endRelMs": 1625,
+        "durMs": 1624.3
+      },
+      "state": "done",
+      "role": "analysisApi",
+      "cacheInferred": null,
+      "initiatorMapped": [
+        {
+          "functionName": "h",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 911,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 63,
+          "column": 9,
+          "mappedName": null
+        },
+        {
+          "functionName": "(anonymous)",
+          "genUrl": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+          "genLine": 0,
+          "genColumn": 6226,
+          "sourceRel": "src/site/inspect/inspect-core.js",
+          "sourceAbs": "/Users/zhangzelong/works/gsb2/tasks/49448/repo/src/site/inspect/inspect-core.js",
+          "line": 208,
+          "column": 46,
+          "mappedName": "fetchJson"
+        }
+      ],
+      "edgeParentId": "65620.30"
+    }
+  ],
+  "markers": [],
+  "exceptions": [],
+  "edges": [
+    {
+      "from": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "to": "65620.2",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/explain/turbidity.html"
+      }
+    },
+    {
+      "from": "CAAAB8535AB0A91C7A66D163F1B6BAC5",
+      "to": "65620.3",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/explain/turbidity.html"
+      }
+    },
+    {
+      "from": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "to": "65620.8",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01"
+      }
+    },
+    {
+      "from": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "to": "65620.9",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01"
+      }
+    },
+    {
+      "from": "3DA84CCD1926C38522E9AC135DD30D9E",
+      "to": "65620.10",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01"
+      }
+    },
+    {
+      "from": "65620.10",
+      "to": "65620.15",
+      "kind": "inject-script",
+      "via": {
+        "frame": "(anonymous)",
+        "source": "src/site/inspect/loader.js",
+        "line": 56,
+        "column": 18
+      }
+    },
+    {
+      "from": "65620.15",
+      "to": "65620.16",
+      "kind": "inject-stylesheet",
+      "via": {
+        "frame": "(anonymous)",
+        "source": "src/site/inspect/inspect-core.js",
+        "line": 57,
+        "column": 18
+      }
+    },
+    {
+      "from": "65620.15",
+      "to": "65620.17",
+      "kind": "fetch-data",
+      "via": {
+        "frame": "h",
+        "source": "src/site/inspect/inspect-core.js",
+        "line": 63,
+        "column": 9
+      }
+    },
+    {
+      "from": "65620.15",
+      "to": "65620.19",
+      "kind": "fetch-data",
+      "via": {
+        "frame": "h",
+        "source": "src/site/inspect/inspect-core.js",
+        "line": 63,
+        "column": 9
+      }
+    },
+    {
+      "from": "65620.15",
+      "to": "65620.21",
+      "kind": "fetch-data",
+      "via": {
+        "frame": "h",
+        "source": "src/site/inspect/inspect-core.js",
+        "line": 63,
+        "column": 9
+      }
+    },
+    {
+      "from": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "to": "65620.23",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1"
+      }
+    },
+    {
+      "from": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "to": "65620.24",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1"
+      }
+    },
+    {
+      "from": "85E453A5BDB4E0FBDD41F4761CFA9B6E",
+      "to": "65620.25",
+      "kind": "parser",
+      "via": {
+        "frame": "HTML parser",
+        "source": "http://127.0.0.1:8090/legacy/inspect/index.html?indicator=turbidity&sample=qinghe-01&revisit=1"
+      }
+    },
+    {
+      "from": "65620.25",
+      "to": "65620.30",
+      "kind": "inject-script",
+      "via": {
+        "frame": "(anonymous)",
+        "source": "src/site/inspect/loader.js",
+        "line": 56,
+        "column": 18
+      }
+    },
+    {
+      "from": "65620.30",
+      "to": "65620.31",
+      "kind": "inject-stylesheet",
+      "via": {
+        "frame": "(anonymous)",
+        "source": "src/site/inspect/inspect-core.js",
+        "line": 57,
+        "column": 18
+      }
+    },
+    {
+      "from": "65620.30",
+      "to": "65620.32",
+      "kind": "fetch-data",
+      "via": {
+        "frame": "h",
+        "source": "src/site/inspect/inspect-core.js",
+        "line": 63,
+        "column": 9
+      }
+    }
+  ],
+  "analysis": {
+    "stepId": "analyze",
+    "stepLabel": "点击「开始检视」（主依赖链）",
+    "clickPerfMs": 942.5999999940395,
+    "ttvrMs": 4005.3,
+    "firstVisible": {
+      "status": "ok",
+      "ttvrMs": 4005.3,
+      "clickT0": 942.5999999940395,
+      "firstVisibleMarks": [
+        {
+          "name": "wq:first-visible-result",
+          "startTime": 4948
+        }
+      ]
+    },
+    "path": [
+      {
+        "requestId": "65620.15",
+        "url": "http://127.0.0.1:8090/legacy/assets/chunk-ZVEN4X6C.js",
+        "name": "chunk-ZVEN4X6C.js",
+        "role": "coreChunk",
+        "state": "done",
+        "status": 200,
+        "cache": null,
+        "interval": {
+          "start": 0.5,
+          "end": 1413.9,
+          "dur": 1413.4
+        },
+        "bytes": 7526,
+        "gapBeforeMs": 0.5,
+        "durationMs": 1413.4
+      },
+      {
+        "requestId": "65620.16",
+        "url": "http://127.0.0.1:8090/legacy/assets/inspect-panel-N2I2NQ45.css",
+        "name": "inspect-panel-N2I2NQ45.css",
+        "role": "panelCss",
+        "state": "done",
+        "status": 200,
+        "cache": null,
+        "interval": {
+          "start": 1415.3,
+          "end": 2338.3,
+          "dur": 923
+        },
+        "bytes": 4655,
+        "gapBeforeMs": 1.4,
+        "durationMs": 923
+      },
+      {
+        "requestId": "65620.17",
+        "url": "http://127.0.0.1:8090/api/wq/analysis?sample=qinghe-01&indicator=turbidity&variant=legacy",
+        "name": "analysis",
+        "role": "analysisApi",
+        "state": "done",
+        "status": 200,
+        "cache": null,
+        "interval": {
+          "start": 2339.6,
+          "end": 3977.6,
+          "dur": 1638
+        },
+        "bytes": 1190,
+        "gapBeforeMs": 1.3,
+        "durationMs": 1638
+      }
+    ],
+    "chainBusyMs": 3974.4,
+    "chainSpanMs": 3977.1,
+    "renderOverheadMs": 27.7,
+    "preloaded": [],
+    "failure": {
+      "requestId": "65620.21",
+      "url": "http://127.0.0.1:8090/api/wq/analysis?sample=broken&indicator=turbidity&variant=legacy",
+      "name": "analysis",
+      "state": "http-error",
+      "status": 500,
+      "errorText": null,
+      "responseBodyHint": "HTTP 500"
+    },
+    "serialPattern": "serial-chain",
+    "conclusion": "从点击到首个可见结果（页面双 rAF 打点）为 4.01 秒；关键等待是一串真实的串行请求：延迟脚本 chunk 1413ms → 面板样式 CSS 923ms → 分析数据 API 1638ms；三段请求耗时合计约 3974ms，占首屏等待的 99%；前一个完成后下一个才发起；数据返回后渲染/绘制约 28ms；故障样本链路中 analysis 返回 500，面板中以失败状态展示且不影响依赖树展开。"
+  },
+  "summary": {
+    "total": 22,
+    "network": 15,
+    "cache": 7,
+    "errors": 1,
+    "bytesNetwork": 55625,
+    "byState": {
+      "pending": 0,
+      "responded": 0,
+      "done": 21,
+      "http-error": 1,
+      "failed": 0
+    },
+    "edgeCount": 16,
+    "ttvrMs": 4005.3,
+    "criticalBusyMs": 3974.4
+  },
+  "entryRefs": [
+    {
+      "entry": "analyze-primary",
+      "file": "chunk-ZVEN4X6C.js",
+      "t": 942.8
+    },
+    {
+      "entry": "compare-secondary",
+      "file": "chunk-ZVEN4X6C.js",
+      "t": 5785
+    },
+    {
+      "entry": "analyze-primary",
+      "file": "chunk-ZVEN4X6C.js",
+      "t": 7846.5
+    },
+    {
+      "entry": "analyze-primary",
+      "file": "chunk-ZVEN4X6C.js",
+      "t": 1002.2
+    }
+  ]
+}

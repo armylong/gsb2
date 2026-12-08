@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资源请求详情面板 · 水清工具站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.2c3.6 4.1 6.2 7.4 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 10.6 8.4 7.3 12 3.2Z" fill="#fff" opacity=".95"/>
+            <path d="M9.2 14.1c.3 1.7 1.5 2.9 3.2 3.1" stroke="#0b3a5b" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>资源请求详情面板</h1>
+          <span class="brand-sub">CDP 真实触发链 · 水质说明页 / 交互检视页 · 本地慢请求复现</span>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="seg" role="tablist" aria-label="构建版本切换">
+          <button class="seg-btn" data-build="legacy" role="tab">串联构建<span class="seg-sub">legacy</span></button>
+          <button class="seg-btn" data-build="improved" role="tab">改进产物<span class="seg-sub">improved</span></button>
+        </div>
+        <div class="seg seg-source" role="group" aria-label="数据来源">
+          <button class="seg-btn is-active" data-source="snapshot">快照 Trace</button>
+          <button class="seg-btn" data-source="live">实时 Chrome<span class="live-dot" id="live-dot"></span></button>
+        </div>
+        <button class="icon-btn" id="btn-reload" title="重新加载 trace">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+          刷新
+        </button>
+      </div>
+    </header>
+
+    <div class="meta-bar" id="meta-bar">
+      <div class="meta-left" id="meta-info">正在加载采集数据…</div>
+      <nav class="view-tabs" role="tablist" aria-label="视图切换">
+        <button class="tab is-active" data-view="tree">依赖顺序</button>
+        <button class="tab" data-view="waterfall">瀑布时间线</button>
+        <button class="tab" data-view="entries">多入口回查</button>
+        <button class="tab" data-view="path">首屏等待定位</button>
+      </nav>
+    </div>
+
+    <div class="filter-bar" id="filter-bar"></div>
+
+    <section class="stats" id="stats" aria-label="汇总指标"></section>
+
+    <main class="workspace">
+      <section class="view-pane" id="view" aria-live="polite"></section>
+      <aside class="drawer" id="drawer" aria-label="请求详情">
+        <div class="drawer-empty" id="drawer-empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          <p>点击任意请求节点</p>
+          <span>查看完整 URL、CDP 触发栈（已映射回源码）、各阶段时序、缓存与体积、父子关联入口</span>
+        </div>
+        <div class="drawer-body" id="drawer-body" hidden></div>
+      </aside>
+    </main>
+
+    <footer class="status-bar" id="status-bar">
+      <span id="status-text">就绪</span>
+      <span class="status-right">
+        依赖关系来自 Chrome CDP <code>Network.requestWillBeSent.initiator</code>；时序合并 PerformanceResourceTiming；源码栈经 sourcemap 映射
+      </span>
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>水清工具站 · 水质说明与交互检视</title>
+  <meta name="description" content="水清工具站：水质指标说明页与采样点交互检视页，附资源请求详情面板。">
+  <link rel="stylesheet" href="assets/site-PNVSO2YE.css">
+</head>
+<body>
+  <header class="wq-topbar">
+    <div class="wq-topbar-inner">
+      <a class="wq-brand" href="index.html">
+        <span class="wq-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.2c3.6 4.1 6.2 7.4 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 10.6 8.4 7.3 12 3.2Z" fill="#fff" opacity=".95"/>
+            <path d="M9.2 14.1c.3 1.7 1.5 2.9 3.2 3.1" stroke="#0e6ba8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        水清工具站
+      </a>
+      <nav class="wq-nav" aria-label="主导航">
+        <a href="index.html" class="is-active">首页</a>
+        <a href="explain/turbidity.html">浊度说明</a>
+        <a href="inspect/index.html?indicator=turbidity">交互检视</a>
+        <a href="/panel/">请求面板</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wq-container">
+    <section class="wq-hero">
+      <span class="wq-eyebrow">水质小工具 · 本地可复现</span>
+      <h1>把一张水质说明页背后的<br>每一个请求都看清楚</h1>
+      <p class="lead">
+        这里有普通的水质指标说明页，也有可以选择采样点、点击「开始检视」的交互检视页。
+        检视页里那个文件名只有一串哈希的脚本，是点击之后才由另一段代码动态带进来的——
+        它还会继续带来样式和数据。配套的资源请求详情面板按浏览器真实触发链展示依赖顺序、
+        等待与失败状态、多处引用入口以及实际请求与缓存的区别。
+      </p>
+    </section>
+
+    <section class="wq-section" aria-label="页面入口">
+      <div class="wq-grid wq-grid-3">
+        <a class="wq-card wq-tool-card" href="explain/turbidity.html" data-entry="home-explain">
+          <span class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/>
+              <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5Z"/>
+            </svg>
+          </span>
+          <h3>水质说明页 · 浊度</h3>
+          <p>普通说明页：浊度是什么、NTU 怎么读、GB 5749 限值与分级，页内提供前往检视页的入口。</p>
+          <span class="go">打开说明页 →</span>
+        </a>
+
+        <a class="wq-card wq-tool-card" href="inspect/index.html?indicator=turbidity" data-entry="home-inspect">
+          <span class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.2c3.6 4.1 6.2 7.4 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 10.6 8.4 7.3 12 3.2Z"/>
+              <path d="M9 14h6M12 11v6"/>
+            </svg>
+          </span>
+          <h3>交互检视页</h3>
+          <p>选择采样点后点击「开始检视」：动态加载检视核心脚本，再串联拉取面板样式与分析数据。</p>
+          <span class="go">进入检视页 →</span>
+        </a>
+
+        <a class="wq-card wq-tool-card" href="/panel/" data-entry="home-panel">
+          <span class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19V5M4 19h16"/>
+              <path d="M8 16v-5M12 16V8M16 16v-8"/>
+            </svg>
+          </span>
+          <h3>资源请求详情面板</h3>
+          <p>依赖树 / 瀑布时间线 / 多入口回查 / 实际请求与缓存分列 / 首屏等待定位，可切换串联版与改进版。</p>
+          <span class="go">打开面板 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wq-section">
+      <div class="wq-card">
+        <h2 style="margin-top:0">两种构建，同样的查看操作</h2>
+        <p class="sub" style="margin-bottom:14px">本地慢请求服务对每个资源角色注入固定延迟，真实 Chrome 跑完整条链路并采集 CDP 事件。</p>
+        <div class="wq-grid wq-grid-2">
+          <a class="wq-btn wq-btn-ghost" style="justify-content:center" href="/legacy/explain/turbidity.html">串联等待构建（legacy）</a>
+          <a class="wq-btn wq-btn-ghost" style="justify-content:center" href="/improved/explain/turbidity.html">改进产物（improved）</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wq-footer">
+    <div class="wq-footer-inner">
+      <span>水清工具站 · 教学/剖析样例站，数据为本地模拟</span>
+      <span>真实 Chrome + CDP · 本地慢请求 · 无外部依赖</span>
+    </div>
+  </footer>
+
+  <script src="assets/wq-common-E2G7ODVL.js"></script>
+</body>
+</html>

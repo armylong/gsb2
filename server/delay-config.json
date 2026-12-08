@@ -1,0 +1,56 @@
+{
+  "_comment": "本地慢请求规则：pattern 对 pathname 做正则匹配（不含 query），delayMs 为基础延迟，jitterMs 为 0..jitter 的随机抖动；WQ_DELAY_SCALE 环境变量可整体缩放（测试用）。",
+  "rules": [
+    {
+      "role": "core-chunk",
+      "label": "延迟检视核心 chunk（点击后才请求的哈希脚本）",
+      "pattern": "assets/chunk-[A-Z0-9]+\\.js$",
+      "delayMs": 1300,
+      "jitterMs": 120
+    },
+    {
+      "role": "panel-css",
+      "label": "检视面板样式（由核心 chunk 带来）",
+      "pattern": "assets/inspect-panel-[A-Z0-9]+\\.css$",
+      "delayMs": 850,
+      "jitterMs": 80
+    },
+    {
+      "role": "analysis-api",
+      "label": "单样本分析数据（核心 chunk 带来的数据）",
+      "pattern": "^/api/wq/analysis$",
+      "delayMs": 1600,
+      "jitterMs": 120
+    },
+    {
+      "role": "compare-api",
+      "label": "高级比对数据（第二个入口）",
+      "pattern": "^/api/wq/compare$",
+      "delayMs": 1100,
+      "jitterMs": 100
+    },
+    {
+      "role": "app-js",
+      "label": "检视页主程序",
+      "pattern": "assets/inspect-app-[A-Z0-9]+\\.js$",
+      "delayMs": 180,
+      "jitterMs": 40
+    },
+    {
+      "role": "common-js",
+      "label": "公共脚本 wq-common（说明页/检视页共用）",
+      "pattern": "assets/wq-common-[A-Z0-9]+\\.js$",
+      "delayMs": 130,
+      "jitterMs": 30
+    },
+    {
+      "role": "site-css",
+      "label": "站点公共样式",
+      "pattern": "assets/site-[A-Z0-9]+\\.css$",
+      "delayMs": 110,
+      "jitterMs": 30
+    }
+  ],
+  "brokenSampleDelayMs": 700,
+  "brokenSampleId": "broken"
+}

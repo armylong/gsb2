@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-12-08T21:53:47.920Z",
+  "chrome": {
+    "browser": "Google Chrome",
+    "version": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdpProtocol": "1.3"
+  },
+  "builds": [
+    {
+      "build": "legacy",
+      "summary": {
+        "total": 22,
+        "network": 15,
+        "cache": 7,
+        "errors": 1,
+        "bytesNetwork": 55625,
+        "byState": {
+          "pending": 0,
+          "responded": 0,
+          "done": 21,
+          "http-error": 1,
+          "failed": 0
+        },
+        "edgeCount": 16,
+        "ttvrMs": 4005.3,
+        "criticalBusyMs": 3974.4
+      },
+      "analysis": {
+        "ttvrMs": 4005.3,
+        "serialPattern": "serial-chain",
+        "path": [
+          {
+            "name": "chunk-ZVEN4X6C.js",
+            "role": "coreChunk",
+            "durationMs": 1413.4,
+            "cache": false
+          },
+          {
+            "name": "inspect-panel-N2I2NQ45.css",
+            "role": "panelCss",
+            "durationMs": 923,
+            "cache": false
+          },
+          {
+            "name": "analysis",
+            "role": "analysisApi",
+            "durationMs": 1638,
+            "cache": false
+          }
+        ],
+        "preloaded": [],
+        "failure": {
+          "requestId": "65620.21",
+          "url": "http://127.0.0.1:8090/api/wq/analysis?sample=broken&indicator=turbidity&variant=legacy",
+          "name": "analysis",
+          "state": "http-error",
+          "status": 500,
+          "errorText": null,
+          "responseBodyHint": "HTTP 500"
+        }
+      }
+    },
+    {
+      "build": "improved",
+      "summary": {
+        "total": 22,
+        "network": 15,
+        "cache": 7,
+        "errors": 1,
+        "bytesNetwork": 55947,
+        "byState": {
+          "pending": 0,
+          "responded": 0,
+          "done": 21,
+          "http-error": 1,
+          "failed": 0
+        },
+        "edgeCount": 16,
+        "ttvrMs": 1683.2,
+        "criticalBusyMs": 1654.8
+      },
+      "analysis": {
+        "ttvrMs": 1683.2,
+        "serialPattern": "parallel-preload",
+        "path": [
+          {
+            "name": "analysis",
+            "role": "analysisApi",
+            "durationMs": 1654.8,
+            "cache": false
+          }
+        ],
+        "preloaded": [
+          {
+            "name": "chunk-6M4SMLCS.js",
+            "role": "coreChunk",
+            "durMs": 1313.4,
+            "cache": false
+          },
+          {
+            "name": "inspect-panel-N2I2NQ45.css",
+            "role": "panelCss",
+            "durMs": 921.7,
+            "cache": false
+          }
+        ],
+        "failure": {
+          "requestId": "65662.24",
+          "url": "http://127.0.0.1:8090/api/wq/analysis?sample=broken&indicator=turbidity&variant=improved",
+          "name": "analysis",
+          "state": "http-error",
+          "status": 500,
+          "errorText": null,
+          "responseBodyHint": "HTTP 500"
+        }
+      }
+    }
+  ]
+}

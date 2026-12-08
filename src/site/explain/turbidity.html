@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浊度说明 · 水清工具站</title>
+  <meta name="description" content="水质指标说明页：浊度（NTU）的含义、测量方式、国家标准限值与分级，附交互检视入口。">
+  <link rel="stylesheet" href="__ASSET_SITE_CSS__">
+</head>
+<body>
+  <header class="wq-topbar">
+    <div class="wq-topbar-inner">
+      <a class="wq-brand" href="../index.html">
+        <span class="wq-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.2c3.6 4.1 6.2 7.4 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 10.6 8.4 7.3 12 3.2Z" fill="#fff" opacity=".95"/>
+            <path d="M9.2 14.1c.3 1.7 1.5 2.9 3.2 3.1" stroke="#0e6ba8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        水清工具站
+      </a>
+      <nav class="wq-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="turbidity.html" class="is-active">浊度说明</a>
+        <a href="../inspect/index.html?indicator=turbidity">交互检视</a>
+        <a href="/panel/">请求面板</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wq-container">
+    <nav class="wq-crumb" aria-label="面包屑">
+      <a href="../index.html">首页</a> / 水质指标说明 / <span>浊度 Turbidity</span>
+    </nav>
+
+    <section class="wq-hero" style="padding-bottom:18px">
+      <span class="wq-eyebrow">水质指标说明 · 第 01 期</span>
+      <h1>浊度：水看起来“浑不浑”的量化读数</h1>
+      <p class="lead">
+        浊度衡量水体中悬浮颗粒对光线的散射程度。它本身不是某一种污染物，
+        却能反映泥沙、有机物、微生物等携带物的多少，是水厂运行和管网巡检最常用的快测指标之一。
+        本页是一张普通说明页；想看到一次真实采样点的完整分析，可以点页内入口进入交互检视页。
+      </p>
+    </section>
+
+    <article class="wq-card wq-article">
+      <h2 id="what">浊度是什么</h2>
+      <p>
+        一束光穿过水样时，悬浮的泥沙、黏土、藻类、微生物和有机颗粒会把光散射到各个方向。
+        散射光越强，说明水中悬浮颗粒越多，水看起来越浑浊。浊度的常用单位是
+        <strong>NTU（散射浊度单位）</strong>，由 90° 方向散射光强度与标准浊度液比对得到；
+        另有 FTU、JTU 等旧单位，口径不完全相同，跨设备比较时要先确认测量方法。
+      </p>
+      <p>
+        浊度高不仅影响感官，还可能让颗粒夹带的致病菌、重金属和有机物更难被消毒工艺去除，
+        因此浊度常常作为水处理效果和管网二次污染的“哨兵指标”。
+      </p>
+
+      <h2 id="standard">标准限值与分级</h2>
+      <p>
+        按《生活饮用水卫生标准》GB 5749-2022，生活饮用水浊度限值为
+        <strong>1 NTU</strong>；水源与净水技术条件受限等特殊情况下，限值可放宽至 3 NTU，
+        且水厂出水应尽量更低。本站检视页采用下面的分级口径做演示：
+      </p>
+      <ul class="wq-legend" data-wq-legend="turbidity" aria-label="浊度分级图例"></ul>
+
+      <h2 id="table">常见场景参考值</h2>
+      <div class="wq-table-wrap">
+        <table class="wq-table">
+          <thead>
+            <tr><th>水样场景</th><th>典型浊度</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>优质水厂出厂水</td><td class="num">0.1 – 0.5 NTU</td><td>深度处理 + 滤池稳定运行</td></tr>
+            <tr><td>管网末梢水</td><td class="num">0.3 – 1.0 NTU</td><td>关注管材与二次供水</td></tr>
+            <tr><td>清河取水点（平水期）</td><td class="num">0.5 – 0.9 NTU</td><td>本站模拟采样点 qinghe-01</td></tr>
+            <tr><td>水库出口（雨季）</td><td class="num">1.2 – 2.0 NTU</td><td>径流带入颗粒，轻度超标</td></tr>
+            <tr><td>废弃排污口附近</td><td class="num">&gt; 10 NTU</td><td>异常采样点，数据服务可能不可用</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="measure">怎么测</h2>
+      <ul>
+        <li><strong>台式散射光浊度仪</strong>：实验室标配，90° 散射、白光或 860nm 红外光源，需用标准液校准。</li>
+        <li><strong>便携式浊度计</strong>：现场巡检用，测量前用空白水校零，注意气泡和温度影响。</li>
+        <li><strong>在线浊度仪</strong>：水厂滤后、管网关键节点连续监测，常与余氯、pH 联动报警。</li>
+      </ul>
+      <p class="wq-note">
+        小提示：读数异常跳变时，先排查水样中的气泡、样品瓶污渍和光源老化，再判断水质本身。
+      </p>
+    </article>
+
+    <section class="wq-cta-band" data-entry="explain-cta-band">
+      <div>
+        <h2>拿一个真实采样点，走一遍检视流程</h2>
+        <p>进入交互检视页，选择「清河取水点」并点击「开始检视」。
+           你会看到一个文件名带哈希的脚本在点击后才被加载，它随后带出结果样式和分析数据——
+           打开资源请求详情面板即可对照触发链。</p>
+      </div>
+      <a class="wq-btn wq-btn-primary" href="../inspect/index.html?indicator=turbidity&sample=qinghe-01" data-entry="explain-cta-inspect">
+        打开交互检视页
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+
+    <section class="wq-section">
+      <div class="wq-card">
+        <h2 style="margin-top:0">想看请求是怎么被带出来的？</h2>
+        <p class="sub" style="margin-bottom:12px">面板同时提供「串联等待构建」与「改进产物」两份真实采集数据，操作方式完全一致。</p>
+        <a class="wq-btn wq-btn-ghost" href="/panel/?build=legacy" data-entry="explain-cta-panel">打开资源请求详情面板 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wq-footer">
+    <div class="wq-footer-inner">
+      <span>水清工具站 · 水质说明内容为科普演示，限值口径参考 GB 5749-2022</span>
+      <span>页面脚本：wq-common（与检视页共用同一哈希产物）</span>
+    </div>
+  </footer>
+
+  <script src="__ASSET_WQ_COMMON_JS__"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交互检视 · 浊度采样分析 · 水清工具站</title>
+  <meta name="description" content="水质交互检视页：选择采样点，点击开始检视，动态加载检视核心并呈现样式与分析数据。">
+  <link rel="stylesheet" href="../assets/site-PNVSO2YE.css">
+  
+</head>
+<body>
+  <header class="wq-topbar">
+    <div class="wq-topbar-inner">
+      <a class="wq-brand" href="../index.html">
+        <span class="wq-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.2c3.6 4.1 6.2 7.4 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 10.6 8.4 7.3 12 3.2Z" fill="#fff" opacity=".95"/>
+            <path d="M9.2 14.1c.3 1.7 1.5 2.9 3.2 3.1" stroke="#0e6ba8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        水清工具站
+      </a>
+      <nav class="wq-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../explain/turbidity.html">浊度说明</a>
+        <a href="index.html?indicator=turbidity" class="is-active">交互检视</a>
+        <a href="/panel/?build=legacy">请求面板</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wq-container">
+    <nav class="wq-crumb" aria-label="面包屑">
+      <a href="../index.html">首页</a> / <a href="../explain/turbidity.html">浊度说明</a> / <span>交互检视</span>
+    </nav>
+
+    <section class="wq-hero" style="padding:26px 0 6px">
+      <span class="wq-eyebrow" id="variant-eyebrow">交互检视页 · <span id="variant-label">构建</span></span>
+      <h1 style="font-size:clamp(25px,3.4vw,33px)">采样点浊度检视台</h1>
+      <p class="lead" style="font-size:15.5px">
+        左侧选择采样点，点击「开始检视」。主程序会在点击之后动态载入检视核心脚本
+        （产物文件名是内容哈希，看不出用途），该核心再注入结果面板样式并请求分析数据。
+        「高级比对」是另一段代码对同一核心脚本的第二个引用入口。
+      </p>
+    </section>
+
+    <div class="wq-inspect-layout">
+      <aside class="wq-card wq-sample-panel" aria-label="采样点选择">
+        <strong style="color:var(--water-950);font-size:15.5px">采样点</strong>
+        <div class="wq-sample-list" id="sample-list" role="group" aria-label="采样点列表">
+          <button type="button" class="wq-sample-chip" data-sample="qinghe-01" aria-pressed="true">
+            <span class="name">清河取水点 <span class="wq-chip-badge ok">正常</span></span>
+            <span class="meta">qinghe-01 · 平水期</span>
+          </button>
+          <button type="button" class="wq-sample-chip" data-sample="reservoir-02" aria-pressed="false">
+            <span class="name">水库出口 <span class="wq-chip-badge ok">正常</span></span>
+            <span class="meta">reservoir-02 · 雨季径流</span>
+          </button>
+          <button type="button" class="wq-sample-chip" data-sample="tap-03" aria-pressed="false">
+            <span class="name">管网末梢 <span class="wq-chip-badge ok">正常</span></span>
+            <span class="meta">tap-03 · 二次供水</span>
+          </button>
+          <button type="button" class="wq-sample-chip" data-sample="broken" aria-pressed="false">
+            <span class="name">废弃排污口 <span class="wq-chip-badge bad">异常</span></span>
+            <span class="meta">broken · 数据源故障演练</span>
+          </button>
+        </div>
+        <p class="wq-note" style="margin-bottom:0">
+          选中「废弃排污口」后检视，分析接口会返回错误，可在面板里观察失败请求与依赖状态。
+        </p>
+      </aside>
+
+      <section class="wq-inspect-main">
+        <div class="wq-card">
+          <div class="wq-action-bar">
+            <button type="button" class="wq-btn wq-btn-primary" id="btn-analyze" data-entry="analyze-primary">
+              <span class="btn-label">开始检视</span>
+            </button>
+            <button type="button" class="wq-btn wq-btn-ghost" id="btn-compare" data-entry="compare-secondary">
+              <span class="btn-label">高级比对（清河 × 水库）</span>
+            </button>
+            <span class="hint" id="action-hint">尚未开始：点击按钮后才会加载检视核心</span>
+          </div>
+          <p class="wq-note" id="click-t0-note" style="display:none"></p>
+        </div>
+
+        <div class="wq-card" id="result-card" aria-live="polite">
+          <h2 style="margin:0 0 12px;font-size:19px">检视结果</h2>
+          <div id="result-panel" data-ready="0">
+            <div class="wq-skeleton" aria-hidden="true">
+              <div class="wq-sk-bar w70"></div>
+              <div class="wq-sk-bar w90"></div>
+              <div class="wq-sk-bar w45"></div>
+            </div>
+            <p class="wq-note">结果区域会在分析数据返回并渲染后出现内容。</p>
+          </div>
+        </div>
+
+        <div class="wq-card" id="compare-card" aria-live="polite" hidden>
+          <h2 style="margin:0 0 12px;font-size:19px">高级比对结果</h2>
+          <div id="compare-panel" data-ready="0"></div>
+        </div>
+
+        <div class="wq-card">
+          <h2 style="margin:0 0 8px;font-size:19px">本页加载链路（页面自记录，旁证用）</h2>
+          <div id="chain-log" class="wq-inline-code" style="display:block;padding:10px 12px;min-height:44px;white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--ink-2)">
+            （点击操作后，这里会按 performance.now() 记录阶段打点）
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wq-footer">
+    <div class="wq-footer-inner">
+      <span>水清工具站 · 交互检视样例（本地慢请求由模拟服务注入延迟）</span>
+      <span>构建变体：<span id="variant-footer">legacy</span></span>
+    </div>
+  </footer>
+
+  <script src="../assets/wq-common-E2G7ODVL.js"></script>
+  <script src="../assets/inspect-app-JZV5VX57.js"></script>
+</body>
+</html>

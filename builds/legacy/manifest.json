@@ -1,0 +1,49 @@
+{
+  "schema": "wq-build-manifest/1",
+  "variant": "legacy",
+  "label": "串联等待构建",
+  "builtAt": "2026-12-08T21:52:53.685Z",
+  "tool": "esbuild",
+  "strategy": {
+    "trigger": "click -> inject classic chunk",
+    "coreChunk": "injected on click, real network first time",
+    "panelCss": "injected by chunk, load awaited before data",
+    "data": "fetched after css load (serial)",
+    "preloadCore": false,
+    "parallelCssData": false
+  },
+  "assets": {
+    "siteCss": {
+      "role": "站点公共样式",
+      "source": "src/site/assets/site.css",
+      "path": "assets/site-PNVSO2YE.css"
+    },
+    "wqCommonJs": {
+      "role": "公共脚本（说明页 + 检视页两处引用，同一哈希产物）",
+      "source": "src/site/assets/wq-common.js",
+      "path": "assets/wq-common-E2G7ODVL.js"
+    },
+    "panelCss": {
+      "role": "检视结果面板样式（延迟核心带来的样式）",
+      "source": "src/site/inspect/inspect-panel.css",
+      "path": "assets/inspect-panel-N2I2NQ45.css"
+    },
+    "coreChunk": {
+      "role": "检视核心延迟 chunk（点击后由 inspect-app 动态注入；哈希文件名不体现用途）",
+      "source": "src/site/inspect/inspect-core.js",
+      "path": "assets/chunk-ZVEN4X6C.js",
+      "sourceMap": "assets/chunk-ZVEN4X6C.js.map"
+    },
+    "inspectAppJs": {
+      "role": "检视页主程序（含两个引用核心的入口：开始检视 / 高级比对）",
+      "source": "src/site/inspect/app.js",
+      "path": "assets/inspect-app-JZV5VX57.js",
+      "sourceMap": "assets/inspect-app-JZV5VX57.js.map"
+    }
+  },
+  "pages": {
+    "home": "index.html",
+    "explain": "explain/turbidity.html",
+    "inspect": "inspect/index.html"
+  }
+}
