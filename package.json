@@ -1,0 +1,13 @@
+{
+  "name": "apple-grading-fold-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen-images": "node tools/generate-images.mjs",
+    "serve": "node server/server.mjs",
+    "test:e2e": "node e2e/run-all.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.10.0"
+  }
+}

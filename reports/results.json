@@ -1,0 +1,973 @@
+{
+  "startedAt": "2026-12-08T20:36:37.244Z",
+  "base": "http://127.0.0.1:8123",
+  "chrome": "Chrome/158.0.8127.108",
+  "coldStart": [
+    {
+      "file": "index.html",
+      "vp": 420,
+      "openDrawer": false,
+      "requests": [
+        "/index.html",
+        "/css/app.css",
+        "/js/layout.js",
+        "/js/examples-loader.js",
+        "/js/sizing.js",
+        "/js/store.js",
+        "/js/grading-data.js"
+      ],
+      "counts": {
+        "scripts": 5,
+        "images": 0,
+        "fetch": 0,
+        "total": 7
+      },
+      "exampleRequests": [
+        "/js/examples-loader.js"
+      ],
+      "exampleImages": 0,
+      "bytes": {
+        "total": 1226,
+        "exampleShare": 177
+      },
+      "mainThread": {
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "domInteractiveMs": 26.3,
+        "domContentLoadedMs": 75.4,
+        "loadEventMs": 76.1,
+        "responseEndMs": 6.9
+      },
+      "resourceTiming": {
+        "scriptMs": 39.2,
+        "fetchMs": 0,
+        "imageMs": 0
+      },
+      "marks": {
+        "examples:annotations-fetch": [],
+        "examples:init": []
+      },
+      "dom": {
+        "sizingPanels": 1,
+        "examplesPanels": 0,
+        "exampleCards": 0,
+        "exampleImgs": 0,
+        "filterChips": 6,
+        "drawerOpen": false,
+        "store": {
+          "filter": "全部",
+          "drawerOpen": false
+        },
+        "examplesInWide": 0,
+        "examplesInDrawer": 0,
+        "sizingInWide": 0,
+        "sizingInNarrow": 1
+      },
+      "domNodes": 219,
+      "jsHeap": 1189392
+    },
+    {
+      "file": "legacy.html",
+      "vp": 420,
+      "openDrawer": false,
+      "requests": [
+        "/legacy.html",
+        "/css/app.css",
+        "/js/legacy-boot.js",
+        "/js/sizing.js",
+        "/js/store.js",
+        "/js/examples.js",
+        "/js/grading-data.js",
+        "/data/annotations.json",
+        "/images/apple-a01.svg",
+        "/images/apple-a02.svg",
+        "/images/apple-a03.svg",
+        "/images/apple-a04.svg",
+        "/images/apple-a06.svg",
+        "/images/apple-a05.svg",
+        "/images/apple-a07.svg",
+        "/images/apple-a08.svg",
+        "/images/apple-a09.svg",
+        "/images/apple-a10.svg"
+      ],
+      "counts": {
+        "scripts": 5,
+        "images": 10,
+        "fetch": 1,
+        "total": 18
+      },
+      "exampleRequests": [
+        "/js/examples.js",
+        "/data/annotations.json",
+        "/images/apple-a01.svg",
+        "/images/apple-a02.svg",
+        "/images/apple-a03.svg",
+        "/images/apple-a04.svg",
+        "/images/apple-a06.svg",
+        "/images/apple-a05.svg",
+        "/images/apple-a07.svg",
+        "/images/apple-a08.svg",
+        "/images/apple-a09.svg",
+        "/images/apple-a10.svg"
+      ],
+      "exampleImages": 10,
+      "bytes": {
+        "total": 3004,
+        "exampleShare": 1955
+      },
+      "mainThread": {
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "domInteractiveMs": 7.4,
+        "domContentLoadedMs": 32.8,
+        "loadEventMs": 33.1,
+        "responseEndMs": 2.6
+      },
+      "resourceTiming": {
+        "scriptMs": 11,
+        "fetchMs": 2.2,
+        "imageMs": 58.6
+      },
+      "marks": {
+        "examples:annotations-fetch": [
+          8.899999998509884
+        ],
+        "examples:init": [
+          9.300000000745058
+        ]
+      },
+      "dom": {
+        "sizingPanels": 1,
+        "examplesPanels": 1,
+        "exampleCards": 10,
+        "exampleImgs": 10,
+        "filterChips": 6,
+        "drawerOpen": false,
+        "store": {
+          "filter": "全部",
+          "drawerOpen": false
+        },
+        "examplesInWide": 0,
+        "examplesInDrawer": 1,
+        "sizingInWide": 0,
+        "sizingInNarrow": 1
+      },
+      "domNodes": 831,
+      "jsHeap": 1297852
+    },
+    {
+      "file": "index.html",
+      "vp": 420,
+      "openDrawer": true,
+      "requests": [
+        "/index.html",
+        "/css/app.css",
+        "/js/layout.js",
+        "/js/store.js",
+        "/js/sizing.js",
+        "/js/examples-loader.js",
+        "/js/grading-data.js",
+        "/js/examples.js",
+        "/data/annotations.json",
+        "/images/apple-a02.svg",
+        "/images/apple-a03.svg",
+        "/images/apple-a01.svg",
+        "/images/apple-a04.svg"
+      ],
+      "counts": {
+        "scripts": 6,
+        "images": 4,
+        "fetch": 1,
+        "total": 13
+      },
+      "exampleRequests": [
+        "/js/examples-loader.js",
+        "/js/examples.js",
+        "/data/annotations.json",
+        "/images/apple-a02.svg",
+        "/images/apple-a03.svg",
+        "/images/apple-a01.svg",
+        "/images/apple-a04.svg"
+      ],
+      "exampleImages": 4,
+      "bytes": {
+        "total": 2221,
+        "exampleShare": 1172
+      },
+      "mainThread": {
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "domInteractiveMs": 13.7,
+        "domContentLoadedMs": 117.5,
+        "loadEventMs": 118.6,
+        "responseEndMs": 6.9
+      },
+      "resourceTiming": {
+        "scriptMs": 71.6,
+        "fetchMs": 2.4,
+        "imageMs": 23.3
+      },
+      "marks": {
+        "examples:annotations-fetch": [
+          2.7999999970197678
+        ],
+        "examples:init": [
+          3.300000000745058
+        ]
+      },
+      "dom": {
+        "sizingPanels": 1,
+        "examplesPanels": 1,
+        "exampleCards": 10,
+        "exampleImgs": 10,
+        "filterChips": 6,
+        "drawerOpen": true,
+        "store": {
+          "filter": "全部",
+          "drawerOpen": true
+        },
+        "examplesInWide": 0,
+        "examplesInDrawer": 1,
+        "sizingInWide": 0,
+        "sizingInNarrow": 1
+      },
+      "domNodes": 645,
+      "jsHeap": 1604176
+    },
+    {
+      "file": "index.html",
+      "vp": 1100,
+      "openDrawer": false,
+      "requests": [
+        "/index.html",
+        "/css/app.css",
+        "/js/layout.js",
+        "/js/store.js",
+        "/js/examples-loader.js",
+        "/js/sizing.js",
+        "/js/grading-data.js",
+        "/js/examples.js",
+        "/data/annotations.json",
+        "/images/apple-a03.svg",
+        "/images/apple-a01.svg",
+        "/images/apple-a02.svg",
+        "/images/apple-a05.svg",
+        "/images/apple-a04.svg",
+        "/images/apple-a06.svg",
+        "/images/apple-a08.svg",
+        "/images/apple-a07.svg",
+        "/images/apple-a09.svg",
+        "/images/apple-a10.svg"
+      ],
+      "counts": {
+        "scripts": 6,
+        "images": 10,
+        "fetch": 1,
+        "total": 19
+      },
+      "exampleRequests": [
+        "/js/examples-loader.js",
+        "/js/examples.js",
+        "/data/annotations.json",
+        "/images/apple-a03.svg",
+        "/images/apple-a01.svg",
+        "/images/apple-a02.svg",
+        "/images/apple-a05.svg",
+        "/images/apple-a04.svg",
+        "/images/apple-a06.svg",
+        "/images/apple-a08.svg",
+        "/images/apple-a07.svg",
+        "/images/apple-a09.svg",
+        "/images/apple-a10.svg"
+      ],
+      "exampleImages": 10,
+      "bytes": {
+        "total": 3181,
+        "exampleShare": 2132
+      },
+      "mainThread": {
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "domInteractiveMs": 29.6,
+        "domContentLoadedMs": 54.2,
+        "loadEventMs": 54.5,
+        "responseEndMs": 2.4
+      },
+      "resourceTiming": {
+        "scriptMs": 23.7,
+        "fetchMs": 2.2,
+        "imageMs": 87.9
+      },
+      "marks": {
+        "examples:annotations-fetch": [
+          2.599999997764826
+        ],
+        "examples:init": [
+          2.899999998509884
+        ]
+      },
+      "dom": {
+        "sizingPanels": 1,
+        "examplesPanels": 1,
+        "exampleCards": 10,
+        "exampleImgs": 10,
+        "filterChips": 6,
+        "drawerOpen": false,
+        "store": {
+          "filter": "全部",
+          "drawerOpen": false
+        },
+        "examplesInWide": 1,
+        "examplesInDrawer": 0,
+        "sizingInWide": 1,
+        "sizingInNarrow": 0
+      },
+      "domNodes": 837,
+      "jsHeap": 1320860
+    },
+    {
+      "file": "legacy.html",
+      "vp": 1100,
+      "openDrawer": false,
+      "requests": [
+        "/legacy.html",
+        "/css/app.css",
+        "/js/legacy-boot.js",
+        "/js/store.js",
+        "/js/sizing.js",
+        "/js/examples.js",
+        "/js/grading-data.js",
+        "/data/annotations.json",
+        "/images/apple-a01.svg",
+        "/images/apple-a02.svg",
+        "/images/apple-a03.svg",
+        "/images/apple-a04.svg",
+        "/images/apple-a05.svg",
+        "/images/apple-a06.svg",
+        "/images/apple-a07.svg",
+        "/images/apple-a08.svg",
+        "/images/apple-a09.svg",
+        "/images/apple-a10.svg"
+      ],
+      "counts": {
+        "scripts": 5,
+        "images": 10,
+        "fetch": 1,
+        "total": 18
+      },
+      "exampleRequests": [
+        "/js/examples.js",
+        "/data/annotations.json",
+        "/images/apple-a01.svg",
+        "/images/apple-a02.svg",
+        "/images/apple-a03.svg",
+        "/images/apple-a04.svg",
+        "/images/apple-a05.svg",
+        "/images/apple-a06.svg",
+        "/images/apple-a07.svg",
+        "/images/apple-a08.svg",
+        "/images/apple-a09.svg",
+        "/images/apple-a10.svg"
+      ],
+      "exampleImages": 10,
+      "bytes": {
+        "total": 3004,
+        "exampleShare": 1955
+      },
+      "mainThread": {
+        "longTaskCount": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "domInteractiveMs": 8.3,
+        "domContentLoadedMs": 62.9,
+        "loadEventMs": 63.3,
+        "responseEndMs": 2.1
+      },
+      "resourceTiming": {
+        "scriptMs": 28.9,
+        "fetchMs": 1.6,
+        "imageMs": 48.7
+      },
+      "marks": {
+        "examples:annotations-fetch": [
+          4.199999999254942
+        ],
+        "examples:init": [
+          4.600000001490116
+        ]
+      },
+      "dom": {
+        "sizingPanels": 1,
+        "examplesPanels": 1,
+        "exampleCards": 10,
+        "exampleImgs": 10,
+        "filterChips": 6,
+        "drawerOpen": false,
+        "store": {
+          "filter": "全部",
+          "drawerOpen": false
+        },
+        "examplesInWide": 1,
+        "examplesInDrawer": 0,
+        "sizingInWide": 1,
+        "sizingInNarrow": 0
+      },
+      "domNodes": 831,
+      "jsHeap": 1298256
+    }
+  ],
+  "crossBreakpoint": {
+    "steps": [
+      {
+        "step": "窄屏冷开",
+        "dom": {
+          "sizingPanels": 1,
+          "examplesPanels": 0,
+          "exampleCards": 0,
+          "exampleImgs": 0,
+          "filterChips": 6,
+          "drawerOpen": false,
+          "store": {
+            "filter": "全部",
+            "drawerOpen": false
+          },
+          "examplesInWide": 0,
+          "examplesInDrawer": 0,
+          "sizingInWide": 0,
+          "sizingInNarrow": 1
+        }
+      },
+      {
+        "step": "窄屏打开抽屉",
+        "dom": {
+          "sizingPanels": 1,
+          "examplesPanels": 1,
+          "exampleCards": 2,
+          "exampleImgs": 2,
+          "filterChips": 6,
+          "drawerOpen": true,
+          "store": {
+            "filter": "2A",
+            "drawerOpen": true
+          },
+          "examplesInWide": 0,
+          "examplesInDrawer": 1,
+          "sizingInWide": 0,
+          "sizingInNarrow": 1
+        }
+      },
+      {
+        "step": "调宽后（2A 筛选）",
+        "dom": {
+          "sizingPanels": 1,
+          "examplesPanels": 1,
+          "exampleCards": 2,
+          "exampleImgs": 2,
+          "filterChips": 6,
+          "drawerOpen": false,
+          "store": {
+            "filter": "2A",
+            "drawerOpen": false
+          },
+          "examplesInWide": 1,
+          "examplesInDrawer": 0,
+          "sizingInWide": 1,
+          "sizingInNarrow": 0
+        }
+      },
+      {
+        "step": "再调窄（2A 筛选）",
+        "dom": {
+          "sizingPanels": 1,
+          "examplesPanels": 1,
+          "exampleCards": 2,
+          "exampleImgs": 2,
+          "filterChips": 6,
+          "drawerOpen": false,
+          "store": {
+            "filter": "2A",
+            "drawerOpen": false
+          },
+          "examplesInWide": 0,
+          "examplesInDrawer": 1,
+          "sizingInWide": 0,
+          "sizingInNarrow": 1
+        }
+      },
+      {
+        "step": "三次跨断点后（全部）",
+        "dom": {
+          "sizingPanels": 1,
+          "examplesPanels": 1,
+          "exampleCards": 10,
+          "exampleImgs": 10,
+          "filterChips": 6,
+          "drawerOpen": false,
+          "store": {
+            "filter": "全部",
+            "drawerOpen": false
+          },
+          "examplesInWide": 1,
+          "examplesInDrawer": 0,
+          "sizingInWide": 1,
+          "sizingInNarrow": 0
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "name": "窄屏冷开分级区已挂载",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "窄屏冷开例图区未构建",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "窄屏冷开零例图相关请求",
+        "pass": true,
+        "detail": "/index.html, /css/app.css, /js/layout.js, /js/sizing.js, /js/examples-loader.js, /js/store.js, /js/grading-data.js"
+      },
+      {
+        "name": "窄屏筛选写入共享 store",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "抽屉打开后例图构建",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "例图只显示筛选后的 2A 卡片",
+        "pass": true,
+        "detail": "cards=2"
+      },
+      {
+        "name": "宽屏两区并列且各一份实例",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "宽屏筛选状态延续",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "宽屏例图仍按 2A 筛选",
+        "pass": true,
+        "detail": "cards=2"
+      },
+      {
+        "name": "调窄后仍是各一份实例",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "调窄筛选仍为 2A",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "三次跨断点后仍各只有一份实例",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "跨断点后筛选仍为全部",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "例图滚动位置延续",
+        "pass": true,
+        "detail": "120 -> 120"
+      },
+      {
+        "name": "examples.js 全程仅请求一次",
+        "pass": true,
+        "detail": "unique=1"
+      },
+      {
+        "name": "annotations.json 全程仅请求一次",
+        "pass": true,
+        "detail": "unique=1"
+      },
+      {
+        "name": "10 张例图各请求一次且零重复",
+        "pass": true,
+        "detail": "unique=10, total=10"
+      },
+      {
+        "name": "跨断点前后是同一个例图 DOM 节点",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "allRequests": [
+      "/index.html",
+      "/css/app.css",
+      "/js/layout.js",
+      "/js/sizing.js",
+      "/js/examples-loader.js",
+      "/js/store.js",
+      "/js/grading-data.js",
+      "/js/examples.js",
+      "/data/annotations.json",
+      "/images/apple-a06.svg",
+      "/images/apple-a05.svg",
+      "/images/apple-a07.svg",
+      "/images/apple-a01.svg",
+      "/images/apple-a03.svg",
+      "/images/apple-a04.svg",
+      "/images/apple-a08.svg",
+      "/images/apple-a02.svg",
+      "/images/apple-a09.svg",
+      "/images/apple-a10.svg"
+    ]
+  },
+  "failurePaths": {
+    "scenarios": [
+      "A 宽屏模块404后重试",
+      "B 窄屏加载中途调宽",
+      "C 注释数据404后重试",
+      "D 单图404局部容错"
+    ],
+    "assertions": [
+      {
+        "scenario": "A 宽屏模块404后重试",
+        "name": "失败时渲染错误 UI 与重试按钮",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "scenario": "A 宽屏模块404后重试",
+        "name": "分级区不受模块失败影响仍可用",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "scenario": "A 宽屏模块404后重试",
+        "name": "失败时无例图面板实例",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "scenario": "A 宽屏模块404后重试",
+        "name": "重试后面板在宽屏网格就绪",
+        "pass": true,
+        "detail": "cards=10"
+      },
+      {
+        "scenario": "A 宽屏模块404后重试",
+        "name": "首次 404 + 重试请求（带 cache-bust）",
+        "pass": true,
+        "detail": "/js/examples.js , /js/examples.js?retry=1-1796762206538"
+      },
+      {
+        "scenario": "B 窄屏加载中途调宽",
+        "name": "加载完成后例图落在宽屏网格",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "scenario": "B 窄屏加载中途调宽",
+        "name": "面板只有一份实例",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "scenario": "B 窄屏加载中途调宽",
+        "name": "examples.js 在途复用仅一次请求",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "scenario": "B 窄屏加载中途调宽",
+        "name": "annotations.json 仅一次请求",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "scenario": "B 窄屏加载中途调宽",
+        "name": "examples:init 只执行一次",
+        "pass": true,
+        "detail": "runs=1"
+      },
+      {
+        "scenario": "C 注释数据404后重试",
+        "name": "模块加载成功但数据失败，面板内出现错误盒",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "scenario": "C 注释数据404后重试",
+        "name": "重试后 10 张卡片渲染",
+        "pass": true,
+        "detail": "cards=10"
+      },
+      {
+        "scenario": "C 注释数据404后重试",
+        "name": "annotations.json 共两次请求（失败+重试）",
+        "pass": true,
+        "detail": "count=2"
+      },
+      {
+        "scenario": "D 单图404局部容错",
+        "name": "其余 9 张卡片正常",
+        "pass": true,
+        "detail": "broken=1"
+      },
+      {
+        "scenario": "D 单图404局部容错",
+        "name": "坏图保留 alt 文本",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "name": "new-narrow-cold",
+      "path": "/Users/zhangzelong/works/gsb2/tasks/49443/repo/reports/new-narrow-cold.png"
+    },
+    {
+      "name": "new-narrow-drawer",
+      "path": "/Users/zhangzelong/works/gsb2/tasks/49443/repo/reports/new-narrow-drawer.png"
+    },
+    {
+      "name": "new-wide",
+      "path": "/Users/zhangzelong/works/gsb2/tasks/49443/repo/reports/new-wide.png"
+    },
+    {
+      "name": "legacy-narrow",
+      "path": "/Users/zhangzelong/works/gsb2/tasks/49443/repo/reports/legacy-narrow.png"
+    }
+  ],
+  "assertionSummary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  },
+  "assertions": [
+    {
+      "name": "窄屏冷开分级区已挂载",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "窄屏冷开例图区未构建",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "窄屏冷开零例图相关请求",
+      "pass": true,
+      "detail": "/index.html, /css/app.css, /js/layout.js, /js/sizing.js, /js/examples-loader.js, /js/store.js, /js/grading-data.js",
+      "group": "跨断点"
+    },
+    {
+      "name": "窄屏筛选写入共享 store",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "抽屉打开后例图构建",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "例图只显示筛选后的 2A 卡片",
+      "pass": true,
+      "detail": "cards=2",
+      "group": "跨断点"
+    },
+    {
+      "name": "宽屏两区并列且各一份实例",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "宽屏筛选状态延续",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "宽屏例图仍按 2A 筛选",
+      "pass": true,
+      "detail": "cards=2",
+      "group": "跨断点"
+    },
+    {
+      "name": "调窄后仍是各一份实例",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "调窄筛选仍为 2A",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "三次跨断点后仍各只有一份实例",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "跨断点后筛选仍为全部",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "name": "例图滚动位置延续",
+      "pass": true,
+      "detail": "120 -> 120",
+      "group": "跨断点"
+    },
+    {
+      "name": "examples.js 全程仅请求一次",
+      "pass": true,
+      "detail": "unique=1",
+      "group": "跨断点"
+    },
+    {
+      "name": "annotations.json 全程仅请求一次",
+      "pass": true,
+      "detail": "unique=1",
+      "group": "跨断点"
+    },
+    {
+      "name": "10 张例图各请求一次且零重复",
+      "pass": true,
+      "detail": "unique=10, total=10",
+      "group": "跨断点"
+    },
+    {
+      "name": "跨断点前后是同一个例图 DOM 节点",
+      "pass": true,
+      "detail": "",
+      "group": "跨断点"
+    },
+    {
+      "scenario": "A 宽屏模块404后重试",
+      "name": "失败时渲染错误 UI 与重试按钮",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 A 宽屏模块404后重试"
+    },
+    {
+      "scenario": "A 宽屏模块404后重试",
+      "name": "分级区不受模块失败影响仍可用",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 A 宽屏模块404后重试"
+    },
+    {
+      "scenario": "A 宽屏模块404后重试",
+      "name": "失败时无例图面板实例",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 A 宽屏模块404后重试"
+    },
+    {
+      "scenario": "A 宽屏模块404后重试",
+      "name": "重试后面板在宽屏网格就绪",
+      "pass": true,
+      "detail": "cards=10",
+      "group": "失败路径 A 宽屏模块404后重试"
+    },
+    {
+      "scenario": "A 宽屏模块404后重试",
+      "name": "首次 404 + 重试请求（带 cache-bust）",
+      "pass": true,
+      "detail": "/js/examples.js , /js/examples.js?retry=1-1796762206538",
+      "group": "失败路径 A 宽屏模块404后重试"
+    },
+    {
+      "scenario": "B 窄屏加载中途调宽",
+      "name": "加载完成后例图落在宽屏网格",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 B 窄屏加载中途调宽"
+    },
+    {
+      "scenario": "B 窄屏加载中途调宽",
+      "name": "面板只有一份实例",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 B 窄屏加载中途调宽"
+    },
+    {
+      "scenario": "B 窄屏加载中途调宽",
+      "name": "examples.js 在途复用仅一次请求",
+      "pass": true,
+      "detail": "count=1",
+      "group": "失败路径 B 窄屏加载中途调宽"
+    },
+    {
+      "scenario": "B 窄屏加载中途调宽",
+      "name": "annotations.json 仅一次请求",
+      "pass": true,
+      "detail": "count=1",
+      "group": "失败路径 B 窄屏加载中途调宽"
+    },
+    {
+      "scenario": "B 窄屏加载中途调宽",
+      "name": "examples:init 只执行一次",
+      "pass": true,
+      "detail": "runs=1",
+      "group": "失败路径 B 窄屏加载中途调宽"
+    },
+    {
+      "scenario": "C 注释数据404后重试",
+      "name": "模块加载成功但数据失败，面板内出现错误盒",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 C 注释数据404后重试"
+    },
+    {
+      "scenario": "C 注释数据404后重试",
+      "name": "重试后 10 张卡片渲染",
+      "pass": true,
+      "detail": "cards=10",
+      "group": "失败路径 C 注释数据404后重试"
+    },
+    {
+      "scenario": "C 注释数据404后重试",
+      "name": "annotations.json 共两次请求（失败+重试）",
+      "pass": true,
+      "detail": "count=2",
+      "group": "失败路径 C 注释数据404后重试"
+    },
+    {
+      "scenario": "D 单图404局部容错",
+      "name": "其余 9 张卡片正常",
+      "pass": true,
+      "detail": "broken=1",
+      "group": "失败路径 D 单图404局部容错"
+    },
+    {
+      "scenario": "D 单图404局部容错",
+      "name": "坏图保留 alt 文本",
+      "pass": true,
+      "detail": "",
+      "group": "失败路径 D 单图404局部容错"
+    }
+  ]
+}

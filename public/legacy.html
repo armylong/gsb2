@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>苹果分级示意 · 旧模式（两区同启 + 隐藏）</title>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="layout-narrow">
+  <header class="topbar">
+    <h1>苹果分级示意页</h1>
+    <span class="mode-tag" style="background:#fef3c7;color:#92400e">旧模式 · 静态全量启动</span>
+    <span id="load-status" class="load-status">例图随页面一起启动</span>
+  </header>
+
+  <main class="page">
+    <!-- 窄屏下仅靠 CSS 隐藏例图区：模块早已 import、数据早已 fetch、图片早已请求 -->
+    <div id="wide-grid">
+      <div id="wide-sizing-slot" class="wide-slot"></div>
+      <div id="wide-examples-slot" class="wide-slot"></div>
+    </div>
+    <div id="narrow-sizing-slot"></div>
+    <div class="narrow-actions">
+      <button id="open-examples" class="open-btn" type="button">打开例图与注释</button>
+    </div>
+  </main>
+
+  <div id="drawer-backdrop"></div>
+  <aside id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>例图与注释</strong>
+      <button id="close-drawer" class="close-btn" type="button">关闭</button>
+    </div>
+    <div id="narrow-examples-slot"></div>
+  </aside>
+
+  <script type="module" src="./js/legacy-boot.js"></script>
+</body>
+</html>
