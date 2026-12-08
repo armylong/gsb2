@@ -1,0 +1,34 @@
+{
+  "name": "paper-stock-price-tag",
+  "version": "1.0.0",
+  "description": "纸品库存价签：全量构建 vs 按语言构建的语言资源对照样例",
+  "main": "index.js",
+  "scripts": {
+    "build:full": "vite build --config config/vite.full.config.mjs",
+    "build:split": "node scripts/build-split.mjs",
+    "build": "npm run build:full && npm run build:split && node scripts/manifest.mjs && node scripts/landing.mjs",
+    "serve": "node scripts/serve.mjs",
+    "measure": "node scripts/measure.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armylong/gsb2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/armylong/gsb2/issues"
+  },
+  "homepage": "https://github.com/armylong/gsb2#readme",
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
+  },
+  "private": true,
+  "type": "module"
+}

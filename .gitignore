@@ -37,6 +37,11 @@ coverage/
 .coverage
 .pytest_cache/
 
+# ---- 本样例的运行产物（重新生成即可，不入库） ----
+artifacts/manifest.json
+artifacts/measurements.json
+measurements/
+
 # ---- 系统与IDE ----
 .DS_Store
 .idea/
