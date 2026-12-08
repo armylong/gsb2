@@ -1,0 +1,17 @@
+{
+  "name": "pavilion-audio-audition",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "generate-audio": "node scripts/generate-audio.mjs",
+    "test:perf": "node tests/perf.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7",
+    "playwright": "^1.49.1"
+  }
+}

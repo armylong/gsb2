@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>展馆语音导览 · 试听台</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>展馆语音导览 · 试听台</h1>
+        <p class="subtitle">首屏只加载摘要；点选才取音频元数据，进入编辑才计算波形</p>
+      </header>
+
+      <main class="layout">
+        <section class="panel" aria-label="展品列表">
+          <h2>展品与语音样例</h2>
+          <ul id="track-list" class="track-list" data-testid="track-list"></ul>
+        </section>
+
+        <section class="panel player-panel" aria-label="普通试听">
+          <h2>普通试听</h2>
+          <div id="player-empty" class="player-empty" data-testid="player-empty">
+            请先在上方选择一段语音
+          </div>
+          <div id="player-body" class="player-body" hidden>
+            <div class="player-title" id="player-title" data-testid="player-title"></div>
+            <div class="player-controls">
+              <button id="btn-play" class="btn btn-primary" data-testid="btn-play">播放</button>
+              <span class="time" data-testid="time-label">
+                <span id="time-current">00:00</span> / <span id="time-duration">00:00</span>
+              </span>
+            </div>
+            <input
+              id="seek-bar"
+              class="seek-bar"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              aria-label="播放进度"
+              data-testid="seek-bar"
+            />
+            <div class="player-actions">
+              <button id="btn-edit" class="btn" data-testid="btn-edit">进入波形编辑（找停顿）</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="edit-panel" class="panel edit-panel" hidden aria-label="波形编辑">
+          <div class="edit-head">
+            <h2>波形与停顿</h2>
+            <button id="btn-close-edit" class="btn btn-ghost" data-testid="btn-close-edit">收起波形区</button>
+          </div>
+          <div id="edit-status" class="edit-status" data-testid="edit-status">等待计算…</div>
+          <div class="canvas-wrap">
+            <canvas id="wave-canvas" data-testid="wave-canvas"></canvas>
+          </div>
+          <div class="pause-meta">
+            <span id="pause-summary" data-testid="pause-summary"></span>
+          </div>
+          <ul id="pause-list" class="pause-list" data-testid="pause-list"></ul>
+          <p class="edit-hint">点击波形任意位置可跳转播放；浅色块为检测到的停顿。</p>
+        </section>
+      </main>
+
+      <section class="panel timeline-panel" aria-label="事件时间线">
+        <div class="timeline-head">
+          <h2>下载 / 解码 / 界面事件时间线</h2>
+          <div class="timeline-actions">
+            <button id="btn-clear-log" class="btn btn-ghost btn-sm">清空</button>
+            <button id="btn-toggle-log" class="btn btn-ghost btn-sm" data-testid="btn-toggle-log">折叠</button>
+          </div>
+        </div>
+        <div id="timeline-summary" class="timeline-summary" data-testid="timeline-summary"></div>
+        <ol id="timeline-log" class="timeline-log" data-testid="timeline-log"></ol>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
