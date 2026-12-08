@@ -1,0 +1,15 @@
+{
+  "name": "subtitle-replay-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local science-short subtitle proofreading page with on-demand loading",
+  "scripts": {
+    "start": "node server/server.js",
+    "media": "node scripts/generate_media.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "flow": "node tests/chrome-flow.mjs",
+    "flow:slow": "node tests/chrome-flow.mjs --slow --out flow-report-slow.md"
+  },
+  "engines": { "node": ">=22" }
+}

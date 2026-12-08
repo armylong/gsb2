@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字幕回看 · 科学短片</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2571d'/%3E%3Crect x='6' y='21' width='20' height='4' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>字幕回看</h1>
+          <p class="tagline">本地科学短片 · 字幕校对</p>
+        </div>
+      </div>
+      <div class="net-controls" role="group" aria-label="网络模拟">
+        <span class="net-label" id="net-label">网络：快</span>
+        <button type="button" class="chip" id="btn-fast" data-net="fast" aria-pressed="true">快网</button>
+        <button type="button" class="chip" id="btn-slow" data-net="slow" aria-pressed="false">慢网</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="catalog" class="catalog" aria-label="课程列表">
+        <div class="section-head">
+          <h2>课程列表</h2>
+          <p class="hint" id="catalog-hint">首屏只加载课程列表：标题与时长。</p>
+        </div>
+        <ul id="course-list" class="course-list" aria-busy="true">
+          <li class="placeholder">正在读取课程列表…</li>
+        </ul>
+      </section>
+
+      <section id="player-section" class="player-section" hidden aria-label="短片与字幕校对">
+        <div class="section-head player-head">
+          <div>
+            <h2 id="player-title">短片</h2>
+            <p class="hint" id="player-meta"></p>
+          </div>
+          <button type="button" class="ghost" id="btn-back">← 返回课程列表</button>
+        </div>
+
+        <div class="stage">
+          <div class="video-frame">
+            <video id="video" playsinline preload="metadata"></video>
+            <div class="caption-layer" id="caption-layer" aria-live="off" hidden></div>
+            <div class="stage-badge" id="stage-badge" hidden></div>
+            <div class="frame-clock" id="frame-clock">0.0 s</div>
+          </div>
+          <p class="frame-hint">画面底部每秒亮起一格的心跳标尺，用来核对字幕与画面是否同步。</p>
+        </div>
+
+        <div class="controls-row">
+          <div class="transport">
+            <button type="button" class="primary" id="btn-play" disabled>播放</button>
+            <button type="button" class="ghost" id="btn-pause" disabled>暂停</button>
+            <label class="seek-label" for="seek">定位</label>
+            <input id="seek" type="range" min="0" max="0.1" step="0.1" value="0" disabled>
+            <span class="time-readout" id="time-readout">0:00.0 / 0:00.0</span>
+          </div>
+          <div class="toggles">
+            <label class="switch">
+              <input type="checkbox" id="toggle-subtitles" checked>
+              <span>显示字幕</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="toggle-transcript" checked>
+              <span>显示校对面板</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="lang-row" role="group" aria-label="字幕语言" id="lang-row">
+          <span class="lang-title">字幕语言</span>
+          <!-- language buttons are rendered from the course manifest -->
+        </div>
+
+        <div class="replay" id="replay-panel">
+          <div class="replay-head">
+            <div>
+              <h3>慢网重放</h3>
+              <p class="hint">自动切到慢网，把当前未载入的语言选一次，逐帧记录旧字幕何时清空、新字幕何时落到当前秒。</p>
+            </div>
+            <button type="button" class="primary" id="btn-replay">重放这次语言切换</button>
+          </div>
+          <ul class="replay-log" id="replay-log"><li class="placeholder">尚未重放。</li></ul>
+        </div>
+
+        <div class="proof-grid">
+          <aside class="transcript" id="transcript-panel" aria-label="字幕校对">
+            <div class="transcript-head">
+              <h3>字幕校对</h3>
+              <span class="transcript-status" id="transcript-status">未加载</span>
+            </div>
+            <ul id="transcript-list" class="transcript-list"></ul>
+            <div class="subtitle-foot">
+              <span class="foot-status" id="subtitle-status">字幕尚未请求</span>
+              <button type="button" class="ghost small" id="btn-retry" hidden>重试字幕</button>
+            </div>
+          </aside>
+          <aside class="inspector" aria-label="当前字幕与画面">
+            <div class="inspector-block">
+              <h4>当前秒数</h4>
+              <p class="big-time" id="inspector-time">0.0 s</p>
+            </div>
+            <div class="inspector-block">
+              <h4>当前选择</h4>
+              <p class="inspector-value" id="inspector-lang">—</p>
+            </div>
+            <div class="inspector-block">
+              <h4>显示中的字幕</h4>
+              <p class="inspector-value mono" id="inspector-cue">—</p>
+            </div>
+            <div class="inspector-block">
+              <h4>加载状态</h4>
+              <p class="inspector-value" id="inspector-load">—</p>
+            </div>
+            <div class="inspector-block">
+              <h4>字幕首次正确显示</h4>
+              <p class="inspector-value mono" id="inspector-first">—</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>本地演示 · 所有媒体与字幕均随仓库提供</span>
+      <span id="load-note">首屏仅加载课程列表</span>
+    </footer>
+  </div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
