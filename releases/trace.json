@@ -1,0 +1,1101 @@
+{
+  "startedAt": "2026-12-08T18:04:23.047Z",
+  "base": "http://127.0.0.1:8123",
+  "chrome": {
+    "profileDir": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad",
+    "headless": true,
+    "version": "Google Chrome 158.0.8127.108"
+  },
+  "phases": [
+    {
+      "id": "p1-cold-v1-wind",
+      "version": "v1",
+      "kind": "cold",
+      "title": "v1 冷开 · 风向故事页（全新用户目录，缓存为空）",
+      "route": "/wind/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1",
+      "servedVersion": "v1",
+      "startedAt": "2026-12-08T18:04:25.435Z",
+      "counts": {
+        "200 完整下载": 7
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 12
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 16
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 16
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 40
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 48
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/intro-DUXUCEY6.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 544,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"8ARCWnRiit3hc8jK3lhp0QIwnqU\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 820,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 758,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1011,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-BsKNZqdn.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 2573,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"prn360TS2c6ynQNT-cWnH1Rysq4\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1978,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/wind/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1162,
+          "cacheControl": "no-cache",
+          "etag": "\"koTacs-AEVWGj2XalfbXfNrt8Dg\""
+        }
+      ]
+    },
+    {
+      "id": "p2-cold-v1-climate",
+      "version": "v1",
+      "kind": "cold",
+      "title": "v1 冷开 · 气候档案路径（同一份图例的另一条路径）",
+      "route": "/climate/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1",
+      "servedVersion": "v1",
+      "startedAt": "2026-12-08T18:04:27.704Z",
+      "counts": {
+        "200 完整下载": 2,
+        "disk-cache 磁盘命中（零下载）": 4
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 40
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 48
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 48
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 56
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/climate-CsSrMzKM.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 699,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"fOyPPmx9C9uIJRJAVQCI_DsRwUA\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/climate/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1090,
+          "cacheControl": "no-cache",
+          "etag": "\"tPLrGqpbBZnhw7xm31YJRKxkQsw\""
+        }
+      ]
+    },
+    {
+      "id": "p3-v1-animation-first-click",
+      "version": "v1",
+      "kind": "interaction",
+      "title": "v1 首次点开动画（懒加载 chunk 的第一次下载）",
+      "route": "/wind/",
+      "action": "click-animation",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1",
+      "servedVersion": "v1",
+      "startedAt": "2026-12-08T18:04:31.069Z",
+      "counts": {
+        "200 完整下载": 1,
+        "disk-cache 磁盘命中（零下载）": 6,
+        "304 重新验证（未变更，无 body 重传）": 1
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 48
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 56
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 52
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 60
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/animation-BNEhyEcc.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 719,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"xSDbB9JR4QLjHNo7vOQrGsWCD6g\""
+        },
+        {
+          "path": "/assets/intro-DUXUCEY6.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"8ARCWnRiit3hc8jK3lhp0QIwnqU\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-BsKNZqdn.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"prn360TS2c6ynQNT-cWnH1Rysq4\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/wind/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "304 重新验证（未变更，无 body 重传）",
+          "fromDiskCache": false,
+          "encodedDataLength": 208,
+          "cacheControl": "no-cache",
+          "etag": "\"koTacs-AEVWGj2XalfbXfNrt8Dg\""
+        }
+      ]
+    },
+    {
+      "id": "p4-revisit-v1-wind",
+      "version": "v1",
+      "kind": "revisit",
+      "title": "v1 回访 · 风向故事页（同版本，关闭标签页后重开）",
+      "route": "/wind/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1",
+      "servedVersion": "v1",
+      "startedAt": "2026-12-08T18:04:33.339Z",
+      "counts": {
+        "disk-cache 磁盘命中（零下载）": 6,
+        "304 重新验证（未变更，无 body 重传）": 1
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 52
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 60
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 52
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 60
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/intro-DUXUCEY6.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"8ARCWnRiit3hc8jK3lhp0QIwnqU\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-BsKNZqdn.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"prn360TS2c6ynQNT-cWnH1Rysq4\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/wind/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "304 重新验证（未变更，无 body 重传）",
+          "fromDiskCache": false,
+          "encodedDataLength": 208,
+          "cacheControl": "no-cache",
+          "etag": "\"koTacs-AEVWGj2XalfbXfNrt8Dg\""
+        }
+      ]
+    },
+    {
+      "id": "p5-upgrade-v2-wind",
+      "version": "v2",
+      "kind": "upgrade",
+      "publishBefore": "v2",
+      "title": "发布 v2（只改介绍文案）后回访 · 风向故事页",
+      "route": "/wind/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v2",
+      "servedVersion": "v2",
+      "startedAt": "2026-12-08T18:04:35.922Z",
+      "counts": {
+        "200 完整下载": 3,
+        "disk-cache 磁盘命中（零下载）": 4
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 52
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 20
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 60
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 60
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 24
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 68
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/intro-CVpNDmy7.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 576,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"0TDhfBVHz8AaY3EmyxoMKfksGI4\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-bHcfEc5K.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 2573,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"zfB_GfwG1mM98Ey1nQNmvxpiC84\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/wind/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1162,
+          "cacheControl": "no-cache",
+          "etag": "\"h3sk5MNjbmiuqIgMVRprCYmrUeE\""
+        }
+      ]
+    },
+    {
+      "id": "p6-v2-climate",
+      "version": "v2",
+      "kind": "upgrade",
+      "title": "v2 回访 · 气候档案路径（验证共享图例的缓存收益保留）",
+      "route": "/climate/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v2",
+      "servedVersion": "v2",
+      "startedAt": "2026-12-08T18:04:38.192Z",
+      "counts": {
+        "disk-cache 磁盘命中（零下载）": 5,
+        "304 重新验证（未变更，无 body 重传）": 1
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 60
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 24
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 68
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 60
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 24
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 68
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/climate-CsSrMzKM.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"fOyPPmx9C9uIJRJAVQCI_DsRwUA\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/climate/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "304 重新验证（未变更，无 body 重传）",
+          "fromDiskCache": false,
+          "encodedDataLength": 211,
+          "cacheControl": "no-cache",
+          "etag": "\"tPLrGqpbBZnhw7xm31YJRKxkQsw\""
+        }
+      ]
+    },
+    {
+      "id": "p7-v2-animation-revisit",
+      "version": "v2",
+      "kind": "interaction",
+      "title": "v2 再次点开动画（v1 已下载过、内容未变）",
+      "route": "/wind/",
+      "action": "click-animation",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v2",
+      "servedVersion": "v2",
+      "startedAt": "2026-12-08T18:04:41.552Z",
+      "counts": {
+        "disk-cache 磁盘命中（零下载）": 7,
+        "304 重新验证（未变更，无 body 重传）": 1
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 60
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 24
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 68
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 60
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 24
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 68
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/animation-BNEhyEcc.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"xSDbB9JR4QLjHNo7vOQrGsWCD6g\""
+        },
+        {
+          "path": "/assets/intro-CVpNDmy7.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"0TDhfBVHz8AaY3EmyxoMKfksGI4\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-D57qTcLW.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"u6-Raw41twidPvKe_z_7RHJpeeA\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-bHcfEc5K.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"zfB_GfwG1mM98Ey1nQNmvxpiC84\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/wind/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "304 重新验证（未变更，无 body 重传）",
+          "fromDiskCache": false,
+          "encodedDataLength": 208,
+          "cacheControl": "no-cache",
+          "etag": "\"h3sk5MNjbmiuqIgMVRprCYmrUeE\""
+        }
+      ]
+    },
+    {
+      "id": "p8-upgrade-v3-wind",
+      "version": "v3",
+      "kind": "upgrade",
+      "publishBefore": "v3",
+      "title": "发布 v3（图例模块真实改动）后回访 · 风向故事页",
+      "route": "/wind/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v3",
+      "servedVersion": "v3",
+      "startedAt": "2026-12-08T18:04:44.136Z",
+      "counts": {
+        "disk-cache 磁盘命中（零下载）": 4,
+        "200 完整下载": 3
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 60
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 24
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 68
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 68
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 28
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 76
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/intro-CVpNDmy7.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"0TDhfBVHz8AaY3EmyxoMKfksGI4\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-DhYbAJUP.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 813,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"PzFWkwl92Psp_n7kFY_TBB-yDN4\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-CGvn4a51.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 2573,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"7fmXwTYhpPCOdOAiAPYgxg5bCvo\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/wind/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1162,
+          "cacheControl": "no-cache",
+          "etag": "\"2peyC5ewbFXx7OfOeICTVQ8oY4I\""
+        }
+      ]
+    },
+    {
+      "id": "p9-v3-climate",
+      "version": "v3",
+      "kind": "upgrade",
+      "title": "v3 回访 · 气候档案路径（图例改名，必须重新下载）",
+      "route": "/climate/",
+      "action": "navigate",
+      "servedFrom": "/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v3",
+      "servedVersion": "v3",
+      "startedAt": "2026-12-08T18:04:46.397Z",
+      "counts": {
+        "200 完整下载": 2,
+        "disk-cache 磁盘命中（零下载）": 4
+      },
+      "cacheBefore": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 68
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 28
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 76
+        }
+      },
+      "cacheAfter": {
+        "cacheData": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache/Cache_Data",
+          "sizeKB": 72
+        },
+        "codeCache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Code Cache",
+          "sizeKB": 28
+        },
+        "cache": {
+          "path": "/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad/Default/Cache",
+          "sizeKB": 80
+        }
+      },
+      "requests": [
+        {
+          "path": "/assets/climate-Cbi5RHYo.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 699,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"r78qCHTmJ6bN8GiKpT3cjMDhAe8\""
+        },
+        {
+          "path": "/assets/layout-Dna0e49s.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"kAfWx861A8s3rMogpcgaWRCFhrI\""
+        },
+        {
+          "path": "/assets/legend-DhYbAJUP.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"PzFWkwl92Psp_n7kFY_TBB-yDN4\""
+        },
+        {
+          "path": "/assets/wind-BES2lceR.js",
+          "method": "GET",
+          "type": "Script",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"eiYT3Y_juCAhzzewhFy3PeWj7jg\""
+        },
+        {
+          "path": "/assets/wind-DNJyThxU.css",
+          "method": "GET",
+          "type": "Stylesheet",
+          "status": 200,
+          "verdict": "disk-cache 磁盘命中（零下载）",
+          "fromDiskCache": true,
+          "encodedDataLength": 0,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "etag": "\"MaBxHYbJ3owf48DJ_tQNuPk17LY\""
+        },
+        {
+          "path": "/climate/",
+          "method": "GET",
+          "type": "Document",
+          "status": 200,
+          "verdict": "200 完整下载",
+          "fromDiskCache": false,
+          "encodedDataLength": 1090,
+          "cacheControl": "no-cache",
+          "etag": "\"A4siEJrKLRaa4q2s1EzW2NamvNI\""
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-08T18:04:46.398Z"
+}

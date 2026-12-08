@@ -1,0 +1,17 @@
+{
+  "name": "cache-handoff-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:all": "node scripts/build-all.mjs",
+    "serve": "node tools/server.mjs",
+    "trace": "node tools/trace-cdp.mjs",
+    "report": "node tools/make-report.mjs",
+    "shots": "node tools/screenshot.mjs",
+    "demo": "node scripts/run-all.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

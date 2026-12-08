@@ -1,0 +1,62 @@
+:root {
+  --ink: #1f2933;
+  --muted: #616e7c;
+  --line: #d9e2ec;
+  --bg: #f5f7fa;
+  --accent: #1d6fb8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; }
+.topbar nav a {
+  margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 14px;
+}
+.topbar nav a.active { color: var(--accent); font-weight: 600; }
+main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 22px; margin-bottom: 18px;
+}
+h1 { margin: 0 0 8px; font-size: 22px; }
+h2 { margin: 0 0 12px; font-size: 17px; }
+.tagline { color: var(--accent); font-size: 13px; }
+.hint { color: var(--muted); font-size: 13px; }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.dot {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  margin-right: 10px; vertical-align: -2px;
+}
+.dot.l1 { background: #b7d4f0; }
+.dot.l2 { background: #6fa8dc; }
+.dot.l3 { background: #2f78c4; }
+.dot.l4 { background: #123f6d; }
+#play-btn {
+  border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+  padding: 10px 18px; font-size: 14px; cursor: pointer;
+}
+.wind-stage {
+  margin-top: 14px; height: 120px; border-radius: 8px;
+  background: linear-gradient(90deg, #e8f1fb, #cfe3f7);
+  position: relative; overflow: hidden;
+}
+.arrow {
+  position: absolute; font-size: 22px; color: var(--accent);
+  animation: drift 2.4s linear infinite;
+}
+.arrow.a1 { top: 20px; animation-delay: 0s; }
+.arrow.a2 { top: 48px; animation-delay: 0.6s; }
+.arrow.a3 { top: 76px; animation-delay: 1.2s; }
+.arrow.a4 { top: 96px; animation-delay: 1.8s; }
+@keyframes drift {
+  from { left: -8%; }
+  to { left: 105%; }
+}

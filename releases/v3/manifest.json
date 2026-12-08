@@ -1,0 +1,107 @@
+{
+  "version": "v3",
+  "builtAt": "2026-12-08T18:04:21.827Z",
+  "root": "releases/v3",
+  "artifacts": [
+    {
+      "file": "assets/animation-BNEhyEcc.js",
+      "basename": "animation-BNEhyEcc.js",
+      "src": "wind/animation.js",
+      "role": "lazy:animation 懒加载动画块",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 414,
+      "sha256": "ebc57a4c209a1c4cbe353748db7d2b26dc8bca1248c29df1d87094a7d7fa5f21"
+    },
+    {
+      "file": "assets/climate-Cbi5RHYo.js",
+      "basename": "climate-Cbi5RHYo.js",
+      "src": "climate/index.html",
+      "role": "entry:climate 入口块",
+      "isEntry": true,
+      "isDynamic": false,
+      "bytes": 396,
+      "sha256": "10d35d3810da7c52a68e03a2ace4267a9eeee1dcc47ed6a73737fa4ed0930299"
+    },
+    {
+      "file": "assets/intro-CVpNDmy7.js",
+      "basename": "intro-CVpNDmy7.js",
+      "src": "_intro-CVpNDmy7.js",
+      "role": "shared:intro 介绍文案块",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 275,
+      "sha256": "a07e0a392a5d8316312af80fd08bc7e0c7ea2d23f830fe205c200b5d6e3957b8"
+    },
+    {
+      "file": "assets/layout-Dna0e49s.js",
+      "basename": "layout-Dna0e49s.js",
+      "src": "_layout-Dna0e49s.js",
+      "role": "shared:layout 外壳块（两条路径共用）",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 518,
+      "sha256": "af0f6fda775d5c55e67b1a431b9e92a5bf20719e3dcfa72c5be54f75cb2cf2fe"
+    },
+    {
+      "file": "assets/legend-DhYbAJUP.js",
+      "basename": "legend-DhYbAJUP.js",
+      "src": "_legend-DhYbAJUP.js",
+      "role": "shared:legend 图例块（两条路径共用）",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 511,
+      "sha256": "2b2a92228a4a4d575f598c0cac537e509f5a854f3105ff05bf3ea73105557c04"
+    },
+    {
+      "file": "assets/wind-BES2lceR.js",
+      "basename": "wind-BES2lceR.js",
+      "src": "_wind-BES2lceR.js",
+      "role": "shared:preload 预加载垫片块（两条路径共用）",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 711,
+      "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+      "file": "assets/wind-CGvn4a51.js",
+      "basename": "wind-CGvn4a51.js",
+      "src": "wind/index.html",
+      "role": "entry:wind 入口块",
+      "isEntry": true,
+      "isDynamic": false,
+      "bytes": 2272,
+      "sha256": "ead5596f07c5d6f21d3095f411f9fce53e61361087843543919d4a2698d45c81"
+    },
+    {
+      "file": "assets/wind-DNJyThxU.css",
+      "basename": "wind-DNJyThxU.css",
+      "src": "_wind-BES2lceR.js -> assets/wind-DNJyThxU.css",
+      "role": "css:wind 样式表",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 1683,
+      "sha256": "4ad4715880cf80d6e98074e40dd277fdba3a0123636668e7d7df1bdbe2458dff"
+    },
+    {
+      "file": "climate/index.html",
+      "basename": "climate/index.html",
+      "src": "climate/index.html",
+      "role": "html:文档（无哈希，协商缓存）",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 828,
+      "sha256": "8b2440b7dbaa3a8eb9eb90de610f3c2295acda1f5b6c0ecfa3568058a8d0480d"
+    },
+    {
+      "file": "wind/index.html",
+      "basename": "wind/index.html",
+      "src": "wind/index.html",
+      "role": "html:文档（无哈希，协商缓存）",
+      "isEntry": false,
+      "isDynamic": false,
+      "bytes": 903,
+      "sha256": "b8a8a338b7e0b673027b1df83b546ad6fc4d8ce5c745c3a17f8bac10b361e551"
+    }
+  ]
+}

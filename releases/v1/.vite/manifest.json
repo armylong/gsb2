@@ -1,0 +1,57 @@
+{
+  "_intro-DUXUCEY6.js": {
+    "file": "assets/intro-DUXUCEY6.js",
+    "name": "intro"
+  },
+  "_layout-Dna0e49s.js": {
+    "file": "assets/layout-Dna0e49s.js",
+    "name": "layout"
+  },
+  "_legend-D57qTcLW.js": {
+    "file": "assets/legend-D57qTcLW.js",
+    "name": "legend"
+  },
+  "_wind-BES2lceR.js": {
+    "file": "assets/wind-BES2lceR.js",
+    "name": "wind",
+    "css": [
+      "assets/wind-DNJyThxU.css"
+    ]
+  },
+  "_wind-DNJyThxU.css": {
+    "file": "assets/wind-DNJyThxU.css",
+    "src": "_wind-DNJyThxU.css"
+  },
+  "climate/index.html": {
+    "file": "assets/climate-CsSrMzKM.js",
+    "name": "climate",
+    "src": "climate/index.html",
+    "isEntry": true,
+    "imports": [
+      "_wind-BES2lceR.js",
+      "_layout-Dna0e49s.js",
+      "_legend-D57qTcLW.js"
+    ]
+  },
+  "wind/animation.js": {
+    "file": "assets/animation-BNEhyEcc.js",
+    "name": "animation",
+    "src": "wind/animation.js",
+    "isDynamicEntry": true
+  },
+  "wind/index.html": {
+    "file": "assets/wind-BsKNZqdn.js",
+    "name": "wind",
+    "src": "wind/index.html",
+    "isEntry": true,
+    "imports": [
+      "_wind-BES2lceR.js",
+      "_layout-Dna0e49s.js",
+      "_legend-D57qTcLW.js",
+      "_intro-DUXUCEY6.js"
+    ],
+    "dynamicImports": [
+      "wind/animation.js"
+    ]
+  }
+}

@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页产物缓存交接对比报告</title>
+<style>
+:root{--ink:#1f2933;--muted:#616e7c;--line:#d9e2ec;--bg:#f5f7fa;--accent:#1d6fb8;--ok:#1a7f4b;--warn:#b26a00;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:#0f2b46;color:#fff;padding:26px 32px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:4px 0;color:#c7d8ea;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:24px 24px 60px}
+h2{margin-top:38px;font-size:20px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:16px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin:10px 0 26px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3f9;font-size:12px}
+code{font-family:ui-monystone,Menlo,monospace;font-size:12px;background:#f0f3f7;padding:1px 5px;border-radius:4px}
+.dim{color:var(--muted);font-size:12px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.role{white-space:nowrap;font-weight:600}
+.path{min-width:230px}
+.cell{text-align:center;font-size:12px;white-space:nowrap}
+.cell-sub{font-weight:400;font-size:11px}
+.v-disk{background:#e6f4ea;color:#1a7f4b}
+.v-reval{background:#fff4e0;color:#b26a00}
+.v-net{background:#fde8e7;color:#b3261e}
+.v-mem{background:#e8f0fe;color:#1d6fb8}
+.v-none{color:#9aa5b1;background:#fafbfc}
+.v-other{background:#f3e8fd;color:#7b2fbe}
+.ph-tag{font-weight:400;font-size:11px;color:var(--muted)}
+.phase{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 18px 16px;margin-bottom:18px}
+ul.checks{list-style:none;padding:0}
+ul.checks li{background:#fff;border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:12px 16px;margin-bottom:10px}
+.check-ok{border-left-color:var(--ok)} .check-bad{border-left-color:var(--bad)}
+.cache-size{font-size:12px;color:var(--muted);margin:6px 0;padding-left:18px}
+.legend-bar span{display:inline-block;padding:3px 10px;border-radius:6px;margin-right:8px;font-size:12px}
+.detail{font-size:12px}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+</style></head>
+<body>
+<header>
+  <h1>网页产物缓存交接对比报告</h1>
+  <p>三次本机构建（v1 基线 → v2 只改介绍文案 → v3 真改图例模块）· 真实 Chrome 冷开与跨版本回访</p>
+  <p>Chrome：Google Chrome 158.0.8127.108 · headless=true · 独立用户目录 <code>/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/handoff-chrome-HnjKad</code></p>
+  <p>追踪时间：2026-12-08T18:04:23.047Z → 2026-12-08T18:04:46.398Z · 来源 http://127.0.0.1:8123</p>
+</header>
+<main>
+  <div class="note legend-bar">
+    <b>判定口径（全部来自 Chrome DevTools Protocol 运行时事件，不做文件名推断）：</b><br><br>
+    <span class="v-disk">磁盘命中：fromDiskCache=true，请求未出网、零 body 传输</span>
+    <span class="v-reval">304 重新验证：请求出网带 ETag，服务器确认未变，无 body 重传</span>
+    <span class="v-net">200 完整下载：真实网络传输完整产物</span>
+    <span class="v-mem">内存命中：标签页存活期间的内存缓存</span>
+    <br><br>
+    <b>双向交叉校验：</b>CDP 识别重新验证 4 次，服务器访问日志记录 304 4 次、HTML 200 5 次，两侧<span class="ok">完全一致 ✔</span>。注：Chrome 会把 304 合成成 200 事件，报告依据 encodedDataLength 仅含头部字节还原判定，并以服务器日志复核。
+  </div>
+
+  <h2>一、自动核对的关键结论</h2>
+  <ul class="checks"><li class="check-ok"><b>✔ 冷开（空缓存）风向页所有资源都是 200 完整下载</b><div class="dim">P1 共 7 个请求，判定分布 {"200 完整下载":7}</div></li><li class="check-ok"><b>✔ 同版本回访：HTML 重新验证（304），哈希资源全部磁盘命中、零传输</b><div class="dim">P4 判定分布 {"disk-cache 磁盘命中（零下载）":6,"304 重新验证（未变更，无 body 重传）":1}</div></li><li class="check-ok"><b>✔ v2 只改介绍：图例/外壳/动画/样式哈希文件名不变，风向页与气候路径均磁盘命中同一份图例</b><div class="dim">图例文件两版同为 legend-D57qTcLW.js；P5 判定「disk-cache 磁盘命中（零下载）」、P6 判定「disk-cache 磁盘命中（零下载）」</div></li><li class="check-ok"><b>✔ 懒加载动画：首次点击产生 200 完整下载；跨版本再访且内容未变时磁盘命中</b><div class="dim">P3「200 完整下载」 vs P7「disk-cache 磁盘命中（零下载）」，文件 animation-BNEhyEcc.js 三版内容一致</div></li><li class="check-ok"><b>✔ v3 图例模块真实改动：新哈希文件首次访问 200 下载，另一条路径上同一份新图例磁盘命中；未改动的外壳/样式仍命中、动画未被多余下载</b><div class="dim">新图例 legend-DhYbAJUP.js：P8「200 完整下载」、P9「disk-cache 磁盘命中（零下载）」；P8 外壳「disk-cache 磁盘命中（零下载）」；懒加载动画在未点击时未发起请求（正确）</div></li><li class="check-ok"><b>✔ 同名 ≠ 命中：HTML 三版都叫 index.html，但 wind 的 HTML 三版 SHA-256 互异；climate 的 HTML 在 v1→v2 内容相同、v3 才变</b><div class="dim">文件名始终是 index.html（共 1 种名字）。wind HTML 三版内容互异 → 发布后协商拿到 200；climate HTML v1/v2 内容一致 → 回访协商拿到 304。同名文件可能同也可能不同，只有 CDP 的 status/fromDiskCache 能区分，文件名本身不构成命中证据</div></li><li class="check-ok"><b>✔ 浏览器判定与服务器事实交叉一致：CDP 识别的重新验证次数 == 服务器 304 计数</b><div class="dim">CDP 侧 4 次重新验证；服务器访问日志 4 次 304、5 次 HTML 200（见 server-access.ndjson）</div></li></ul>
+
+  <h2>二、三次构建的产物变化与对应入口</h2>
+  <p class="dim">入口：<code>/wind/</code> 风向故事页（介绍 + 图例 + 点击加载的动画）；<code>/climate/</code> 气候档案（复用同一份图例）。哈希即内容指纹，内容不变则文件名不变、URL 不变。</p>
+  <table>
+    <thead><tr><th>产物角色</th><th>v1</th><th>v2（只改文案）</th><th>v3（改图例）</th><th>v1 → v2</th><th>v2 → v3</th></tr></thead>
+    <tbody><tr>
+      <td class="role">html:文档（无哈希，协商缓存）</td>
+      <td><code>wind/index.html</code><br><span class="dim">sha256:651f49889df8</span><br><span class="dim">903 B</span></td><td><code>wind/index.html</code><br><span class="dim">sha256:d36f7112121c</span><br><span class="dim">903 B</span></td><td><code>wind/index.html</code><br><span class="dim">sha256:b8a8a338b7e0</span><br><span class="dim">903 B</span></td>
+      <td class="warn">同名但内容不同（无指纹文件，如 HTML）→ 必须重新验证</td>
+      <td class="warn">同名但内容不同（无指纹文件，如 HTML）→ 必须重新验证</td>
+    </tr><tr>
+      <td class="role">entry:wind 入口块</td>
+      <td><code>wind-BsKNZqdn.js</code><br><span class="dim">sha256:e4c06ff9e4fa</span><br><span class="dim">2272 B</span></td><td><code>wind-bHcfEc5K.js</code><br><span class="dim">sha256:b9aa13204278</span><br><span class="dim">2272 B</span></td><td><code>wind-CGvn4a51.js</code><br><span class="dim">sha256:ead5596f07c5</span><br><span class="dim">2272 B</span></td>
+      <td class="bad">哈希文件名变化 → 新 URL，必然重新下载</td>
+      <td class="bad">哈希文件名变化 → 新 URL，必然重新下载</td>
+    </tr><tr>
+      <td class="role">shared:intro 介绍文案块</td>
+      <td><code>intro-DUXUCEY6.js</code><br><span class="dim">sha256:d3768cb3ab15</span><br><span class="dim">243 B</span></td><td><code>intro-CVpNDmy7.js</code><br><span class="dim">sha256:a07e0a392a5d</span><br><span class="dim">275 B</span></td><td><code>intro-CVpNDmy7.js</code><br><span class="dim">sha256:a07e0a392a5d</span><br><span class="dim">275 B</span></td>
+      <td class="bad">哈希文件名变化 → 新 URL，必然重新下载</td>
+      <td class="ok">内容相同· 同名</td>
+    </tr><tr>
+      <td class="role">shared:legend 图例块（两条路径共用）</td>
+      <td><code>legend-D57qTcLW.js</code><br><span class="dim">sha256:7009a84d83bf</span><br><span class="dim">456 B</span></td><td><code>legend-D57qTcLW.js</code><br><span class="dim">sha256:7009a84d83bf</span><br><span class="dim">456 B</span></td><td><code>legend-DhYbAJUP.js</code><br><span class="dim">sha256:2b2a92228a4a</span><br><span class="dim">511 B</span></td>
+      <td class="ok">内容相同· 同名</td>
+      <td class="bad">哈希文件名变化 → 新 URL，必然重新下载</td>
+    </tr><tr>
+      <td class="role">shared:layout 外壳块（两条路径共用）</td>
+      <td><code>layout-Dna0e49s.js</code><br><span class="dim">sha256:af0f6fda775d</span><br><span class="dim">518 B</span></td><td><code>layout-Dna0e49s.js</code><br><span class="dim">sha256:af0f6fda775d</span><br><span class="dim">518 B</span></td><td><code>layout-Dna0e49s.js</code><br><span class="dim">sha256:af0f6fda775d</span><br><span class="dim">518 B</span></td>
+      <td class="ok">内容相同· 同名</td>
+      <td class="ok">内容相同· 同名</td>
+    </tr><tr>
+      <td class="role">shared:preload 预加载垫片块（两条路径共用）</td>
+      <td><code>wind-BES2lceR.js</code><br><span class="dim">sha256:d2a328404214</span><br><span class="dim">711 B</span></td><td><code>wind-BES2lceR.js</code><br><span class="dim">sha256:d2a328404214</span><br><span class="dim">711 B</span></td><td><code>wind-BES2lceR.js</code><br><span class="dim">sha256:d2a328404214</span><br><span class="dim">711 B</span></td>
+      <td class="ok">内容相同· 同名</td>
+      <td class="ok">内容相同· 同名</td>
+    </tr><tr>
+      <td class="role">lazy:animation 懒加载动画块</td>
+      <td><code>animation-BNEhyEcc.js</code><br><span class="dim">sha256:ebc57a4c209a</span><br><span class="dim">414 B</span></td><td><code>animation-BNEhyEcc.js</code><br><span class="dim">sha256:ebc57a4c209a</span><br><span class="dim">414 B</span></td><td><code>animation-BNEhyEcc.js</code><br><span class="dim">sha256:ebc57a4c209a</span><br><span class="dim">414 B</span></td>
+      <td class="ok">内容相同· 同名</td>
+      <td class="ok">内容相同· 同名</td>
+    </tr><tr>
+      <td class="role">entry:climate 入口块</td>
+      <td><code>climate-CsSrMzKM.js</code><br><span class="dim">sha256:95af565a107f</span><br><span class="dim">396 B</span></td><td><code>climate-CsSrMzKM.js</code><br><span class="dim">sha256:95af565a107f</span><br><span class="dim">396 B</span></td><td><code>climate-Cbi5RHYo.js</code><br><span class="dim">sha256:10d35d3810da</span><br><span class="dim">396 B</span></td>
+      <td class="ok">内容相同· 同名</td>
+      <td class="bad">哈希文件名变化 → 新 URL，必然重新下载</td>
+    </tr><tr>
+      <td class="role">css:wind 样式表</td>
+      <td><code>wind-DNJyThxU.css</code><br><span class="dim">sha256:4ad4715880cf</span><br><span class="dim">1683 B</span></td><td><code>wind-DNJyThxU.css</code><br><span class="dim">sha256:4ad4715880cf</span><br><span class="dim">1683 B</span></td><td><code>wind-DNJyThxU.css</code><br><span class="dim">sha256:4ad4715880cf</span><br><span class="dim">1683 B</span></td>
+      <td class="ok">内容相同· 同名</td>
+      <td class="ok">内容相同· 同名</td>
+    </tr></tbody>
+  </table>
+
+  <h2>三、回访追踪矩阵（资源 × 阶段）</h2>
+  <p class="dim">每个阶段都新建标签页以清空内存缓存，因此命中均落盘可复验。P1–P4 在 v1 上，P5 前发布 v2，P8 前发布 v3。</p>
+  <table>
+    <thead><tr><th>资源 / 角色</th><th title="v1 冷开 · 风向故事页（全新用户目录，缓存为空）">P1<br><span class="ph-tag">v1 · cold</span></th><th title="v1 冷开 · 气候档案路径（同一份图例的另一条路径）">P2<br><span class="ph-tag">v1 · cold</span></th><th title="v1 首次点开动画（懒加载 chunk 的第一次下载）">P3<br><span class="ph-tag">v1 · interaction</span></th><th title="v1 回访 · 风向故事页（同版本，关闭标签页后重开）">P4<br><span class="ph-tag">v1 · revisit</span></th><th title="发布 v2（只改介绍文案）后回访 · 风向故事页">P5<br><span class="ph-tag">v2 · upgrade</span></th><th title="v2 回访 · 气候档案路径（验证共享图例的缓存收益保留）">P6<br><span class="ph-tag">v2 · upgrade</span></th><th title="v2 再次点开动画（v1 已下载过、内容未变）">P7<br><span class="ph-tag">v2 · interaction</span></th><th title="发布 v3（图例模块真实改动）后回访 · 风向故事页">P8<br><span class="ph-tag">v3 · upgrade</span></th><th title="v3 回访 · 气候档案路径（图例改名，必须重新下载）">P9<br><span class="ph-tag">v3 · upgrade</span></th></tr></thead>
+    <tbody><tr><td class="path"><code>/assets/animation-BNEhyEcc.js</code><br><span class="dim">lazy:animation 懒加载动画块</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/animation-BNEhyEcc.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 719 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-disk" title="/assets/animation-BNEhyEcc.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/climate-Cbi5RHYo.js</code><br><span class="dim">entry:climate 入口块</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/climate-Cbi5RHYo.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 699 B</span></td></tr><tr><td class="path"><code>/assets/climate-CsSrMzKM.js</code><br><span class="dim">entry:climate 入口块</span></td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/climate-CsSrMzKM.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 699 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-disk" title="/assets/climate-CsSrMzKM.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/intro-CVpNDmy7.js</code><br><span class="dim">shared:intro 介绍文案块</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/intro-CVpNDmy7.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 576 B</span></td><td class="dim cell-none">未请求</td><td class="cell v-disk" title="/assets/intro-CVpNDmy7.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/intro-CVpNDmy7.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/intro-DUXUCEY6.js</code><br><span class="dim">shared:intro 介绍文案块</span></td><td class="cell v-net" title="/assets/intro-DUXUCEY6.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 544 B</span></td><td class="dim cell-none">未请求</td><td class="cell v-disk" title="/assets/intro-DUXUCEY6.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/intro-DUXUCEY6.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/layout-Dna0e49s.js</code><br><span class="dim">shared:layout 外壳块（两条路径共用）</span></td><td class="cell v-net" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 820 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/layout-Dna0e49s.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td></tr><tr><td class="path"><code>/assets/legend-D57qTcLW.js</code><br><span class="dim">shared:legend 图例块（两条路径共用）</span></td><td class="cell v-net" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 758 B</span></td><td class="cell v-disk" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/legend-D57qTcLW.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/legend-DhYbAJUP.js</code><br><span class="dim">shared:legend 图例块（两条路径共用）</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/legend-DhYbAJUP.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 813 B</span></td><td class="cell v-disk" title="/assets/legend-DhYbAJUP.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td></tr><tr><td class="path"><code>/assets/wind-BES2lceR.js</code><br><span class="dim">shared:preload 预加载垫片块（两条路径共用）</span></td><td class="cell v-net" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 1011 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BES2lceR.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td></tr><tr><td class="path"><code>/assets/wind-BsKNZqdn.js</code><br><span class="dim">entry:wind 入口块</span></td><td class="cell v-net" title="/assets/wind-BsKNZqdn.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 2573 B</span></td><td class="dim cell-none">未请求</td><td class="cell v-disk" title="/assets/wind-BsKNZqdn.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-BsKNZqdn.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/wind-CGvn4a51.js</code><br><span class="dim">entry:wind 入口块</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/wind-CGvn4a51.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 2573 B</span></td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/assets/wind-DNJyThxU.css</code><br><span class="dim">css:wind 样式表</span></td><td class="cell v-net" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 1978 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="cell v-disk" title="/assets/wind-DNJyThxU.css&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td></tr><tr><td class="path"><code>/assets/wind-bHcfEc5K.js</code><br><span class="dim">entry:wind 入口块</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/assets/wind-bHcfEc5K.js&#10;public, max-age=31536000, immutable">200 下载<br><span class="cell-sub">200 · 传输 2573 B</span></td><td class="dim cell-none">未请求</td><td class="cell v-disk" title="/assets/wind-bHcfEc5K.js&#10;public, max-age=31536000, immutable">磁盘命中<br><span class="cell-sub">传输 0 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td></tr><tr><td class="path"><code>/climate/</code><br><span class="dim">html:文档（无哈希，协商缓存）</span></td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/climate/&#10;no-cache">200 下载<br><span class="cell-sub">200 · 传输 1090 B</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-reval" title="/climate/&#10;no-cache">304 重验<br><span class="cell-sub">200 · 传输 211 B（仅头部）</span></td><td class="dim cell-none">未请求</td><td class="dim cell-none">未请求</td><td class="cell v-net" title="/climate/&#10;no-cache">200 下载<br><span class="cell-sub">200 · 传输 1090 B</span></td></tr><tr><td class="path"><code>/wind/</code><br><span class="dim">html:文档（无哈希，协商缓存）</span></td><td class="cell v-net" title="/wind/&#10;no-cache">200 下载<br><span class="cell-sub">200 · 传输 1162 B</span></td><td class="dim cell-none">未请求</td><td class="cell v-reval" title="/wind/&#10;no-cache">304 重验<br><span class="cell-sub">200 · 传输 208 B（仅头部）</span></td><td class="cell v-reval" title="/wind/&#10;no-cache">304 重验<br><span class="cell-sub">200 · 传输 208 B（仅头部）</span></td><td class="cell v-net" title="/wind/&#10;no-cache">200 下载<br><span class="cell-sub">200 · 传输 1162 B</span></td><td class="dim cell-none">未请求</td><td class="cell v-reval" title="/wind/&#10;no-cache">304 重验<br><span class="cell-sub">200 · 传输 208 B（仅头部）</span></td><td class="cell v-net" title="/wind/&#10;no-cache">200 下载<br><span class="cell-sub">200 · 传输 1162 B</span></td><td class="dim cell-none">未请求</td></tr></tbody>
+  </table>
+
+  <h2>四、逐阶段请求明细与真实磁盘缓存体积</h2>
+  <section class="phase">
+      <h3>P1 · v1 冷开 · 风向故事页（全新用户目录，缓存为空）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1</code>（版本 v1）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 40 KB （Δ 28 KB）</li><li>codeCache: 20 KB （Δ 4 KB）</li><li>cache: 48 KB （Δ 32 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/intro-DUXUCEY6.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">544</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">820</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">758</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1011</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BsKNZqdn.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">2573</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1978</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/wind/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1162</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P2 · v1 冷开 · 气候档案路径（同一份图例的另一条路径）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1</code>（版本 v1）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 48 KB （Δ 8 KB）</li><li>codeCache: 20 KB （Δ 0 KB）</li><li>cache: 56 KB （Δ 8 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/climate-CsSrMzKM.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">699</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/climate/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1090</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P3 · v1 首次点开动画（懒加载 chunk 的第一次下载）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1</code>（版本 v1）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 52 KB （Δ 4 KB）</li><li>codeCache: 20 KB （Δ 0 KB）</li><li>cache: 60 KB （Δ 4 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/animation-BNEhyEcc.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">719</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/intro-DUXUCEY6.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BsKNZqdn.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/wind/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-reval"><b>304 重验</b><div class="dim">304 重新验证（未变更，无 body 重传）</div></td>
+          <td class="num">208</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P4 · v1 回访 · 风向故事页（同版本，关闭标签页后重开）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v1</code>（版本 v1）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 52 KB （Δ 0 KB）</li><li>codeCache: 20 KB （Δ 0 KB）</li><li>cache: 60 KB （Δ 0 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/intro-DUXUCEY6.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BsKNZqdn.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/wind/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-reval"><b>304 重验</b><div class="dim">304 重新验证（未变更，无 body 重传）</div></td>
+          <td class="num">208</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P5 · 发布 v2（只改介绍文案）后回访 · 风向故事页</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v2</code>（版本 v2）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 60 KB （Δ 8 KB）</li><li>codeCache: 24 KB （Δ 4 KB）</li><li>cache: 68 KB （Δ 8 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/intro-CVpNDmy7.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">576</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-bHcfEc5K.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">2573</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/wind/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1162</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P6 · v2 回访 · 气候档案路径（验证共享图例的缓存收益保留）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v2</code>（版本 v2）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 60 KB （Δ 0 KB）</li><li>codeCache: 24 KB （Δ 0 KB）</li><li>cache: 68 KB （Δ 0 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/climate-CsSrMzKM.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/climate/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-reval"><b>304 重验</b><div class="dim">304 重新验证（未变更，无 body 重传）</div></td>
+          <td class="num">211</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P7 · v2 再次点开动画（v1 已下载过、内容未变）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v2</code>（版本 v2）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 60 KB （Δ 0 KB）</li><li>codeCache: 24 KB （Δ 0 KB）</li><li>cache: 68 KB （Δ 0 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/animation-BNEhyEcc.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/intro-CVpNDmy7.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-D57qTcLW.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-bHcfEc5K.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/wind/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-reval"><b>304 重验</b><div class="dim">304 重新验证（未变更，无 body 重传）</div></td>
+          <td class="num">208</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P8 · 发布 v3（图例模块真实改动）后回访 · 风向故事页</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v3</code>（版本 v3）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 68 KB （Δ 8 KB）</li><li>codeCache: 28 KB （Δ 4 KB）</li><li>cache: 76 KB （Δ 8 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/intro-CVpNDmy7.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-DhYbAJUP.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">813</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-CGvn4a51.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">2573</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/wind/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1162</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section><section class="phase">
+      <h3>P9 · v3 回访 · 气候档案路径（图例改名，必须重新下载）</h3>
+      <p class="dim">服务实路径：<code>/Users/zhangzelong/works/gsb2/tasks/49430/repo/releases/v3</code>（版本 v3）</p>
+      <ul class="cache-size">真实磁盘缓存体积：<li>cacheData: 72 KB （Δ 4 KB）</li><li>codeCache: 28 KB （Δ 0 KB）</li><li>cache: 80 KB （Δ 4 KB）</li></ul>
+      <table class="detail">
+        <thead><tr><th>资源</th><th>类型</th><th>状态码</th><th>Chrome 运行时判定</th><th>实际传输字节</th><th>Cache-Control</th></tr></thead>
+        <tbody><tr>
+          <td><code>/assets/climate-Cbi5RHYo.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">699</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/layout-Dna0e49s.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/legend-DhYbAJUP.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-BES2lceR.js</code></td>
+          <td>Script</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/assets/wind-DNJyThxU.css</code></td>
+          <td>Stylesheet</td>
+          <td>200</td>
+          <td class="v-disk"><b>磁盘命中</b><div class="dim">disk-cache 磁盘命中（零下载）</div></td>
+          <td class="num">0</td>
+          <td class="dim">public, max-age=31536000, immutable</td>
+        </tr><tr>
+          <td><code>/climate/</code></td>
+          <td>Document</td>
+          <td>200</td>
+          <td class="v-net"><b>200 下载</b><div class="dim">200 完整下载</div></td>
+          <td class="num">1090</td>
+          <td class="dim">no-cache</td>
+        </tr></tbody>
+      </table>
+    </section>
+
+  <h2>五、交接说明：为什么“只改一次文案”不该重下整站</h2>
+  <div class="note">
+    <ol>
+      <li><b>指纹化长缓存</b>：<code>/assets/*</code> 文件名含内容哈希，服务器给 <code>Cache-Control: immutable, max-age=31536000</code>。内容不变 → URL 不变 → Chrome 直接用磁盘副本，不产生任何网络请求。</li>
+      <li><b>HTML 协商缓存</b>：入口 HTML 不带哈希，给 <code>Cache-Control: no-cache</code> + ETag，每次回访只发一个轻量验证请求，未变返回 304、无 body 重传；HTML 里的新哈希引用负责“发现新版本”。</li>
+      <li><b>v2 只改文案</b>：只有 intro 块与引用它的 wind 入口换哈希；legend/layout/animation/css 以及 climate 入口的 URL 全部不变，风向页与气候路径上的共享图例双双零传输命中。</li>
+      <li><b>懒加载边界</b>：动画 chunk 仅在用户点击时下载。P3 首次点击是 200；之后跨版本再访（P7）因内容未变而磁盘命中——“没开过”和“开过且没变”是两种可区分的记录。</li>
+      <li><b>v3 真改图例</b>：legend 换哈希 → 引用它的两个入口也随之换名 → 两条路径都发生 200 下载；未参与改动的 animation/layout/css 依旧磁盘命中，证明收益按真实变更边界保留。</li>
+      <li><b>反同名误判</b>：三版 HTML 都叫 <code>index.html</code> 但内容哈希不同，本报告的命中结论只采信 CDP 的 <code>fromDiskCache</code> 与状态码，并辅以 Chrome 用户目录内真实缓存目录的体积变化。</li>
+    </ol>
+  </div>
+</main>
+</body></html>
