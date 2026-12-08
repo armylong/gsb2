@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>拆包账本 · 青云桥养护资料站</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header class="app-head">
+  <div class="head-left">
+    <span class="mark">账</span>
+    <div>
+      <h1>Vite 拆包账本</h1>
+      <p class="head-sub">从一条真实访问记录，追出每个包是被哪里带进来的</p>
+    </div>
+  </div>
+  <div class="head-meta">
+    <span>捕获引擎 <strong id="meta-chrome">—</strong></span>
+    <span>数据生成 <strong id="meta-generated">—</strong></span>
+  </div>
+</header>
+<div class="controls-row" id="controls"></div>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<main id="main"></main>
+<footer class="app-foot">
+  <span>样例：首页 / 材料说明 / 巡检图解 三个入口 · 坏构建与修好构建各一套</span>
+  <span>重放：<code>node tools/build-scenarios.mjs</code> · <code>node tools/capture.mjs</code> · <code>node ledger/analyze.mjs</code></span>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

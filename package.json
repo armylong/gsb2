@@ -1,0 +1,32 @@
+{
+  "name": "bridge-ledger",
+  "version": "1.0.0",
+  "description": "Vite 拆包账本：虚构桥梁养护资料站 + 坏/好构建对照 + Chrome CDP 请求证据",
+  "main": "index.js",
+  "scripts": {
+    "build:scenarios": "node tools/build-scenarios.mjs",
+    "capture": "node tools/capture.mjs",
+    "analyze": "node ledger/analyze.mjs",
+    "ledger": "node tools/serve-ledger.mjs",
+    "refresh": "node tools/build-scenarios.mjs && node tools/capture.mjs && node ledger/analyze.mjs && node tools/verify.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armylong/gsb2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/armylong/gsb2/issues"
+  },
+  "homepage": "https://github.com/armylong/gsb2#readme",
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  },
+  "type": "module"
+}

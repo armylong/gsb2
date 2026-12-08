@@ -1,0 +1,599 @@
+{
+  "ok": [
+    {
+      "name": "静态共用包存在且被至少两个入口引用",
+      "detail": "assets/bridge-svg-Rj5jx6_-.js(2), assets/settlement-BWpY1w0D.js(2), assets/format-core-DXl5RgIb.js(3)"
+    },
+    {
+      "name": "存在仅点击后才请求的按需包",
+      "detail": "assets/inspection-rows-T5ZFDu7e.js, assets/atlas-legend-CX_sfuGs.js, assets/atlas-table-K6v6POlA.js, assets/atlas-verify-CdLOxY-t.js, assets/station-graph-BqRm1Sj-.js, assets/support-detail-B3ncfbf3.js"
+    },
+    {
+      "name": "按需包 assets/inspection-rows-T5ZFDu7e.js 未在入口首屏请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/inspection-rows-T5ZFDu7e.js 在点击后请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/atlas-legend-CX_sfuGs.js 未在入口首屏请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/atlas-legend-CX_sfuGs.js 在点击后请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/atlas-table-K6v6POlA.js 未在入口首屏请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/atlas-table-K6v6POlA.js 在点击后请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/atlas-verify-CdLOxY-t.js 未在入口首屏请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/atlas-verify-CdLOxY-t.js 在点击后请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/station-graph-BqRm1Sj-.js 未在入口首屏请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/station-graph-BqRm1Sj-.js 在点击后请求（guides）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/support-detail-B3ncfbf3.js 未在入口首屏请求（home）",
+      "detail": ""
+    },
+    {
+      "name": "按需包 assets/support-detail-B3ncfbf3.js 在点击后请求（home）",
+      "detail": ""
+    },
+    {
+      "name": "同名模块在多个入口各存一份",
+      "detail": "list.js×3"
+    },
+    {
+      "name": "三个入口都有捕获",
+      "detail": ""
+    },
+    {
+      "name": "每个入口都有捕获路径",
+      "detail": ""
+    },
+    {
+      "name": "存在点击路径",
+      "detail": "broken-guides-atlas, broken-home-detail, fixed-guides-atlas, fixed-home-detail"
+    },
+    {
+      "name": "依赖依据存在：broken-guides-atlas /assets/guides-CC12A7dZ.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-atlas /assets/guides-CC12A7dZ.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-atlas /assets/format-DFZoBNue.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-atlas /assets/format-DFZoBNue.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-atlas /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-atlas /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-atlas /assets/format-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-atlas /assets/format-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-atlas /assets/atlas-table-B_T3QWQG.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-atlas /assets/atlas-table-B_T3QWQG.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-atlas /assets/station-graph-D3P6Ubv5.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-atlas /assets/station-graph-D3P6Ubv5.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-load /assets/guides-CC12A7dZ.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-load /assets/guides-CC12A7dZ.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-load /assets/format-DFZoBNue.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-load /assets/format-DFZoBNue.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-guides-load /assets/format-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-guides-load /assets/format-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-detail /assets/home-C0dMxFpl.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-detail /assets/home-C0dMxFpl.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-detail /assets/format-DFZoBNue.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-detail /assets/format-DFZoBNue.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-detail /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-detail /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-detail /assets/settlement-BWpY1w0D.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-detail /assets/settlement-BWpY1w0D.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-detail /assets/format-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-detail /assets/format-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-detail /assets/support-detail-BUFiXGp8.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-detail /assets/support-detail-BUFiXGp8.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-load /assets/home-C0dMxFpl.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-load /assets/home-C0dMxFpl.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-load /assets/format-DFZoBNue.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-load /assets/format-DFZoBNue.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-load /assets/settlement-BWpY1w0D.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-load /assets/settlement-BWpY1w0D.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-home-load /assets/format-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-home-load /assets/format-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-materials-load /assets/materials-BNCDw4L8.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-materials-load /assets/materials-BNCDw4L8.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-materials-load /assets/format-DFZoBNue.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-materials-load /assets/format-DFZoBNue.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-materials-load /assets/settlement-BWpY1w0D.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-materials-load /assets/settlement-BWpY1w0D.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：broken-materials-load /assets/format-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：broken-materials-load /assets/format-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/guides-RQLLZnRl.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/guides-RQLLZnRl.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/format-core-DXl5RgIb.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/format-core-DXl5RgIb.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/format-core-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/format-core-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/atlas-table-K6v6POlA.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/atlas-table-K6v6POlA.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/atlas-verify-CdLOxY-t.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/atlas-verify-CdLOxY-t.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/station-graph-BqRm1Sj-.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/station-graph-BqRm1Sj-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/inspection-rows-T5ZFDu7e.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/inspection-rows-T5ZFDu7e.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-atlas /assets/atlas-legend-CX_sfuGs.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-atlas /assets/atlas-legend-CX_sfuGs.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-load /assets/guides-RQLLZnRl.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-load /assets/guides-RQLLZnRl.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-load /assets/format-core-DXl5RgIb.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-load /assets/format-core-DXl5RgIb.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-guides-load /assets/format-core-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-guides-load /assets/format-core-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-detail /assets/home-BpM728QW.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-detail /assets/home-BpM728QW.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-detail /assets/format-core-DXl5RgIb.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-detail /assets/format-core-DXl5RgIb.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-detail /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-detail /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-detail /assets/settlement-BWpY1w0D.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-detail /assets/settlement-BWpY1w0D.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-detail /assets/format-core-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-detail /assets/format-core-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-detail /assets/support-detail-B3ncfbf3.js",
+      "detail": "async"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-detail /assets/support-detail-B3ncfbf3.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-load /assets/home-BpM728QW.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-load /assets/home-BpM728QW.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-load /assets/format-core-DXl5RgIb.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-load /assets/format-core-DXl5RgIb.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-load /assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-load /assets/settlement-BWpY1w0D.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-load /assets/settlement-BWpY1w0D.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-home-load /assets/format-core-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-home-load /assets/format-core-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-materials-load /assets/materials-CfXVVnYe.js",
+      "detail": "entry"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-materials-load /assets/materials-CfXVVnYe.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-materials-load /assets/format-core-DXl5RgIb.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-materials-load /assets/format-core-DXl5RgIb.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-materials-load /assets/settlement-BWpY1w0D.js",
+      "detail": "shared"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-materials-load /assets/settlement-BWpY1w0D.js",
+      "detail": ""
+    },
+    {
+      "name": "依赖依据存在：fixed-materials-load /assets/format-core-DyUilGLD.css",
+      "detail": "css"
+    },
+    {
+      "name": "磁盘/下载状态明确：fixed-materials-load /assets/format-core-DyUilGLD.css",
+      "detail": ""
+    },
+    {
+      "name": "按需包的依赖依据指向源码动态 import 行",
+      "detail": "[{\"kind\":\"chunk\",\"label\":\"guides.html\",\"node\":\"assets/guides-RQLLZnRl.js\"},{\"kind\":\"source\",\"label\":\"src/pages/guides.js:81\",\"node\":\"src/pages/guides.js\",\"via\":\"页内触发\"},{\"kind\":\"chunk\",\"label\":\"atlas-table.js\",\"node\":\"assets/atlas-table-K6v6POlA.js\",\"via\":\"dynamic import\"}]"
+    },
+    {
+      "name": "同一段访问存在多处引用但只请求一次的包",
+      "detail": "/assets/format-core-DXl5RgIb.js×3, /assets/bridge-svg-Rj5jx6_-.js×2"
+    },
+    {
+      "name": "去重后传输成本低于按引用重复计费",
+      "detail": "24974 vs 13885"
+    },
+    {
+      "name": "多引用包只计一次传输：/assets/format-core-DXl5RgIb.js",
+      "detail": ""
+    },
+    {
+      "name": "多引用包只计一次传输：/assets/bridge-svg-Rj5jx6_-.js",
+      "detail": ""
+    },
+    {
+      "name": "展开后大小单独给出",
+      "detail": ""
+    },
+    {
+      "name": "展开后合计与条目一致",
+      "detail": "44529"
+    },
+    {
+      "name": "比较结果里有改名同一组",
+      "detail": "assets/guides-CC12A7dZ.js->assets/guides-RQLLZnRl.js, assets/home-C0dMxFpl.js->assets/home-BpM728QW.js, assets/materials-BNCDw4L8.js->assets/materials-CfXVVnYe.js, assets/format-DFZoBNue.js->assets/format-core-DXl5RgIb.js, assets/atlas-table-B_T3QWQG.js->assets/atlas-table-K6v6POlA.js, assets/station-graph-D3P6Ubv5.js->assets/station-graph-BqRm1Sj-.js, assets/support-detail-BUFiXGp8.js->assets/support-detail-B3ncfbf3.js"
+    },
+    {
+      "name": "源码改名被识别",
+      "detail": ""
+    },
+    {
+      "name": "新增依赖清单不含纯改名",
+      "detail": "src/assets/guides/inspection-rows.js, src/assets/guides/atlas-legend.js, src/assets/guides/atlas-verify.js"
+    },
+    {
+      "name": "新增依赖清单含修好构建的三个按需模块",
+      "detail": ""
+    },
+    {
+      "name": "改名包仍能配成同一组（内容不变者 codeSame）",
+      "detail": ""
+    },
+    {
+      "name": "坏构建首页正常",
+      "detail": ""
+    },
+    {
+      "name": "坏构建点开图解失败",
+      "detail": "图集加载失败：Cannot read properties of undefined (reading 'y')"
+    },
+    {
+      "name": "修好构建点开图解成功",
+      "detail": ""
+    },
+    {
+      "name": "证据含 Chrome 捕获与可重放时间线：broken-home-load",
+      "detail": ""
+    },
+    {
+      "name": "证据含截图：broken-home-load",
+      "detail": ""
+    },
+    {
+      "name": "证据含 Chrome 捕获与可重放时间线：broken-guides-atlas",
+      "detail": ""
+    },
+    {
+      "name": "证据含截图：broken-guides-atlas",
+      "detail": ""
+    },
+    {
+      "name": "证据含 Chrome 捕获与可重放时间线：fixed-guides-atlas",
+      "detail": ""
+    },
+    {
+      "name": "证据含截图：fixed-guides-atlas",
+      "detail": ""
+    },
+    {
+      "name": "证据含 Chrome 捕获与可重放时间线：fixed-home-detail",
+      "detail": ""
+    },
+    {
+      "name": "证据含截图：fixed-home-detail",
+      "detail": ""
+    },
+    {
+      "name": "捕获来自真实 Chrome",
+      "detail": "Chrome/158.0.8127.108"
+    }
+  ],
+  "fail": [],
+  "okCount": 148,
+  "failCount": 0
+}

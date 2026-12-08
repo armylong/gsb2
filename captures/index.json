@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-08T20:05:28.555Z",
+  "chrome": "Chrome/158.0.8127.108",
+  "origin": "http://127.0.0.1:4188",
+  "server": {
+    "command": "node tools/serve-build.mjs <variant> 4188",
+    "note": "捕获时用同一台本地静态服务器；截图完成后可以按此命令复现请求。"
+  },
+  "captures": [
+    {
+      "id": "broken-home-load",
+      "variant": "broken",
+      "pathId": "home-load",
+      "pathLabel": "仅打开首页",
+      "entryLabel": "首页",
+      "url": "http://127.0.0.1:4188/index.html",
+      "requestCount": 6,
+      "okCount": 6,
+      "failedCount": 0,
+      "statuses": {
+        "200": 6
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:25.606Z"
+    },
+    {
+      "id": "broken-home-detail",
+      "variant": "broken",
+      "pathId": "home-detail",
+      "pathLabel": "首页 → 打开支座细部图",
+      "entryLabel": "首页",
+      "url": "http://127.0.0.1:4188/index.html",
+      "requestCount": 7,
+      "okCount": 7,
+      "failedCount": 0,
+      "statuses": {
+        "200": 7
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:26.018Z"
+    },
+    {
+      "id": "broken-materials-load",
+      "variant": "broken",
+      "pathId": "materials-load",
+      "pathLabel": "仅打开材料说明",
+      "entryLabel": "材料说明",
+      "url": "http://127.0.0.1:4188/materials.html",
+      "requestCount": 5,
+      "okCount": 5,
+      "failedCount": 0,
+      "statuses": {
+        "200": 5
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:26.339Z"
+    },
+    {
+      "id": "broken-guides-load",
+      "variant": "broken",
+      "pathId": "guides-load",
+      "pathLabel": "仅打开巡检图解",
+      "entryLabel": "巡检图解",
+      "url": "http://127.0.0.1:4188/guides.html",
+      "requestCount": 5,
+      "okCount": 5,
+      "failedCount": 0,
+      "statuses": {
+        "200": 5
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:26.534Z"
+    },
+    {
+      "id": "broken-guides-atlas",
+      "variant": "broken",
+      "pathId": "guides-atlas",
+      "pathLabel": "巡检图解 → 打开巡检图集",
+      "entryLabel": "巡检图解",
+      "url": "http://127.0.0.1:4188/guides.html",
+      "requestCount": 7,
+      "okCount": 7,
+      "failedCount": 0,
+      "statuses": {
+        "200": 7
+      },
+      "pageState": "broken",
+      "pageError": "图集加载失败：Cannot read properties of undefined (reading 'y')",
+      "completedAt": "2026-12-08T20:05:26.851Z"
+    },
+    {
+      "id": "fixed-home-load",
+      "variant": "fixed",
+      "pathId": "home-load",
+      "pathLabel": "仅打开首页",
+      "entryLabel": "首页",
+      "url": "http://127.0.0.1:4188/index.html",
+      "requestCount": 6,
+      "okCount": 6,
+      "failedCount": 0,
+      "statuses": {
+        "200": 6
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:27.367Z"
+    },
+    {
+      "id": "fixed-home-detail",
+      "variant": "fixed",
+      "pathId": "home-detail",
+      "pathLabel": "首页 → 打开支座细部图",
+      "entryLabel": "首页",
+      "url": "http://127.0.0.1:4188/index.html",
+      "requestCount": 7,
+      "okCount": 7,
+      "failedCount": 0,
+      "statuses": {
+        "200": 7
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:27.768Z"
+    },
+    {
+      "id": "fixed-materials-load",
+      "variant": "fixed",
+      "pathId": "materials-load",
+      "pathLabel": "仅打开材料说明",
+      "entryLabel": "材料说明",
+      "url": "http://127.0.0.1:4188/materials.html",
+      "requestCount": 5,
+      "okCount": 5,
+      "failedCount": 0,
+      "statuses": {
+        "200": 5
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:27.969Z"
+    },
+    {
+      "id": "fixed-guides-load",
+      "variant": "fixed",
+      "pathId": "guides-load",
+      "pathLabel": "仅打开巡检图解",
+      "entryLabel": "巡检图解",
+      "url": "http://127.0.0.1:4188/guides.html",
+      "requestCount": 5,
+      "okCount": 5,
+      "failedCount": 0,
+      "statuses": {
+        "200": 5
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:28.153Z"
+    },
+    {
+      "id": "fixed-guides-atlas",
+      "variant": "fixed",
+      "pathId": "guides-atlas",
+      "pathLabel": "巡检图解 → 打开巡检图集",
+      "entryLabel": "巡检图解",
+      "url": "http://127.0.0.1:4188/guides.html",
+      "requestCount": 10,
+      "okCount": 10,
+      "failedCount": 0,
+      "statuses": {
+        "200": 10
+      },
+      "pageState": "ready",
+      "pageError": null,
+      "completedAt": "2026-12-08T20:05:28.554Z"
+    }
+  ]
+}
