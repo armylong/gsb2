@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>升降剖面回放 · FLT-20261209-49435</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232a78d6'/%3E%3Cpath d='M21.5 15.5v-2l-8-4.5V4.2a1.7 1.7 0 1 0-3.4 0v4.8l-8 4.5v2l8-2.2v4.3l-2.6 1.9v1.4l4.3-1.2 4.3 1.2v-1.4l-2.6-1.9v-4.3l8 2.2Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./replay/replay.css">
+</head>
+<body>
+  <header class="topbar">
+    <!-- 普通链接：回放引擎/底图加载期间也能立即返回概况，不被任何遮罩挡住 -->
+    <a class="back-link" href="./index.html" id="back-link" data-testid="back-overview">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      返回数据概况
+    </a>
+    <div class="topbar-title">
+      <h1>升降数据剖面回放</h1>
+      <span>FLT-20261209-49435 · 2Hz · 25:00</span>
+    </div>
+    <span class="state-badge" id="state-badge" data-state="loading" data-testid="state-badge">
+      <span class="state-dot" aria-hidden="true"></span><span id="state-text">资源加载中…</span>
+    </span>
+  </header>
+
+  <main class="replay-layout">
+    <section class="panel canvas-card" aria-label="剖面回放与控制">
+      <div class="canvas-hud" aria-hidden="true">
+        <span class="hud-chip">时刻 <b id="hud-time">00:00.0</b></span>
+        <span class="hud-chip">高度 <b id="hud-alt">—</b></span>
+        <span class="hud-chip">升降率 <b id="hud-vs">—</b></span>
+        <span class="hud-chip">空速 <b id="hud-ias">—</b></span>
+        <span class="hud-chip">航向 <b id="hud-hdg">—</b></span>
+        <span class="hud-chip hud-phase"><b id="hud-phase">—</b></span>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="profile-canvas" aria-label="高度时间剖面，橙色小点为当前回放位置"></canvas>
+
+        <div class="loading-layer" id="loading-layer" data-testid="loading-layer">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loading-text">正在加载回放引擎与画布底图资源…</p>
+          <p class="loading-hint">左上角「返回数据概况」随时可用，无需等待加载</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="play-toggle" data-testid="play-toggle" disabled>▶ 播放</button>
+
+        <div class="speed-group">
+          <label for="speed-select">速度</label>
+          <select id="speed-select" data-testid="speed-select" disabled>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+
+        <div class="seek-group">
+          <label class="sr-only" for="seek-input">跳到指定时刻（秒或 mm:ss）</label>
+          <input id="seek-input" type="text" inputmode="decimal" placeholder="时刻 秒 / mm:ss"
+                 data-testid="seek-input" disabled autocomplete="off">
+          <button type="button" class="btn" id="seek-go" data-testid="seek-go" disabled>跳转</button>
+        </div>
+
+        <div class="scrub-group">
+          <label class="sr-only" for="scrub">时间轴</label>
+          <input type="range" id="scrub" min="0" max="1500" step="0.1" value="0"
+                 data-testid="scrub" disabled aria-label="拖动以跳到指定时刻">
+          <div class="time-readout"><span id="time-current">00:00.0</span> / <span id="time-duration">25:00.0</span></div>
+        </div>
+      </div>
+
+      <div class="phase-chips" id="phase-chips" data-testid="phase-chips" aria-label="按阶段跳转"></div>
+
+      <div class="notice-bar" id="notice-bar" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel diag-panel" aria-label="计时与跳转诊断">
+        <h2>计时与跳转诊断</h2>
+        <dl class="diag-grid">
+          <dt>逻辑时刻 t</dt><dd id="diag-t" data-testid="diag-t">—</dd>
+          <dt>播放状态</dt><dd id="diag-state" data-testid="diag-state">—</dd>
+          <dt>播放速度</dt><dd id="diag-speed">1×</dd>
+          <dt>帧调度 / 渲染耗时</dt><dd id="diag-fps">—</dd>
+          <dt>计时误差</dt><dd id="diag-drift" data-testid="diag-drift">—</dd>
+          <dt>最近跳转</dt><dd id="diag-seek" data-testid="diag-seek">—</dd>
+          <dt>回放实例 / 循环</dt><dd id="diag-instance" data-testid="diag-instance">—</dd>
+        </dl>
+        <canvas id="gap-spark" width="260" height="44" aria-label="最近 60 个帧间隔火花线，红线为 50ms"></canvas>
+        <label class="check-row">
+          <input type="checkbox" id="auto-resume" data-testid="auto-resume">
+          切回前台后自动继续播放（默认关：恢复后保持可解释的暂停）
+        </label>
+      </section>
+
+      <section class="panel cycle-panel" aria-label="前后台周期记录">
+        <h2>前后台周期记录 <span class="count" id="cycle-count" data-testid="cycle-count">0</span></h2>
+        <ul class="cycle-log" id="cycle-log" data-testid="cycle-log">
+          <li class="muted">尚未发生隐藏/恢复周期。切换到其他标签页再切回，这里会记录每个周期的冻结时刻、后台时长与恢复帧停顿。</li>
+        </ul>
+      </section>
+
+      <section class="panel event-panel" aria-label="事件日志">
+        <h2>事件日志</h2>
+        <ul class="event-log" id="event-log" data-testid="event-log"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="replay-footer">
+    快捷键：空格 播放/暂停 · ←/→ ±5s（Shift ±10s）· Home/End 到首尾 · 数据与概况页同源
+  </footer>
+
+  <!-- 内联引导：动态 import 回放引擎；加载失败也保留返回概况入口 -->
+  <script type="module">
+    import('./replay/replay.js')
+      .then((mod) => mod.bootReplay())
+      .catch((err) => {
+        console.error('[replay] module load failed:', err);
+        const layer = document.getElementById('loading-layer');
+        if (layer) {
+          layer.hidden = false;
+          layer.innerHTML =
+            '<div class="load-error"><strong>回放引擎加载失败</strong><br>' +
+            String(err && err.message ? err.message : err) +
+            '<br><br><a class="btn" href="./index.html">← 返回数据概况</a> ' +
+            '<button class="btn" type="button" onclick="location.reload()">重新加载</button></div>';
+        }
+      });
+  </script>
+</body>
+</html>

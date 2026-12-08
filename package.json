@@ -1,0 +1,15 @@
+{
+  "name": "flight-altitude-replay-49435",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞行课程封闭本地升降数据回放：概况页 + 懒加载回放场景 + 前后台切换性能实测",
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/generate-data.mjs",
+    "serve": "node tools/serve.mjs",
+    "eval": "node tools/eval/run-check.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

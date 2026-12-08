@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实习数据概况 · 飞行课程升降回放</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232a78d6'/%3E%3Cpath d='M21.5 15.5v-2l-8-4.5V4.2a1.7 1.7 0 1 0-3.4 0v4.8l-8 4.5v2l8-2.2v4.3l-2.6 1.9v1.4l4.3-1.2 4.3 1.2v-1.4l-2.6-1.9v-4.3l8 2.2Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/overview.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M21.5 15.5v-2l-8-4.5V4.2a1.7 1.7 0 1 0-3.4 0v4.8l-8 4.5v2l8-2.2v4.3l-2.6 1.9v1.4l4.3-1.2 4.3 1.2v-1.4l-2.6-1.9v-4.3l8 2.2Z" fill="#fff"/>
+        </svg>
+      </span>
+      <div>
+        <h1>飞行课程实习 · 升降数据概况</h1>
+        <div class="subtitle">起落航线与升降率训练航迹 · 封闭本地回放</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="chip">场次 <strong id="meta-session">—</strong></span>
+      <span class="chip">日期 <strong id="meta-date">—</strong></span>
+      <span class="chip">数据源 <strong>data/flight-session.json</strong></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel overview-hero" aria-label="本次实习概述与回放入口">
+      <div>
+        <h2>一页读完本次实习的升降概况</h2>
+        <p>
+          本次训练为 25 分钟起落航线实习，以 2Hz 记录高度、升降率、空速与航向。
+          下方指标、剖面总览、高度分布与阶段明细全部来自同一份生成数据；
+          点击「进入升降回放」后，回放引擎与画布底图才会按需加载，小点将沿剖面随时间移动。
+        </p>
+        <div class="hero-meta" id="hero-meta">
+          <span class="chip">学员 <strong id="meta-trainee">—</strong></span>
+          <span class="chip">时长 <strong id="meta-duration">—</strong></span>
+          <span class="chip">采样点 <strong id="meta-samples">—</strong></span>
+          <span class="chip">采样率 <strong id="meta-hz">—</strong></span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" id="enter-replay" href="./replay.html" data-testid="enter-replay">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          进入升降回放
+        </a>
+        <span class="cta-note">回放代码 / 画布资源仅在回放场景加载</span>
+      </div>
+    </section>
+
+    <div id="overview-loading" class="loading-page">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>正在读取同源数据并计算概况…</p>
+    </div>
+
+    <div id="overview-content" hidden>
+      <section class="kpi-grid" aria-label="关键指标">
+        <article class="kpi-card" data-testid="kpi-duration">
+          <div class="kpi-label">任务时长</div>
+          <div class="kpi-value"><span id="kpi-duration">—</span><span class="kpi-unit">分钟</span></div>
+          <div class="kpi-sub" id="kpi-duration-sub">—</div>
+        </article>
+        <article class="kpi-card" data-testid="kpi-samples">
+          <div class="kpi-label">采样点数</div>
+          <div class="kpi-value"><span id="kpi-samples">—</span><span class="kpi-unit">点</span></div>
+          <div class="kpi-sub" id="kpi-samples-sub">—</div>
+        </article>
+        <article class="kpi-card" data-testid="kpi-max-alt">
+          <div class="kpi-label">最高海拔</div>
+          <div class="kpi-value"><span id="kpi-max-alt">—</span><span class="kpi-unit">m</span></div>
+          <div class="kpi-sub" id="kpi-max-alt-sub">—</div>
+        </article>
+        <article class="kpi-card" data-testid="kpi-climb">
+          <div class="kpi-label">累计爬升</div>
+          <div class="kpi-value"><span id="kpi-climb">—</span><span class="kpi-unit">m</span></div>
+          <div class="kpi-sub" id="kpi-climb-sub">—</div>
+        </article>
+        <article class="kpi-card" data-testid="kpi-descent">
+          <div class="kpi-label">累计下降</div>
+          <div class="kpi-value"><span id="kpi-descent">—</span><span class="kpi-unit">m</span></div>
+          <div class="kpi-sub" id="kpi-descent-sub">—</div>
+        </article>
+        <article class="kpi-card" data-testid="kpi-vs">
+          <div class="kpi-label">最大升降率</div>
+          <div class="kpi-value"><span id="kpi-max-vs">—</span><span class="kpi-unit">m/s</span></div>
+          <div class="kpi-sub" id="kpi-vs-sub">—</div>
+        </article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel chart-card" id="profile-card">
+          <div class="chart-head">
+            <h2>高度—时间剖面总览</h2>
+            <span class="chart-hint">悬停查看读数 · 点击任意位置可在回放中跳到该时刻</span>
+          </div>
+          <svg id="overview-profile" class="chart-svg" viewBox="0 0 1000 360" role="img"
+               aria-label="整段实习的高度随时间变化剖面"></svg>
+          <div class="chart-tip" id="profile-tip" role="tooltip"></div>
+        </article>
+
+        <article class="panel chart-card">
+          <div class="chart-head">
+            <h2>高度分布</h2>
+            <span class="chart-hint">按 100m 分箱的采样点数</span>
+          </div>
+          <svg id="alt-hist" class="chart-svg" viewBox="0 0 460 360" role="img"
+               aria-label="各高度区间停留的采样点数量直方图"></svg>
+          <div class="chart-tip" id="hist-tip" role="tooltip"></div>
+        </article>
+      </section>
+
+      <section class="panel phase-card">
+        <div class="chart-head">
+          <h2>阶段明细</h2>
+          <span class="chart-hint">每行可直接跳到回放中对应时刻</span>
+        </div>
+        <div class="phase-table-wrap">
+          <table class="data-table" id="phase-table">
+            <thead>
+              <tr>
+                <th>阶段</th>
+                <th>时间区间</th>
+                <th class="num">时长</th>
+                <th class="num">高度范围 (m)</th>
+                <th class="num">平均升降率 (m/s)</th>
+                <th class="num">采样点</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="data-note">
+        <article class="panel note-card">
+          <h3>单一数据源</h3>
+          <p>概况统计、回放曲线与时刻跳转都读取 <code>data/flight-session.json</code>，
+             由 <code>tools/generate-data.mjs</code> 用固定种子 49435 生成，可重复产出完全一致的数据。</p>
+        </article>
+        <article class="panel note-card">
+          <h3>按需加载回放</h3>
+          <p>本页不加载任何 <code>replay/</code> 下的回放引擎、渲染模块与画布底图；
+             只有进入 <code>replay.html</code> 后才发起这些请求，返回概况始终是普通链接。</p>
+        </article>
+        <article class="panel note-card">
+          <h3>前后台切换</h3>
+          <p>回放页在标签页隐藏时取消帧循环并冻结逻辑时间；切回后保持可解释的暂停状态，
+             诊断面板记录每个周期的帧任务与恢复停顿。</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>飞行课程封闭本地回放 · 无外部网络依赖</span>
+    <span>启动：<code>npm start</code> 后访问 http://127.0.0.1:8943/</span>
+  </footer>
+
+  <script type="module" src="./overview/overview.js"></script>
+</body>
+</html>
