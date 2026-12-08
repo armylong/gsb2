@@ -22,6 +22,7 @@ tmp/
 
 # ---- 依赖与构建产物 ----
 node_modules/
+*.tsbuildinfo
 __pycache__/
 *.pyc
 .venv/
@@ -42,3 +43,6 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本演示运行期产物 ----
+test-results/

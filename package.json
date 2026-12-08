@@ -1,0 +1,19 @@
+{
+  "name": "seal-proof-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "印章校样插件按需加载演示：慢网下依赖到达顺序反转导致启动失败的缺陷版与修复版对照",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "compare": "node --experimental-strip-types scripts/compare.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "playwright-core": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

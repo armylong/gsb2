@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c0392b' stroke-width='3'/%3E%3Cpath d='M16 9l2.1 4.3 4.7.7-3.4 3.3.8 4.7L16 19.8l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z' fill='%23c0392b'/%3E%3C/svg%3E"
+    />
+    <title>印章校样插件 · 按需加载演示</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <strong>印章校样插件演示</strong>
+        <span class="brand-sub">文稿入口轻量 · 校样按需加载 · 慢网顺序对照</span>
+      </div>
+      <div class="toolbar">
+        <label class="font-control">
+          字号
+          <button id="font-dec" type="button" aria-label="减小字号">A−</button>
+          <span id="font-value" class="font-value">18px</span>
+          <button id="font-inc" type="button" aria-label="增大字号">A+</button>
+        </label>
+        <button id="btn-save" type="button" class="primary">保存样稿</button>
+        <button id="btn-reset" type="button">重置</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="doc-pane">
+        <div class="pane-hint">
+          点击正文任意位置 = 选定一处盖章位置；首次点击才会下载校样插件。
+          加载中可连点多处，用于验证操作是否被兑现。
+        </div>
+        <div id="doc-paper" class="doc-paper" style="font-size: 18px">
+          <h1>关于规范电子用印校样流程的通知</h1>
+          <p class="meta">示例科技有限公司 · 综合管理部 · 2026-12-09</p>
+          <p>
+            各部门：为进一步规范合同与财务文件的电子用印流程，现将《电子印章校样管理办法（试行）》印发给你们。
+            校样插件采用按需加载方式提供，文稿阅读页面不预置任何印章资源，仅在经办人选定盖章位置后才下载校样模块。
+          </p>
+          <p>
+            一、经办人应先核对文稿正文与字号设置，确认无误后在需要用印的位置点击选定，校样面板将在插件就绪后自动展开。
+            插件下载完成与插件可以盖章是两个不同的时刻，系统以校样模块上报的「已就绪」事件作为可操作依据。
+          </p>
+          <p>
+            二、公司内置合同专用章与财务专用章两种印章，经办人可在校样面板内切换。切换仅影响此后新盖的章，
+            已经盖下的章保留其原始印章类型。样稿保存时，每一处用印的位置、印章类型与状态都将写入本地存储。
+          </p>
+          <p>
+            三、在弱网或跨地域办公场景下，插件引擎与素材包的到达顺序可能发生反转。信息中心要求校样模块对两种到达顺序
+            均能正确完成初始化，且不得因面板收起后重新打开而重复启动插件。
+          </p>
+          <p class="sign">
+            特此通知。
+          </p>
+          <p class="sign-org">示例科技有限公司（盖章）</p>
+          <p class="sign-date">二〇二六年十二月九日</p>
+        </div>
+      </section>
+
+      <aside id="proof-panel" class="proof-panel">
+        <div class="panel-head">
+          <span>校样面板</span>
+          <button id="panel-toggle" type="button" aria-expanded="true">收起</button>
+        </div>
+        <div id="panel-body" class="panel-body">
+          <section class="card">
+            <h2>1 · 插件版本</h2>
+            <div class="segmented" id="version-switch">
+              <button data-version="buggy" class="active" type="button">缺陷版（事件监听）</button>
+              <button data-version="fixed" type="button">修复版（Promise+队列）</button>
+            </div>
+            <p class="card-note">切换版本会卸载当前插件并清空本次盖章，重新走一次按需加载。</p>
+          </section>
+
+          <section class="card">
+            <h2>2 · 状态</h2>
+            <div id="status-badge" class="badge idle">未加载</div>
+            <ul class="status-list">
+              <li>插件代码 chunk：<span id="st-chunk">未下载</span></li>
+              <li>下载完成时刻：<span id="st-downloaded">—</span></li>
+              <li>可以盖章时刻：<span id="st-ready">—</span></li>
+              <li>插件实例数：<span id="st-instances">0</span>（重新打开面板不应增长）</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>3 · 插件资源（真实 HTTP 请求）</h2>
+            <div id="resource-monitor" class="resource-list">
+              <div class="resource-row" data-resource="seal-engine">
+                <span class="res-name">seal-engine.json（引擎）</span>
+                <span class="res-state idle">等待</span>
+              </div>
+              <div class="resource-row" data-resource="seal-assets">
+                <span class="res-name">seal-assets.json（素材）</span>
+                <span class="res-state idle">等待</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>4 · 慢网模拟</h2>
+            <div class="network-presets" id="network-presets">
+              <button data-preset="normal" type="button">正常网络</button>
+              <button data-preset="engine-first" class="active" type="button">慢网·引擎先到</button>
+              <button data-preset="assets-first" type="button">慢网·素材先到</button>
+            </div>
+            <div class="sliders">
+              <label>引擎延迟 <input type="range" id="delay-engine" min="0" max="5000" step="100" value="300" /><span id="delay-engine-val">300ms</span></label>
+              <label>素材延迟 <input type="range" id="delay-assets" min="0" max="5000" step="100" value="2200" /><span id="delay-assets-val">2200ms</span></label>
+            </div>
+            <p class="card-note">延迟在下一次插件加载时生效；用两组滑块可自由构造到达顺序。</p>
+          </section>
+
+          <section class="card">
+            <h2>5 · 内置印章</h2>
+            <div class="seal-switch" id="seal-switch">
+              <button data-seal="contract" class="active" type="button">合同专用章（圆形）</button>
+              <button data-seal="finance" type="button">财务专用章（椭圆）</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>6 · 初始化事件时间线</h2>
+            <ol id="timeline" class="timeline"></ol>
+          </section>
+
+          <section class="card">
+            <h2>7 · 样稿（localStorage）</h2>
+            <div id="draft-summary" class="draft-summary">尚未保存</div>
+            <pre id="draft-json" class="draft-json"></pre>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
