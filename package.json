@@ -1,0 +1,23 @@
+{
+  "name": "first-screen-budget-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vite 首屏包预算门槛样例：构建依赖图 + 真实 Chrome 双引擎校验",
+  "type": "module",
+  "scripts": {
+    "gen:fixtures": "node scripts/gen-fixtures.js",
+    "prebuild": "node scripts/gen-fixtures.js",
+    "build": "vite build",
+    "build:fail": "FAIL=1 node scripts/gen-fixtures.js && vite build --outDir dist-fail --emptyOutDir",
+    "build:normal": "node scripts/gen-fixtures.js && vite build",
+    "dev": "vite",
+    "check": "node check/run-check.js --config check/budgets.json",
+    "check:static": "node check/run-check.js --config check/budgets.json --static-only",
+    "check:fail": "node check/run-check.js --config check/budgets.fail.json",
+    "selftest": "bash check/selftest.sh"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0",
+    "vite": "^6.0.0"
+  }
+}

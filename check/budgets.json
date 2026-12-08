@@ -1,0 +1,41 @@
+{
+  "$schema": "./budgets.schema.json",
+  "distDir": "dist",
+  "comment": "单位均为字节（gzip 后传输大小）。每个路由可独立设首屏与交互增量门槛。",
+  "routes": [
+    {
+      "id": "home",
+      "path": "/home",
+      "manifestKey": "src/pages/home.js",
+      "budgets": {
+        "firstScreenKb": 70,
+        "interactionKb": 5
+      }
+    },
+    {
+      "id": "tools",
+      "path": "/tools",
+      "manifestKey": "src/pages/tools.js",
+      "budgets": {
+        "firstScreenKb": 46,
+        "interactionKb": 5
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "open-detail",
+      "label": "点击「查看明细」",
+      "route": "home",
+      "manifestKey": "src/components/DetailPanel.js",
+      "clickSelector": "#open-detail"
+    },
+    {
+      "id": "open-detail",
+      "label": "点击「查看明细（按需加载）」",
+      "route": "tools",
+      "manifestKey": "src/components/DetailPanel.js",
+      "clickSelector": "#open-detail"
+    }
+  ]
+}

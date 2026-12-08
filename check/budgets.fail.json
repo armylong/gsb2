@@ -1,0 +1,41 @@
+{
+  "$schema": "./budgets.schema.json",
+  "distDir": "dist-fail",
+  "comment": "回退失败例：用 FAIL=1 构建出的膨胀产物，home 首屏闭包会超出 70KB 门槛。",
+  "routes": [
+    {
+      "id": "home",
+      "path": "/home",
+      "manifestKey": "src/pages/home.js",
+      "budgets": {
+        "firstScreenKb": 70,
+        "interactionKb": 5
+      }
+    },
+    {
+      "id": "tools",
+      "path": "/tools",
+      "manifestKey": "src/pages/tools.js",
+      "budgets": {
+        "firstScreenKb": 46,
+        "interactionKb": 5
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "open-detail",
+      "label": "点击「查看明细」",
+      "route": "home",
+      "manifestKey": "src/components/DetailPanel.js",
+      "clickSelector": "#open-detail"
+    },
+    {
+      "id": "open-detail",
+      "label": "点击「查看明细（按需加载）」",
+      "route": "tools",
+      "manifestKey": "src/components/DetailPanel.js",
+      "clickSelector": "#open-detail"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "首屏包预算配置",
+  "type": "object",
+  "required": ["distDir", "routes"],
+  "properties": {
+    "distDir": {
+      "type": "string",
+      "description": "生产产物目录，相对仓库根，例如 dist"
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/route" }
+    },
+    "interactions": {
+      "type": "array",
+      "description": "声明各路由上「第一次交互」触发的动态加载，用于增量预算",
+      "items": { "$ref": "#/$defs/interaction" }
+    }
+  },
+  "$defs": {
+    "route": {
+      "type": "object",
+      "required": ["id", "path", "manifestKey", "budgets"],
+      "properties": {
+        "id": { "type": "string", "description": "路由唯一标识，报告与对账都用它" },
+        "path": { "type": "string", "description": "hash 路由路径，例如 /home" },
+        "manifestKey": {
+          "type": "string",
+          "description": "该路由在 Vite manifest 中的入口 key（动态入口模块路径）"
+        },
+        "budgets": {
+          "type": "object",
+          "required": ["firstScreenKb", "interactionKb"],
+          "properties": {
+            "firstScreenKb": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "首屏预算上限（KB，按 gzip 后传输字节计）"
+            },
+            "interactionKb": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "第一次交互的增量预算上限（KB，扣除同访问已加载的共用资源）"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "interaction": {
+      "type": "object",
+      "required": ["id", "route", "manifestKey", "clickSelector"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string", "description": "报告里展示的人话描述" },
+        "route": { "type": "string", "description": "所属路由 id" },
+        "manifestKey": {
+          "type": "string",
+          "description": "交互触发的动态 import 目标在 manifest 中的 key"
+        },
+        "clickSelector": {
+          "type": "string",
+          "description": "Chrome 实测引擎点击的元素选择器"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

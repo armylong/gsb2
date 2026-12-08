@@ -20,6 +20,13 @@ data.json
 *.sqlite3
 tmp/
 
+# ---- 本项目构建期生成的夹具 ----
+src/gen/
+public/gen/
+check/reports/
+dist-fail/
+tmp-diff-dist/
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/
