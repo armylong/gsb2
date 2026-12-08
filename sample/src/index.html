@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN" data-build="__BUILD_MODE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P-203 循环水泵检修作业指导书 · 拆包对照样稿</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#procedure-section">跳到检修流程</a>
+
+  <header class="site-header" data-region="header">
+    <div class="wrap header-inner">
+      <div class="doc-kicker">设备检修作业指导书 · MAINTENANCE PROCEDURE</div>
+      <h1>循环冷却水泵 <span class="eq-id">P-203</span> 解体检修</h1>
+      <p class="doc-sub">单级单吸离心泵 ISR100-80-160 ｜ 机修二班 ｜ 版本 v2.3（拆包对照可重放样稿）</p>
+      <ul class="meta-chips" aria-label="文档元信息">
+        <li><b>文件编号</b>WI-MNT-P203-07</li>
+        <li><b>预计工时</b>4.5 h</li>
+        <li><b>检修类别</b>年度大修</li>
+        <li><b>停机窗口</b>08:00–13:00</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 零件示意置于首屏最前：它正是被延后的小模块，慢 chunk 到达时的插入/预留差异
+         在桌面与窄屏的第一视口内都应可见、可截图、可测量。 -->
+    <section class="card parts-section" id="parts-section" data-region="parts-diagram" aria-labelledby="parts-title">
+      <div class="section-head">
+        <h2 id="parts-title">一、泵体总成零件示意（图 2）</h2>
+        <p class="section-hint">点击图中编号或右侧零件行可打开零件说明；该模块为延后加载的独立 chunk（本地服务器对其注入固定延迟）。</p>
+      </div>
+      <div id="parts-slot" class="parts-slot" aria-busy="true">__PARTS_SLOT_CONTENT__</div>
+    </section>
+
+    <!-- 概述与安全：全部为静态 HTML 文本，不依赖任何 JS chunk，慢资源时始终可读 -->
+    <section class="card overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">二、设备概述与作业前确认</h2>
+      <p>
+        P-203 为循环水系统主泵，输送介质为常温循环水，设计流量 <strong>100 m³/h</strong>、
+        扬程 <strong>32 m</strong>，配 15 kW 电动机。本次大修针对机械密封渗漏与驱动端轴承异响，
+        作业内容包括解体检查、密封与轴承更换、回装对中及试运行验收。
+      </p>
+      <dl class="param-grid">
+        <div><dt>出口压力</dt><dd>0.32 MPa</dd></div>
+        <div><dt>电机额定电流</dt><dd>29.5 A</dd></div>
+        <div><dt>轴承允许间隙</dt><dd>≤ 0.05 mm</dd></div>
+        <div><dt>试运行振动</dt><dd>≤ 4.5 mm/s</dd></div>
+      </dl>
+      <div class="safety-callout" role="note">
+        <strong>安全红线：</strong>作业前必须完成停电、验电、挂牌上锁（LOTO），
+        关闭进出口阀门并确认泵体压力为零、排空残水；联轴器护罩未复位前严禁送电试车。
+      </div>
+    </section>
+
+    <!-- 检修流程：原生 details，无 JS 也能展开；ui.js 仅追加“全部展开/收起”与埋点 -->
+    <section class="card procedure-section" id="procedure-section" data-region="procedure" aria-labelledby="proc-title">
+      <div class="section-head">
+        <h2 id="proc-title">三、检修流程（可逐节展开）</h2>
+        <p class="section-hint">共 6 个步骤，每步含工具、扭矩与验收要求；也可一次全部展开。</p>
+      </div>
+      <div class="controls-bar">
+        <button type="button" id="expand-all" class="btn btn-primary">全部展开步骤</button>
+        <button type="button" id="collapse-all" class="btn btn-ghost">全部收起</button>
+        <span class="controls-note">展开操作会产生布局变化，验证报告会单独归类为“用户主动展开”。</span>
+      </div>
+
+      <div class="steps">
+        <details class="step" data-step="1">
+          <summary>
+            <span class="step-no">1</span>
+            <span class="step-title">停机、隔离与能量确认</span>
+            <span class="step-time">约 15 min</span>
+          </summary>
+          <div class="step-body">
+            <p>按停机规程停止 P-203，关闭出口阀后再关入口阀；切断电机电源并悬挂“禁止合闸”牌，加装个人锁。</p>
+            <ul>
+              <li>验电确认电机接线端无电压；打开泵体排空螺塞，确认残水排尽、压力表回零。</li>
+              <li>在 DCS 与现场两处确认循环水系统已隔离，相邻泵运行不受影响。</li>
+            </ul>
+            <p class="step-accept"><b>验收：</b>上锁挂牌记录齐全，泵体压力 0 MPa，排空口无承压水流。</p>
+          </div>
+        </details>
+
+        <details class="step" data-step="2">
+          <summary>
+            <span class="step-no">2</span>
+            <span class="step-title">拆卸联轴器护罩与联轴器</span>
+            <span class="step-time">约 30 min</span>
+          </summary>
+          <div class="step-body">
+            <p>拆卸联轴器护罩固定螺栓（M10×35，共 4 处），取下护罩并妥善放置；在联轴器两半轮上做对中标记。</p>
+            <ul>
+              <li>用拉马分离联轴器弹性块与半轮，记录弹性块磨损情况；螺栓扭矩规格 <b>35 N·m</b>。</li>
+              <li>测量并记录拆卸前径向/轴向对中数据，作为回装基准。</li>
+            </ul>
+            <p class="step-accept"><b>验收：</b>对中标记清晰，弹性块无裂纹、无明显压痕。</p>
+          </div>
+        </details>
+
+        <details class="step" data-step="3">
+          <summary>
+            <span class="step-no">3</span>
+            <span class="step-title">解体泵体、拆卸叶轮</span>
+            <span class="step-time">约 60 min</span>
+          </summary>
+          <div class="step-body">
+            <p>对角松开泵壳与泵体连接螺栓（M12，共 8 处），顶出销配合分离蜗壳；注意叶轮锁紧螺母为<b>左旋螺纹</b>，应按顺时针方向旋松。</p>
+            <ul>
+              <li>用专用扳手固定叶轮，拆下锁紧螺母与垫圈，再用拉马取出叶轮与键。</li>
+              <li>检查叶轮汽蚀与口环磨损：口环间隙超过 0.30 mm 时更换口环。</li>
+            </ul>
+            <p class="step-accept"><b>验收：</b>叶轮无裂纹，流道无严重汽蚀；键与键槽无滚压变形。</p>
+          </div>
+        </details>
+
+        <details class="step" data-step="4">
+          <summary>
+            <span class="step-no">4</span>
+            <span class="step-title">检查机械密封与轴承组件</span>
+            <span class="step-time">约 45 min</span>
+          </summary>
+          <div class="step-body">
+            <p>抽出泵轴与机械密封总成，检查动静环端面：正常端面应光亮、无划伤与结焦；橡胶波纹管无老化龟裂。</p>
+            <ul>
+              <li>拆卸驱动端与非驱动端轴承，检查滚动体与滚道点蚀；用百分表测轴承间隙，超过 <b>0.05 mm</b> 或有异响应更换。</li>
+              <li>机械密封建议成套更换；新密封安装前用干净无纺布擦拭，禁止触碰端面。</li>
+            </ul>
+            <p class="step-accept"><b>验收：</b>密封端面平面度合格，轴承转动灵活、无卡涩与异响。</p>
+          </div>
+        </details>
+
+        <details class="step" data-step="5">
+          <summary>
+            <span class="step-no">5</span>
+            <span class="step-title">回装、对中与螺栓紧固</span>
+            <span class="step-time">约 60 min</span>
+          </summary>
+          <div class="step-body">
+            <p>按拆卸逆序回装：先装轴承与机械密封，再装叶轮（左旋螺母按逆时针紧固），复位泵壳并对角分三次紧固。</p>
+            <ul>
+              <li>泵壳螺栓紧固扭矩 <b>45 N·m</b>；联轴器护罩螺栓 <b>35 N·m</b>，均使用校准扭矩扳手。</li>
+              <li>以拆卸标记为基准对中：径向偏差与轴向端面偏差均 ≤ <b>0.05 mm</b>，盘车无轻重不均。</li>
+            </ul>
+            <p class="step-accept"><b>验收：</b>盘车灵活无摩擦声，对中记录达标，所有螺栓防松件齐全。</p>
+          </div>
+        </details>
+
+        <details class="step" data-step="6">
+          <summary>
+            <span class="step-no">6</span>
+            <span class="step-title">试压、试运行与交付</span>
+            <span class="step-time">约 30 min</span>
+          </summary>
+          <div class="step-body">
+            <p>确认所有护罩复位、工具清点离场；缓慢打开入口阀灌泵排气，出口阀保持微开后点动电机，确认转向与标识一致。</p>
+            <ul>
+              <li>启动后逐步开出口阀至工况点，运行 30 min：出口压力稳定 0.32 MPa，电流不超过 29.5 A。</li>
+              <li>测驱动端轴承振动 ≤ 4.5 mm/s、温升 ≤ 40 K；机械密封渗漏 ≤ 3 滴/min。</li>
+            </ul>
+            <p class="step-accept"><b>验收：</b>各项参数记入检修记录，拆除 LOTO 牌并办理交付签字。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card acceptance-section" id="acceptance-section" data-region="acceptance" aria-labelledby="acc-title">
+      <h2 id="acc-title">四、验收清单与交付</h2>
+      <ul class="check-list">
+        <li>检修记录、对中数据、更换件合格证已归档（工单 WO-2026-1109）。</li>
+        <li>现场无遗留工具与抹布，联轴器护罩、地脚螺栓齐全紧固。</li>
+        <li>连续试运行 30 min 参数合格，生产班组签字接收。</li>
+      </ul>
+      <p class="doc-footer-note">本页为“拆包闪动”验证用可重放样稿：页面结构与文案固定，三种构建仅在零件示意模块的打包/占位策略上不同，终态 DOM 与样式一致。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>工程说明页拆包对照实验 · 本地样稿</span>
+      <span>构建：baseline / split-bad / split-fixed ｜ 采集：真实 Chrome + CDP</span>
+    </div>
+  </footer>
+
+  __ENTRY_TAG__
+</body>
+</html>

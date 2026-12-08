@@ -1,0 +1,815 @@
+{
+  "runId": "2026-12-08T21-44-54",
+  "scenarioStartWall": "2026-12-08T21:45:16.715Z",
+  "variant": "split-fixed",
+  "viewport": {
+    "key": "desktop",
+    "width": 1280,
+    "height": 800,
+    "label": "桌面 1280×800"
+  },
+  "baseUrl": "http://127.0.0.1:52982/split-fixed/index.html",
+  "chromeVersion": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "navigationStatus": 200,
+  "phases": [
+    {
+      "phase": "initial",
+      "t": 0,
+      "note": "导航开始（页面时钟零点）"
+    },
+    {
+      "phase": "user",
+      "t": 3450,
+      "note": "开始用户操作脚本"
+    },
+    {
+      "phase": "user-done",
+      "t": 5291,
+      "note": "用户操作结束"
+    }
+  ],
+  "shots": [
+    {
+      "seq": 1,
+      "file": "001_t37_tick-0.png",
+      "trigger": "tick-0",
+      "phase": "initial",
+      "tPage": 37,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 0
+    },
+    {
+      "seq": 2,
+      "file": "002_t195_tick-150.png",
+      "trigger": "tick-150",
+      "phase": "initial",
+      "tPage": 195,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 150
+    },
+    {
+      "seq": 3,
+      "file": "003_t342_tick-300.png",
+      "trigger": "tick-300",
+      "phase": "initial",
+      "tPage": 342,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 300
+    },
+    {
+      "seq": 4,
+      "file": "004_t491_tick-450.png",
+      "trigger": "tick-450",
+      "phase": "initial",
+      "tPage": 491,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 450
+    },
+    {
+      "seq": 5,
+      "file": "005_t636_tick-600.png",
+      "trigger": "tick-600",
+      "phase": "initial",
+      "tPage": 636,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 600
+    },
+    {
+      "seq": 6,
+      "file": "006_t802_tick-800.png",
+      "trigger": "tick-800",
+      "phase": "initial",
+      "tPage": 802,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 800
+    },
+    {
+      "seq": 7,
+      "file": "007_t1001_tick-1000.png",
+      "trigger": "tick-1000",
+      "phase": "initial",
+      "tPage": 1001,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1000
+    },
+    {
+      "seq": 8,
+      "file": "008_t1201_tick-1200.png",
+      "trigger": "tick-1200",
+      "phase": "initial",
+      "tPage": 1201,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1200
+    },
+    {
+      "seq": 9,
+      "file": "009_t1402_tick-1400.png",
+      "trigger": "tick-1400",
+      "phase": "initial",
+      "tPage": 1402,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1400
+    },
+    {
+      "seq": 10,
+      "file": "010_t1542_tick-1500.png",
+      "trigger": "tick-1500",
+      "phase": "initial",
+      "tPage": 1542,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1500
+    },
+    {
+      "seq": 11,
+      "file": "011_t1690_tick-1600.png",
+      "trigger": "tick-1600",
+      "phase": "initial",
+      "tPage": 1690,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1600
+    },
+    {
+      "seq": 12,
+      "file": "012_t1761_tick-1700.png",
+      "trigger": "tick-1700",
+      "phase": "initial",
+      "tPage": 1761,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1700
+    },
+    {
+      "seq": 13,
+      "file": "013_t1809_tick-1800.png",
+      "trigger": "tick-1800",
+      "phase": "initial",
+      "tPage": 1809,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1800
+    },
+    {
+      "seq": 14,
+      "file": "014_t1901_tick-1900.png",
+      "trigger": "tick-1900",
+      "phase": "initial",
+      "tPage": 1901,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 1900
+    },
+    {
+      "seq": 15,
+      "file": "015_t2001_tick-2000.png",
+      "trigger": "tick-2000",
+      "phase": "initial",
+      "tPage": 2001,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 2000
+    },
+    {
+      "seq": 16,
+      "file": "016_t2103_tick-2100.png",
+      "trigger": "tick-2100",
+      "phase": "initial",
+      "tPage": 2103,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 2100
+    },
+    {
+      "seq": 17,
+      "file": "017_t2302_tick-2300.png",
+      "trigger": "tick-2300",
+      "phase": "initial",
+      "tPage": 2302,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 2300
+    },
+    {
+      "seq": 18,
+      "file": "018_t2603_tick-2600.png",
+      "trigger": "tick-2600",
+      "phase": "initial",
+      "tPage": 2603,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "tickTarget": 2600
+    },
+    {
+      "seq": 19,
+      "file": "019_t3379_settled.png",
+      "trigger": "settled",
+      "phase": "initial-settled",
+      "tPage": 3379,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "mountT": 1635.7000000029802
+    },
+    {
+      "seq": 20,
+      "file": "020_t3450_user-before.png",
+      "trigger": "user-before",
+      "phase": "user",
+      "tPage": 3450,
+      "scrollY": 0,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      }
+    },
+    {
+      "seq": 21,
+      "file": "021_t3781_expand-step2.png",
+      "trigger": "expand-step2",
+      "phase": "user",
+      "tPage": 3781,
+      "scrollY": 896,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "action": "expand-step-2"
+    },
+    {
+      "seq": 22,
+      "file": "022_t4086_expand-step4.png",
+      "trigger": "expand-step4",
+      "phase": "user",
+      "tPage": 4086,
+      "scrollY": 896,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "action": "expand-step-4"
+    },
+    {
+      "seq": 23,
+      "file": "023_t4409_part-detail-3.png",
+      "trigger": "part-detail-3",
+      "phase": "user",
+      "tPage": 4409,
+      "scrollY": 214,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "action": "open-part-3"
+    },
+    {
+      "seq": 24,
+      "file": "024_t4886_expand-all.png",
+      "trigger": "expand-all",
+      "phase": "user",
+      "tPage": 4886,
+      "scrollY": 898,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "action": "expand-all"
+    },
+    {
+      "seq": 25,
+      "file": "025_t5243_user-final.png",
+      "trigger": "user-final",
+      "phase": "user-final",
+      "tPage": 5243,
+      "scrollY": 898,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "action": "done"
+    }
+  ],
+  "events": [
+    {
+      "recvNode": 22495.86,
+      "type": "probe-ready",
+      "t": 5.600000001490116,
+      "now": 5.600000001490116
+    },
+    {
+      "recvNode": 22519.75,
+      "type": "app-mark",
+      "t": 33.20000000298023,
+      "name": "chrome:ready",
+      "steps": 6
+    },
+    {
+      "recvNode": 22520,
+      "type": "app-mark",
+      "t": 33.29999999701977,
+      "name": "main:boot"
+    },
+    {
+      "recvNode": 22520.1,
+      "type": "app-mark",
+      "t": 33.29999999701977,
+      "name": "parts:request-start"
+    },
+    {
+      "recvNode": 24175.52,
+      "type": "app-mark",
+      "t": 1635.1000000014901,
+      "name": "parts:chunk-resolved"
+    },
+    {
+      "recvNode": 24175.6,
+      "type": "app-mark",
+      "t": 1635.7000000029802,
+      "name": "parts:mounted",
+      "parts": 8
+    },
+    {
+      "recvNode": 26006.79,
+      "type": "app-mark",
+      "t": 3520.39999999851,
+      "name": "user:step-expand",
+      "step": "2"
+    },
+    {
+      "recvNode": 26007.11,
+      "type": "layout-shift",
+      "t": 3520.60000000149,
+      "entryT": 3517.89999999851,
+      "value": 0.042593,
+      "hadRecentInput": true,
+      "sources": [
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "3\n            解体泵体、拆卸叶轮\n            约 60 min\n          \n    "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 435.88,
+            "w": 982,
+            "h": 52
+          },
+          "currentRect": {
+            "x": 149,
+            "y": 598.73,
+            "w": 982,
+            "h": 52
+          }
+        },
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "4\n            检查机械密封与轴承组件\n            约 45 min\n          \n  "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 497.88,
+            "w": 982,
+            "h": 52
+          },
+          "currentRect": {
+            "x": 149,
+            "y": 660.73,
+            "w": 982,
+            "h": 52
+          }
+        },
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "5\n            回装、对中与螺栓紧固\n            约 60 min\n          \n   "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 559.88,
+            "w": 982,
+            "h": 52
+          },
+          "currentRect": {
+            "x": 149,
+            "y": 722.73,
+            "w": 982,
+            "h": 52
+          }
+        },
+        {
+          "node": {
+            "tag": "section",
+            "id": "acceptance-section",
+            "cls": "card acceptance-section",
+            "region": "acceptance",
+            "text": "四、验收清单与交付\n      \n        检修记录、对中数据、更换件合格证已归档（工单 WO-2026-1109"
+          },
+          "previousRect": {
+            "x": 121,
+            "y": 710.88,
+            "w": 1038,
+            "h": 89.13
+          },
+          "currentRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "6\n            试压、试运行与交付\n            约 30 min\n          \n    "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 621.88,
+            "w": 982,
+            "h": 52
+          },
+          "currentRect": {
+            "x": 149,
+            "y": 784.73,
+            "w": 982,
+            "h": 15.27
+          }
+        }
+      ]
+    },
+    {
+      "recvNode": 26324.92,
+      "type": "app-mark",
+      "t": 3838.5,
+      "name": "user:step-expand",
+      "step": "4"
+    },
+    {
+      "recvNode": 26325.03,
+      "type": "layout-shift",
+      "t": 3838.60000000149,
+      "entryT": 3823,
+      "value": 0.008175,
+      "hadRecentInput": true,
+      "sources": [
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "5\n            回装、对中与螺栓紧固\n            约 60 min\n          \n   "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 722.73,
+            "w": 982,
+            "h": 52
+          },
+          "currentRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "6\n            试压、试运行与交付\n            约 30 min\n          \n    "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 784.73,
+            "w": 982,
+            "h": 15.27
+          },
+          "currentRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ]
+    },
+    {
+      "recvNode": 26631.34,
+      "type": "app-mark",
+      "t": 4145,
+      "name": "parts:detail-open",
+      "id": 3
+    },
+    {
+      "recvNode": 26641.73,
+      "type": "layout-shift",
+      "t": 4155.29999999702,
+      "entryT": 4145.70000000298,
+      "value": 0.02456,
+      "hadRecentInput": true,
+      "sources": [
+        {
+          "node": {
+            "tag": "section",
+            "id": null,
+            "cls": "card overview",
+            "region": null,
+            "text": "二、设备概述与作业前确认\n      \n        P-203 为循环水系统主泵，输送介质为常温循环水，设计流量 1"
+          },
+          "previousRect": {
+            "x": 121,
+            "y": 550.52,
+            "w": 1038,
+            "h": 249.48
+          },
+          "currentRect": {
+            "x": 121,
+            "y": 675.06,
+            "w": 1038,
+            "h": 124.94
+          }
+        }
+      ]
+    },
+    {
+      "recvNode": 26947.69,
+      "type": "app-mark",
+      "t": 4461.29999999702,
+      "name": "user:expand-all",
+      "count": 6
+    },
+    {
+      "recvNode": 26956.27,
+      "type": "app-mark",
+      "t": 4469.79999999702,
+      "name": "user:step-expand",
+      "step": "1"
+    },
+    {
+      "recvNode": 26956.38,
+      "type": "app-mark",
+      "t": 4469.89999999851,
+      "name": "user:step-expand",
+      "step": "3"
+    },
+    {
+      "recvNode": 26956.44,
+      "type": "app-mark",
+      "t": 4469.89999999851,
+      "name": "user:step-expand",
+      "step": "5"
+    },
+    {
+      "recvNode": 26956.54,
+      "type": "app-mark",
+      "t": 4469.89999999851,
+      "name": "user:step-expand",
+      "step": "6"
+    },
+    {
+      "recvNode": 26956.64,
+      "type": "layout-shift",
+      "t": 4470,
+      "entryT": 4462.39999999851,
+      "value": 0.075927,
+      "hadRecentInput": true,
+      "sources": [
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "2\n            拆卸联轴器护罩与联轴器\n            约 30 min\n          \n  "
+          },
+          "previousRect": {
+            "x": 144,
+            "y": 492.42,
+            "w": 992,
+            "h": 224.86
+          },
+          "currentRect": {
+            "x": 144,
+            "y": 655.28,
+            "w": 992,
+            "h": 144.72
+          }
+        },
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "3\n            解体泵体、拆卸叶轮\n            约 60 min\n          \n    "
+          },
+          "previousRect": {
+            "x": 149,
+            "y": 721.28,
+            "w": 982,
+            "h": 52
+          },
+          "currentRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "node": {
+            "tag": "details",
+            "id": null,
+            "cls": "step",
+            "region": "procedure",
+            "text": "4\n            检查机械密封与轴承组件\n            约 45 min\n          \n  "
+          },
+          "previousRect": {
+            "x": 144,
+            "y": 779.28,
+            "w": 992,
+            "h": 20.72
+          },
+          "currentRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ]
+    }
+  ],
+  "nodeNet": [
+    {
+      "phase": "request",
+      "atNode": 22486.9,
+      "url": "http://127.0.0.1:52982/split-fixed/index.html",
+      "type": "document",
+      "method": "GET"
+    },
+    {
+      "phase": "response",
+      "atNode": 22488.42,
+      "url": "http://127.0.0.1:52982/split-fixed/index.html",
+      "status": 200,
+      "contentLength": 12420
+    },
+    {
+      "phase": "request",
+      "atNode": 22495.57,
+      "url": "http://127.0.0.1:52982/split-fixed/styles.css",
+      "type": "stylesheet",
+      "method": "GET"
+    },
+    {
+      "phase": "request",
+      "atNode": 22495.61,
+      "url": "http://127.0.0.1:52982/split-fixed/main.js",
+      "type": "script",
+      "method": "GET"
+    },
+    {
+      "phase": "response",
+      "atNode": 22505.14,
+      "url": "http://127.0.0.1:52982/split-fixed/styles.css",
+      "status": 200,
+      "contentLength": 11821
+    },
+    {
+      "phase": "response",
+      "atNode": 22505.38,
+      "url": "http://127.0.0.1:52982/split-fixed/main.js",
+      "status": 200,
+      "contentLength": 1220
+    },
+    {
+      "phase": "request",
+      "atNode": 22505.84,
+      "url": "http://127.0.0.1:52982/split-fixed/ui.js",
+      "type": "script",
+      "method": "GET"
+    },
+    {
+      "phase": "response",
+      "atNode": 22519.42,
+      "url": "http://127.0.0.1:52982/split-fixed/ui.js",
+      "status": 200,
+      "contentLength": 1240
+    },
+    {
+      "phase": "request",
+      "atNode": 22520.51,
+      "url": "http://127.0.0.1:52982/split-fixed/parts-diagram.js",
+      "type": "script",
+      "method": "GET"
+    },
+    {
+      "phase": "request",
+      "atNode": 22522.64,
+      "url": "http://127.0.0.1:52982/favicon.ico",
+      "type": "other",
+      "method": "GET"
+    },
+    {
+      "phase": "response",
+      "atNode": 22523.04,
+      "url": "http://127.0.0.1:52982/favicon.ico",
+      "status": 204,
+      "contentLength": null
+    },
+    {
+      "phase": "response",
+      "atNode": 24175.33,
+      "url": "http://127.0.0.1:52982/split-fixed/parts-diagram.js",
+      "status": 200,
+      "contentLength": 10887
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "mountT": 1635.7000000029802,
+  "shotsDir": "split-fixed/desktop/shots"
+}

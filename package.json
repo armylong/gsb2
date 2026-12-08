@@ -1,0 +1,20 @@
+{
+  "name": "split-flash-replay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "可重放的工程说明页拆包闪动验证样稿：三种构建 + 真实 Chrome 多点对齐截图 + 布局位移/请求记录 + 定位报告",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/server.mjs",
+    "capture": "node tools/capture.mjs",
+    "analyze": "node tools/analyze.mjs",
+    "report": "node tools/report.mjs",
+    "replay": "node tools/run-all.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^26.0.0"
+  }
+}
