@@ -1,0 +1,67 @@
+{
+  "schema": "build-record/v1",
+  "builtAt": "2026-12-08T21:41:37.338Z",
+  "distDir": "dist",
+  "count": 6,
+  "totals": {
+    "bytesRaw": 221293,
+    "bytesGzip": 13454,
+    "bytesBrotli": 10201
+  },
+  "files": [
+    {
+      "resource": "/assets/explanations-BtzA1UdA.json",
+      "bytesRaw": 205396,
+      "bytesGzip": 6518,
+      "bytesBrotli": 4472,
+      "sha256": "fb92e55777888775",
+      "role": "async-chunk-or-asset",
+      "source": "src/data/explanations.json"
+    },
+    {
+      "resource": "/assets/index-Be-NtLNM.js",
+      "bytesRaw": 11847,
+      "bytesGzip": 5132,
+      "bytesBrotli": 4295,
+      "sha256": "254d2cdda5309467",
+      "role": "entry",
+      "source": "index.html"
+    },
+    {
+      "resource": "/assets/index-LW-bYh2P.css",
+      "bytesRaw": 3143,
+      "bytesGzip": 1132,
+      "bytesBrotli": 948,
+      "sha256": "1a87c070c5fbc22b",
+      "role": "static",
+      "source": null
+    },
+    {
+      "resource": "/index.html",
+      "bytesRaw": 496,
+      "bytesGzip": 353,
+      "bytesBrotli": 214,
+      "sha256": "48b1b6a977bc8b48",
+      "role": "static",
+      "source": null
+    },
+    {
+      "resource": "/favicon.svg",
+      "bytesRaw": 347,
+      "bytesGzip": 236,
+      "bytesBrotli": 206,
+      "sha256": "426abffbffac405b",
+      "role": "static",
+      "source": null
+    },
+    {
+      "resource": "/assets/explanations-PRg9NloO.js",
+      "bytesRaw": 64,
+      "bytesGzip": 83,
+      "bytesBrotli": 66,
+      "sha256": "a5dabbb08e0538d1",
+      "role": "dynamic-entry",
+      "source": "src/data/explanations.json?url"
+    }
+  ]
+}

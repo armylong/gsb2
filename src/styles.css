@@ -1,0 +1,258 @@
+:root {
+  --ink: #1d2433;
+  --muted: #5b6478;
+  --line: #d9deea;
+  --accent: #1f6f8b;
+  --accent-soft: #e6f1f5;
+  --bg: #f6f8fb;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+#app {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 0 14px;
+  border-bottom: 2px solid var(--line);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffd166;
+  font-weight: 800;
+}
+
+.brand-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 24px 0 12px;
+}
+
+.search-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+
+#search-input {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  background: var(--card);
+}
+
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+#result-count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card-grid {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.card-link {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.card-link:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(31, 111, 139, 0.12);
+}
+
+.glyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--glyph-color, var(--accent));
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.glyph.large {
+  width: 72px;
+  height: 72px;
+  font-size: 30px;
+  border-radius: 16px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.card-title {
+  font-weight: 650;
+}
+
+.card-title code,
+.detail code {
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+.card-legend {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 24px 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 18px 0 6px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.detail-head {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 10px 0 20px;
+}
+
+.detail-legend,
+.detail-keywords {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+.explain {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.explain-closed {
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.explain-state,
+.explain-summary {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.explain-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 16px 12px;
+  margin: 10px 0;
+}
+
+.explain-section h3 {
+  font-size: 15px;
+  margin: 10px 0 6px;
+}
+
+.explain-section p {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-line;
+  color: #313a4d;
+}
+
+.notfound {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.footer {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
