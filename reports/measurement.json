@@ -1,0 +1,1296 @@
+{
+  "meta": {
+    "startedAt": "2026-12-08T17:19:07.735Z",
+    "finishedAt": "2026-12-08T17:19:41.913Z",
+    "url": "http://127.0.0.1:4173/",
+    "node": "v22.23.5",
+    "command": "node scripts/measure.mjs",
+    "executable": "/Users/zhangzelong/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browserVersion": "159.0.8154.6",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "artifacts": [
+    {
+      "file": "assets/swatch-stage-B3U9_jNO.js",
+      "rawKB": 32.32,
+      "gzipKB": 11.08
+    },
+    {
+      "file": "assets/index-DeKHH-AD.js",
+      "rawKB": 20.23,
+      "gzipKB": 7.72
+    },
+    {
+      "file": "assets/style-CQ5fSXCV.css",
+      "rawKB": 11.56,
+      "gzipKB": 3.37
+    }
+  ],
+  "phases": {
+    "firstScreen": {
+      "timing": {
+        "domInteractiveMs": 15,
+        "domContentLoadedMs": 414,
+        "loadEventMs": 414,
+        "responseMs": 3,
+        "paints": [],
+        "lcpMs": 0
+      },
+      "frame": {
+        "samples": 49,
+        "fps": 60.2,
+        "avgMs": 16.62,
+        "p50Ms": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "maxMs": 16.8,
+        "jankyFrames": 0
+      },
+      "globalProbeFrame": {
+        "samples": 3,
+        "fps": 89.3,
+        "avgMs": 11.2,
+        "p50Ms": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.7,
+        "maxMs": 16.7,
+        "jankyFrames": 0
+      },
+      "longTasks": {
+        "count": 1,
+        "totalMs": 372,
+        "maxMs": 372,
+        "tasks": [
+          {
+            "start": 42,
+            "duration": 372
+          }
+        ]
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/assets/index-DeKHH-AD.js",
+          "file": "index-DeKHH-AD.js",
+          "kind": "script",
+          "startTime": 11,
+          "durationMs": 6,
+          "transferKB": 8,
+          "encodedKB": 7.7,
+          "phase": "A"
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/style-CQ5fSXCV.css",
+          "file": "style-CQ5fSXCV.css",
+          "kind": "link",
+          "startTime": 11,
+          "durationMs": 5,
+          "transferKB": 3.7,
+          "encodedKB": 3.4,
+          "phase": "A"
+        },
+        {
+          "name": "http://127.0.0.1:4173/favicon.svg",
+          "file": "favicon.svg",
+          "kind": "other",
+          "startTime": 417,
+          "durationMs": 1,
+          "transferKB": 0.7,
+          "encodedKB": 0.5,
+          "phase": "A"
+        }
+      ],
+      "listText": [
+        {
+          "id": "glaze",
+          "title": "高光釉瓷",
+          "descLen": 42,
+          "visible": true,
+          "top": 292
+        },
+        {
+          "id": "brush",
+          "title": "拉丝金属",
+          "descLen": 43,
+          "visible": true,
+          "top": 292
+        },
+        {
+          "id": "matte",
+          "title": "磨砂微水泥",
+          "descLen": 45,
+          "visible": true,
+          "top": 292
+        }
+      ],
+      "screenshot": "reports/shots/01-list-first-screen.png"
+    },
+    "firstEnter": {
+      "material": "glaze",
+      "clickToReadyMs": 1489,
+      "frameAdvance": {
+        "before": 5,
+        "after": 21,
+        "advanced": true
+      },
+      "appFrameStats": {
+        "samples": 67,
+        "fps": 26.982401030969356,
+        "intervalAvgMs": 37.06119402985074,
+        "intervalP50Ms": 33.399999999999636,
+        "intervalP95Ms": 50.099999999999454,
+        "intervalMaxMs": 83.30000000000018,
+        "renderAvgMs": 0.1492753626535768,
+        "renderP95Ms": 0.4000000022351742,
+        "renderMaxMs": 0.5
+      },
+      "probeFrame": {
+        "samples": 74,
+        "fps": 28.3,
+        "avgMs": 35.36,
+        "p50Ms": 33.4,
+        "p95Ms": 50.1,
+        "p99Ms": 83.3,
+        "maxMs": 83.3,
+        "jankyFrames": 25
+      },
+      "longTasks": {
+        "count": 2,
+        "totalMs": 1244,
+        "maxMs": 908,
+        "tasks": [
+          {
+            "start": 5213,
+            "duration": 908
+          },
+          {
+            "start": 6122,
+            "duration": 336
+          }
+        ]
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/assets/swatch-stage-B3U9_jNO.js",
+          "file": "swatch-stage-B3U9_jNO.js",
+          "kind": "script",
+          "startTime": 5148,
+          "durationMs": 3,
+          "transferKB": 11.4,
+          "encodedKB": 11.1,
+          "phase": "B"
+        }
+      ],
+      "drag": {
+        "startX": 555,
+        "startY": 483,
+        "dx": 110,
+        "dy": -60,
+        "lightBeforeDrag": {
+          "az": 26,
+          "el": 20
+        },
+        "lightAfterDrag": {
+          "az": 72,
+          "el": 45,
+          "hud": "方位 72° · 仰角 45°"
+        },
+        "hashBeforeDrag": {
+          "hash": 3599243578,
+          "meanLuminance": 221.5240726562494
+        },
+        "hashAfterDrag": {
+          "hash": 2110049156,
+          "meanLuminance": 174.02329702148853
+        },
+        "angleChanged": true,
+        "hashChanged": true
+      },
+      "fixedPreview": {
+        "width": 1110,
+        "height": 834,
+        "srcPrefix": "data:image/png;base64,",
+        "srcKB": 1291
+      },
+      "liveModeRestored": true,
+      "screenshotDefault": "reports/shots/02-stage-glaze-default.png",
+      "screenshotDragged": "reports/shots/02b-stage-glaze-dragged.png",
+      "screenshotFixed": "reports/shots/03-fixed-preview.png"
+    },
+    "afterExit": {
+      "exitToZeroMs": 182,
+      "statusAfterExit": {
+        "activeLoops": 0,
+        "aliveSessions": 0,
+        "counters": {
+          "openIntents": 1,
+          "sessionsCreated": 1,
+          "sessionsDisposed": 1,
+          "loopsStarted": 1,
+          "loopsCancelled": 1,
+          "contextsCreated": 1,
+          "contextsDisposed": 1,
+          "contextsLost": 0,
+          "contextsRestored": 0,
+          "contextErrors": 0
+        }
+      },
+      "frame": {
+        "samples": 61,
+        "fps": 60.9,
+        "avgMs": 16.42,
+        "p50Ms": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "maxMs": 16.8,
+        "jankyFrames": 0
+      },
+      "globalProbeFrame": {
+        "samples": 97,
+        "fps": 52,
+        "avgMs": 19.24,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 166.6,
+        "maxMs": 166.6,
+        "jankyFrames": 3
+      },
+      "longTasks": {
+        "count": 1,
+        "totalMs": 105,
+        "maxMs": 105,
+        "tasks": [
+          {
+            "start": 10010,
+            "duration": 105
+          }
+        ]
+      },
+      "setTimeoutPing": {
+        "samples": 15,
+        "p50Ms": 5,
+        "p95Ms": 5.4,
+        "maxMs": 5.4,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5.1,
+          5,
+          5.2,
+          4.2,
+          5,
+          5,
+          5.4,
+          5.1,
+          5
+        ]
+      },
+      "stageCanvasLeft": 0,
+      "totalCanvas": 3,
+      "screenshot": "reports/shots/04-list-after-exit.png"
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "material": "glaze",
+      "openWallMs": 402,
+      "exitToZeroMs": 151,
+      "enterLoops": 1,
+      "enterSessions": 1,
+      "sessionId": "swatch-2",
+      "frameAtReady": 0,
+      "frameAdvance": {
+        "before": 1,
+        "after": 15,
+        "advanced": true
+      },
+      "appFrameStats": {
+        "samples": 40,
+        "fps": 27.907625758738558,
+        "intervalAvgMs": 35.832500000000024,
+        "intervalP50Ms": 33.30000000000109,
+        "intervalP95Ms": 50,
+        "intervalMaxMs": 50.100000000000364,
+        "renderAvgMs": 0.1404761905294089,
+        "renderP95Ms": 0.30000000074505806,
+        "renderMaxMs": 0.3999999985098839
+      },
+      "afterExitLoops": 0,
+      "afterExitSessions": 0,
+      "stageCanvasLeft": 0,
+      "counterDelta": {
+        "sessionsCreated": 1,
+        "sessionsDisposed": 1,
+        "loopsStarted": 1,
+        "loopsCancelled": 1,
+        "contextsCreated": 1,
+        "contextsDisposed": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "material": "brush",
+      "openWallMs": 434,
+      "exitToZeroMs": 153,
+      "enterLoops": 1,
+      "enterSessions": 1,
+      "sessionId": "swatch-3",
+      "frameAtReady": 0,
+      "frameAdvance": {
+        "before": 1,
+        "after": 14,
+        "advanced": true
+      },
+      "appFrameStats": {
+        "samples": 38,
+        "fps": 25.91026864857493,
+        "intervalAvgMs": 38.59473684210527,
+        "intervalP50Ms": 33.30000000000109,
+        "intervalP95Ms": 66.70000000000073,
+        "intervalMaxMs": 83.29999999999927,
+        "renderAvgMs": 0.16499999975785612,
+        "renderP95Ms": 0.3999999985098839,
+        "renderMaxMs": 0.4000000022351742
+      },
+      "afterExitLoops": 0,
+      "afterExitSessions": 0,
+      "stageCanvasLeft": 0,
+      "counterDelta": {
+        "sessionsCreated": 1,
+        "sessionsDisposed": 1,
+        "loopsStarted": 1,
+        "loopsCancelled": 1,
+        "contextsCreated": 1,
+        "contextsDisposed": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "material": "matte",
+      "openWallMs": 413,
+      "exitToZeroMs": 171,
+      "enterLoops": 1,
+      "enterSessions": 1,
+      "sessionId": "swatch-4",
+      "frameAtReady": 0,
+      "frameAdvance": {
+        "before": 1,
+        "after": 14,
+        "advanced": true
+      },
+      "appFrameStats": {
+        "samples": 40,
+        "fps": 27.588109524794785,
+        "intervalAvgMs": 36.24750000000004,
+        "intervalP50Ms": 33.30000000000291,
+        "intervalP95Ms": 50.099999999998545,
+        "intervalMaxMs": 83.39999999999782,
+        "renderAvgMs": 0.15714285691224394,
+        "renderP95Ms": 0.3999999985098839,
+        "renderMaxMs": 0.4000000022351742
+      },
+      "afterExitLoops": 0,
+      "afterExitSessions": 0,
+      "stageCanvasLeft": 0,
+      "counterDelta": {
+        "sessionsCreated": 1,
+        "sessionsDisposed": 1,
+        "loopsStarted": 1,
+        "loopsCancelled": 1,
+        "contextsCreated": 1,
+        "contextsDisposed": 1
+      }
+    }
+  ],
+  "races": {
+    "doubleOpen": {
+      "winner": "brush",
+      "loops": 1,
+      "sessions": 1,
+      "canvasCount": 1,
+      "frameAdvance": {
+        "before": 5,
+        "after": 17,
+        "advanced": true
+      },
+      "createdDelta": 1,
+      "abortedGlaze": true,
+      "eventsTail": [
+        "loop-start:matte",
+        "open-ready:matte",
+        "close:matte",
+        "loop-stop:matte",
+        "session-dispose:matte",
+        "open-intent:glaze",
+        "open-intent:brush",
+        "open-imported:glaze",
+        "open-aborted:glaze",
+        "open-imported:brush",
+        "context-created:",
+        "session-register:brush",
+        "loop-start:brush",
+        "open-ready:brush"
+      ]
+    },
+    "rapidBurst": {
+      "open": false,
+      "activeLoops": 0,
+      "aliveSessions": 0,
+      "canvasLeft": 0,
+      "createdDelta": 0,
+      "disposedDelta": 0
+    },
+    "abortDuringInit": {
+      "status": {
+        "open": false,
+        "loops": 0,
+        "sessions": 0
+      },
+      "canvasLeft": 0,
+      "createdDelta": 0,
+      "disposedDelta": 0,
+      "matteEvents": [
+        "loop-stop",
+        "session-dispose",
+        "open-intent",
+        "open-imported",
+        "close",
+        "open-aborted"
+      ]
+    },
+    "contextRestore": {
+      "loseCallOk": true,
+      "restoreCallOk": true,
+      "lostCount": 1,
+      "restoredCount": 1,
+      "contextErrors": 0,
+      "loopKeptDuringLoss": true,
+      "framesAdvancedDuringLoss": true,
+      "hashAfterRestore": {
+        "hash": 18958527,
+        "meanLuminance": 135.72827631836012
+      },
+      "hashAfterDrag": {
+        "hash": 3869088603,
+        "meanLuminance": 114.00140136718592
+      },
+      "drawingWorksAfterRestore": true,
+      "screenshot": "reports/shots/07-context-restored.png"
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "assertions": [
+    {
+      "name": "首屏注入了 __matlab 核验 API",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "三张 2D 小图全部生成",
+      "pass": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "三张卡片标题与说明文字开页可见",
+      "pass": true,
+      "detail": "glaze:高光釉瓷/42字；brush:拉丝金属/43字；matte:磨砂微水泥/45字"
+    },
+    {
+      "name": "首屏未请求 3D 懒加载 chunk",
+      "pass": true,
+      "detail": "assets/index-DeKHH-AD.js, assets/style-CQ5fSXCV.css, /favicon.svg"
+    },
+    {
+      "name": "列表主包保持轻量（JS 原始 < 40KB）",
+      "pass": true,
+      "detail": "assets/index-DeKHH-AD.js 20.23KB"
+    },
+    {
+      "name": "3D 代码独立为懒加载 chunk（>10KB）",
+      "pass": true,
+      "detail": "assets/swatch-stage-B3U9_jNO.js 32.32KB"
+    },
+    {
+      "name": "首屏逐帧节奏正常（采样≥30，p95 间隔 < 50ms）",
+      "pass": true,
+      "detail": "{\"samples\":49,\"fps\":60.2,\"avgMs\":16.62,\"p50Ms\":16.7,\"p95Ms\":16.7,\"p99Ms\":16.8,\"maxMs\":16.8,\"jankyFrames\":0}"
+    },
+    {
+      "name": "首次进入后活动绘制循环 = 1",
+      "pass": true,
+      "detail": "activeLoops=1"
+    },
+    {
+      "name": "首次进入后会话数 = 1",
+      "pass": true,
+      "detail": "alive=1"
+    },
+    {
+      "name": "试片帧计数持续推进",
+      "pass": true,
+      "detail": "5 → 21"
+    },
+    {
+      "name": "首进懒加载了 swatch-stage chunk",
+      "pass": true,
+      "detail": "assets/swatch-stage-B3U9_jNO.js"
+    },
+    {
+      "name": "拖拽改变了光源角度读数",
+      "pass": true,
+      "detail": "before 26/20 → after 72/45"
+    },
+    {
+      "name": "拖拽改变了画布像素（光源确实在动）",
+      "pass": true,
+      "detail": "3599243578 → 2110049156"
+    },
+    {
+      "name": "固定预览图为真实渲染 dataURL 且尺寸正常",
+      "pass": true,
+      "detail": "{\"width\":1110,\"height\":834,\"srcPrefix\":\"data:image/png;base64,\",\"srcKB\":1291}"
+    },
+    {
+      "name": "从固定预览切回实时 3D 成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "首进初始化长任务在可接受范围内（最长 < 2500ms）",
+      "pass": true,
+      "detail": "longTasks=2 个 / 最长 908ms"
+    },
+    {
+      "name": "退出后绘制循环归零",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "退出后试片会话归零",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "退出后舞台画布被移除",
+      "pass": true,
+      "detail": "#stage-host canvas=0"
+    },
+    {
+      "name": "列表只剩 3 张缩略图画布",
+      "pass": true,
+      "detail": "document canvas=3"
+    },
+    {
+      "name": "退出后列表逐帧 p95 < 50ms（文字区不卡）",
+      "pass": true,
+      "detail": "{\"samples\":61,\"fps\":60.9,\"avgMs\":16.42,\"p50Ms\":16.7,\"p95Ms\":16.7,\"p99Ms\":16.8,\"maxMs\":16.8,\"jankyFrames\":0}"
+    },
+    {
+      "name": "退出后事件循环 ping p95 < 30ms",
+      "pass": true,
+      "detail": "p95=5.4 max=5.4"
+    },
+    {
+      "name": "退出后无长任务堆积",
+      "pass": true,
+      "detail": "{\"count\":1,\"totalMs\":105,\"maxMs\":105,\"tasks\":[{\"start\":10010,\"duration\":105}]}"
+    },
+    {
+      "name": "第 1 次进入 glaze：绘制循环恰为 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 1 次进入 glaze：帧仍在推进",
+      "pass": true,
+      "detail": "1→15"
+    },
+    {
+      "name": "第 1 次退出 glaze：循环与会话归零",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 1 次进出计数平衡",
+      "pass": true,
+      "detail": "{\"sessionsCreated\":1,\"sessionsDisposed\":1,\"loopsStarted\":1,\"loopsCancelled\":1,\"contextsCreated\":1,\"contextsDisposed\":1}"
+    },
+    {
+      "name": "第 1 次退出后无残留画布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 2 次进入 brush：绘制循环恰为 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 2 次进入 brush：帧仍在推进",
+      "pass": true,
+      "detail": "1→14"
+    },
+    {
+      "name": "第 2 次退出 brush：循环与会话归零",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 2 次进出计数平衡",
+      "pass": true,
+      "detail": "{\"sessionsCreated\":1,\"sessionsDisposed\":1,\"loopsStarted\":1,\"loopsCancelled\":1,\"contextsCreated\":1,\"contextsDisposed\":1}"
+    },
+    {
+      "name": "第 2 次退出后无残留画布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 3 次进入 matte：绘制循环恰为 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 3 次进入 matte：帧仍在推进",
+      "pass": true,
+      "detail": "1→14"
+    },
+    {
+      "name": "第 3 次退出 matte：循环与会话归零",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 3 次进出计数平衡",
+      "pass": true,
+      "detail": "{\"sessionsCreated\":1,\"sessionsDisposed\":1,\"loopsStarted\":1,\"loopsCancelled\":1,\"contextsCreated\":1,\"contextsDisposed\":1}"
+    },
+    {
+      "name": "第 3 次退出后无残留画布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "连续三次进出：会话创建/销毁各 3",
+      "pass": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "连续三次进出：rAF 循环启动/取消各 3（无叠更新）",
+      "pass": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "连续三次进出：WebGL 上下文创建/释放各 3",
+      "pass": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "三次进出后全局活动循环仍为 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "连点两个试片后只接管后选的 brush",
+      "pass": true,
+      "detail": "activeId=brush"
+    },
+    {
+      "name": "连点后画面只有一个舞台画布/一个循环",
+      "pass": true,
+      "detail": "canvas=1 loops=1"
+    },
+    {
+      "name": "后到的 brush 会话正常出帧",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "先点的 glaze 被中止且未创建会话",
+      "pass": true,
+      "detail": "createdDelta=1"
+    },
+    {
+      "name": "快速开关突发后无打开的舞台",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "快速开关突发后无循环/会话/画布残留",
+      "pass": true,
+      "detail": "{\"open\":false,\"activeLoops\":0,\"aliveSessions\":0,\"canvasLeft\":0,\"createdDelta\":0,\"disposedDelta\":0}"
+    },
+    {
+      "name": "快速开关突发没有创建任何会话（过期内容全部丢弃）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "初始化中退出后舞台关闭且零循环零会话",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "初始化中退出后无画布残留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "被中止的初始化没有留下未释放计数",
+      "pass": true,
+      "detail": "{\"status\":{\"open\":false,\"loops\":0,\"sessions\":0},\"canvasLeft\":0,\"createdDelta\":0,\"disposedDelta\":0,\"matteEvents\":[\"loop-stop\",\"session-dispose\",\"open-intent\",\"open-imported\",\"close\",\"open-aborted\"]}"
+    },
+    {
+      "name": "初始化中止后可重新进入试片并正常出帧",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "能触发 WebGL 上下文丢失事件",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "丢失期间绘制循环不退出（数量仍为 1）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "上下文恢复后重建资源并收到 restored",
+      "pass": true,
+      "detail": "restored=1 errors=0"
+    },
+    {
+      "name": "恢复后当前 brush 试片继续绘制且拖拽生效",
+      "pass": true,
+      "detail": "18958527→3869088603"
+    },
+    {
+      "name": "全程无未捕获页面异常",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "全程无应用级 console error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "最终舞台关闭且零活动循环",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "最终 DOM 无舞台画布残留",
+      "pass": true,
+      "detail": "{\"stageCanvases\":0,\"allCanvases\":3,\"overlayHidden\":true}"
+    }
+  ],
+  "verdict": "pass",
+  "final": {
+    "status": {
+      "counters": {
+        "openIntents": 11,
+        "sessionsCreated": 7,
+        "sessionsDisposed": 7,
+        "loopsStarted": 7,
+        "loopsCancelled": 7,
+        "contextsCreated": 7,
+        "contextsDisposed": 7,
+        "contextsLost": 1,
+        "contextsRestored": 1,
+        "contextErrors": 0
+      },
+      "activeLoops": 0,
+      "aliveSessions": 0,
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "glVersion": "WebGL2 ES 3.00",
+      "slowInitMs": 0,
+      "sessions": [],
+      "events": [
+        {
+          "t": 5146.60000000149,
+          "type": "open-intent",
+          "materialId": "glaze",
+          "detail": "seq=1"
+        },
+        {
+          "t": 5184.10000000149,
+          "type": "open-imported",
+          "materialId": "glaze",
+          "detail": "seq=1"
+        },
+        {
+          "t": 6040.60000000149,
+          "type": "context-created"
+        },
+        {
+          "t": 6056.400000002235,
+          "type": "session-register",
+          "materialId": "glaze",
+          "detail": "swatch-1"
+        },
+        {
+          "t": 6056.400000002235,
+          "type": "loop-start",
+          "materialId": "glaze",
+          "detail": "swatch-1"
+        },
+        {
+          "t": 6123.10000000149,
+          "type": "open-ready",
+          "materialId": "glaze",
+          "detail": "swatch-1"
+        },
+        {
+          "t": 10011.400000002235,
+          "type": "close",
+          "materialId": "glaze",
+          "detail": "seq=2"
+        },
+        {
+          "t": 10011.800000000745,
+          "type": "loop-stop",
+          "materialId": "glaze",
+          "detail": "swatch-1"
+        },
+        {
+          "t": 10115.10000000149,
+          "type": "session-dispose",
+          "materialId": "glaze",
+          "detail": "swatch-1"
+        },
+        {
+          "t": 11814.5,
+          "type": "open-intent",
+          "materialId": "glaze",
+          "detail": "seq=3"
+        },
+        {
+          "t": 11829.5,
+          "type": "open-imported",
+          "materialId": "glaze",
+          "detail": "seq=3"
+        },
+        {
+          "t": 12135.300000000745,
+          "type": "context-created"
+        },
+        {
+          "t": 12137,
+          "type": "session-register",
+          "materialId": "glaze",
+          "detail": "swatch-2"
+        },
+        {
+          "t": 12137,
+          "type": "loop-start",
+          "materialId": "glaze",
+          "detail": "swatch-2"
+        },
+        {
+          "t": 12181.60000000149,
+          "type": "open-ready",
+          "materialId": "glaze",
+          "detail": "swatch-2"
+        },
+        {
+          "t": 14335.800000000745,
+          "type": "close",
+          "materialId": "glaze",
+          "detail": "seq=4"
+        },
+        {
+          "t": 14335.800000000745,
+          "type": "loop-stop",
+          "materialId": "glaze",
+          "detail": "swatch-2"
+        },
+        {
+          "t": 14444.699999999255,
+          "type": "session-dispose",
+          "materialId": "glaze",
+          "detail": "swatch-2"
+        },
+        {
+          "t": 14831.900000002235,
+          "type": "open-intent",
+          "materialId": "brush",
+          "detail": "seq=5"
+        },
+        {
+          "t": 14846.800000000745,
+          "type": "open-imported",
+          "materialId": "brush",
+          "detail": "seq=5"
+        },
+        {
+          "t": 15189.300000000745,
+          "type": "context-created"
+        },
+        {
+          "t": 15191.400000002235,
+          "type": "session-register",
+          "materialId": "brush",
+          "detail": "swatch-3"
+        },
+        {
+          "t": 15191.400000002235,
+          "type": "loop-start",
+          "materialId": "brush",
+          "detail": "swatch-3"
+        },
+        {
+          "t": 15242.699999999255,
+          "type": "open-ready",
+          "materialId": "brush",
+          "detail": "swatch-3"
+        },
+        {
+          "t": 17451.400000002235,
+          "type": "close",
+          "materialId": "brush",
+          "detail": "seq=6"
+        },
+        {
+          "t": 17451.400000002235,
+          "type": "loop-stop",
+          "materialId": "brush",
+          "detail": "swatch-3"
+        },
+        {
+          "t": 17550.60000000149,
+          "type": "session-dispose",
+          "materialId": "brush",
+          "detail": "swatch-3"
+        },
+        {
+          "t": 17948.10000000149,
+          "type": "open-intent",
+          "materialId": "matte",
+          "detail": "seq=7"
+        },
+        {
+          "t": 17963.199999999255,
+          "type": "open-imported",
+          "materialId": "matte",
+          "detail": "seq=7"
+        },
+        {
+          "t": 18279.10000000149,
+          "type": "context-created"
+        },
+        {
+          "t": 18285.900000002235,
+          "type": "session-register",
+          "materialId": "matte",
+          "detail": "swatch-4"
+        },
+        {
+          "t": 18285.900000002235,
+          "type": "loop-start",
+          "materialId": "matte",
+          "detail": "swatch-4"
+        },
+        {
+          "t": 18328.699999999255,
+          "type": "open-ready",
+          "materialId": "matte",
+          "detail": "swatch-4"
+        },
+        {
+          "t": 20507.900000002235,
+          "type": "close",
+          "materialId": "matte",
+          "detail": "seq=8"
+        },
+        {
+          "t": 20507.900000002235,
+          "type": "loop-stop",
+          "materialId": "matte",
+          "detail": "swatch-4"
+        },
+        {
+          "t": 20616.199999999255,
+          "type": "session-dispose",
+          "materialId": "matte",
+          "detail": "swatch-4"
+        },
+        {
+          "t": 20984.10000000149,
+          "type": "open-intent",
+          "materialId": "glaze",
+          "detail": "seq=9"
+        },
+        {
+          "t": 20984.5,
+          "type": "open-intent",
+          "materialId": "brush",
+          "detail": "seq=10"
+        },
+        {
+          "t": 20985.800000000745,
+          "type": "open-imported",
+          "materialId": "glaze",
+          "detail": "seq=9"
+        },
+        {
+          "t": 20985.800000000745,
+          "type": "open-aborted",
+          "materialId": "glaze",
+          "detail": "stale after module import"
+        },
+        {
+          "t": 20985.800000000745,
+          "type": "open-imported",
+          "materialId": "brush",
+          "detail": "seq=10"
+        },
+        {
+          "t": 21332.5,
+          "type": "context-created"
+        },
+        {
+          "t": 21338.699999999255,
+          "type": "session-register",
+          "materialId": "brush",
+          "detail": "swatch-5"
+        },
+        {
+          "t": 21338.699999999255,
+          "type": "loop-start",
+          "materialId": "brush",
+          "detail": "swatch-5"
+        },
+        {
+          "t": 21390.400000002235,
+          "type": "open-ready",
+          "materialId": "brush",
+          "detail": "swatch-5"
+        },
+        {
+          "t": 22340.5,
+          "type": "close",
+          "materialId": "brush",
+          "detail": "seq=11"
+        },
+        {
+          "t": 22340.60000000149,
+          "type": "loop-stop",
+          "materialId": "brush",
+          "detail": "swatch-5"
+        },
+        {
+          "t": 22451.199999999255,
+          "type": "session-dispose",
+          "materialId": "brush",
+          "detail": "swatch-5"
+        },
+        {
+          "t": 22464.10000000149,
+          "type": "open-intent",
+          "materialId": "glaze",
+          "detail": "seq=12"
+        },
+        {
+          "t": 22464.300000000745,
+          "type": "close",
+          "materialId": "glaze",
+          "detail": "seq=13"
+        },
+        {
+          "t": 22464.5,
+          "type": "open-intent",
+          "materialId": "brush",
+          "detail": "seq=14"
+        },
+        {
+          "t": 22464.5,
+          "type": "close",
+          "materialId": "brush",
+          "detail": "seq=15"
+        },
+        {
+          "t": 22464.60000000149,
+          "type": "open-imported",
+          "materialId": "glaze",
+          "detail": "seq=12"
+        },
+        {
+          "t": 22464.60000000149,
+          "type": "open-aborted",
+          "materialId": "glaze",
+          "detail": "stale after module import"
+        },
+        {
+          "t": 22464.60000000149,
+          "type": "open-imported",
+          "materialId": "brush",
+          "detail": "seq=14"
+        },
+        {
+          "t": 22464.60000000149,
+          "type": "open-aborted",
+          "materialId": "brush",
+          "detail": "stale after module import"
+        },
+        {
+          "t": 23983.900000002235,
+          "type": "open-intent",
+          "materialId": "matte",
+          "detail": "seq=16"
+        },
+        {
+          "t": 23984.400000002235,
+          "type": "open-imported",
+          "materialId": "matte",
+          "detail": "seq=16"
+        },
+        {
+          "t": 24129.400000002235,
+          "type": "close",
+          "materialId": "matte",
+          "detail": "seq=17"
+        },
+        {
+          "t": 24312.400000002235,
+          "type": "open-aborted",
+          "materialId": "matte",
+          "detail": "swatch initialization aborted"
+        },
+        {
+          "t": 25782.800000000745,
+          "type": "open-intent",
+          "materialId": "glaze",
+          "detail": "seq=18"
+        },
+        {
+          "t": 25797.199999999255,
+          "type": "open-imported",
+          "materialId": "glaze",
+          "detail": "seq=18"
+        },
+        {
+          "t": 26108,
+          "type": "context-created"
+        },
+        {
+          "t": 26109.699999999255,
+          "type": "session-register",
+          "materialId": "glaze",
+          "detail": "swatch-6"
+        },
+        {
+          "t": 26109.699999999255,
+          "type": "loop-start",
+          "materialId": "glaze",
+          "detail": "swatch-6"
+        },
+        {
+          "t": 26156.800000000745,
+          "type": "open-ready",
+          "materialId": "glaze",
+          "detail": "swatch-6"
+        },
+        {
+          "t": 27373.60000000149,
+          "type": "close",
+          "materialId": "glaze",
+          "detail": "seq=19"
+        },
+        {
+          "t": 27373.699999999255,
+          "type": "loop-stop",
+          "materialId": "glaze",
+          "detail": "swatch-6"
+        },
+        {
+          "t": 27477.199999999255,
+          "type": "session-dispose",
+          "materialId": "glaze",
+          "detail": "swatch-6"
+        },
+        {
+          "t": 27515.400000002235,
+          "type": "open-intent",
+          "materialId": "brush",
+          "detail": "seq=20"
+        },
+        {
+          "t": 27529.900000002235,
+          "type": "open-imported",
+          "materialId": "brush",
+          "detail": "seq=20"
+        },
+        {
+          "t": 27840.300000000745,
+          "type": "context-created"
+        },
+        {
+          "t": 27842,
+          "type": "session-register",
+          "materialId": "brush",
+          "detail": "swatch-7"
+        },
+        {
+          "t": 27842,
+          "type": "loop-start",
+          "materialId": "brush",
+          "detail": "swatch-7"
+        },
+        {
+          "t": 27890.10000000149,
+          "type": "open-ready",
+          "materialId": "brush",
+          "detail": "swatch-7"
+        },
+        {
+          "t": 28272.699999999255,
+          "type": "context-lost",
+          "materialId": "brush"
+        },
+        {
+          "t": 28816.900000002235,
+          "type": "context-restored",
+          "materialId": "brush"
+        },
+        {
+          "t": 31078.300000000745,
+          "type": "close",
+          "materialId": "brush",
+          "detail": "seq=21"
+        },
+        {
+          "t": 31078.300000000745,
+          "type": "loop-stop",
+          "materialId": "brush",
+          "detail": "swatch-7"
+        },
+        {
+          "t": 31156.300000000745,
+          "type": "session-dispose",
+          "materialId": "brush",
+          "detail": "swatch-7"
+        }
+      ],
+      "open": false,
+      "activeId": null,
+      "mode": "live"
+    },
+    "dom": {
+      "stageCanvases": 0,
+      "allCanvases": 3,
+      "overlayHidden": true
+    }
+  }
+}

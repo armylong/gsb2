@@ -1,0 +1,18 @@
+{
+  "name": "material-light-coupons",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "表面材质光照试片 —— 三种程序生成表面的可交互光照演示（Vite + TypeScript + 原生 WebGL2）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "measure": "node scripts/measure.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}

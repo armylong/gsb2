@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="表面材质光照试片：三种程序生成表面（高光釉瓷、拉丝金属、磨砂微水泥）的可交互光照演示。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>表面材质光照试片 · Material Light Coupons</title>
+  </head>
+  <body>
+    <div class="page" id="page">
+      <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40">
+            <defs>
+              <radialGradient id="brandLight" cx="32%" cy="28%" r="75%">
+                <stop offset="0%" stop-color="#ffd9a0" />
+                <stop offset="45%" stop-color="#b98a52" />
+                <stop offset="100%" stop-color="#2b2f3a" />
+              </radialGradient>
+            </defs>
+            <rect x="3" y="3" width="34" height="34" rx="9" fill="url(#brandLight)" />
+            <circle cx="13" cy="12" r="3.4" fill="#fff6e6" opacity="0.9" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">MATERIAL LIGHT LAB · 光照试片</p>
+          <h1>表面材质的光照试片</h1>
+          <p class="lede">三张程序生成的材质试片：同一束可拖动的主光源下，观察釉面的锐利高光、拉丝金属的各向异性拖尾，以及哑光石材的柔和漫反射。</p>
+        </div>
+        <div class="header-meta" aria-label="页面说明">
+          <span class="meta-chip">3 种程序生成表面</span>
+          <span class="meta-chip">列表轻量 · 3D 按需加载</span>
+          <span class="meta-chip">光源仅在试片内可拖动</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="gallery-section" aria-labelledby="gallery-title">
+          <div class="section-head">
+            <h2 id="gallery-title">选择一张试片</h2>
+            <p>小图与材质说明已直接呈现；点击卡片进入 3D 试片后，才可拖动光源并回看固定基准预览。</p>
+          </div>
+
+          <div class="card-grid" id="gallery">
+            <article class="material-card" data-id="glaze" tabindex="0" role="button"
+                     aria-label="进入 01 高光釉瓷 3D 试片" aria-haspopup="dialog">
+              <div class="card-thumb" data-thumb="glaze">
+                <span class="card-index">01</span>
+                <span class="card-enter">进入 3D ↗</span>
+              </div>
+              <div class="card-body">
+                <h3>高光釉瓷</h3>
+                <p class="card-en">Glazed Ceramic · 清漆层</p>
+                <p class="card-desc">温润象牙白胎体覆盖一层低粗糙度透明釉，主光在表面收成紧实的高光点，边缘带菲涅耳亮边。</p>
+                <dl class="card-specs">
+                  <div><dt>粗糙度</dt><dd>0.16</dd></div>
+                  <div><dt>金属度</dt><dd>0.00</dd></div>
+                  <div><dt>清漆</dt><dd>1.00</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="material-card" data-id="brush" tabindex="0" role="button"
+                     aria-label="进入 02 拉丝金属 3D 试片" aria-haspopup="dialog">
+              <div class="card-thumb" data-thumb="brush">
+                <span class="card-index">02</span>
+                <span class="card-enter">进入 3D ↗</span>
+              </div>
+              <div class="card-body">
+                <h3>拉丝金属</h3>
+                <p class="card-en">Brushed Aluminum · 各向异性</p>
+                <p class="card-desc">沿单一方向研磨出的细密槽纹把高光拉成一条沿纹理走向的光带，转动光源时拖尾方向随之变化。</p>
+                <dl class="card-specs">
+                  <div><dt>粗糙度</dt><dd>0.32</dd></div>
+                  <div><dt>金属度</dt><dd>1.00</dd></div>
+                  <div><dt>各向异性</dt><dd>0.85</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="material-card" data-id="matte" tabindex="0" role="button"
+                     aria-label="进入 03 磨砂微水泥 3D 试片" aria-haspopup="dialog">
+              <div class="card-thumb" data-thumb="matte">
+                <span class="card-index">03</span>
+                <span class="card-enter">进入 3D ↗</span>
+              </div>
+              <div class="card-body">
+                <h3>磨砂微水泥</h3>
+                <p class="card-en">Matte Mineral · 粗糙漫反射</p>
+                <p class="card-desc">水泥基料混入粗细骨料，噪声凹凸打散光线，高光宽而柔和，明暗过渡平缓，最适合观察漫反射层次。</p>
+                <dl class="card-specs">
+                  <div><dt>粗糙度</dt><dd>0.86</dd></div>
+                  <div><dt>金属度</dt><dd>0.00</dd></div>
+                  <div><dt>凹凸强度</dt><dd>强</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <div class="gallery-foot">
+            <p class="tip-line"><span class="tip-dot" aria-hidden="true"></span>提示：首次打开试片需要下载并初始化 3D 模块、生成程序化纹理，可能停顿一两秒；退出后列表始终保持流畅。</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>所有表面均由 TypeScript + WebGL2 程序化生成，无外部图片或模型资源 · 3D 渲染代码与纹理生成逻辑在首次打开试片时按需加载</p>
+      </footer>
+    </div>
+
+    <!-- 3D 试片舞台：DOM 骨架随首屏 HTML 下发，重活全部在懒加载模块里 -->
+    <div id="stage-overlay" class="stage-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="stage-name">
+      <div class="stage-shell">
+        <header class="stage-topbar">
+          <button type="button" id="btn-back" class="btn btn-back">
+            <span aria-hidden="true">←</span> 返回列表
+          </button>
+          <div class="stage-title">
+            <span id="stage-index" class="stage-index">01</span>
+            <div>
+              <h2 id="stage-name">高光釉瓷</h2>
+              <p id="stage-en" class="stage-en">Glazed Ceramic</p>
+            </div>
+          </div>
+          <div class="stage-modes" role="group" aria-label="视图模式">
+            <button type="button" id="mode-live" class="mode-btn is-active" aria-pressed="true">实时 3D</button>
+            <button type="button" id="mode-fixed" class="mode-btn" aria-pressed="false">固定预览图</button>
+          </div>
+        </header>
+
+        <div class="stage-body">
+          <div class="stage-viewport" id="stage-viewport">
+            <div id="stage-host" class="stage-host"></div>
+            <img id="fixed-preview" class="fixed-preview" alt="当前材质在基准光源角度下的固定预览图" hidden />
+
+            <div id="stage-loading" class="stage-loading" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <p id="stage-loading-text">正在加载 3D 试片模块并生成程序化纹理…</p>
+              <p class="loading-sub">首次进入需要编译着色器，稍等片刻；可随时点「返回列表」</p>
+            </div>
+
+            <div id="stage-error" class="stage-error" hidden role="alert">
+              <p class="error-title">3D 试片暂时无法启动</p>
+              <p id="stage-error-text">当前浏览器未提供可用的 WebGL2 绘制环境。</p>
+              <button type="button" class="btn btn-back" id="btn-error-back">返回列表</button>
+            </div>
+
+            <div class="hud" id="hud" aria-hidden="true">
+              <span id="hud-fps" class="hud-item">-- fps</span>
+              <span id="hud-light" class="hud-item">方位 26° · 仰角 20°</span>
+              <span id="hud-loops" class="hud-item">绘制循环 1</span>
+            </div>
+            <p class="drag-hint" id="drag-hint">在画面上按住拖动即可旋转主光源</p>
+          </div>
+
+          <aside class="stage-panel" aria-label="试片控制与讲解">
+            <section class="panel-block">
+              <h3>光源控制</h3>
+              <div class="control-row">
+                <label for="light-az">方位角 <output id="out-az" for="light-az">26°</output></label>
+                <input id="light-az" type="range" min="0" max="360" step="1" value="26" />
+              </div>
+              <div class="control-row">
+                <label for="light-el">仰角 <output id="out-el" for="light-el">20°</output></label>
+                <input id="light-el" type="range" min="-15" max="85" step="1" value="20" />
+              </div>
+              <div class="control-row">
+                <label for="light-int">光强 <output id="out-int" for="light-int">1.0×</output></label>
+                <input id="light-int" type="range" min="0.4" max="2" step="0.05" value="1" />
+              </div>
+              <button type="button" id="btn-reset-light" class="btn btn-soft">重置为基准光源</button>
+            </section>
+
+            <section class="panel-block">
+              <h3>讲解要点</h3>
+              <ul id="notes-list" class="notes-list"></ul>
+            </section>
+
+            <section class="panel-block">
+              <h3>表面参数</h3>
+              <dl id="panel-meta" class="panel-meta"></dl>
+            </section>
+
+            <section class="panel-block panel-debug">
+              <h3>运行状态</h3>
+              <p class="debug-line"><span>活动绘制循环</span><strong id="dbg-loops">0</strong></p>
+              <p class="debug-line"><span>活动试片会话</span><strong id="dbg-sessions">0</strong></p>
+              <p class="debug-line"><span>WebGL 上下文</span><strong id="dbg-contexts">0</strong></p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
