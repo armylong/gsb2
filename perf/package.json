@@ -1,0 +1,13 @@
+{
+  "name": "magnifier-perf-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "真实浏览器性能测量: CDP tracing + rAF 掉帧 + LayoutShift, 归因到每次放大镜交互",
+  "scripts": {
+    "test": "node run-perf.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

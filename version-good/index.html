@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然标本页 · 优化版（transform 合成层放大镜）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-header__kicker">昆虫纲 · 馆藏数字标本</p>
+    <h1 class="site-header__title">自然标本细节观察</h1>
+    <p class="site-header__sub">默认是静态介绍页；<strong>按住标本图</strong>才加载高清图并出现放大镜，松开即收起。键盘用户可聚焦图片后按 Enter 打开，方向键移动，<kbd>Esc</kbd> 收起。</p>
+  </header>
+
+  <main class="page">
+    <!-- 标本 1 -->
+    <article class="specimen" id="specimen-beetle">
+      <h2 class="specimen__name">中华步甲 <em class="specimen__latin">Carabus sinensis</em></h2>
+      <p class="specimen__meta">鞘翅目 · 步甲科 · 馆藏编号 INS-2024-0117 · 采集地：浙江天目山</p>
+      <div class="specimen__layout">
+        <figure class="zoom-region" id="zoom-beetle" tabindex="0"
+                data-high="../assets/beetle-high.svg"
+                aria-label="中华步甲标本图。按住查看高清细节，或按 Enter 打开放大镜、方向键移动、加减号缩放、Esc 收起。">
+          <img class="zoom-region__img" src="../assets/beetle-low.svg"
+               alt="中华步甲标本低清图，标注了头部复眼、鞘翅刻点与步行足三个观察点"
+               width="960" height="720">
+          <figcaption class="zoom-region__caption">
+            <span class="zoom-region__hint">按住查看高清细节</span>
+            <span class="zoom-region__hint zoom-region__hint--kbd">Enter 打开 · 方向键移动 · Esc 收起</span>
+          </figcaption>
+        </figure>
+        <div class="specimen__text">
+          <h3>形态概述</h3>
+          <p>中华步甲是一种生活在温带落叶林下的捕食性甲虫，成虫体长通常在 26 至 35 毫米之间，通体漆黑并带弱铜色光泽。其鞘翅愈合、后翅退化，丧失飞行能力，依靠六条修长的步行足在地表快速奔走，是森林凋落物层里重要的捕食者。</p>
+          <p>头部前口式，上颚发达呈钳状，适合咬住蚯蚓、蛞蝓以及其他小型节肢动物。复眼位于头部两侧，呈肾形隆起；触角丝状、共十一节，平时向前平伸，用于感知猎物留下的化学痕迹。</p>
+          <h3>鞘翅刻点</h3>
+          <p>鞘翅背面具有规则排列的刻点沟，每条沟内分布着密集的微小刻点，刻点之间生有不易察觉的细毛。刻点的密度、排列行数以及沟间带的光泽差异，是步甲属近似种分类鉴定的关键依据，需要借助放大观察才能稳定比较。</p>
+          <p>标本采集后通常经过展翅、整姿与干燥处理，鞘翅表面的光泽会随保存年限增加而逐渐变暗，因此数字高清采集成为保留模式标本细节的重要手段。</p>
+          <h3>生活史与栖息</h3>
+          <p>成虫在春末至秋季活动频繁，白天藏匿于石块、朽木与苔藓之下，夜间外出觅食。雌虫将卵单粒产于湿润的土壤缝隙中，幼虫共经历三个龄期，以土壤中的小型无脊椎动物为食，老熟后在土室内化蛹。</p>
+          <p>在森林生态系统中，步甲对环境变化较为敏感，被广泛用作林地健康状况的指示生物。林地碎片化、地表枯落物清理以及广谱杀虫剂的使用，都会显著改变其种群密度。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 标本 2 -->
+    <article class="specimen" id="specimen-butterfly">
+      <h2 class="specimen__name">金斑喙凤蝶 <em class="specimen__latin">Teinopalpus aureus</em></h2>
+      <p class="specimen__meta">鳞翅目 · 凤蝶科 · 馆藏编号 INS-2024-0203 · 采集地：福建武夷山</p>
+      <div class="specimen__layout">
+        <figure class="zoom-region" id="zoom-butterfly" tabindex="0"
+                data-high="../assets/butterfly-high.svg"
+                aria-label="金斑喙凤蝶标本图。按住查看高清细节，或按 Enter 打开放大镜、方向键移动、加减号缩放、Esc 收起。">
+          <img class="zoom-region__img" src="../assets/butterfly-low.svg"
+               alt="金斑喙凤蝶标本低清图，标注了前翅翅脉、后翅鳞片与胸部三个观察点"
+               width="960" height="720">
+          <figcaption class="zoom-region__caption">
+            <span class="zoom-region__hint">按住查看高清细节</span>
+            <span class="zoom-region__hint zoom-region__hint--kbd">Enter 打开 · 方向键移动 · Esc 收起</span>
+          </figcaption>
+        </figure>
+        <div class="specimen__text">
+          <h3>形态概述</h3>
+          <p>金斑喙凤蝶是大型凤蝶，翅展可达 90 至 110 毫米。雄蝶翅面底色黑褐，密布金绿色鳞粉，后翅具一块醒目的金黄色大斑，外缘尾突细长；雌蝶体色偏淡，斑纹更舒展，是中国最具代表性的珍稀蝶类之一。</p>
+          <p>其胸部强壮、背侧隆起，支撑着高速振翅所需的发达肌肉。停歇时双翅常竖立合拢，仅露出暗色的翅反面，是密林树冠层中极佳的保护色。</p>
+          <h3>翅脉与鳞片</h3>
+          <p>凤蝶的前后翅由膜质翅面与坚硬的翅脉构成，翅脉既是支撑结构，也是气管与神经的通道。放大观察可见翅面被层层叠叠的鳞片覆盖，每一枚鳞片都是特化的刚毛，靠细微的结构色与色素共同呈现金属光泽。</p>
+          <p>鳞片极易因触碰而脱落，因此模式标本的采集与整姿要求极为精细。高清数字影像可以在不接触标本的前提下，永久保存翅脉分叉方式、鳞粉排列与斑纹边界等鉴定特征。</p>
+          <h3>生活史与保护</h3>
+          <p>一年一代，成虫多见于海拔千米以上的常绿阔叶林，飞行迅速而警觉，常在树冠顶部活动，野外观察十分困难。幼虫以木兰科植物叶片为食，低龄幼虫拟态鸟粪，老熟幼虫在枝条上化蛹越冬。</p>
+          <p>由于分布狭窄、种群密度低且栖息地持续退化，该种被列为国家一级保护野生动物。合法馆藏标本几乎全部来自历史采集，数字孪生与高清影像共享因此成为科研与科普的主要途径。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="specimen specimen--notes">
+      <h2>观察记录与馆藏说明</h2>
+      <p>本页所有影像均为本地资源，默认仅加载低清概览图。高清影像单张包含数千个绘制节点，只在观察者主动按住图片或通过键盘唤起放大镜时才发起请求，避免静态阅读时浪费带宽与绘制资源。</p>
+      <p>放大镜为固定定位的独立合成层，其出现、移动与收起均不改变文档流：正文段落的位置在任意次缩放与关闭之后保持不变。缩放以指针所在的标本点为中心，连续缩放时观察点不会漂移。</p>
+      <p>若在高清图加载过程中松开指针，放大镜立即收起，迟到的图片响应只会进入本地缓存而不会重新弹出界面；按住状态下滑向另一块标本区域时，放大镜平滑切换到该区域的影像，操作不中断，页面文字也始终可以正常滚动。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>自然标本数字观察项目 · 本地静态页面 · 无第三方运行时依赖</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

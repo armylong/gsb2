@@ -1,0 +1,207 @@
+/* ===== 基础阅读样式(与优化版一致) ===== */
+:root {
+  --ink: #2b2118;
+  --ink-soft: #5c4d3d;
+  --paper: #f7f3e9;
+  --card: #fffdf6;
+  --line: #d9cfb8;
+  --accent: #7a1f1f;
+  --shadow: 0 18px 44px rgba(43, 33, 24, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.75;
+}
+
+.site-header {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 16px;
+}
+.site-header__kicker {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
+.site-header__title { margin: 0 0 12px; font-size: 34px; }
+.site-header__sub { margin: 0; color: var(--ink-soft); max-width: 72ch; }
+.site-header__banner {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid #c9a14b;
+  border-radius: 8px;
+  background: #fbf0d8;
+  color: #6b4e16;
+  font-size: 14px;
+}
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fff;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.page { max-width: 1080px; margin: 0 auto; padding: 8px 24px 64px; }
+
+.specimen {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  margin: 28px 0;
+}
+.specimen__name { margin: 0 0 4px; font-size: 26px; }
+.specimen__latin { font-style: italic; font-weight: 400; color: var(--ink-soft); font-size: 18px; }
+.specimen__meta { margin: 0 0 20px; font-size: 13px; color: var(--ink-soft); }
+
+.specimen__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .specimen__layout { grid-template-columns: 1fr; }
+}
+
+.specimen__text h3 { margin: 18px 0 6px; font-size: 18px; }
+.specimen__text p { margin: 0 0 10px; }
+
+.zoom-region {
+  margin: 0;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  cursor: zoom-in;
+  background: #ece4d2;
+}
+.zoom-region:focus-visible { box-shadow: 0 0 0 3px rgba(122, 31, 31, 0.35); }
+.zoom-region.is-active { cursor: none; }
+
+.zoom-region__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zoom-region__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(transparent, rgba(20, 14, 8, 0.72));
+  color: #f5efe1;
+  font-size: 13px;
+  pointer-events: none;
+}
+.zoom-region__hint--kbd { opacity: 0.85; }
+@media (max-width: 640px) { .zoom-region__hint--kbd { display: none; } }
+
+/* =====================================================================
+ * 对照版放大镜 —— 刻意保留的性能反模式, 勿照抄:
+ *  1) position: absolute, 挂在文档流里; 开合靠 width/height/top/left 过渡 -> 逐帧 layout
+ *  2) 打开时额外插入一个同尺寸占位 div 推高页面 -> 文档几何变化, LayoutShift
+ *  3) JS 每次移动先 getBoundingClientRect() 再立刻写样式 -> 强制同步布局
+ *  4) 高清层 <img> 直接改 width/height 属性做缩放, 不使用合成层
+ * ===================================================================== */
+.magnifier {
+  /* 反模式 1: absolute 相对文档定位, 开合走 width/height/top/left 过渡 -> 逐帧 layout
+     (优化版对照: fixed + transform, 不进入文档流) */
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid #fffdf6;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1000;
+  background: #241c12;
+  top: 0;
+  left: 0;
+  /* 几何属性全部参与过渡: 每帧都要重新排版 */
+  transition: width 180ms ease, height 180ms ease, top 180ms ease, left 180ms ease, opacity 140ms ease;
+  opacity: 0;
+}
+.magnifier.is-open {
+  width: 240px;
+  height: 240px;
+  opacity: 1;
+}
+.magnifier__layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-color: #241c12;
+}
+.magnifier__layer--low { opacity: 0.55; }
+.magnifier__layer--high { opacity: 0; transition: opacity 120ms ease; }
+.magnifier__layer--high.is-ready { opacity: 1; }
+
+.magnifier__loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f5efe1;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.magnifier__loader::before {
+  content: "";
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(245, 239, 225, 0.35);
+  border-top-color: #f5efe1;
+  animation: magnifier-spin 700ms linear infinite;
+}
+.magnifier.is-loaded .magnifier__loader { display: none; }
+
+.magnifier__badge {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(20, 14, 8, 0.72);
+  color: #f5efe1;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 反模式 2: 占位节点占据真实文档高度, 插入/移除都会推挤后续内容
+   插在 figure 之外(用 insertAdjacentElement afterend), 跨满 grid 两列 */
+.magnifier-spacer {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 260px;
+  margin-top: 12px;
+  border: 2px dashed #b98f4e;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #8a6a2c;
+  font-size: 13px;
+  background: #fbf0d8;
+}
+
+@keyframes magnifier-spin { to { transform: rotate(360deg); } }
