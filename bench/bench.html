@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>满量绘制 vs 优化产物 · 同数据基准</title>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <style>
+      body { padding: 18px 22px 40px; max-width: 1200px; margin: 0 auto; }
+      h1 { font-size: 22px; margin-bottom: 4px; }
+      .lede { color: var(--ink-secondary); font-size: 13px; margin-bottom: 14px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .cell { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-1); padding: 8px; }
+      .cell h2 { font-size: 13px; margin: 4px 6px 6px; }
+      .cell iframe { width: 100%; height: 560px; border: 0; border-radius: 8px; background: var(--surface-page); }
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 14px; }
+      .stat { border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px; background: var(--surface-1); }
+      .stat .k { font-size: 11px; color: var(--ink-muted); }
+      .stat .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .log { margin-top: 14px; font-size: 12px; color: var(--ink-secondary); white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <h1>满量绘制与优化产物 · 相同数据</h1>
+    <p class="lede">
+      左右两个细曲线入口使用同一份确定性读数（批次 A 对照批次 B）。左：发布用的抽稀路径；右：每一帧遍历窗口内全部读数。
+      本页仅供肉眼对照；数字请跑 <code>npm run bench</code> —— 它把两侧分开、逐侧测量，避免两个 frame 抢同一条主线程。
+    </p>
+    <div class="grid">
+      <div class="cell"><h2>优化产物 · 按列 min/max</h2><iframe id="opt" src="../detail.html?batch=A&compare=B&mode=optimized"></iframe></div>
+      <div class="cell"><h2>满量绘制 · 全部读数</h2><iframe id="full" src="../detail.html?batch=A&compare=B&mode=full"></iframe></div>
+    </div>
+    
+    <div class="log" id="log"></div>
+    <script type="module" src="/bench/bench.ts"></script>
+  </body>
+</html>

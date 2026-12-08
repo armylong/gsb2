@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>食品烘干 · 批次总览</title>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/home.css" />
+  </head>
+  <body class="home">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="brand-title">烘干曲线对读台</p>
+          <p class="brand-sub">本地样本 · 1 秒采样 · 每批次 100 000 条读数</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <p class="ready-note" id="home-ready" role="status">名称载入中…</p>
+        <button type="button" class="ghost" id="theme-toggle">切换明暗</button>
+      </div>
+    </header>
+
+    <main id="home-main">
+      <section class="intro">
+        <div>
+          <h1>三批苹果片，同一套读数口径</h1>
+          <p class="lede">
+            总览先给出批次名与摘要；细曲线在独立入口里打开，可拖范围、可对读两个批次。拖动期间按最新选择更新，
+            定位线能回查到原始读数。
+          </p>
+        </div>
+        <div class="summary-strip" id="batch-summary"></div>
+      </section>
+
+      <section class="table-card" aria-labelledby="batch-table-title">
+        <div class="card-head">
+          <h2 id="batch-table-title">批次一览</h2>
+          <p class="card-note">点击批次名进入细曲线 · Esc 返回总览</p>
+        </div>
+        <div class="table-scroll">
+          <table class="batch-table">
+            <thead>
+              <tr>
+                <th scope="col">批次</th>
+                <th scope="col">采样点</th>
+                <th scope="col">时长</th>
+                <th scope="col">覆盖率</th>
+                <th scope="col">终点含水率</th>
+                <th scope="col">曲线形状</th>
+              </tr>
+            </thead>
+            <tbody id="batch-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="notes">
+        <h2>读数说明</h2>
+        <ul>
+          <li>含水率是湿基比，0–100% 与读数一致；图表按原始读数绘制，不做跨点平均。</li>
+          <li>断档为采样器丢数，区间内无读数；细曲线里以底色条带标出，指针停在那里显示“断档”。</li>
+          <li>总览摘要由 worker 计算；本页不构建 100 000 条读数数组。</li>
+        </ul>
+      </section>
+    </main>
+
+    <section class="detail-frame-host" id="detail-frame-host" hidden>
+      <div class="detail-toolbar">
+        <p class="detail-note" id="detail-note">细曲线</p>
+        <button type="button" class="ghost" id="detail-close">返回总览</button>
+      </div>
+      <!-- Detail frame is created on enter and removed on leave (src/light/main.ts). -->
+    </section>
+
+    <script type="module" src="/src/light/main.ts"></script>
+  </body>
+</html>

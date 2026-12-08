@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>细曲线对读</title>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/detail.css" />
+  </head>
+  <body class="detail">
+    <header class="detail-head">
+      <div class="detail-title">
+        <p class="eyebrow">细曲线对读</p>
+        <h1 id="batch-title">批次</h1>
+        <p class="window-copy" id="window-copy">—</p>
+      </div>
+      <div class="detail-tools" role="toolbar" aria-label="视图工具">
+        <button type="button" id="tool-brush" aria-pressed="false" title="拖动选区（也可按住 Shift 拖动）">选区</button>
+        <button type="button" id="tool-pin" aria-pressed="false" title="点图放置定位线">定位线</button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button type="button" id="tool-zoom-in" title="放大 ( + )">放大</button>
+        <button type="button" id="tool-zoom-out" title="缩小 ( - )">缩小</button>
+        <button type="button" id="tool-reset" title="全范围 ( 0 )">全范围</button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button type="button" id="theme-toggle">明暗</button>
+      </div>
+    </header>
+
+    <section class="batch-switch" aria-label="批次">
+      <div class="switch-group">
+        <span class="switch-label">主批次</span>
+        <div class="chip-row">
+          <button type="button" class="chip" data-batch="A" aria-pressed="false">A</button>
+          <button type="button" class="chip" data-batch="B" aria-pressed="false">B</button>
+          <button type="button" class="chip" data-batch="C" aria-pressed="false">C</button>
+        </div>
+      </div>
+      <div class="switch-group">
+        <span class="switch-label">对照</span>
+        <div class="chip-row">
+          <button type="button" class="chip chip-ghost" data-compare="A" aria-pressed="false">A</button>
+          <button type="button" class="chip chip-ghost" data-compare="B" aria-pressed="false">B</button>
+          <button type="button" class="chip chip-ghost" data-compare="C" aria-pressed="false">C</button>
+        </div>
+      </div>
+      <p class="switch-hint">点“对照”选中第二个批次；再点一次取消。</p>
+    </section>
+
+    <section class="plot-card">
+      <div class="plot-stage" id="plot-stage">
+        <canvas id="plot" role="img" aria-label="两个批次的含水率曲线，可拖动或滚轮缩放"></canvas>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+      <div class="navigator-wrap">
+        <canvas id="navigator" role="img" aria-label="整段批次缩略图，拖动可平移窗口"></canvas>
+      </div>
+      <div class="plot-foot">
+        <p class="window-readout" id="window-readout">—</p>
+        <p class="points-readout" id="points-readout">—</p>
+        <p class="perf-hud" id="perf-hud" hidden></p>
+      </div>
+    </section>
+
+    <section class="inspector">
+      <article class="panel" id="stat-primary" aria-label="主批次摘要"></article>
+      <article class="panel" id="stat-compare" aria-label="对照批次摘要"></article>
+      <article class="panel panel-wide" aria-labelledby="selection-title">
+        <h2 id="selection-title">选区</h2>
+        <p class="panel-empty" id="selection-empty">按住 Shift 拖动，或先开“选区”再拖动。</p>
+        <div id="selection-readout" hidden></div>
+      </article>
+      <article class="panel panel-wide" aria-labelledby="reading-title">
+        <div class="panel-head">
+          <h2 id="reading-title">当前窗口读数</h2>
+          <p class="panel-note" id="reading-note">窗口收窄到足够短时，这里列出区间内的全部原始读数；否则给出等距抽样与极值。</p>
+        </div>
+        <div class="reading-scroll">
+          <table class="pin-table">
+            <thead>
+              <tr>
+                <th scope="col">批次</th>
+                <th scope="col">原始索引</th>
+                <th scope="col">时刻</th>
+                <th scope="col">含水率</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="reading-rows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel panel-wide" aria-labelledby="pin-title">
+        <div class="panel-head">
+          <h2 id="pin-title">定位线</h2>
+          <button type="button" class="text-button" id="pin-clear">清空</button>
+        </div>
+        <p class="panel-empty" id="pin-empty">还没有定位线。开“定位线”后点图，读数会记进这张表。</p>
+        <div class="pin-scroll">
+          <table class="pin-table">
+            <thead>
+              <tr>
+                <th scope="col">批次</th>
+                <th scope="col">原始索引</th>
+                <th scope="col">时刻</th>
+                <th scope="col">含水率</th>
+                <th scope="col">来源</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="pin-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <script type="module" src="/src/detail/main.ts"></script>
+  </body>
+</html>
