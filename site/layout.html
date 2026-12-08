@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>版式说明 · 本地食材标签词典</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <h1>版式说明<span class="seal">LAYOUT GUIDE</span></h1>
+        <p>本页是与词条页完全独立的第二页：独立 HTML、独立脚本 <code>assets/layout.js</code>，只共用同一份记录 SDK。</p>
+      </div>
+      <nav class="site-nav">
+        <a class="nav-link" href="index.html">📖 回到词典（直接链接）</a>
+        <a class="nav-link" href="logs.html">📊 访问记录</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout-page">
+    <div class="layout-layout">
+      <aside class="toc" aria-label="本页目录">
+        <h2>目录</h2>
+        <ul>
+          <li><a class="toc-link" href="#sec-structure">1. 页面结构</a></li>
+          <li><a class="toc-link" href="#sec-grid">2. 栅格与宽度</a></li>
+          <li><a class="toc-link" href="#sec-color">3. 色彩令牌</a></li>
+          <li><a class="toc-link" href="#sec-type">4. 字体排版</a></li>
+          <li><a class="toc-link" href="#sec-space">5. 间距与层级</a></li>
+          <li><a class="toc-link" href="#sec-toolbar">6. 粘性工具栏</a></li>
+          <li><a class="toc-link" href="#sec-card">7. 词条卡片</a></li>
+          <li><a class="toc-link" href="#sec-restore">8. 后退与状态恢复</a></li>
+          <li><a class="toc-link" href="#sec-read">9. 怎么读实验记录</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h1>食材词典的版式与交互说明</h1>
+        <p class="lead">这是一份给实验者看的版式文档：它解释词条页长什么样、状态保存在哪里，以及为什么从本页后退时，词典页可能被浏览器原样恢复，也可能被重新加载、把释义代码再跑一遍。读完后请用浏览器后退回到词典页。</p>
+
+        <h2 id="sec-structure">1. 页面结构</h2>
+        <p>词条页 <code>index.html</code> 是典型的“头部 + 粘性工具栏 + 长列表 + 页脚”单栏文档结构，没有 SPA 路由、没有前端框架：</p>
+        <div class="wireframe" aria-hidden="true">
+          <div class="wf-row wf-header wf-box">站点头部：标题 / 实验状态条 / 两个页面链接</div>
+          <div class="wf-row wf-toolbar wf-box">粘性工具栏：搜索框 + 重置 + 分类 chips + 结果计数</div>
+          <div class="wf-row">
+            <div class="wf-list">
+              <div class="wf-card">词条卡片 #1（行：菜名 / 拼音 / 分类 / 标签 / 展开按钮）</div>
+              <div class="wf-card">词条卡片 #2 …… 共 78 条，页面足够长以产生真实滚动</div>
+              <div class="wf-card">词条卡片 #3（展开后出现释义正文与事实信息）</div>
+              <div class="wf-card">……</div>
+            </div>
+          </div>
+          <div class="wf-row wf-box" style="height:38px;align-items:center;">页脚：实验说明</div>
+        </div>
+        <p>右下角的深色「访问记录」面板由共享脚本 <code>recorder.js</code> 注入，不属于词典业务模块；它在两个页面上以同样的方式工作。</p>
+
+        <h2 id="sec-grid">2. 栅格与宽度</h2>
+        <p>内容容器 <code>.wrap</code> 最大宽度 <code>1000px</code>，左右内边距 <code>20px</code>，在宽屏居中；工具栏使用同一容器，因此筛选条与列表左缘对齐。版式页自身采用 <code>210px + 1fr</code> 的双栏网格：左侧目录在桌面端 <code>position: sticky; top: 84px</code>，窄屏（≤860px）自动变为顶部横向目录。</p>
+        <pre><code>.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.layout-layout { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 34px; }
+@media (max-width: 860px) { .layout-layout { grid-template-columns: 1fr; } }</code></pre>
+
+        <h2 id="sec-color">3. 色彩令牌</h2>
+        <p>整体是“纸质词典”质感：米纸底色、墨色文字、陶土橙作为唯一强调色；八个分类各有一组低饱和徽章色，仅用于分类识别，不参与交互强调。</p>
+        <div class="token-grid">
+          <div class="token"><div class="swatch" style="background:#f5f0e6"></div>paper <code>#f5f0e6</code></div>
+          <div class="token"><div class="swatch" style="background:#fffdf7"></div>card <code>#fffdf7</code></div>
+          <div class="token"><div class="swatch" style="background:#28231b"></div>ink <code>#28231b</code></div>
+          <div class="token"><div class="swatch" style="background:#b4451f"></div>accent 陶土橙 <code>#b4451f</code></div>
+          <div class="token"><div class="swatch" style="background:#1f6f63"></div>teal <code>#1f6f63</code></div>
+          <div class="token"><div class="swatch" style="background:#211d17"></div>panel 深墨 <code>#211d17</code></div>
+        </div>
+
+        <h2 id="sec-type">4. 字体排版</h2>
+        <p>菜名与页面大标题使用衬线栈（Songti / Noto Serif / SimSun），营造词典条目感；正文与控件使用系统无衬线栈，保证中文可读性；拼音、事件记录、状态 id 使用等宽字体。正文 <code>15px / 1.65</code>，词条名 <code>20px</code> 加粗，事件面板 <code>12px</code> 等宽。</p>
+        <pre><code>--serif: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+--sans:  -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+--mono:  ui-monospace, Menlo, Consolas, monospace;</code></pre>
+
+        <h2 id="sec-space">5. 间距与层级</h2>
+        <p>间距采用 4px 基准：卡片间距 10px，卡片内边距 14-18px，段落间距 12-14px。圆角分三档：徽章/输入 6-10px，卡片 12px，记录面板 14px。阴影轻而柔和（<code>0 6px 20px rgba(60,45,20,.07)</code>），展开中的卡片改用陶土色描边和更深阴影，形成“当前条目”层级。</p>
+
+        <h2 id="sec-toolbar">6. 粘性工具栏</h2>
+        <p>工具栏 <code>position: sticky; top: 0</code>，带半透明纸色背景与 <code>backdrop-filter: blur(10px)</code>，滚动长列表时搜索和分类始终可用。搜索框监听 <code>input</code> 事件实时过滤；分类 chips 由数据动态渲染并带每类计数；“重置”清空查询、分类、展开集合并回到顶部。</p>
+        <div class="callout">工具栏的所有状态（查询词、分类、已展开 id 列表、滚动位置）都会以 150ms 防抖写入 <code>sessionStorage</code>，键为 <code>bfcache-lab:dict-state:v1</code>。</div>
+
+        <h2 id="sec-card">7. 词条卡片与释义展开</h2>
+        <p>每张词条卡是一个 <code>&lt;li class="entry"&gt;</code>，头部是真实 <code>&lt;button&gt;</code>（带 <code>aria-expanded</code>），点击通过事件委托处理：展开时详情区去掉 <code>hidden</code>、卡片加 <code>entry-open</code> 类，并记录 <code>dict:toggle</code> 事件。允许多条同时展开，展开 id 列表持久化，因此重载后能恢复刚才的展开组合。</p>
+        <p>筛选同时匹配中文名、别名、无声调拼音、标签和释义正文；例如输入 <code>jiang</code> 可找到“生姜”，输入“去腥”可找到一批调味与肉菜条目。</p>
+
+        <h2 id="sec-restore">8. 后退与状态恢复：两条路径</h2>
+        <p>从词典点击「版式说明」是一次普通跨页导航，历史栈为 <code>词典 → 版式说明</code>。在版式页点击「返回词典」按钮（调用 <code>history.back()</code>，等同于浏览器后退）后，Chrome 有两种可能：</p>
+        <h3>路径 A：命中 bfcache，直接恢复</h3>
+        <ul>
+          <li>词典文档整个 JS 堆、DOM、滚动位置、展开状态被冻结保存，后退时原样还原；</li>
+          <li>触发 <code>pageshow</code> 且 <code>event.persisted === true</code>；</li>
+          <li><b><code>assets/dictionary.js</code> 不会再次执行</b>，<code>dict:module-exec</code> / <code>dict:init</code> 不会新增，<code>pageViewId</code> 不变，服务器也收不到词典页及其脚本的新请求；</li>
+          <li>本样例在 <code>pageshow</code> 里只做 <code>dict:resume-verified</code> 核验，不重新初始化（推荐写法）。</li>
+        </ul>
+        <h3>路径 B：未命中 bfcache，浏览器新建文档重载</h3>
+        <ul>
+          <li>后退时浏览器重新请求/读取词典文档并从头执行所有脚本，NavigationTiming 的 <code>type</code> 为 <code>back_forward</code>，初始 <code>pageshow.persisted=false</code>；</li>
+          <li><b>释义代码正常再跑一遍</b>：新的 <code>pageViewId</code>、新的 <code>dict:module-exec</code>（跨文档累计计数 +1）和 <code>dict:init trigger=bootstrap</code>；</li>
+          <li>页面从 <code>sessionStorage</code> 读回筛选/分类/展开集合并恢复滚动，所以用户看到的位置和筛选仍然还在——这是“状态持久化补偿”，不是 bfcache 恢复；</li>
+          <li>本实验用 Chrome 启动参数 <code>--disable-features=BackForwardCache</code> 配合 <code>Cache-Control: no-store</code> 稳定复现这条路径。实测在 Chrome 158 上，<code>no-store</code> 头、<code>unload</code> 监听、空 <code>beforeunload</code> 已不再阻断 bfcache。</li>
+        </ul>
+        <div class="callout warn">还有第三种需要警惕的记录形态：页面虽然从 bfcache 恢复了，却在 <code>pageshow</code> 钩子里又调用了一次初始化（<code>dict:init trigger=pageshow-resume</code>）。本样例用 <code>index.html?resumeReinit=1</code> 提供了这个“重复初始化”的对照开关，日志查看器会把它单独标红。</div>
+
+        <h2 id="sec-read">9. 怎么读实验记录</h2>
+        <p>右下角面板实时显示当前访问类别与事件流；顶部状态条显示文档实例 id 和释义代码跨文档累计执行次数。完整记录在 <a href="logs.html">「按访问查看记录」</a>页：它从本地服务器读取 <code>events.jsonl</code>，按文档实例（pageView）分组，区分首次进入、普通重载、bfcache 恢复、后退全量重载，并把每次 <code>dict:init</code> 按 <code>bootstrap</code> / <code>pageshow-resume</code> 分类计数。</p>
+        <p>自动化对照由 <code>tools/run-chrome-lab.mjs</code> 驱动真实 Chrome 完成，产物在 <code>run/lab/</code> 与 <code>docs/bfcache-chrome-report.md</code>：包含请求日志、页面事件、CDP 时间线、截图和前后跳转对照表。</p>
+
+        <div class="layout-actions">
+          <button type="button" class="btn-big" id="back-to-dict">← 返回词典（浏览器后退）</button>
+          <a class="btn-ghost" href="index.html">直接打开词条页（新导航）</a>
+          <span class="layout-status" id="layout-ready">版式脚本加载中…</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>版式说明页 · 独立脚本 <code>assets/layout.js</code> · 记录 SDK <code>assets/recorder.js</code> 与词条页共用。</p>
+    </div>
+  </footer>
+
+  <script src="assets/recorder.js"></script>
+  <script src="assets/layout.js"></script>
+</body>
+</html>

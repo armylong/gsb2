@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>访问记录 · bfcache 后退实验</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <h1>访问记录 <span class="seal">VISIT LOG</span></h1>
+        <p>按「文档实例(pageView)」查看每一次进入：首次进入 / 普通重新加载 / bfcache 直接恢复 / 后退全量重载，以及两类模块初始化。</p>
+      </div>
+      <nav class="site-nav">
+        <a class="nav-link nav-primary" href="index.html">📖 食材词典</a>
+        <a class="nav-link" href="layout.html">📐 版式说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap logs-main">
+    <div class="logs-controls">
+      <input type="text" id="server-base" aria-label="采集服务器地址" spellcheck="false">
+      <button type="button" class="primary" id="btn-refresh">刷新记录</button>
+      <label style="font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:5px;">
+        <input type="checkbox" id="auto-refresh" checked> 4 秒自动刷新
+      </label>
+      <select id="filter-scenario" aria-label="按场景筛选"><option value="">全部场景</option></select>
+      <select id="filter-session" aria-label="按标签页会话筛选"><option value="">全部会话</option></select>
+      <input type="text" id="filter-text" placeholder="过滤事件类型 / 内容…" style="flex:1;min-width:180px;">
+    </div>
+
+    <div id="logs-error"></div>
+
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <section id="visits"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>数据来自采集服务器的 <code>events.jsonl</code>。每条事件带 <code>pv</code>（文档实例）与 <code>sid</code>（标签页会话）：bfcache 恢复不产生新 pv；重载 / 后退全量重载产生新 pv，但 sid 不变。</p>
+    </div>
+  </footer>
+
+  <script src="assets/logs.js"></script>
+</body>
+</html>

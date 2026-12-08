@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地食材标签词典 · bfcache 后退实验</title>
+  <meta name="description" content="本地食材标签词典：滚动、筛选、展开释义；用于检验浏览器后退是 bfcache 直接恢复还是重新执行模块。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <h1>本地食材标签词典<span class="seal">BF CACHE LAB</span></h1>
+        <p>查词 · 展开释义 · 分类筛选。离开本页去「版式说明」再后退，观察页面是被直接恢复还是模块重跑。</p>
+        <div class="lab-strip" id="lab-strip">
+          <span><span class="dot"></span>记录方式：<b>assets/recorder.js</b> 统一埋点 → <code>/api/events</code></span>
+          <span>当前文档实例：<b id="strip-pv">…</b></span>
+          <span>访问判定：<b id="strip-access">…</b></span>
+          <span>释义代码累计执行：<b id="strip-exec">…</b> 次（跨重载计数）</span>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="nav-link nav-primary" href="layout.html">📐 版式说明（独立页）</a>
+        <a class="nav-link" href="logs.html">📊 按访问查看记录</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 粘性工具栏：搜索 + 分类筛选 -->
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔎</span>
+          <input id="search-input" type="search" placeholder="搜菜名 / 别名 / 拼音 / 标签 / 释义，例如：姜、jiang、去腥"
+                 autocomplete="off" aria-label="搜索食材">
+        </div>
+        <button type="button" class="btn-reset" id="reset-all">重置</button>
+      </div>
+      <div class="chips" id="cat-chips" role="group" aria-label="按分类筛选"><!-- JS 渲染分类 chips --></div>
+      <p class="result-meta">共匹配 <b id="result-count">0</b> 个词条 · 点击词条行展开 / 收起释义 · 筛选与滚动位置会在重载后恢复</p>
+    </div>
+  </div>
+
+  <main class="wrap dict-main">
+    <ul class="entry-list" id="entry-list"><!-- JS 渲染词条 --></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>本地实验样例 · 纯静态页面 + 零依赖 Python 采集服务器 · 所有记录仅写入本机 <code>run/lab/</code> 与浏览器 localStorage。</p>
+      <p>提示：打开本页后可按 F5 观察「普通重新加载」；点右上角「版式说明」再用浏览器后退，观察右下角记录面板的 <code>lifecycle:pageshow persisted=true</code> 与 <code>dict:module-exec</code> 是否再次出现。</p>
+    </div>
+  </footer>
+
+  <!-- 经典脚本：保证 file:// 双击直开也能运行；顺序即依赖顺序 -->
+  <script src="assets/ingredients.js"></script>
+  <script src="assets/recorder.js"></script>
+  <script src="assets/dictionary.js"></script>
+  <script>
+    // 顶部状态条与实验 API 联动（轮询读取，避免侵入模块）
+    (function () {
+      var accessText = {
+        fresh: '首次进入 / 普通导航',
+        reload: '普通重新加载',
+        'bfcache-restore': '浏览器直接恢复 (bfcache)',
+        'back-forward-reload': '后退但全量重载'
+      };
+      function tick() {
+        var lab = window.__DICT_LAB__;
+        var rec = window.LabRecorder;
+        if (lab && lab.snapshot) {
+          var s = lab.snapshot();
+          var pv = document.getElementById('strip-pv');
+          var ac = document.getElementById('strip-access');
+          var ex = document.getElementById('strip-exec');
+          if (pv) pv.textContent = s.pv;
+          if (ac) ac.textContent = accessText[s.access] || s.access;
+          if (ex) ex.textContent = s.execTotal;
+        } else if (rec) {
+          var pv2 = document.getElementById('strip-pv');
+          var ac2 = document.getElementById('strip-access');
+          if (pv2) pv2.textContent = rec.pageViewId;
+          if (ac2) ac2.textContent = accessText[rec.access] || rec.access;
+        }
+      }
+      setInterval(tick, 400);
+      tick();
+    })();
+  </script>
+</body>
+</html>
