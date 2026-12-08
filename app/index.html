@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>标本图 · 放大与导出</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #26231d;
+        --muted: #6b6458;
+        --paper: #f4efe4;
+        --panel: #fffdf8;
+        --line: #d8cfbd;
+        --accent: #3f6f5d;
+        --accent-soft: #dfeae3;
+        --rust: #9a5a3f;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 0%, #fbf7ee 0, transparent 38%),
+          var(--paper);
+        color: var(--ink);
+        font: 15px/1.55 "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      }
+      .announcement {
+        margin: 0;
+        padding: 10px 18px;
+        background: #2d2a23;
+        color: #f4efe4;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+      .announcement b { color: #e9c58a; font-weight: 600; }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1fr);
+        gap: 24px;
+        align-items: start;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 24px 22px 48px;
+      }
+      .specimen {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 18px 40px -28px rgba(62, 51, 32, 0.55);
+      }
+      .specimen-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .specimen-head h1 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: 0.04em;
+      }
+      .specimen-head span { color: var(--muted); font-size: 12px; }
+      .thumb {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 1px solid #b9ad93;
+        border-radius: 10px;
+        background: #ddd2bd;
+        cursor: zoom-in;
+        position: relative;
+        overflow: hidden;
+        line-height: 0;
+        transition: box-shadow 0.18s ease, transform 0.18s ease;
+      }
+      .thumb:hover, .thumb:focus-visible {
+        box-shadow: 0 0 0 3px rgba(63, 111, 93, 0.35);
+        transform: translateY(-1px);
+      }
+      .thumb img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .thumb-hint {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(38, 35, 29, 0.78);
+        color: #f7f1e3;
+        font-size: 12px;
+        line-height: 1.5;
+        letter-spacing: 0.06em;
+      }
+      .entry-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .entry-row .entry-note { color: var(--muted); font-size: 12px; }
+      .btn {
+        appearance: none;
+        border: 1px solid #b7aa8e;
+        border-radius: 9px;
+        background: #fbf7ed;
+        color: var(--ink);
+        padding: 8px 16px;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover, .btn:focus-visible { background: #f3ead8; border-color: #9c8d70; }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #f6fbf8;
+      }
+      .btn.primary:hover, .btn.primary:focus-visible { background: #345d4e; }
+      .btn.ghost {
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+      .btn:disabled { opacity: 0.55; cursor: wait; }
+      .panels { display: grid; gap: 18px; min-height: 0; }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 16px 34px -28px rgba(62, 51, 32, 0.5);
+        overflow: hidden;
+        animation: panel-in 0.18s ease both;
+      }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
+      }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        background: #fbf7ee;
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+      }
+      .panel-head .sub { color: var(--muted); font-size: 11px; }
+      .panel-body { padding: 14px; }
+      .zoom-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .zoom-toolbar label { color: var(--muted); font-size: 12px; }
+      select {
+        font: inherit;
+        font-size: 13px;
+        padding: 5px 8px;
+        border: 1px solid #c3b79d;
+        border-radius: 7px;
+        background: #fffdf8;
+        color: var(--ink);
+      }
+      .zoom-viewport {
+        height: min(58vh, 520px);
+        overflow: auto;
+        border: 1px solid #cbbfa6;
+        border-radius: 9px;
+        background:
+          linear-gradient(45deg, #e7dfd0 25%, transparent 25%) 0 0 / 22px 22px,
+          linear-gradient(-45deg, #e7dfd0 25%, transparent 25%) 0 11px / 22px 22px,
+          linear-gradient(45deg, transparent 75%, #e7dfd0 75%) 11px -11px / 22px 22px,
+          linear-gradient(-45deg, transparent 75%, #e7dfd0 75%) -11px 0 / 22px 22px,
+          #f2ebdd;
+        scrollbar-color: #b1a488 transparent;
+      }
+      .zoom-viewport canvas { display: block; }
+      .panel-status {
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: 12px;
+        min-height: 18px;
+      }
+      .panel-status strong { color: var(--accent); font-weight: 600; }
+      .export-controls {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .field { display: grid; gap: 4px; }
+      .field span { color: var(--muted); font-size: 12px; }
+      .export-preview {
+        margin-top: 12px;
+        border: 1px dashed #c7bba1;
+        border-radius: 9px;
+        min-height: 174px;
+        display: grid;
+        place-items: center;
+        padding: 10px;
+        background: #f8f3e8;
+        overflow: hidden;
+      }
+      .export-preview img {
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 6px;
+        box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+      }
+      .export-preview .placeholder { color: var(--muted); font-size: 12px; }
+      .export-actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+      .download-link { font-size: 13px; color: var(--accent); }
+      .footnote {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 22px 40px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .footnote code {
+        background: #ece4d4;
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 11px;
+      }
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; }
+        .zoom-viewport { height: 44vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="announcement">
+      公告：本站仅藏一件标本。点下方<b>附图</b>可放大细看，图下「导出」可另存图片；两个入口互不依赖，先开哪个都可以。
+    </p>
+
+    <div class="layout">
+      <section class="specimen">
+        <div class="specimen-head">
+          <h1>苔藓孢子玻片 · 标本 07-B</h1>
+          <span>内置图 1024 × 768 · PNG</span>
+        </div>
+        <button class="thumb" type="button" data-action="zoom" aria-label="放大查看内置标本图">
+          <img id="specimen-img" src="/specimen.png" width="1024" height="768" alt="内置标本图：羊皮纸底上的孢子与比例尺" />
+          <span class="thumb-hint">点图放大查看</span>
+        </button>
+        <div class="entry-row">
+          <button class="btn" type="button" data-action="export">导出当前标本</button>
+          <span class="entry-note">两个功能按需加载，页面入口不预载任何一方</span>
+        </div>
+      </section>
+
+      <aside class="panels" id="panels" aria-live="polite">
+        <div class="panel" data-placeholder="empty">
+          <div class="panel-body">
+            <p class="panel-status" style="margin: 0">
+              尚未打开任何功能。点击附图或「导出当前标本」，只会按需加载对应的一路代码。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <p class="footnote">
+      本页是打包分析用的最小演示：入口 <code>main.js</code> 不静态引用放大/导出模块；两个功能模块只在首次点击时各自动态导入。
+    </p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

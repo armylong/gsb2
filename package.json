@@ -1,0 +1,26 @@
+{
+  "name": "specimen-bundle-dedupe-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "同一个图片库被放大/导出两个异步包各打一份的 Vite 对照示例，含真实 Chrome 记录。",
+  "scripts": {
+    "dev": "vite app",
+    "specimen": "node scripts/make-specimen.mjs",
+    "build": "node scripts/build.mjs",
+    "analyze": "node scripts/analyze-builds.mjs",
+    "record": "node scripts/record-chrome.mjs",
+    "verify": "node scripts/verify.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "reproduce": "npm run build && npm run smoke && npm run record && npm run analyze && npm run verify && npm run screenshot",
+    "smoke": "node scripts/lib/smoke.mjs"
+  },
+  "dependencies": {
+    "pica": "10.0.3",
+    "upng-js": "2.1.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "vite": "8.4.2"
+  }
+}
