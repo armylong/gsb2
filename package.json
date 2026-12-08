@@ -1,0 +1,33 @@
+{
+  "name": "repo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "fonts": "python3 scripts/make-fonts.py",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "measure": "node scripts/measure.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armylong/gsb2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/armylong/gsb2/issues"
+  },
+  "homepage": "https://github.com/armylong/gsb2#readme",
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "puppeteer-core": "^25.19.0",
+    "vite": "^8.4.2"
+  },
+  "type": "module"
+}

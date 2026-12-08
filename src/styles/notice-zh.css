@@ -1,0 +1,17 @@
+/* 中文公告专属：切成中文时才动态加载（见 src/fonts.js），
+   只有这里引用 notice-zh.woff2，英文入口不会请求它 */
+@import './generated/zh-fallback.css';
+
+@font-face {
+  font-family: 'NoticeZh';
+  src: url('/fonts/notice-zh.woff2') format('woff2');
+  font-display: swap;
+}
+
+html[data-locale='zh'][data-fix='1'] .notice-title {
+  font-family: 'NoticeZh', 'NoticeZhFallback', sans-serif;
+}
+
+html[data-locale='zh'][data-fix='0'] .notice-title {
+  font-family: 'NoticeZh', sans-serif;
+}

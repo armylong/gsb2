@@ -1,0 +1,94 @@
+/* 入口样式：布局与语言无关，正文一律系统字体——慢网下立即可读 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #f4f5f7;
+  color: #1f2329;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.brand {
+  font-size: 0.9rem;
+  color: #5b6470;
+}
+
+.lang-toggle {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid #c4cad2;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f2329;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.notice-card {
+  background: #fff;
+  border: 1px solid #e2e6eb;
+  border-radius: 12px;
+  padding: 24px 20px;
+}
+
+/* 标题行高走字体自身指标（normal）——这样"标题字体行框比系统回退字体高"
+   时，字体换上会把下面的发布时间和按钮往下顶，问题可复现；
+   处理模式下靠度量匹配的回退字体（见 generated/*-fallback.css）把行框撑到
+   与 Web 字体一致，换上时高度不变。 */
+.notice-title {
+  margin: 0 0 10px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: normal;
+  overflow-wrap: break-word;
+}
+
+.notice-time {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: #8a919c;
+}
+
+.notice-body {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  overflow-wrap: break-word;
+}
+
+.notice-cta {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #1a5fb4;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+/* 窄屏换行样例：360px 以下进一步压缩内边距，标题/正文自然换行 */
+@media (max-width: 360px) {
+  .notice-card {
+    padding: 18px 14px;
+  }
+  .notice-title {
+    font-size: 1.5rem;
+  }
+}

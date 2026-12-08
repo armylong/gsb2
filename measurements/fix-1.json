@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "fix": "1",
+    "url": "http://localhost:5173/?fix=1",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "network": {
+      "latency": 400,
+      "downloadThroughput": 51200,
+      "uploadThroughput": 20480
+    },
+    "chrome": "Chrome/158.0.8127.108",
+    "recordedAt": "2026-12-08T16:36:45.461Z"
+  },
+  "requests": [
+    {
+      "url": "/src/styles/notice-en.css?t=1796747521460",
+      "type": "script",
+      "fromCache": false
+    },
+    {
+      "url": "/fonts/notice-en.woff2",
+      "type": "font",
+      "fromCache": false
+    },
+    {
+      "url": "/src/styles/notice-zh.css?t=1796747521562",
+      "type": "script",
+      "fromCache": false
+    },
+    {
+      "url": "/fonts/notice-zh.woff2",
+      "type": "font",
+      "fromCache": false
+    }
+  ],
+  "snapshot": {
+    "fix": "1",
+    "locale": "zh",
+    "cls": 0.2232,
+    "marks": [
+      {
+        "name": "en-ready",
+        "t": 33502.1
+      },
+      {
+        "name": "zh-ready",
+        "t": 36177.5
+      },
+      {
+        "name": "zh-again",
+        "t": 39180.6
+      }
+    ],
+    "paints": [
+      {
+        "name": "first-paint",
+        "t": 31236
+      },
+      {
+        "name": "first-contentful-paint",
+        "t": 31236
+      }
+    ],
+    "fontRequests": [
+      {
+        "url": "http://localhost:5173/src/styles/notice-en.css?t=1796747521460",
+        "start": 974.7,
+        "end": 1676.2,
+        "bytes": 1574
+      },
+      {
+        "url": "http://localhost:5173/fonts/notice-en.woff2",
+        "start": 31214.4,
+        "end": 32697.3,
+        "bytes": 13508
+      },
+      {
+        "url": "http://localhost:5173/src/styles/notice-zh.css?t=1796747521562",
+        "start": 33502.8,
+        "end": 33962.3,
+        "bytes": 1337
+      },
+      {
+        "url": "http://localhost:5173/fonts/notice-zh.woff2",
+        "start": 33972.3,
+        "end": 35277.7,
+        "bytes": 5024
+      }
+    ],
+    "fontSwaps": [
+      {
+        "family": "NoticeEnFallback",
+        "t": 32698.4
+      },
+      {
+        "family": "NoticeEn",
+        "t": 32698.4
+      },
+      {
+        "family": "NoticeZhFallback",
+        "t": 35278.8
+      },
+      {
+        "family": "NoticeZh",
+        "t": 35278.8
+      }
+    ],
+    "layoutShifts": [
+      {
+        "t": 33507.4,
+        "value": 0.0774,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card",
+            "dy": -4
+          },
+          {
+            "selector": "div#app > main.page > header.topbar > button.lang-toggle[data-metric=\"lang-toggle\"]",
+            "dy": 0
+          }
+        ]
+      },
+      {
+        "t": 33973.1,
+        "value": 0.0294,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+            "dy": 84
+          },
+          {
+            "selector": "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]",
+            "dy": 84
+          },
+          {
+            "selector": "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]",
+            "dy": 84
+          }
+        ]
+      },
+      {
+        "t": 36190.1,
+        "value": 0.0582,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card",
+            "dy": 4
+          },
+          {
+            "selector": "div#app > main.page > header.topbar > button.lang-toggle[data-metric=\"lang-toggle\"]",
+            "dy": 0
+          }
+        ]
+      },
+      {
+        "t": 37690,
+        "value": 0.0582,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card",
+            "dy": -4
+          },
+          {
+            "selector": "div#app > main.page > header.topbar > button.lang-toggle[data-metric=\"lang-toggle\"]",
+            "dy": 0
+          }
+        ]
+      }
+    ],
+    "positions": {
+      "notice-title": {
+        "selector": "div#app > main.page > article.notice-card > h1.notice-title[data-metric=\"notice-title\"]",
+        "maxShiftPx": 4,
+        "timeline": [
+          {
+            "t": 31214.5,
+            "y": 86,
+            "height": 112
+          },
+          {
+            "t": 33504.8,
+            "y": 82,
+            "height": 112
+          },
+          {
+            "t": 33972.1,
+            "y": 82,
+            "height": 196
+          },
+          {
+            "t": 36189.8,
+            "y": 86,
+            "height": 112
+          },
+          {
+            "t": 37689.7,
+            "y": 82,
+            "height": 196
+          }
+        ]
+      },
+      "notice-time": {
+        "selector": "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]",
+        "maxShiftPx": 84,
+        "timeline": [
+          {
+            "t": 31214.5,
+            "y": 208,
+            "height": 21.8
+          },
+          {
+            "t": 33504.8,
+            "y": 204,
+            "height": 21.8
+          },
+          {
+            "t": 33972.1,
+            "y": 288,
+            "height": 21.8
+          },
+          {
+            "t": 36189.8,
+            "y": 208,
+            "height": 21.8
+          },
+          {
+            "t": 37689.7,
+            "y": 288,
+            "height": 21.8
+          }
+        ]
+      },
+      "notice-body": {
+        "selector": "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+        "maxShiftPx": 84,
+        "timeline": [
+          {
+            "t": 31214.5,
+            "y": 243.8,
+            "height": 281.5
+          },
+          {
+            "t": 33504.8,
+            "y": 239.8,
+            "height": 179.2
+          },
+          {
+            "t": 33972.1,
+            "y": 323.8,
+            "height": 179.2
+          },
+          {
+            "t": 36189.8,
+            "y": 243.8,
+            "height": 281.5
+          },
+          {
+            "t": 37689.7,
+            "y": 323.8,
+            "height": 179.2
+          }
+        ]
+      },
+      "notice-cta": {
+        "selector": "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]",
+        "maxShiftPx": 106.4,
+        "timeline": [
+          {
+            "t": 31214.5,
+            "y": 545.3,
+            "height": 44.3
+          },
+          {
+            "t": 33504.8,
+            "y": 438.9,
+            "height": 44.3
+          },
+          {
+            "t": 33972.1,
+            "y": 522.9,
+            "height": 44.3
+          },
+          {
+            "t": 36189.8,
+            "y": 545.3,
+            "height": 44.3
+          },
+          {
+            "t": 37689.7,
+            "y": 522.9,
+            "height": 44.3
+          }
+        ]
+      }
+    }
+  }
+}

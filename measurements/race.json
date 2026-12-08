@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "url": "http://localhost:5173/?fix=1",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "network": {
+      "latency": 400,
+      "downloadThroughput": 51200,
+      "uploadThroughput": 20480
+    },
+    "chrome": "Chrome/158.0.8127.108",
+    "recordedAt": "2026-12-08T16:37:22.974Z"
+  },
+  "localeAfterLateFont": "en",
+  "localeUnchanged": true,
+  "shiftDuringLateArrivalPx": {
+    "time": 0,
+    "cta": 0
+  },
+  "requests": [
+    {
+      "url": "/src/styles/notice-en.css?t=1796747521460",
+      "type": "script",
+      "fromCache": false
+    },
+    {
+      "url": "/fonts/notice-en.woff2",
+      "type": "font",
+      "fromCache": false
+    },
+    {
+      "url": "/src/styles/notice-zh.css?t=1796747521562",
+      "type": "script",
+      "fromCache": false
+    },
+    {
+      "url": "/fonts/notice-zh.woff2",
+      "type": "font",
+      "fromCache": false
+    }
+  ],
+  "snapshot": {
+    "fix": "1",
+    "locale": "en",
+    "cls": 0.165,
+    "marks": [
+      {
+        "name": "race-start",
+        "t": 35877
+      },
+      {
+        "name": "race-end",
+        "t": 37078.5
+      }
+    ],
+    "paints": [
+      {
+        "name": "first-paint",
+        "t": 31244
+      },
+      {
+        "name": "first-contentful-paint",
+        "t": 31244
+      }
+    ],
+    "fontRequests": [
+      {
+        "url": "http://localhost:5173/src/styles/notice-en.css?t=1796747521460",
+        "start": 964.9,
+        "end": 1675.3,
+        "bytes": 1574
+      },
+      {
+        "url": "http://localhost:5173/fonts/notice-en.woff2",
+        "start": 31217.2,
+        "end": 32699.1,
+        "bytes": 13508
+      },
+      {
+        "url": "http://localhost:5173/src/styles/notice-zh.css?t=1796747521562",
+        "start": 33503.6,
+        "end": 33958,
+        "bytes": 1337
+      },
+      {
+        "url": "http://localhost:5173/fonts/notice-zh.woff2",
+        "start": 33965.6,
+        "end": 35277.9,
+        "bytes": 5024
+      }
+    ],
+    "fontSwaps": [
+      {
+        "family": "NoticeEnFallback",
+        "t": 32700.1
+      },
+      {
+        "family": "NoticeEn",
+        "t": 32700.1
+      },
+      {
+        "family": "NoticeZhFallback",
+        "t": 35279.4
+      },
+      {
+        "family": "NoticeZh",
+        "t": 35279.4
+      }
+    ],
+    "layoutShifts": [
+      {
+        "t": 33516.9,
+        "value": 0.0774,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card",
+            "dy": -4
+          },
+          {
+            "selector": "div#app > main.page > header.topbar > button.lang-toggle[data-metric=\"lang-toggle\"]",
+            "dy": 0
+          }
+        ]
+      },
+      {
+        "t": 33966.5,
+        "value": 0.0294,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+            "dy": 84
+          },
+          {
+            "selector": "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]",
+            "dy": 84
+          },
+          {
+            "selector": "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]",
+            "dy": 84
+          }
+        ]
+      },
+      {
+        "t": 35382.4,
+        "value": 0.0582,
+        "sources": [
+          {
+            "selector": "div#app > main.page > article.notice-card",
+            "dy": 4
+          },
+          {
+            "selector": "div#app > main.page > header.topbar > button.lang-toggle[data-metric=\"lang-toggle\"]",
+            "dy": 0
+          }
+        ]
+      }
+    ],
+    "positions": {
+      "notice-title": {
+        "selector": "div#app > main.page > article.notice-card > h1.notice-title[data-metric=\"notice-title\"]",
+        "maxShiftPx": 4,
+        "timeline": [
+          {
+            "t": 31217.4,
+            "y": 86,
+            "height": 112
+          },
+          {
+            "t": 33514.1,
+            "y": 82,
+            "height": 112
+          },
+          {
+            "t": 33965.4,
+            "y": 82,
+            "height": 196
+          },
+          {
+            "t": 35382,
+            "y": 86,
+            "height": 112
+          }
+        ]
+      },
+      "notice-time": {
+        "selector": "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]",
+        "maxShiftPx": 84,
+        "timeline": [
+          {
+            "t": 31217.4,
+            "y": 208,
+            "height": 21.8
+          },
+          {
+            "t": 33514.1,
+            "y": 204,
+            "height": 21.8
+          },
+          {
+            "t": 33965.4,
+            "y": 288,
+            "height": 21.8
+          },
+          {
+            "t": 35382,
+            "y": 208,
+            "height": 21.8
+          }
+        ]
+      },
+      "notice-body": {
+        "selector": "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+        "maxShiftPx": 84,
+        "timeline": [
+          {
+            "t": 31217.4,
+            "y": 243.8,
+            "height": 281.5
+          },
+          {
+            "t": 33514.1,
+            "y": 239.8,
+            "height": 179.2
+          },
+          {
+            "t": 33965.4,
+            "y": 323.8,
+            "height": 179.2
+          },
+          {
+            "t": 35382,
+            "y": 243.8,
+            "height": 281.5
+          }
+        ]
+      },
+      "notice-cta": {
+        "selector": "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]",
+        "maxShiftPx": 106.4,
+        "timeline": [
+          {
+            "t": 31217.4,
+            "y": 545.3,
+            "height": 44.3
+          },
+          {
+            "t": 33514.1,
+            "y": 438.9,
+            "height": 44.3
+          },
+          {
+            "t": 33965.4,
+            "y": 522.9,
+            "height": 44.3
+          },
+          {
+            "t": 35382,
+            "y": 545.3,
+            "height": 44.3
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-locale="en" data-fix="1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Closure Notice · 闭馆通知</title>
+    <script>
+      // 在任何样式生效前确定处理模式与初始语言，避免模式闪烁。
+      // ?fix=0 关闭位移处理（复现问题），?fix=1 或缺省为处理后。
+      // ?lang=zh 可直接以中文进入（中文样式仍会按需加载）。
+      var p = new URLSearchParams(location.search)
+      document.documentElement.dataset.fix = p.get('fix') === '0' ? '0' : '1'
+      if (p.get('lang') === 'zh') document.documentElement.dataset.locale = 'zh'
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

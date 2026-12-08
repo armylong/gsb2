@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "fix": "0",
+      "fcpMs": 31232,
+      "enSwapMs": 32703.4,
+      "zhSwapMs": 35279.2,
+      "clsTotal": 0.2812,
+      "shiftAtEnSwapPx": {
+        "time": 72,
+        "cta": 72
+      },
+      "shiftAtZhSwapPx": {
+        "time": 116,
+        "cta": 116
+      },
+      "initialShiftPx": {
+        "time": 72,
+        "cta": 72
+      },
+      "zhPhaseShiftPx": {
+        "time": 116,
+        "cta": 138.4
+      },
+      "fontRequestCount": {
+        "/fonts/notice-en.woff2": 1,
+        "/fonts/notice-zh.woff2": 1
+      },
+      "layoutShiftSources": [
+        "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+        "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]",
+        "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]"
+      ],
+      "selectors": {
+        "notice-title": "div#app > main.page > article.notice-card > h1.notice-title[data-metric=\"notice-title\"]",
+        "notice-time": "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]",
+        "notice-body": "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+        "notice-cta": "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]"
+      }
+    },
+    {
+      "fix": "1",
+      "fcpMs": 31236,
+      "enSwapMs": 32698.4,
+      "zhSwapMs": 35278.8,
+      "clsTotal": 0.2232,
+      "shiftAtEnSwapPx": {
+        "time": 0,
+        "cta": 0
+      },
+      "shiftAtZhSwapPx": {
+        "time": 0,
+        "cta": 0
+      },
+      "initialShiftPx": {
+        "time": 0,
+        "cta": 0
+      },
+      "zhPhaseShiftPx": {
+        "time": 84,
+        "cta": 106.4
+      },
+      "fontRequestCount": {
+        "/fonts/notice-en.woff2": 1,
+        "/fonts/notice-zh.woff2": 1
+      },
+      "layoutShiftSources": [],
+      "selectors": {
+        "notice-title": "div#app > main.page > article.notice-card > h1.notice-title[data-metric=\"notice-title\"]",
+        "notice-time": "div#app > main.page > article.notice-card > p.notice-time[data-metric=\"notice-time\"]",
+        "notice-body": "div#app > main.page > article.notice-card > p.notice-body[data-metric=\"notice-body\"]",
+        "notice-cta": "div#app > main.page > article.notice-card > a.notice-cta[data-metric=\"notice-cta\"]"
+      }
+    }
+  ],
+  "race": {
+    "localeUnchanged": true,
+    "localeAfterLateFont": "en",
+    "shiftDuringLateArrivalPx": {
+      "time": 0,
+      "cta": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+/* 英文公告专属：随入口静态加载，只含本页英文标题用到的字体 */
+@import './generated/en-fallback.css';
+
+@font-face {
+  font-family: 'NoticeEn';
+  src: url('/fonts/notice-en.woff2') format('woff2');
+  font-display: swap; /* 字体没到先用回退字体渲染，正文标题都可读 */
+}
+
+/* 处理后（fix=1）：回退槽位用度量匹配字体，换字体时行框高度不变 */
+html[data-locale='en'][data-fix='1'] .notice-title {
+  font-family: 'NoticeEn', 'NoticeEnFallback', serif;
+}
+
+/* 处理前（fix=0）：普通 serif 回退，行高指标与 Web 字体不一致，
+   字体换上瞬间会把下面的发布时间和按钮往下顶（用于复现问题） */
+html[data-locale='en'][data-fix='0'] .notice-title {
+  font-family: 'NoticeEn', serif;
+}
