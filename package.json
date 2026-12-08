@@ -1,0 +1,15 @@
+{
+  "name": "paper-bridge-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "纸桥承压示范：分包加载策略与减弱动效的本地可测样例",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/server.cjs",
+    "test": "node tools/run-tests.mjs",
+    "test:quick": "node tools/run-tests.mjs --matrix quick"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纸桥承压示范 · 本地样例</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">▰▰</span>
+      <h1>纸桥承压示范</h1>
+    </div>
+    <div class="controls" role="group" aria-label="全局设置">
+      <label class="ctl">
+        预载策略
+        <select id="strategy-select" title="选择两种动画资源的准备策略">
+          <option value="on-demand">按需加载（基线）</option>
+          <option value="eager">即时预载</option>
+          <option value="idle">空闲预载</option>
+        </select>
+      </label>
+      <label class="ctl ctl-check" title="手动模拟系统“减弱动态效果”">
+        <input type="checkbox" id="reduced-motion-toggle" />
+        减弱动态效果
+      </label>
+      <button id="debug-toggle" class="btn" type="button" aria-expanded="false">加载核对面板</button>
+    </div>
+  </header>
+
+  <main id="view" class="view" aria-live="polite"><!-- 路由视图挂载点 --></main>
+
+  <aside id="debug-panel" class="debug-panel" hidden>
+    <div class="debug-head">
+      <h2>加载范围与性能核对</h2>
+      <button id="debug-clear" class="btn btn-small" type="button">清空记录</button>
+    </div>
+    <div class="debug-body">
+      <section>
+        <h3>路由加载范围（MANIFEST）</h3>
+        <pre id="debug-manifest"></pre>
+      </section>
+      <section>
+        <h3>已取资源（PerformanceResourceTiming）</h3>
+        <div id="debug-resources" class="debug-resources">暂无记录</div>
+      </section>
+      <section>
+        <h3>预载与路由事件</h3>
+        <ol id="debug-events" class="debug-events"></ol>
+      </section>
+      <section>
+        <h3>帧统计（当前动画）</h3>
+        <pre id="debug-frames">暂无动画</pre>
+      </section>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <span>本地样例 · 资源均来自本机服务器，无外部请求</span>
+    <span id="footer-status"></span>
+  </footer>
+</body>
+</html>
