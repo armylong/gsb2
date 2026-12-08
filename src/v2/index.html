@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮位图怎么读 · 乙版（按需加载）</title>
+<style>
+  body { font: 14px/1.6 system-ui, sans-serif; margin: 0; color: #1c2b3a; background: #f4f7fa; }
+  header { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #0b3d66; color: #fff; }
+  header h1 { font-size: 16px; margin: 0; }
+  header input[type=range] { width: 260px; vertical-align: middle; }
+  main { padding: 14px 16px; }
+  canvas { background: #dfe9f2; border: 1px solid #b9c8d4; display: block; }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .note { max-width: 640px; color: #44586a; }
+  #status { font-weight: 600; color: #8a4b00; min-height: 1.4em; }
+  button { padding: 6px 14px; font-size: 14px; cursor: pointer; }
+  output { display: inline-block; min-width: 5em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>潮位图怎么读 · 本地样例（乙版：按需加载）</h1>
+  <label>时间片 <input id="time" type="range" min="0" max="47" step="1" value="12"><output id="timeOut"></output></label>
+  <span id="stationInfo"></span>
+</header>
+<main id="view"></main>
+<script type="module" src="./preview.js"></script>
+</body>
+</html>
