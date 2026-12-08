@@ -1,0 +1,21 @@
+{
+  "name": "mirror-fit-advisor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "虚构试衣镜尺寸建议页：距离说明 + 手动尺寸建议 + 本机摄像头/内置样片姿势对齐本地演练，附真实 Chrome 分阶段测试与计时报告",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "sample": "node tools/make-sample.mjs",
+    "test:unit": "node --test tests/recommend.test.mjs",
+    "test:chrome": "node tests/chrome-rehearsal.mjs",
+    "test:headed": "HEADLESS=0 node tests/chrome-rehearsal.mjs",
+    "test": "npm run test:unit && npm run test:chrome"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

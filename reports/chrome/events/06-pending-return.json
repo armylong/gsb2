@@ -1,0 +1,171 @@
+{
+  "events": [
+    {
+      "href": "http://127.0.0.1:50684/index.html",
+      "seq": 1,
+      "name": "lab:ready",
+      "t": 36.6,
+      "wall": "2026-12-08T20:09:49.504Z"
+    },
+    {
+      "hasCameraApi": true,
+      "seq": 2,
+      "name": "explain:ready",
+      "t": 38.1,
+      "wall": "2026-12-08T20:09:49.505Z"
+    },
+    {
+      "entry": "camera",
+      "seq": 3,
+      "name": "ui:entry-click",
+      "t": 269.7,
+      "wall": "2026-12-08T20:09:49.737Z"
+    },
+    {
+      "uid": "stage-j8p0dr-mxf4v3zl",
+      "seq": 4,
+      "name": "alignment:stage-created",
+      "t": 341.5,
+      "wall": "2026-12-08T20:09:49.809Z"
+    },
+    {
+      "uid": "stage-j8p0dr-mxf4v3zl",
+      "seq": 5,
+      "name": "alignment:loop-start",
+      "t": 341.5,
+      "wall": "2026-12-08T20:09:49.809Z"
+    },
+    {
+      "entry": "camera",
+      "seq": 6,
+      "name": "trial:launch",
+      "t": 341.8,
+      "wall": "2026-12-08T20:09:49.809Z"
+    },
+    {
+      "gen": 1,
+      "seq": 7,
+      "name": "ui:camera-start",
+      "t": 518.3,
+      "wall": "2026-12-08T20:09:49.985Z"
+    },
+    {
+      "requestSeq": 1,
+      "t0": 518.4000000022352,
+      "seq": 8,
+      "name": "camera:request-start",
+      "t": 518.4,
+      "wall": "2026-12-08T20:09:49.986Z"
+    },
+    {
+      "uid": "stage-j8p0dr-mxf4v3zl",
+      "reason": "cancel-while-requesting",
+      "seq": 9,
+      "name": "alignment:loop-stop",
+      "t": 1812.4,
+      "wall": "2026-12-08T20:09:51.280Z"
+    },
+    {
+      "reason": "cancel-while-requesting",
+      "registry": {
+        "activeStreams": 0,
+        "liveTracks": 0,
+        "rafLoops": 0,
+        "stagesAlive": 0,
+        "rafLoopStarts": 1,
+        "rafLoopStops": 1
+      },
+      "lastEvents": [
+        "lab:ready",
+        "explain:ready",
+        "ui:entry-click",
+        "alignment:stage-created",
+        "alignment:loop-start",
+        "trial:launch",
+        "ui:camera-start",
+        "camera:request-start",
+        "alignment:loop-stop"
+      ],
+      "seq": 10,
+      "name": "trial:closed",
+      "t": 1813.7,
+      "wall": "2026-12-08T20:09:51.281Z"
+    },
+    {
+      "reason": "stale-after-cancel",
+      "streamId": "2599512d-c52a-48fd-a685-a483fc1bfa8c",
+      "seq": 11,
+      "name": "camera:stream-released",
+      "t": 1816.7,
+      "wall": "2026-12-08T20:09:51.284Z"
+    },
+    {
+      "requestSeq": 1,
+      "requestMs": 1298,
+      "trackCount": 1,
+      "seq": 12,
+      "name": "camera:stale-stream-stopped",
+      "t": 1816.7,
+      "wall": "2026-12-08T20:09:51.284Z"
+    }
+  ],
+  "registry": {
+    "cameraRequests": 1,
+    "cameraSuccess": 0,
+    "cameraErrors": 0,
+    "activeStreams": 0,
+    "peakActiveStreams": 0,
+    "liveTracks": 0,
+    "totalTracks": 0,
+    "rafLoops": 0,
+    "rafLoopStarts": 1,
+    "rafLoopStops": 1,
+    "stagesAlive": 0,
+    "stageCreations": 1,
+    "alignmentTicks": 0,
+    "source": "camera",
+    "phase": "requesting",
+    "stageUid": "stage-j8p0dr-mxf4v3zl",
+    "lastAlignment": null
+  },
+  "hook": {
+    "calls": [
+      {
+        "seq": 1,
+        "t0": 518.5,
+        "t1": 1816.6,
+        "state": "fulfilled-late",
+        "errorName": null,
+        "durationMs": 1298
+      }
+    ],
+    "raf": {
+      "requested": 12,
+      "fired": 11,
+      "canceled": 1,
+      "outstanding": 0
+    },
+    "stopCalls": 1,
+    "tracks": [
+      {
+        "id": "bbda07e8-b412-4bc1-a4ed-728a1471017c",
+        "label": "Ac6ateN2yd9+ME0NFx8myZzBYBH8OT+jccehP+tcDvgNJ71qqxBc+tyhyrbjx2xSF1CBehxCZulqiQC/8XivrA==",
+        "kind": "video",
+        "readyState": "ended",
+        "cachedReadyState": "live",
+        "endedFired": false,
+        "stopCalled": true,
+        "callSeq": 1
+      }
+    ],
+    "pending": false
+  },
+  "ui": {
+    "trialHidden": true,
+    "explainHidden": false,
+    "stageUid": "stage-j8p0dr-mxf4v3zl",
+    "videoSrcObject": false,
+    "videoPaused": true,
+    "videoSrc": ""
+  }
+}

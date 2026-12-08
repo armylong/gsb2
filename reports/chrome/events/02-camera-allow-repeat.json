@@ -1,0 +1,628 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "clickedAt": "2026-12-08T20:09:30.731Z",
+      "timingsMs": {
+        "clickToFirstFrame": 392,
+        "requestStartToFirstFrame": 349,
+        "getUserMediaResolve": 77,
+        "hookWrapperDuration": 77,
+        "firstFrameHow": "rvfc"
+      },
+      "phase": "live",
+      "statusText": "人物偏大，请后退一点",
+      "overlayAlphaPixels": 51847,
+      "stageUid": "stage-4g0wgj-mxf4upbv",
+      "live": {
+        "activeStreams": 1,
+        "liveTracks": 1,
+        "rafLoops": 1,
+        "stagesAlive": 1,
+        "rafOutstanding": 1
+      },
+      "hookCalls": 1,
+      "afterReturn": {
+        "activeStreams": 0,
+        "liveTracks": 0,
+        "rafLoops": 0,
+        "stagesAlive": 0,
+        "rafOutstanding": 0,
+        "allTracksEnded": true
+      }
+    },
+    {
+      "cycle": 2,
+      "clickedAt": "2026-12-08T20:09:32.243Z",
+      "timingsMs": {
+        "clickToFirstFrame": 130.9,
+        "requestStartToFirstFrame": 112.9,
+        "getUserMediaResolve": 1,
+        "hookWrapperDuration": 1,
+        "firstFrameHow": "rvfc"
+      },
+      "phase": "live",
+      "statusText": "人物偏大，请后退一点",
+      "overlayAlphaPixels": 69248,
+      "stageUid": "stage-2q0gtq-mxf4uqgu",
+      "live": {
+        "activeStreams": 1,
+        "liveTracks": 1,
+        "rafLoops": 1,
+        "stagesAlive": 1,
+        "rafOutstanding": 1
+      },
+      "hookCalls": 2,
+      "afterReturn": {
+        "activeStreams": 0,
+        "liveTracks": 0,
+        "rafLoops": 0,
+        "stagesAlive": 0,
+        "rafOutstanding": 0,
+        "allTracksEnded": true
+      }
+    },
+    {
+      "cycle": 3,
+      "clickedAt": "2026-12-08T20:09:33.399Z",
+      "timingsMs": {
+        "clickToFirstFrame": 131,
+        "requestStartToFirstFrame": 114.2,
+        "getUserMediaResolve": 1,
+        "hookWrapperDuration": 1,
+        "firstFrameHow": "rvfc"
+      },
+      "phase": "live",
+      "statusText": "人物偏大，请后退一点",
+      "overlayAlphaPixels": 63281,
+      "stageUid": "stage-3dzcrn-mxf4urd7",
+      "live": {
+        "activeStreams": 1,
+        "liveTracks": 1,
+        "rafLoops": 1,
+        "stagesAlive": 1,
+        "rafOutstanding": 1
+      },
+      "hookCalls": 3,
+      "afterReturn": {
+        "activeStreams": 0,
+        "liveTracks": 0,
+        "rafLoops": 0,
+        "stagesAlive": 0,
+        "rafOutstanding": 0,
+        "allTracksEnded": true
+      }
+    }
+  ],
+  "finalGrab": {
+    "events": [
+      {
+        "href": "http://127.0.0.1:50684/index.html",
+        "seq": 1,
+        "name": "lab:ready",
+        "t": 25.8,
+        "wall": "2026-12-08T20:09:30.708Z"
+      },
+      {
+        "hasCameraApi": true,
+        "seq": 2,
+        "name": "explain:ready",
+        "t": 26.7,
+        "wall": "2026-12-08T20:09:30.709Z"
+      },
+      {
+        "entry": "camera",
+        "seq": 3,
+        "name": "ui:entry-click",
+        "t": 86.8,
+        "wall": "2026-12-08T20:09:30.769Z"
+      },
+      {
+        "uid": "stage-4g0wgj-mxf4upbv",
+        "seq": 4,
+        "name": "alignment:stage-created",
+        "t": 129.1,
+        "wall": "2026-12-08T20:09:30.811Z"
+      },
+      {
+        "uid": "stage-4g0wgj-mxf4upbv",
+        "seq": 5,
+        "name": "alignment:loop-start",
+        "t": 129.1,
+        "wall": "2026-12-08T20:09:30.811Z"
+      },
+      {
+        "entry": "camera",
+        "seq": 6,
+        "name": "trial:launch",
+        "t": 129.4,
+        "wall": "2026-12-08T20:09:30.811Z"
+      },
+      {
+        "gen": 1,
+        "seq": 7,
+        "name": "ui:camera-start",
+        "t": 129.7,
+        "wall": "2026-12-08T20:09:30.812Z"
+      },
+      {
+        "requestSeq": 1,
+        "t0": 129.80000000074506,
+        "seq": 8,
+        "name": "camera:request-start",
+        "t": 129.8,
+        "wall": "2026-12-08T20:09:30.812Z"
+      },
+      {
+        "requestSeq": 1,
+        "requestMs": 77,
+        "streamId": "90383733-a157-4487-99b5-194260d375ae",
+        "tracks": [
+          {
+            "id": "347c50a4-2a67-495b-ba9e-a0e67d38b276",
+            "label": "fake_device_0",
+            "kind": "video"
+          }
+        ],
+        "seq": 9,
+        "name": "camera:request-ok",
+        "t": 206.8,
+        "wall": "2026-12-08T20:09:30.889Z"
+      },
+      {
+        "how": "rvfc",
+        "seq": 10,
+        "name": "camera:first-frame",
+        "t": 478.8,
+        "wall": "2026-12-08T20:09:31.161Z"
+      },
+      {
+        "source": "camera",
+        "status": "too-near",
+        "score": 34,
+        "coverage": 1,
+        "cx": 0.5,
+        "top": 0,
+        "bottom": 1,
+        "seq": 11,
+        "name": "alignment:tick",
+        "t": 643.8,
+        "wall": "2026-12-08T20:09:31.326Z"
+      },
+      {
+        "reason": "back-explain",
+        "stoppedTracks": 1,
+        "streamId": "90383733-a157-4487-99b5-194260d375ae",
+        "seq": 12,
+        "name": "camera:stopped",
+        "t": 1103,
+        "wall": "2026-12-08T20:09:31.785Z"
+      },
+      {
+        "uid": "stage-4g0wgj-mxf4upbv",
+        "reason": "back-explain",
+        "seq": 13,
+        "name": "alignment:loop-stop",
+        "t": 1103.2,
+        "wall": "2026-12-08T20:09:31.785Z"
+      },
+      {
+        "reason": "back-explain",
+        "registry": {
+          "activeStreams": 0,
+          "liveTracks": 0,
+          "rafLoops": 0,
+          "stagesAlive": 0,
+          "rafLoopStarts": 1,
+          "rafLoopStops": 1
+        },
+        "lastEvents": [
+          "explain:ready",
+          "ui:entry-click",
+          "alignment:stage-created",
+          "alignment:loop-start",
+          "trial:launch",
+          "ui:camera-start",
+          "camera:request-start",
+          "camera:request-ok",
+          "camera:first-frame",
+          "alignment:tick",
+          "camera:stopped",
+          "alignment:loop-stop"
+        ],
+        "seq": 14,
+        "name": "trial:closed",
+        "t": 1104.5,
+        "wall": "2026-12-08T20:09:31.787Z"
+      },
+      {
+        "entry": "camera",
+        "seq": 15,
+        "name": "ui:entry-click",
+        "t": 1586.5,
+        "wall": "2026-12-08T20:09:32.269Z"
+      },
+      {
+        "uid": "stage-2q0gtq-mxf4uqgu",
+        "seq": 16,
+        "name": "alignment:stage-created",
+        "t": 1604.2,
+        "wall": "2026-12-08T20:09:32.286Z"
+      },
+      {
+        "uid": "stage-2q0gtq-mxf4uqgu",
+        "seq": 17,
+        "name": "alignment:loop-start",
+        "t": 1604.2,
+        "wall": "2026-12-08T20:09:32.286Z"
+      },
+      {
+        "entry": "camera",
+        "seq": 18,
+        "name": "trial:launch",
+        "t": 1604.4,
+        "wall": "2026-12-08T20:09:32.287Z"
+      },
+      {
+        "gen": 1,
+        "seq": 19,
+        "name": "ui:camera-start",
+        "t": 1604.5,
+        "wall": "2026-12-08T20:09:32.287Z"
+      },
+      {
+        "requestSeq": 2,
+        "t0": 1604.5,
+        "seq": 20,
+        "name": "camera:request-start",
+        "t": 1604.5,
+        "wall": "2026-12-08T20:09:32.287Z"
+      },
+      {
+        "requestSeq": 2,
+        "requestMs": 1,
+        "streamId": "2f93a5e7-29c3-4802-966a-91c4ea30e62f",
+        "tracks": [
+          {
+            "id": "12015f5e-323e-473c-b90a-0358bbbea263",
+            "label": "fake_device_0",
+            "kind": "video"
+          }
+        ],
+        "seq": 21,
+        "name": "camera:request-ok",
+        "t": 1605.6,
+        "wall": "2026-12-08T20:09:32.288Z"
+      },
+      {
+        "source": "camera",
+        "status": "too-near",
+        "score": 34,
+        "coverage": 1,
+        "cx": 0.5,
+        "top": 0,
+        "bottom": 1,
+        "seq": 22,
+        "name": "alignment:tick",
+        "t": 1670.8,
+        "wall": "2026-12-08T20:09:32.353Z"
+      },
+      {
+        "how": "rvfc",
+        "seq": 23,
+        "name": "camera:first-frame",
+        "t": 1717.4,
+        "wall": "2026-12-08T20:09:32.399Z"
+      },
+      {
+        "source": "camera",
+        "status": "too-near",
+        "score": 34,
+        "coverage": 1,
+        "cx": 0.5,
+        "top": 0,
+        "bottom": 1,
+        "seq": 24,
+        "name": "alignment:tick",
+        "t": 2253.4,
+        "wall": "2026-12-08T20:09:32.935Z"
+      },
+      {
+        "reason": "back-explain",
+        "stoppedTracks": 1,
+        "streamId": "2f93a5e7-29c3-4802-966a-91c4ea30e62f",
+        "seq": 25,
+        "name": "camera:stopped",
+        "t": 2256.3,
+        "wall": "2026-12-08T20:09:32.938Z"
+      },
+      {
+        "uid": "stage-2q0gtq-mxf4uqgu",
+        "reason": "back-explain",
+        "seq": 26,
+        "name": "alignment:loop-stop",
+        "t": 2256.6,
+        "wall": "2026-12-08T20:09:32.939Z"
+      },
+      {
+        "reason": "back-explain",
+        "registry": {
+          "activeStreams": 0,
+          "liveTracks": 0,
+          "rafLoops": 0,
+          "stagesAlive": 0,
+          "rafLoopStarts": 2,
+          "rafLoopStops": 2
+        },
+        "lastEvents": [
+          "ui:entry-click",
+          "alignment:stage-created",
+          "alignment:loop-start",
+          "trial:launch",
+          "ui:camera-start",
+          "camera:request-start",
+          "camera:request-ok",
+          "alignment:tick",
+          "camera:first-frame",
+          "alignment:tick",
+          "camera:stopped",
+          "alignment:loop-stop"
+        ],
+        "seq": 27,
+        "name": "trial:closed",
+        "t": 2257.9,
+        "wall": "2026-12-08T20:09:32.940Z"
+      },
+      {
+        "entry": "camera",
+        "seq": 28,
+        "name": "ui:entry-click",
+        "t": 2752.8,
+        "wall": "2026-12-08T20:09:33.435Z"
+      },
+      {
+        "uid": "stage-3dzcrn-mxf4urd7",
+        "seq": 29,
+        "name": "alignment:stage-created",
+        "t": 2769.3,
+        "wall": "2026-12-08T20:09:33.451Z"
+      },
+      {
+        "uid": "stage-3dzcrn-mxf4urd7",
+        "seq": 30,
+        "name": "alignment:loop-start",
+        "t": 2769.3,
+        "wall": "2026-12-08T20:09:33.451Z"
+      },
+      {
+        "entry": "camera",
+        "seq": 31,
+        "name": "trial:launch",
+        "t": 2769.5,
+        "wall": "2026-12-08T20:09:33.452Z"
+      },
+      {
+        "gen": 1,
+        "seq": 32,
+        "name": "ui:camera-start",
+        "t": 2769.6,
+        "wall": "2026-12-08T20:09:33.452Z"
+      },
+      {
+        "requestSeq": 3,
+        "t0": 2769.60000000149,
+        "seq": 33,
+        "name": "camera:request-start",
+        "t": 2769.6,
+        "wall": "2026-12-08T20:09:33.452Z"
+      },
+      {
+        "requestSeq": 3,
+        "requestMs": 1,
+        "streamId": "85427c40-49f1-4ae6-ac52-95e96060a9dc",
+        "tracks": [
+          {
+            "id": "158bb656-207a-465a-92f4-2cff4b7b0eeb",
+            "label": "fake_device_0",
+            "kind": "video"
+          }
+        ],
+        "seq": 34,
+        "name": "camera:request-ok",
+        "t": 2770.5,
+        "wall": "2026-12-08T20:09:33.453Z"
+      },
+      {
+        "source": "camera",
+        "status": "too-near",
+        "score": 34,
+        "coverage": 1,
+        "cx": 0.5,
+        "top": 0,
+        "bottom": 1,
+        "seq": 35,
+        "name": "alignment:tick",
+        "t": 2837.7,
+        "wall": "2026-12-08T20:09:33.520Z"
+      },
+      {
+        "how": "rvfc",
+        "seq": 36,
+        "name": "camera:first-frame",
+        "t": 2883.8,
+        "wall": "2026-12-08T20:09:33.566Z"
+      },
+      {
+        "source": "camera",
+        "status": "too-near",
+        "score": 34,
+        "coverage": 1,
+        "cx": 0.5,
+        "top": 0,
+        "bottom": 1,
+        "seq": 37,
+        "name": "alignment:tick",
+        "t": 3335.7,
+        "wall": "2026-12-08T20:09:34.018Z"
+      },
+      {
+        "reason": "back-explain",
+        "stoppedTracks": 1,
+        "streamId": "85427c40-49f1-4ae6-ac52-95e96060a9dc",
+        "seq": 38,
+        "name": "camera:stopped",
+        "t": 3422.9,
+        "wall": "2026-12-08T20:09:34.105Z"
+      },
+      {
+        "uid": "stage-3dzcrn-mxf4urd7",
+        "reason": "back-explain",
+        "seq": 39,
+        "name": "alignment:loop-stop",
+        "t": 3423.1,
+        "wall": "2026-12-08T20:09:34.105Z"
+      },
+      {
+        "reason": "back-explain",
+        "registry": {
+          "activeStreams": 0,
+          "liveTracks": 0,
+          "rafLoops": 0,
+          "stagesAlive": 0,
+          "rafLoopStarts": 3,
+          "rafLoopStops": 3
+        },
+        "lastEvents": [
+          "ui:entry-click",
+          "alignment:stage-created",
+          "alignment:loop-start",
+          "trial:launch",
+          "ui:camera-start",
+          "camera:request-start",
+          "camera:request-ok",
+          "alignment:tick",
+          "camera:first-frame",
+          "alignment:tick",
+          "camera:stopped",
+          "alignment:loop-stop"
+        ],
+        "seq": 40,
+        "name": "trial:closed",
+        "t": 3424.3,
+        "wall": "2026-12-08T20:09:34.106Z"
+      }
+    ],
+    "registry": {
+      "cameraRequests": 3,
+      "cameraSuccess": 3,
+      "cameraErrors": 0,
+      "activeStreams": 0,
+      "peakActiveStreams": 1,
+      "liveTracks": 0,
+      "totalTracks": 3,
+      "rafLoops": 0,
+      "rafLoopStarts": 3,
+      "rafLoopStops": 3,
+      "stagesAlive": 0,
+      "stageCreations": 3,
+      "alignmentTicks": 24,
+      "source": "camera",
+      "phase": "live",
+      "stageUid": "stage-3dzcrn-mxf4urd7",
+      "lastAlignment": {
+        "ok": true,
+        "status": "too-near",
+        "statusText": "人物偏大，请后退一点",
+        "score": 34,
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "coverage": 1,
+        "cx": 0.5,
+        "top": 0,
+        "bottom": 1,
+        "density": 0.97,
+        "maskCount": 11923
+      }
+    },
+    "hook": {
+      "calls": [
+        {
+          "seq": 1,
+          "t0": 129.8,
+          "t1": 206.7,
+          "state": "fulfilled",
+          "errorName": null,
+          "durationMs": 77
+        },
+        {
+          "seq": 2,
+          "t0": 1604.5,
+          "t1": 1605.6,
+          "state": "fulfilled",
+          "errorName": null,
+          "durationMs": 1
+        },
+        {
+          "seq": 3,
+          "t0": 2769.6,
+          "t1": 2770.5,
+          "state": "fulfilled",
+          "errorName": null,
+          "durationMs": 1
+        }
+      ],
+      "raf": {
+        "requested": 139,
+        "fired": 136,
+        "canceled": 3,
+        "outstanding": 0
+      },
+      "stopCalls": 3,
+      "tracks": [
+        {
+          "id": "347c50a4-2a67-495b-ba9e-a0e67d38b276",
+          "label": "fake_device_0",
+          "kind": "video",
+          "readyState": "ended",
+          "cachedReadyState": "live",
+          "endedFired": false,
+          "stopCalled": true,
+          "callSeq": 1
+        },
+        {
+          "id": "12015f5e-323e-473c-b90a-0358bbbea263",
+          "label": "fake_device_0",
+          "kind": "video",
+          "readyState": "ended",
+          "cachedReadyState": "live",
+          "endedFired": false,
+          "stopCalled": true,
+          "callSeq": 2
+        },
+        {
+          "id": "158bb656-207a-465a-92f4-2cff4b7b0eeb",
+          "label": "fake_device_0",
+          "kind": "video",
+          "readyState": "ended",
+          "cachedReadyState": "live",
+          "endedFired": false,
+          "stopCalled": true,
+          "callSeq": 3
+        }
+      ],
+      "pending": false
+    },
+    "ui": {
+      "trialHidden": true,
+      "explainHidden": false,
+      "stageUid": "stage-3dzcrn-mxf4urd7",
+      "videoSrcObject": false,
+      "videoPaused": true,
+      "videoSrc": ""
+    }
+  }
+}

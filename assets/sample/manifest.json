@@ -1,0 +1,610 @@
+{
+  "name": "mirror-fit-sample",
+  "description": "合成站姿人物样片：0-20 帧由远靠近，20-34 帧理想居中，34-48 帧偏近并右移，48-71 帧回正；供姿势对齐返放测试。",
+  "width": 480,
+  "height": 640,
+  "fps": 12,
+  "frameCount": 72,
+  "durationSec": 6,
+  "loop": true,
+  "phases": [
+    {
+      "frames": "1-10",
+      "label": "too-far",
+      "note": "人物偏小，应提示靠近"
+    },
+    {
+      "frames": "11-36",
+      "label": "aligned",
+      "note": "由远靠近到理想全身取景"
+    },
+    {
+      "frames": "37-56",
+      "label": "too-near-offset",
+      "note": "偏大、头顶逼近上沿且偏右"
+    },
+    {
+      "frames": "57-72",
+      "label": "aligned",
+      "note": "后退并回正到理想取景"
+    }
+  ],
+  "frames": [
+    {
+      "n": 0,
+      "file": "frames/frame_001.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 1,
+      "file": "frames/frame_002.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 2,
+      "file": "frames/frame_003.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 3,
+      "file": "frames/frame_004.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 4,
+      "file": "frames/frame_005.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 5,
+      "file": "frames/frame_006.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 6,
+      "file": "frames/frame_007.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 7,
+      "file": "frames/frame_008.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 8,
+      "file": "frames/frame_009.png",
+      "phase": "too-far",
+      "figureHeightPx": 232,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 9,
+      "file": "frames/frame_010.png",
+      "phase": "too-far",
+      "figureHeightPx": 235,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 10,
+      "file": "frames/frame_011.png",
+      "phase": "too-far",
+      "figureHeightPx": 245,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 11,
+      "file": "frames/frame_012.png",
+      "phase": "too-far",
+      "figureHeightPx": 260,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 12,
+      "file": "frames/frame_013.png",
+      "phase": "too-far",
+      "figureHeightPx": 279,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 13,
+      "file": "frames/frame_014.png",
+      "phase": "too-far",
+      "figureHeightPx": 301,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 14,
+      "file": "frames/frame_015.png",
+      "phase": "too-far",
+      "figureHeightPx": 326,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 15,
+      "file": "frames/frame_016.png",
+      "phase": "aligned",
+      "figureHeightPx": 351,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 16,
+      "file": "frames/frame_017.png",
+      "phase": "aligned",
+      "figureHeightPx": 376,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 17,
+      "file": "frames/frame_018.png",
+      "phase": "aligned",
+      "figureHeightPx": 401,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 18,
+      "file": "frames/frame_019.png",
+      "phase": "aligned",
+      "figureHeightPx": 423,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 19,
+      "file": "frames/frame_020.png",
+      "phase": "aligned",
+      "figureHeightPx": 442,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 20,
+      "file": "frames/frame_021.png",
+      "phase": "aligned",
+      "figureHeightPx": 457,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 21,
+      "file": "frames/frame_022.png",
+      "phase": "aligned",
+      "figureHeightPx": 467,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 22,
+      "file": "frames/frame_023.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 23,
+      "file": "frames/frame_024.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 24,
+      "file": "frames/frame_025.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 25,
+      "file": "frames/frame_026.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 26,
+      "file": "frames/frame_027.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 27,
+      "file": "frames/frame_028.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 28,
+      "file": "frames/frame_029.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 29,
+      "file": "frames/frame_030.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 30,
+      "file": "frames/frame_031.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 31,
+      "file": "frames/frame_032.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 32,
+      "file": "frames/frame_033.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 33,
+      "file": "frames/frame_034.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 34,
+      "file": "frames/frame_035.png",
+      "phase": "aligned",
+      "figureHeightPx": 470,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 35,
+      "file": "frames/frame_036.png",
+      "phase": "aligned",
+      "figureHeightPx": 477,
+      "centerX": 241,
+      "feetY": 600
+    },
+    {
+      "n": 36,
+      "file": "frames/frame_037.png",
+      "phase": "aligned",
+      "figureHeightPx": 493,
+      "centerX": 243,
+      "feetY": 600
+    },
+    {
+      "n": 37,
+      "file": "frames/frame_038.png",
+      "phase": "too-near",
+      "figureHeightPx": 515,
+      "centerX": 245,
+      "feetY": 600
+    },
+    {
+      "n": 38,
+      "file": "frames/frame_039.png",
+      "phase": "too-near",
+      "figureHeightPx": 537,
+      "centerX": 247,
+      "feetY": 600
+    },
+    {
+      "n": 39,
+      "file": "frames/frame_040.png",
+      "phase": "too-near",
+      "figureHeightPx": 553,
+      "centerX": 249,
+      "feetY": 600
+    },
+    {
+      "n": 40,
+      "file": "frames/frame_041.png",
+      "phase": "too-near",
+      "figureHeightPx": 560,
+      "centerX": 250,
+      "feetY": 600
+    },
+    {
+      "n": 41,
+      "file": "frames/frame_042.png",
+      "phase": "too-near",
+      "figureHeightPx": 562,
+      "centerX": 253,
+      "feetY": 600
+    },
+    {
+      "n": 42,
+      "file": "frames/frame_043.png",
+      "phase": "too-near",
+      "figureHeightPx": 566,
+      "centerX": 261,
+      "feetY": 600
+    },
+    {
+      "n": 43,
+      "file": "frames/frame_044.png",
+      "phase": "too-near",
+      "figureHeightPx": 573,
+      "centerX": 272,
+      "feetY": 600
+    },
+    {
+      "n": 44,
+      "file": "frames/frame_045.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 580,
+      "centerX": 284,
+      "feetY": 600
+    },
+    {
+      "n": 45,
+      "file": "frames/frame_046.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 587,
+      "centerX": 296,
+      "feetY": 600
+    },
+    {
+      "n": 46,
+      "file": "frames/frame_047.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 594,
+      "centerX": 307,
+      "feetY": 600
+    },
+    {
+      "n": 47,
+      "file": "frames/frame_048.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 598,
+      "centerX": 315,
+      "feetY": 600
+    },
+    {
+      "n": 48,
+      "file": "frames/frame_049.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 49,
+      "file": "frames/frame_050.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 50,
+      "file": "frames/frame_051.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 51,
+      "file": "frames/frame_052.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 52,
+      "file": "frames/frame_053.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 53,
+      "file": "frames/frame_054.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 54,
+      "file": "frames/frame_055.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 600,
+      "centerX": 318,
+      "feetY": 600
+    },
+    {
+      "n": 55,
+      "file": "frames/frame_056.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 596,
+      "centerX": 315,
+      "feetY": 600
+    },
+    {
+      "n": 56,
+      "file": "frames/frame_057.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 584,
+      "centerX": 308,
+      "feetY": 600
+    },
+    {
+      "n": 57,
+      "file": "frames/frame_058.png",
+      "phase": "too-near-offset",
+      "figureHeightPx": 568,
+      "centerX": 297,
+      "feetY": 600
+    },
+    {
+      "n": 58,
+      "file": "frames/frame_059.png",
+      "phase": "recovering",
+      "figureHeightPx": 550,
+      "centerX": 285,
+      "feetY": 600
+    },
+    {
+      "n": 59,
+      "file": "frames/frame_060.png",
+      "phase": "recovering",
+      "figureHeightPx": 532,
+      "centerX": 273,
+      "feetY": 600
+    },
+    {
+      "n": 60,
+      "file": "frames/frame_061.png",
+      "phase": "recovering",
+      "figureHeightPx": 516,
+      "centerX": 262,
+      "feetY": 600
+    },
+    {
+      "n": 61,
+      "file": "frames/frame_062.png",
+      "phase": "recovering",
+      "figureHeightPx": 504,
+      "centerX": 255,
+      "feetY": 600
+    },
+    {
+      "n": 62,
+      "file": "frames/frame_063.png",
+      "phase": "recovering",
+      "figureHeightPx": 500,
+      "centerX": 252,
+      "feetY": 600
+    },
+    {
+      "n": 63,
+      "file": "frames/frame_064.png",
+      "phase": "recovering",
+      "figureHeightPx": 500,
+      "centerX": 252,
+      "feetY": 600
+    },
+    {
+      "n": 64,
+      "file": "frames/frame_065.png",
+      "phase": "recovering",
+      "figureHeightPx": 498,
+      "centerX": 250,
+      "feetY": 600
+    },
+    {
+      "n": 65,
+      "file": "frames/frame_066.png",
+      "phase": "recovering",
+      "figureHeightPx": 496,
+      "centerX": 249,
+      "feetY": 600
+    },
+    {
+      "n": 66,
+      "file": "frames/frame_067.png",
+      "phase": "recovering",
+      "figureHeightPx": 494,
+      "centerX": 247,
+      "feetY": 600
+    },
+    {
+      "n": 67,
+      "file": "frames/frame_068.png",
+      "phase": "aligned",
+      "figureHeightPx": 492,
+      "centerX": 245,
+      "feetY": 600
+    },
+    {
+      "n": 68,
+      "file": "frames/frame_069.png",
+      "phase": "aligned",
+      "figureHeightPx": 490,
+      "centerX": 243,
+      "feetY": 600
+    },
+    {
+      "n": 69,
+      "file": "frames/frame_070.png",
+      "phase": "aligned",
+      "figureHeightPx": 488,
+      "centerX": 242,
+      "feetY": 600
+    },
+    {
+      "n": 70,
+      "file": "frames/frame_071.png",
+      "phase": "aligned",
+      "figureHeightPx": 486,
+      "centerX": 240,
+      "feetY": 600
+    },
+    {
+      "n": 71,
+      "file": "frames/frame_072.png",
+      "phase": "aligned",
+      "figureHeightPx": 486,
+      "centerX": 240,
+      "feetY": 600
+    }
+  ]
+}

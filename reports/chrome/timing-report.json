@@ -1,0 +1,1626 @@
+{
+  "product": "镜尺 MirrorFit · 虚构试衣镜尺寸建议页本地演练",
+  "generatedAt": "2026-12-08T20:09:52.097Z",
+  "startedAt": "2026-12-08T20:09:28.652Z",
+  "durationMs": 23445,
+  "environment": {
+    "platform": "darwin",
+    "node": "v22.23.5",
+    "chromeBin": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "chromeVersion": "158.0.8127.108",
+    "headless": true,
+    "playwrightCore": "1.65.2",
+    "baseUrl": "http://127.0.0.1:50684"
+  },
+  "summary": {
+    "scenariosTotal": 6,
+    "scenariosPassed": 6,
+    "checksTotal": 145,
+    "checksPassed": 145,
+    "checksFailed": 0
+  },
+  "assetChecks": [
+    {
+      "path": "/assets/sample/manifest.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 12602,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_001.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 5620,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/mirror-sample.webm",
+      "status": 200,
+      "contentType": "video/webm",
+      "bytes": 29728,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/mirror-sample.mp4",
+      "status": 200,
+      "contentType": "video/mp4",
+      "bytes": 51208,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_001.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 5620,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_013.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 6117,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_025.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 7772,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_037.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 8628,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_049.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 8622,
+      "ok": true
+    },
+    {
+      "path": "/assets/sample/frames/frame_061.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 8668,
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "01-说明页与手动路径（无摄像头、资源懒加载）",
+      "browserGroup": "allow",
+      "ok": true,
+      "fatal": null,
+      "startedAt": "2026-12-08T20:09:29.361Z",
+      "durationMs": 0,
+      "checkCount": 9,
+      "failedChecks": [],
+      "timings": {},
+      "cycles": [],
+      "screenshots": [
+        "screenshots/01-manual-result.jpeg"
+      ],
+      "checks": [
+        {
+          "ok": true,
+          "message": "距离说明含光学下限与推荐距离区间文字"
+        },
+        {
+          "ok": true,
+          "message": "首屏未加载姿势模块与样片资源",
+          "detail": []
+        },
+        {
+          "ok": true,
+          "message": "说明页入口模块 explain.js 已加载"
+        },
+        {
+          "ok": true,
+          "message": "175cm/150cm 手动建议款型 = 70×170",
+          "detail": {
+            "heightCm": 175,
+            "distanceCm": 150,
+            "purpose": "full",
+            "skuId": "mf-std-70170",
+            "skuName": "镜尺 Standard 70×170cm",
+            "widthCm": 70,
+            "heightCmOut": 170,
+            "fit": "刚好合适",
+            "seq": 5,
+            "name": "manual:generate",
+            "t": 1008.8,
+            "wall": "2026-12-08T20:09:30.505Z"
+          }
+        },
+        {
+          "ok": true,
+          "message": "结果卡片渲染具体尺寸建议",
+          "detail": "\n  \n    刚好合适\n    镜尺 Standard 70×170cm\n    建议尺寸 70 × 170 cm（宽 × 高）\n  \n  \n    \n    距离舒适：120–260cm 是全身试衣的舒适区间：全身能入镜，镜中细节也足够"
+        },
+        {
+          "ok": true,
+          "message": "结果含安装高度说明"
+        },
+        {
+          "ok": true,
+          "message": "手动路径全程未调用 getUserMedia",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "手动出建议后姿势资源仍未加载"
+        },
+        {
+          "ok": true,
+          "message": "页面无 pageerror/console.error",
+          "detail": []
+        }
+      ]
+    },
+    {
+      "name": "02-允许摄像头：点击到首帧 + 三轮重复开启无残留",
+      "browserGroup": "allow",
+      "ok": true,
+      "fatal": null,
+      "startedAt": "2026-12-08T20:09:30.584Z",
+      "durationMs": 0,
+      "checkCount": 60,
+      "failedChecks": [],
+      "timings": {
+        "cycle1": {
+          "clickToFirstFrame": 392,
+          "requestStartToFirstFrame": 349,
+          "getUserMediaResolve": 77,
+          "hookWrapperDuration": 77,
+          "firstFrameHow": "rvfc"
+        },
+        "cycle2": {
+          "clickToFirstFrame": 130.9,
+          "requestStartToFirstFrame": 112.9,
+          "getUserMediaResolve": 1,
+          "hookWrapperDuration": 1,
+          "firstFrameHow": "rvfc"
+        },
+        "cycle3": {
+          "clickToFirstFrame": 131,
+          "requestStartToFirstFrame": 114.2,
+          "getUserMediaResolve": 1,
+          "hookWrapperDuration": 1,
+          "firstFrameHow": "rvfc"
+        },
+        "totalGetUserMediaCalls": 3,
+        "rafLoopStarts": 3,
+        "rafLoopStops": 3,
+        "peakActiveStreams": 1
+      },
+      "cycles": [
+        {
+          "cycle": 1,
+          "clickedAt": "2026-12-08T20:09:30.731Z",
+          "timingsMs": {
+            "clickToFirstFrame": 392,
+            "requestStartToFirstFrame": 349,
+            "getUserMediaResolve": 77,
+            "hookWrapperDuration": 77,
+            "firstFrameHow": "rvfc"
+          },
+          "phase": "live",
+          "statusText": "人物偏大，请后退一点",
+          "overlayAlphaPixels": 51847,
+          "stageUid": "stage-4g0wgj-mxf4upbv",
+          "live": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          },
+          "hookCalls": 1,
+          "afterReturn": {
+            "activeStreams": 0,
+            "liveTracks": 0,
+            "rafLoops": 0,
+            "stagesAlive": 0,
+            "rafOutstanding": 0,
+            "allTracksEnded": true
+          }
+        },
+        {
+          "cycle": 2,
+          "clickedAt": "2026-12-08T20:09:32.243Z",
+          "timingsMs": {
+            "clickToFirstFrame": 130.9,
+            "requestStartToFirstFrame": 112.9,
+            "getUserMediaResolve": 1,
+            "hookWrapperDuration": 1,
+            "firstFrameHow": "rvfc"
+          },
+          "phase": "live",
+          "statusText": "人物偏大，请后退一点",
+          "overlayAlphaPixels": 69248,
+          "stageUid": "stage-2q0gtq-mxf4uqgu",
+          "live": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          },
+          "hookCalls": 2,
+          "afterReturn": {
+            "activeStreams": 0,
+            "liveTracks": 0,
+            "rafLoops": 0,
+            "stagesAlive": 0,
+            "rafOutstanding": 0,
+            "allTracksEnded": true
+          }
+        },
+        {
+          "cycle": 3,
+          "clickedAt": "2026-12-08T20:09:33.399Z",
+          "timingsMs": {
+            "clickToFirstFrame": 131,
+            "requestStartToFirstFrame": 114.2,
+            "getUserMediaResolve": 1,
+            "hookWrapperDuration": 1,
+            "firstFrameHow": "rvfc"
+          },
+          "phase": "live",
+          "statusText": "人物偏大，请后退一点",
+          "overlayAlphaPixels": 63281,
+          "stageUid": "stage-3dzcrn-mxf4urd7",
+          "live": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          },
+          "hookCalls": 3,
+          "afterReturn": {
+            "activeStreams": 0,
+            "liveTracks": 0,
+            "rafLoops": 0,
+            "stagesAlive": 0,
+            "rafOutstanding": 0,
+            "allTracksEnded": true
+          }
+        }
+      ],
+      "screenshots": [
+        "screenshots/02-camera-alignment.jpeg",
+        "screenshots/07-after-three-cycles.jpeg"
+      ],
+      "checks": [
+        {
+          "ok": true,
+          "message": "第1轮 点击到真实首帧在 0–15s 内",
+          "detail": {
+            "clickToFirstFrame": 392,
+            "requestStartToFirstFrame": 349,
+            "getUserMediaResolve": 77,
+            "hookWrapperDuration": 77,
+            "firstFrameHow": "rvfc"
+          }
+        },
+        {
+          "ok": true,
+          "message": "第1轮 请求开始到首帧可复查",
+          "detail": {
+            "clickToFirstFrame": 392,
+            "requestStartToFirstFrame": 349,
+            "getUserMediaResolve": 77,
+            "hookWrapperDuration": 77,
+            "firstFrameHow": "rvfc"
+          }
+        },
+        {
+          "ok": true,
+          "message": "第1轮 首帧由真实解码帧事件确认",
+          "detail": "rvfc"
+        },
+        {
+          "ok": true,
+          "message": "第1轮 overlay 对齐层确有绘制",
+          "detail": {
+            "alphaPixels": 51847
+          }
+        },
+        {
+          "ok": true,
+          "message": "第1轮 阶段状态=live",
+          "detail": "live"
+        },
+        {
+          "ok": true,
+          "message": "第1轮 对齐状态文案更新",
+          "detail": "人物偏大，请后退一点"
+        },
+        {
+          "ok": true,
+          "message": "第1轮 同时只有 1 个活动流",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第1轮 只有 1 个对齐 RAF 循环",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第1轮 只有 1 个存活舞台",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第1轮 RAF 循环在调度中",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 回收后应用侧 activeStreams=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 回收后 liveTracks=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 回收后对齐 RAF 循环=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 回收后存活舞台=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 注入钩子交叉核对 RAF 未决=0",
+          "detail": {
+            "requested": 49,
+            "fired": 48,
+            "canceled": 1,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 所有媒体轨道 stop 后实时 readyState=ended",
+          "detail": [
+            {
+              "id": "347c50a4-2a67-495b-ba9e-a0e67d38b276",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 舞台 video 已解除 srcObject",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-4g0wgj-mxf4upbv",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle1-return] 已回到说明视图",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-4g0wgj-mxf4upbv",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 点击到真实首帧在 0–15s 内",
+          "detail": {
+            "clickToFirstFrame": 130.9,
+            "requestStartToFirstFrame": 112.9,
+            "getUserMediaResolve": 1,
+            "hookWrapperDuration": 1,
+            "firstFrameHow": "rvfc"
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 请求开始到首帧可复查",
+          "detail": {
+            "clickToFirstFrame": 130.9,
+            "requestStartToFirstFrame": 112.9,
+            "getUserMediaResolve": 1,
+            "hookWrapperDuration": 1,
+            "firstFrameHow": "rvfc"
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 首帧由真实解码帧事件确认",
+          "detail": "rvfc"
+        },
+        {
+          "ok": true,
+          "message": "第2轮 overlay 对齐层确有绘制",
+          "detail": {
+            "alphaPixels": 69248
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 阶段状态=live",
+          "detail": "live"
+        },
+        {
+          "ok": true,
+          "message": "第2轮 对齐状态文案更新",
+          "detail": "人物偏大，请后退一点"
+        },
+        {
+          "ok": true,
+          "message": "第2轮 同时只有 1 个活动流",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 只有 1 个对齐 RAF 循环",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 只有 1 个存活舞台",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第2轮 RAF 循环在调度中",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 回收后应用侧 activeStreams=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 回收后 liveTracks=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 回收后对齐 RAF 循环=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 回收后存活舞台=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 注入钩子交叉核对 RAF 未决=0",
+          "detail": {
+            "requested": 94,
+            "fired": 92,
+            "canceled": 2,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 所有媒体轨道 stop 后实时 readyState=ended",
+          "detail": [
+            {
+              "id": "347c50a4-2a67-495b-ba9e-a0e67d38b276",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            },
+            {
+              "id": "12015f5e-323e-473c-b90a-0358bbbea263",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 2
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 舞台 video 已解除 srcObject",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-2q0gtq-mxf4uqgu",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle2-return] 已回到说明视图",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-2q0gtq-mxf4uqgu",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 点击到真实首帧在 0–15s 内",
+          "detail": {
+            "clickToFirstFrame": 131,
+            "requestStartToFirstFrame": 114.2,
+            "getUserMediaResolve": 1,
+            "hookWrapperDuration": 1,
+            "firstFrameHow": "rvfc"
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 请求开始到首帧可复查",
+          "detail": {
+            "clickToFirstFrame": 131,
+            "requestStartToFirstFrame": 114.2,
+            "getUserMediaResolve": 1,
+            "hookWrapperDuration": 1,
+            "firstFrameHow": "rvfc"
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 首帧由真实解码帧事件确认",
+          "detail": "rvfc"
+        },
+        {
+          "ok": true,
+          "message": "第3轮 overlay 对齐层确有绘制",
+          "detail": {
+            "alphaPixels": 63281
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 阶段状态=live",
+          "detail": "live"
+        },
+        {
+          "ok": true,
+          "message": "第3轮 对齐状态文案更新",
+          "detail": "人物偏大，请后退一点"
+        },
+        {
+          "ok": true,
+          "message": "第3轮 同时只有 1 个活动流",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 只有 1 个对齐 RAF 循环",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 只有 1 个存活舞台",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "第3轮 RAF 循环在调度中",
+          "detail": {
+            "activeStreams": 1,
+            "liveTracks": 1,
+            "rafLoops": 1,
+            "stagesAlive": 1,
+            "rafOutstanding": 1
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 回收后应用侧 activeStreams=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 回收后 liveTracks=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 回收后对齐 RAF 循环=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 回收后存活舞台=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 注入钩子交叉核对 RAF 未决=0",
+          "detail": {
+            "requested": 139,
+            "fired": 136,
+            "canceled": 3,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 所有媒体轨道 stop 后实时 readyState=ended",
+          "detail": [
+            {
+              "id": "347c50a4-2a67-495b-ba9e-a0e67d38b276",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            },
+            {
+              "id": "12015f5e-323e-473c-b90a-0358bbbea263",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 2
+            },
+            {
+              "id": "158bb656-207a-465a-92f4-2cff4b7b0eeb",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 3
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 舞台 video 已解除 srcObject",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-3dzcrn-mxf4urd7",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "[cycle3-return] 已回到说明视图",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-3dzcrn-mxf4urd7",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "三轮重复开启共发起 3 次 getUserMedia（无额外请求）",
+          "detail": 3
+        },
+        {
+          "ok": true,
+          "message": "RAF 循环启停次数配对（3 开 3 停）",
+          "detail": {
+            "starts": 3,
+            "stops": 3
+          }
+        },
+        {
+          "ok": true,
+          "message": "任意时刻峰值活动流=1（重复开启未叠加）",
+          "detail": 1
+        },
+        {
+          "ok": true,
+          "message": "3 条摄像头轨道最终全部 ended",
+          "detail": [
+            {
+              "id": "347c50a4-2a67-495b-ba9e-a0e67d38b276",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            },
+            {
+              "id": "12015f5e-323e-473c-b90a-0358bbbea263",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 2
+            },
+            {
+              "id": "158bb656-207a-465a-92f4-2cff4b7b0eeb",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 3
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "每轮是全新舞台实例且均已销毁（UID 互不相同）",
+          "detail": [
+            "stage-4g0wgj-mxf4upbv",
+            "stage-2q0gtq-mxf4uqgu",
+            "stage-3dzcrn-mxf4urd7"
+          ]
+        },
+        {
+          "ok": true,
+          "message": "三轮流程无页面错误",
+          "detail": []
+        }
+      ]
+    },
+    {
+      "name": "03-摄像头切本地样片再切回（复用对齐层/设置一致）",
+      "browserGroup": "allow",
+      "ok": true,
+      "fatal": null,
+      "startedAt": "2026-12-08T20:09:34.614Z",
+      "durationMs": 0,
+      "checkCount": 26,
+      "failedChecks": [],
+      "timings": {},
+      "cycles": [],
+      "screenshots": [
+        "screenshots/03-sample-alignment.jpeg",
+        "screenshots/03b-camera-back.jpeg"
+      ],
+      "checks": [
+        {
+          "ok": true,
+          "message": "试姿页修改身高后说明页表单同步",
+          "detail": {
+            "trialHeight": "195",
+            "explainHeight": "195"
+          }
+        },
+        {
+          "ok": true,
+          "message": "195cm/175cm 共享设置给出 80×180 建议",
+          "detail": "\n  \n    刚好合适\n    镜尺 Comfort 80×180cm\n    建议尺寸 80 × 180 cm（宽 × 高）\n  \n  \n    \n    距离舒适：120–260cm 是全身试衣的舒适区间：全身能入镜，镜中细节也足够清楚。\n  \n  \n    \n      \n        人物偏大，请后退一点\n"
+        },
+        {
+          "ok": true,
+          "message": "切到样片后 overlay canvas / 舞台实例保持同一个（复用对齐显示）",
+          "detail": {
+            "uidBefore": "stage-9oktpu-mxf4usf6",
+            "uidSample": "stage-9oktpu-mxf4usf6"
+          }
+        },
+        {
+          "ok": true,
+          "message": "样片视频元素加载内置样片",
+          "detail": "http://127.0.0.1:50684/assets/sample/mirror-sample.webm"
+        },
+        {
+          "ok": true,
+          "message": "样片解码分辨率 480×640",
+          "detail": {
+            "src": "http://127.0.0.1:50684/assets/sample/mirror-sample.webm",
+            "currentTime": 1.0907,
+            "paused": false,
+            "w": 480,
+            "h": 640
+          }
+        },
+        {
+          "ok": true,
+          "message": "样片 currentTime 持续前进（真实返放）",
+          "detail": {
+            "tA": 1.1,
+            "tB": 1.4
+          }
+        },
+        {
+          "ok": true,
+          "message": "切换来源后尺寸设置未被重置",
+          "detail": "195"
+        },
+        {
+          "ok": true,
+          "message": "切换后建议款型与设置保持一致",
+          "detail": "\n  \n    刚好合适\n    镜尺 Comfort 80×180cm\n    建议尺寸 80 × 180 cm（宽 × 高）\n  \n  \n    \n    距离舒适：120–260cm 是全身试衣的舒适区间：全身能入镜，镜中细节也足够清楚。\n  \n  \n    \n      \n        微调站位，让全身落入引"
+        },
+        {
+          "ok": true,
+          "message": "样片画面走同一对齐状态文案",
+          "detail": "微调站位，让全身落入引导框"
+        },
+        {
+          "ok": true,
+          "message": "切到样片没有新增 getUserMedia（原摄像头已停）",
+          "detail": 1
+        },
+        {
+          "ok": true,
+          "message": "切走摄像头时原轨道全部停止",
+          "detail": [
+            {
+              "id": "ff4e0d2c-b75b-4b88-a2b4-c22f3c0a8b77",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "切到样片后无活动摄像头流",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "切换后背景模型已重置：指标针对样片人物，而非旧摄像头的全屏掩码",
+          "detail": {
+            "ok": true,
+            "status": "adjust",
+            "statusText": "微调站位，让全身落入引导框",
+            "score": 72,
+            "bbox": {
+              "x": 0.323,
+              "y": 0.32,
+              "w": 0.354,
+              "h": 0.656
+            },
+            "coverage": 0.656,
+            "cx": 0.5,
+            "top": 0.32,
+            "bottom": 0.977,
+            "density": 0.151,
+            "maskCount": 1851
+          }
+        },
+        {
+          "ok": true,
+          "message": "切回摄像头后仍是同一个对齐舞台",
+          "detail": {
+            "uidBefore": "stage-9oktpu-mxf4usf6",
+            "uidBack": "stage-9oktpu-mxf4usf6"
+          }
+        },
+        {
+          "ok": true,
+          "message": "切回摄像头重新发起 1 次 getUserMedia（总计 2）",
+          "detail": 2
+        },
+        {
+          "ok": true,
+          "message": "切回后单一流 + 单一循环",
+          "detail": {
+            "cameraRequests": 2,
+            "cameraSuccess": 2,
+            "cameraErrors": 0,
+            "activeStreams": 1,
+            "peakActiveStreams": 1,
+            "liveTracks": 1,
+            "totalTracks": 2,
+            "rafLoops": 1,
+            "rafLoopStarts": 1,
+            "rafLoopStops": 0,
+            "stagesAlive": 1,
+            "stageCreations": 1,
+            "alignmentTicks": 36,
+            "source": "camera",
+            "phase": "live",
+            "stageUid": "stage-9oktpu-mxf4usf6",
+            "lastAlignment": {
+              "ok": true,
+              "status": "too-near",
+              "statusText": "人物偏大，请后退一点",
+              "score": 34,
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1,
+                "h": 1
+              },
+              "coverage": 1,
+              "cx": 0.5,
+              "top": 0,
+              "bottom": 1,
+              "density": 0.97,
+              "maskCount": 11916
+            }
+          }
+        },
+        {
+          "ok": true,
+          "message": "切回摄像头后尺寸/建议仍一致",
+          "detail": "\n  \n    刚好合适\n    镜尺 Comfort 80×180cm\n    建议尺寸 80 × 180 cm（宽 × 高）\n  \n  \n    \n    距离舒适：120–260cm 是全身试衣的舒适区间：全身能入镜，镜中细节也足够清楚。\n  \n  \n    \n      \n        人物偏大，请后退一点\n"
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 回收后应用侧 activeStreams=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 回收后 liveTracks=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 回收后对齐 RAF 循环=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 回收后存活舞台=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 注入钩子交叉核对 RAF 未决=0",
+          "detail": {
+            "requested": 202,
+            "fired": 201,
+            "canceled": 1,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 所有媒体轨道 stop 后实时 readyState=ended",
+          "detail": [
+            {
+              "id": "ff4e0d2c-b75b-4b88-a2b4-c22f3c0a8b77",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            },
+            {
+              "id": "d1d943d3-1bd4-43b5-ab22-b0c9ac698ed1",
+              "label": "fake_device_0",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 2
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 舞台 video 已解除 srcObject",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-9oktpu-mxf4usf6",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "[switch-return] 已回到说明视图",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-9oktpu-mxf4usf6",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "来源切换全程无页面错误",
+          "detail": []
+        }
+      ]
+    },
+    {
+      "name": "04-本地样片直入：复用对齐、阶段覆盖、设置同步",
+      "browserGroup": "allow",
+      "ok": true,
+      "fatal": null,
+      "startedAt": "2026-12-08T20:09:38.514Z",
+      "durationMs": 0,
+      "checkCount": 21,
+      "failedChecks": [],
+      "timings": {},
+      "cycles": [],
+      "screenshots": [
+        "screenshots/04-sample-alignment-full-phase.jpeg"
+      ],
+      "checks": [
+        {
+          "ok": true,
+          "message": "样片入口以明确动作启动试姿视图",
+          "detail": {
+            "entry": "sample",
+            "seq": 6,
+            "name": "trial:launch",
+            "t": 124,
+            "wall": "2026-12-08T20:09:38.735Z"
+          }
+        },
+        {
+          "ok": true,
+          "message": "样片出现真实首帧",
+          "detail": {
+            "how": "poll",
+            "url": "assets/sample/mirror-sample.webm",
+            "seq": 11,
+            "name": "sample:first-frame",
+            "t": 217.9,
+            "wall": "2026-12-08T20:09:38.829Z"
+          }
+        },
+        {
+          "ok": true,
+          "message": "样片路径完全不调用 getUserMedia",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "样片前段被分析为「人物偏小」",
+          "detail": [
+            "too-far",
+            "adjust",
+            "aligned",
+            "too-near"
+          ]
+        },
+        {
+          "ok": true,
+          "message": "样片理想段被分析为「对齐良好」",
+          "detail": [
+            "too-far",
+            "adjust",
+            "aligned",
+            "too-near"
+          ]
+        },
+        {
+          "ok": true,
+          "message": "样片偏近/偏右段出现警告状态",
+          "detail": [
+            "too-far",
+            "adjust",
+            "aligned",
+            "too-near"
+          ]
+        },
+        {
+          "ok": true,
+          "message": "画面人物占比随编排明显变化",
+          "detail": {
+            "min": 0.281,
+            "max": 0.992
+          }
+        },
+        {
+          "ok": true,
+          "message": "样片页改身高 168 → 同一引擎给出 70×170",
+          "detail": "\n  \n    刚好合适\n    镜尺 Standard 70×170cm\n    建议尺寸 70 × 170 cm（宽 × 高）\n  \n  \n    \n    距离舒适：120–260cm 是全身试衣的舒适区间：全身能入镜，镜中细节也足够清楚。\n  \n  \n    \n      \n        对齐良好，保持这个距"
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 回收后应用侧 activeStreams=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 回收后 liveTracks=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 回收后对齐 RAF 循环=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 回收后存活舞台=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 注入钩子交叉核对 RAF 未决=0",
+          "detail": {
+            "requested": 485,
+            "fired": 484,
+            "canceled": 1,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 所有媒体轨道 stop 后实时 readyState=ended",
+          "detail": []
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 舞台 video 已解除 srcObject",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-yk66il-mxf4uvfz",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "[sample-direct-return] 已回到说明视图",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-yk66il-mxf4uvfz",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "返回说明后手动表单保留试姿页设置 168",
+          "detail": "168"
+        },
+        {
+          "ok": true,
+          "message": "说明页建议同步为 70×170",
+          "detail": "\n  \n    刚好合适\n    镜尺 Standard 70×170cm\n    建议尺寸 70 × 170 cm（宽 × 高）\n  \n  \n    \n    距离舒适：120–260cm 是全身试衣的舒适区间：全身能入镜，镜中细节也足够"
+        },
+        {
+          "ok": true,
+          "message": "返回后样片 video 已暂停并释放 src",
+          "detail": {
+            "src": "",
+            "paused": true,
+            "readyState": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "整个样片场景无摄像头请求",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "样片场景无页面错误",
+          "detail": []
+        }
+      ]
+    },
+    {
+      "name": "05-真实Chrome拒绝权限 → 提示与温和退回/重试",
+      "browserGroup": "deny",
+      "ok": true,
+      "fatal": null,
+      "startedAt": "2026-12-08T20:09:47.131Z",
+      "durationMs": 0,
+      "checkCount": 17,
+      "failedChecks": [],
+      "timings": {
+        "requestToErrorMs": 301
+      },
+      "cycles": [],
+      "screenshots": [
+        "screenshots/05-denied.jpeg"
+      ],
+      "checks": [
+        {
+          "ok": true,
+          "message": "真实 Chrome 以 NotAllowedError 拒绝（启动参数 --deny-permission-prompts + 假设备）",
+          "detail": {
+            "requestSeq": 1,
+            "errorName": "NotAllowedError",
+            "kind": "denied",
+            "message": "Permission denied",
+            "durationMs": 301,
+            "seq": 9,
+            "name": "camera:request-error",
+            "t": 1034.6,
+            "wall": "2026-12-08T20:09:48.372Z"
+          }
+        },
+        {
+          "ok": true,
+          "message": "拒绝后显示专用拒绝面板"
+        },
+        {
+          "ok": true,
+          "message": "阶段药丸状态=denied",
+          "detail": "denied"
+        },
+        {
+          "ok": true,
+          "message": "拒绝文案可读",
+          "detail": "Permission denied"
+        },
+        {
+          "ok": true,
+          "message": "「再次请求」第二次仍得到真实拒绝",
+          "detail": {
+            "requestSeq": 2,
+            "errorName": "NotAllowedError",
+            "kind": "denied",
+            "message": "Permission denied",
+            "durationMs": 16,
+            "seq": 12,
+            "name": "camera:request-error",
+            "t": 1339.1,
+            "wall": "2026-12-08T20:09:48.677Z"
+          }
+        },
+        {
+          "ok": true,
+          "message": "两次请求对应两次 getUserMedia 调用",
+          "detail": 2
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 回收后应用侧 activeStreams=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 回收后 liveTracks=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 回收后对齐 RAF 循环=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 回收后存活舞台=0",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 注入钩子交叉核对 RAF 未决=0",
+          "detail": {
+            "requested": 27,
+            "fired": 26,
+            "canceled": 1,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 所有媒体轨道 stop 后实时 readyState=ended",
+          "detail": []
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 舞台 video 已解除 srcObject",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-c69sk6-mxf4v2na",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "[deny-return] 已回到说明视图",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-c69sk6-mxf4v2na",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "拒绝路径没有产生任何轨道",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "两次调用均记录为拒绝",
+          "detail": [
+            {
+              "seq": 1,
+              "t0": 733.3,
+              "t1": 1034.4,
+              "state": "rejected",
+              "errorName": "NotAllowedError",
+              "durationMs": 301
+            },
+            {
+              "seq": 2,
+              "t0": 1323.1,
+              "t1": 1339.1,
+              "state": "rejected",
+              "errorName": "NotAllowedError",
+              "durationMs": 16
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "拒绝流程无页面错误（拒绝是被正常处理的状态）",
+          "detail": []
+        }
+      ]
+    },
+    {
+      "name": "06-权限迟迟未决 → 中途返回 → 迟到流被回收",
+      "browserGroup": "pending",
+      "ok": true,
+      "fatal": null,
+      "startedAt": "2026-12-08T20:09:49.287Z",
+      "durationMs": 0,
+      "checkCount": 12,
+      "failedChecks": [],
+      "timings": {},
+      "cycles": [],
+      "screenshots": [
+        "screenshots/06-pending.jpeg",
+        "screenshots/07-pending-late-cleanup.jpeg"
+      ],
+      "checks": [
+        {
+          "ok": true,
+          "message": "等待授权期间计时持续走动",
+          "detail": {
+            "elapsedA": "0.0s",
+            "elapsedB": "0.7s"
+          }
+        },
+        {
+          "ok": true,
+          "message": "getUserMedia 请求悬而未决（模拟用户迟迟不选择）"
+        },
+        {
+          "ok": true,
+          "message": "未决定期间应用未收到成功/失败"
+        },
+        {
+          "ok": true,
+          "message": "返回瞬间对齐循环与舞台已停",
+          "detail": {
+            "cameraRequests": 1,
+            "cameraSuccess": 0,
+            "cameraErrors": 0,
+            "activeStreams": 0,
+            "peakActiveStreams": 0,
+            "liveTracks": 0,
+            "totalTracks": 0,
+            "rafLoops": 0,
+            "rafLoopStarts": 1,
+            "rafLoopStops": 1,
+            "stagesAlive": 0,
+            "stageCreations": 1,
+            "alignmentTicks": 0,
+            "source": "camera",
+            "phase": "requesting",
+            "stageUid": "stage-j8p0dr-mxf4v3zl",
+            "lastAlignment": null
+          }
+        },
+        {
+          "ok": true,
+          "message": "返回瞬间无未决 RAF",
+          "detail": {
+            "requested": 12,
+            "fired": 11,
+            "canceled": 1,
+            "outstanding": 0
+          }
+        },
+        {
+          "ok": true,
+          "message": "已回到说明页",
+          "detail": {
+            "trialHidden": true,
+            "explainHidden": false,
+            "stageUid": "stage-j8p0dr-mxf4v3zl",
+            "videoSrcObject": false,
+            "videoPaused": true,
+            "videoSrc": ""
+          }
+        },
+        {
+          "ok": true,
+          "message": "迟到的授权流被识别为过期并立即停止",
+          "detail": {
+            "requestSeq": 1,
+            "requestMs": 1298,
+            "trackCount": 1,
+            "seq": 12,
+            "name": "camera:stale-stream-stopped",
+            "t": 1816.7,
+            "wall": "2026-12-08T20:09:51.284Z"
+          }
+        },
+        {
+          "ok": true,
+          "message": "迟到流的轨道已停止（无残留视频工作）",
+          "detail": [
+            {
+              "id": "bbda07e8-b412-4bc1-a4ed-728a1471017c",
+              "label": "Ac6ateN2yd9+ME0NFx8myZzBYBH8OT+jccehP+tcDvgNJ71qqxBc+tyhyrbjx2xSF1CBehxCZulqiQC/8XivrA==",
+              "kind": "video",
+              "readyState": "ended",
+              "cachedReadyState": "live",
+              "endedFired": false,
+              "stopCalled": true,
+              "callSeq": 1
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "message": "迟到流未计入活动工作",
+          "detail": {
+            "cameraRequests": 1,
+            "cameraSuccess": 0,
+            "cameraErrors": 0,
+            "activeStreams": 0,
+            "peakActiveStreams": 0,
+            "liveTracks": 0,
+            "totalTracks": 0,
+            "rafLoops": 0,
+            "rafLoopStarts": 1,
+            "rafLoopStops": 1,
+            "stagesAlive": 0,
+            "stageCreations": 1,
+            "alignmentTicks": 0,
+            "source": "camera",
+            "phase": "requesting",
+            "stageUid": "stage-j8p0dr-mxf4v3zl",
+            "lastAlignment": null
+          }
+        },
+        {
+          "ok": true,
+          "message": "取消后迟到的成功没有把画面重新挂起（无 request-ok）",
+          "detail": 0
+        },
+        {
+          "ok": true,
+          "message": "页面仍停留在说明页，没有被迟到回调带回试姿"
+        },
+        {
+          "ok": true,
+          "message": "未决/取消/迟到流程无页面错误",
+          "detail": []
+        }
+      ]
+    }
+  ]
+}
