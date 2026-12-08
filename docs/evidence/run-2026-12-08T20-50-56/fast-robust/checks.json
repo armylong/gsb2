@@ -1,0 +1,81 @@
+[
+  {
+    "name": "单位切到°F 后读数即时换算",
+    "pass": true,
+    "detail": {
+      "beforeC": 65.5130844116211,
+      "expectedF": 149.92,
+      "dom": {
+        "value": "149.92",
+        "unit": "°F",
+        "stateUnit": "F"
+      }
+    }
+  },
+  {
+    "name": "量程切到 30–60°C 且彩图状态更新",
+    "pass": true,
+    "detail": {
+      "unit": "F",
+      "paletteId": "iron",
+      "rangeMode": "preset",
+      "minC": 30,
+      "maxC": 60
+    }
+  },
+  {
+    "name": "快速拖完最后一点后读数核对（°F）",
+    "pass": true,
+    "detail": {
+      "expected": {
+        "x": 982,
+        "y": 346,
+        "valueC": 74.71660614013672,
+        "length": 1228800,
+        "shaNote": "与 web/data/thermal-field.f32 同字节读取",
+        "expectedF": 166.49
+      },
+      "dom": {
+        "value": "166.49",
+        "unit": "°F",
+        "coord": "坐标 X 982 · Y 346　|　像素 1280×960",
+        "state": {
+          "seq": 106,
+          "ix": 982,
+          "iy": 346,
+          "tempC": 74.71660614013672,
+          "minC": 70.24270629882812,
+          "maxC": 74.71660614013672,
+          "avgC": 73.03783980735035,
+          "minAt": {
+            "x": 972,
+            "y": 356
+          },
+          "maxAt": {
+            "x": 982,
+            "y": 346
+          },
+          "radius": 10,
+          "count": 441,
+          "unit": "F",
+          "t": 7209.900000002235
+        }
+      }
+    }
+  },
+  {
+    "name": "关闭取样后读数/覆盖层清除且彩图仍在",
+    "pass": true,
+    "detail": {
+      "phase": "off",
+      "ready": false,
+      "state": null,
+      "overlayHidden": true,
+      "readoutValue": "—",
+      "extMax": "—",
+      "legacyLayers": 0,
+      "distinctHeatColors": 256,
+      "toggleAria": "false"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "thermal-reader-49440",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地热成像读图页 + 真实 Chrome 轨迹性能取证（任务 49440）",
+  "scripts": {
+    "gen-data": "node tools/generate-data.mjs",
+    "start": "node serve.mjs",
+    "bench": "node bench/run-bench.mjs",
+    "analyze": "node bench/analyze.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

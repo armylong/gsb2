@@ -1,0 +1,37 @@
+{
+  "name": "repair-thermal-scene",
+  "width": 1280,
+  "height": 960,
+  "seed": 49440,
+  "order": "row-major",
+  "unit": "C",
+  "display": {
+    "file": "thermal-display.i16",
+    "dtype": "Int16LE",
+    "scale": 0.1,
+    "unit": "degC",
+    "bytes": 2457600,
+    "sha256": "9985354e6614fd99f5d8fdc1e050ec22e81303c33233458b9cf6e105f08366c5"
+  },
+  "sampling": {
+    "file": "thermal-field.f32",
+    "dtype": "Float32LE",
+    "unit": "degC",
+    "bytes": 4915200,
+    "sha256": "d84441d0feb26e987cf214dffc5bd0b857afb0248e3558960e95805ba1e37aa9"
+  },
+  "rangeC": {
+    "min": 14.5994,
+    "max": 74.7166,
+    "minAt": {
+      "x": 198,
+      "y": 254
+    },
+    "maxAt": {
+      "x": 982,
+      "y": 346
+    }
+  },
+  "generator": "tools/generate-data.mjs + tools/field-model.mjs",
+  "reproducible": true
+}

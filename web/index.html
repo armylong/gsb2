@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='68%25' cy='32%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23fff3c4'/%3E%3Cstop offset='.35' stop-color='%23ffb020'/%3E%3Cstop offset='.65' stop-color='%23e2483d'/%3E%3Cstop offset='1' stop-color='%23120a26'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%230c0f14'/%3E%3Ccircle cx='16' cy='16' r='11' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <title>热成像读图台 · 维修本地版</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>热成像读图台</h1>
+        <p class="brand-sub">本地可重复热图 · 彩图浏览与局部取样分离加载</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="engine-badge" class="badge badge-engine" hidden></span>
+      <span id="data-badge" class="badge">数据载入中…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card viewer-card" aria-label="热图浏览区">
+      <div class="viewer-toolbar">
+        <div class="toolbar-group" role="group" aria-label="温标单位">
+          <span class="toolbar-label">温标</span>
+          <div class="segmented" id="unit-segment" role="tablist" aria-label="温度单位">
+            <button type="button" class="seg-btn is-active" data-unit="C" aria-pressed="true">°C</button>
+            <button type="button" class="seg-btn" data-unit="F" aria-pressed="false">°F</button>
+            <button type="button" class="seg-btn" data-unit="K" aria-pressed="false">K</button>
+          </div>
+        </div>
+        <div class="toolbar-group" role="group" aria-label="温标范围">
+          <span class="toolbar-label">量程</span>
+          <div class="segmented" id="range-segment">
+            <button type="button" class="seg-btn is-active" data-range-preset="auto" aria-pressed="true">自动</button>
+            <button type="button" class="seg-btn" data-range-preset="20,70" aria-pressed="false">20–70</button>
+            <button type="button" class="seg-btn" data-range-preset="10,80" aria-pressed="false">10–80</button>
+            <button type="button" class="seg-btn" data-range-preset="30,60" aria-pressed="false">30–60</button>
+          </div>
+          <div class="manual-range">
+            <label>下限 <input id="range-min-input" type="number" step="1" value="" inputmode="decimal" aria-label="量程下限（摄氏度）" /></label>
+            <label>上限 <input id="range-max-input" type="number" step="1" value="" inputmode="decimal" aria-label="量程上限（摄氏度）" /></label>
+            <span class="manual-unit">°C</span>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <label class="toolbar-label" for="palette-select">色带</label>
+          <select id="palette-select" class="select">
+            <option value="iron">铁热 Iron（黑→紫→红→黄）</option>
+            <option value="inferno">熔岩 Inferno</option>
+            <option value="gray">灰度 Gray</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <div class="stage-wrap">
+          <div id="stage" class="stage">
+            <canvas id="heat-canvas" class="layer layer-heat" width="1280" height="960"
+                    aria-label="热成像彩图，1280乘960像素"></canvas>
+            <canvas id="overlay-canvas" class="layer layer-overlay" hidden></canvas>
+            <div id="stage-hint" class="stage-hint">
+              默认仅显示彩图。打开右侧「局部取样」后，十字线与极值读数才会加载。
+            </div>
+            <div id="stage-loading" class="stage-loading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="stage-loading-text">正在加载取样模块与数值场…</span>
+            </div>
+          </div>
+        </div>
+        <div class="colorbar-col">
+          <span id="cb-unit" class="colorbar-unit">°C</span>
+          <div class="colorbar-body">
+            <canvas id="colorbar" width="28" height="240"></canvas>
+            <div class="colorbar-ticks">
+              <span id="cb-max">--</span>
+              <span id="cb-mid">--</span>
+              <span id="cb-min">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-line">
+        <span id="status-line" class="status-text">正在初始化彩图…</span>
+        <span class="status-spacer"></span>
+        <span class="status-hint" id="data-source-note">数据：固定种子 49440 · 本地可重复生成</span>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="取样与读数">
+      <section class="card sample-card">
+        <div class="sample-head">
+          <div>
+            <h2>局部取样</h2>
+            <p class="card-sub">启用后按需加载取样代码与全精度温度场</p>
+          </div>
+          <button type="button" id="sample-toggle" class="switch" role="switch"
+                  aria-checked="false" aria-label="开关局部取样">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span id="sample-toggle-text" class="switch-text">已关闭</span>
+          </button>
+        </div>
+        <div class="sample-options">
+          <label class="field">
+            <span>取样窗口</span>
+            <select id="window-size" class="select">
+              <option value="5">11 × 11（半径 5）</option>
+              <option value="10" selected>21 × 21（半径 10）</option>
+              <option value="20">41 × 41（半径 20）</option>
+            </select>
+          </label>
+          <p class="option-hint">极值在十字线周围的方形窗口内计算，标记画在彩图上。</p>
+        </div>
+      </section>
+
+      <section class="card readout-card" id="readout-card" aria-live="polite">
+        <h2>十字线读数</h2>
+        <div class="readout-main">
+          <span id="readout-value" class="readout-value">—</span>
+          <span id="readout-unit" class="readout-unit">°C</span>
+        </div>
+        <div class="readout-coord" id="readout-coord">坐标 —</div>
+
+        <div class="ext-grid">
+          <div class="ext-item ext-max">
+            <span class="ext-label">局部最高</span>
+            <span class="ext-value"><b id="ext-max-value">—</b> <em id="ext-max-unit">°C</em></span>
+            <span class="ext-coord" id="ext-max-coord">—</span>
+          </div>
+          <div class="ext-item ext-min">
+            <span class="ext-label">局部最低</span>
+            <span class="ext-value"><b id="ext-min-value">—</b> <em id="ext-min-unit">°C</em></span>
+            <span class="ext-coord" id="ext-min-coord">—</span>
+          </div>
+          <div class="ext-item ext-avg">
+            <span class="ext-label">窗口平均</span>
+            <span class="ext-value"><b id="ext-avg-value">—</b> <em id="ext-avg-unit">°C</em></span>
+            <span class="ext-coord" id="ext-avg-coord">—</span>
+          </div>
+        </div>
+        <p class="readout-note" id="readout-note">取样未开启：页面只运行基础彩图浏览。</p>
+      </section>
+
+      <section class="card help-card">
+        <h2>操作说明</h2>
+        <ul>
+          <li>移动或按住拖动彩图，十字线跟随指针，读数与当前坐标同帧更新。</li>
+          <li>切换温标单位 / 量程 / 色带会立即重绘彩图与色标。</li>
+          <li>关闭取样即移除十字线、极值标记与读数；彩图不受影响。</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

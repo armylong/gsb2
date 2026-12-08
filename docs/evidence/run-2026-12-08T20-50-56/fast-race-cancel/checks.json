@@ -1,0 +1,60 @@
+[
+  {
+    "name": "取消后状态回到 off",
+    "pass": true,
+    "detail": "off"
+  },
+  {
+    "name": "取样从未就绪/挂载",
+    "pass": true,
+    "detail": {
+      "phase": "off",
+      "ready": false,
+      "state": null,
+      "overlayHidden": true,
+      "readoutValue": "—",
+      "loadingHidden": true,
+      "errors": [],
+      "ledgerLen": 0
+    }
+  },
+  {
+    "name": "读数保持占位",
+    "pass": true,
+    "detail": "—"
+  },
+  {
+    "name": "加载遮罩已隐藏",
+    "pass": true,
+    "detail": true
+  },
+  {
+    "name": "没有任何取样台账记录（晚到结果未执行绘制）",
+    "pass": true,
+    "detail": 0
+  },
+  {
+    "name": "页面无 JS 错误",
+    "pass": true,
+    "detail": {
+      "pageErrors": [],
+      "bridge": []
+    }
+  },
+  {
+    "name": "晚到的懒加载请求确实发生过（证据）",
+    "pass": true,
+    "detail": [
+      {
+        "path": "/src/sampling/sampling.js",
+        "status": 200,
+        "durationMs": 209.48
+      },
+      {
+        "path": "/src/sampling/fast-strategy.js",
+        "status": 200,
+        "durationMs": 210.67
+      }
+    ]
+  }
+]
