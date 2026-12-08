@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffd166' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffd166'/%3E%3C/svg%3E" />
+    <title>台前提词 · 星穹剧场</title>
+    <link rel="stylesheet" href="./src/stage/stage.css" />
+  </head>
+  <body>
+    <!--
+      台前入口：构建产物只包含滚字引擎 / 同步客户端 / 本地默认讲稿。
+      本页面任何模块都不 import src/backstage 下的编辑器代码。
+    -->
+    <div id="stage-app" class="stage-app">
+      <header class="hud hud-top">
+        <div class="hud-title" id="hud-title">在光里相遇——星穹剧场落成演说</div>
+        <div class="hud-right">
+          <span class="hud-badge" id="hud-source" data-source="bundled">本地默认稿</span>
+          <span class="hud-dot" id="hud-conn" data-conn="connecting" title="同步连接状态"></span>
+          <span class="hud-conn-text" id="hud-conn-text">连接中…</span>
+        </div>
+      </header>
+
+      <main class="scroller" id="scroller" aria-label="提词滚动区">
+        <div class="track" id="track">
+          <!-- 段落由 stage/main.js 以 keyed 方式渲染 -->
+        </div>
+      </main>
+
+      <!-- 读词线固定在视口 38% 处，不随滚动内容移动 -->
+      <div class="focus-guide" aria-hidden="true">
+        <span class="focus-guide-line"></span>
+        <span class="focus-guide-tag">读词线</span>
+      </div>
+
+      <div class="offline-banner" id="offline-banner" data-show="false">
+        与后台连接断开，正在按本地默认稿滚动；重连后将恢复到后台最后确认的段落
+      </div>
+
+      <footer class="hud hud-bottom">
+        <div class="hud-segment">
+          <span class="hud-segment-index" id="hud-segment-index">01 / 09</span>
+          <span class="hud-segment-id" id="hud-segment-id">cue-1</span>
+        </div>
+        <div class="hud-speed" id="hud-speed" title="后台设置的滚动速度">
+          <span class="hud-speed-label">滚动速度</span>
+          <span class="hud-speed-value"><b id="hud-speed-num">88</b> px/s</span>
+        </div>
+        <div class="hud-rev" id="hud-rev">rev 0</div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/stage/main.js"></script>
+  </body>
+</html>

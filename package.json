@@ -1,0 +1,22 @@
+{
+  "name": "venue-dual-screen-prompter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "会场双屏提词页：台前滚字视图与后台编辑操作分离，WebSocket 同步 + 真实 Chrome 双窗口验收",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "server": "node server/server.js",
+    "start": "npm run build && node server/server.js",
+    "e2e": "npm run build && node tests/e2e-chrome.mjs",
+    "test": "npm run e2e"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "vite": "^6.3.5"
+  }
+}

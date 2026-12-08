@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e16'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='%237c9cff'/%3E%3Cpath d='M11 16h10M11 12h10M11 20h6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>后台操作台 · 星穹剧场提词</title>
+    <link rel="stylesheet" href="./src/backstage/backstage.css" />
+  </head>
+  <body>
+    <!--
+      后台入口：唯一包含讲稿编辑器的构建入口。
+      台前 stage.html 的模块图不引用本文件 / src/backstage 下任何模块。
+    -->
+    <div class="console" id="backstage-app">
+      <header class="console-header">
+        <div class="brand">
+          <span class="brand-mark">后</span>
+          <div>
+            <h1>后台操作台</h1>
+            <p>星穹剧场 · 双屏提词 · 只有这里能改稿与切段</p>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <span class="status-pill" id="conn-pill" data-conn="connecting">
+            <i class="status-dot"></i><span id="conn-text">连接中…</span>
+          </span>
+          <span class="status-pill" id="presence-pill" data-testid="presence-stage">台前窗口 0</span>
+          <span class="status-pill rev-pill" id="rev-pill">rev 0</span>
+        </div>
+      </header>
+
+      <div class="console-body">
+        <!-- 左：讲稿编辑 -->
+        <section class="panel editor-panel" aria-label="讲稿编辑">
+          <div class="panel-head">
+            <h2>讲稿编辑</h2>
+            <div class="editor-actions">
+              <span class="dirty-hint" id="dirty-hint" data-dirty="false">已与台前确认状态一致</span>
+              <button class="btn btn-ghost" id="btn-add-paragraph" type="button">＋ 新增段落</button>
+              <button class="btn btn-primary" id="btn-commit" type="button" data-testid="commit-doc">
+                确认并推送到台前 <kbd>⌘/Ctrl+Enter</kbd>
+              </button>
+            </div>
+          </div>
+
+          <label class="title-field">
+            <span>演说标题</span>
+            <input id="doc-title" type="text" maxlength="200" data-testid="doc-title" />
+          </label>
+
+          <div class="paragraph-list" id="paragraph-list" data-testid="paragraph-list"></div>
+
+          <div class="editor-footer">
+            <button class="btn btn-ghost" id="btn-reset-default" type="button">恢复内置虚构讲稿</button>
+            <span class="editor-tip">编辑会自动防抖提交；每次提交都经过服务端确认，台前只显示最后确认的版本。</span>
+          </div>
+        </section>
+
+        <!-- 右：播放与切段控制 -->
+        <aside class="panel control-panel" aria-label="播放控制">
+          <section class="control-block current-block">
+            <h2>当前段 / 切段</h2>
+            <div class="current-cue" data-testid="current-cue">
+              <div class="current-cue-meta">
+                <span id="current-index">-- / --</span>
+                <span id="current-id">—</span>
+              </div>
+              <p class="current-cue-text" id="current-text">—</p>
+            </div>
+            <div class="segment-buttons">
+              <button class="btn btn-secondary" id="btn-prev" type="button" data-testid="prev-segment">← 上一段</button>
+              <button class="btn btn-primary btn-large" id="btn-next" type="button" data-testid="next-segment">下一段 →</button>
+            </div>
+            <div class="next-preview">
+              <span class="next-preview-label" id="next-label">下一段预览</span>
+              <p id="next-text">—</p>
+            </div>
+          </section>
+
+          <section class="control-block">
+            <h2>滚动速度</h2>
+            <div class="speed-row">
+              <input type="range" id="speed-range" min="0" max="260" step="1" value="88"
+                     data-testid="speed-range" aria-label="台前滚动速度 px每秒" />
+              <div class="speed-readout"><b id="speed-value">88</b><span>px/s</span></div>
+            </div>
+            <div class="speed-presets">
+              <button class="chip" type="button" data-speed="48">慢速 48</button>
+              <button class="chip" type="button" data-speed="88">标准 88</button>
+              <button class="chip" type="button" data-speed="160">快速 160</button>
+              <button class="chip" type="button" data-speed="240">飞滚 240</button>
+              <button class="btn btn-secondary" id="btn-playpause" type="button" data-testid="play-pause">暂停滚动</button>
+            </div>
+            <p class="control-hint">拖动滑块连续生效：台前只改速度标量，滚动位置不跳变、不回旧内容。</p>
+          </section>
+
+          <section class="control-block segment-nav">
+            <h2>段落导航</h2>
+            <ol class="segment-chips" id="segment-chips" data-testid="segment-chips"></ol>
+          </section>
+
+          <section class="control-block sync-log-block">
+            <h2>同步日志</h2>
+            <ul class="sync-log" id="sync-log" data-testid="sync-log"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="./src/backstage/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,336 @@
+/* 台前提词页：全屏、高对比、大字号；只有滚字与状态 HUD，没有任何编辑控件 */
+
+:root {
+  --bg: #07090f;
+  --bg-soft: #0d1220;
+  --ink: #f4f6ff;
+  --ink-dim: #9aa6c8;
+  --accent: #ffd166;
+  --accent-soft: rgba(255, 209, 102, 0.16);
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --guide-y: 38vh;
+  --cue-font: clamp(34px, 3.4vw, 64px);
+  --cue-line: 1.72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage-app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 顶部 HUD ---------- */
+.hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 34px;
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0.92) 0%, rgba(4, 6, 12, 0.55) 70%, transparent 100%);
+  pointer-events: none;
+}
+
+.hud-title {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+
+.hud-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 166, 200, 0.35);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+  background: rgba(13, 18, 32, 0.7);
+}
+
+.hud-badge[data-source='server'] {
+  border-color: rgba(74, 222, 128, 0.5);
+  color: var(--ok);
+}
+
+.hud-badge[data-source='local'] {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: var(--warn);
+}
+
+.hud-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--warn);
+  box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+}
+
+.hud-dot[data-conn='connected'] {
+  background: var(--ok);
+  animation: pulse-ok 2.4s infinite;
+}
+
+.hud-dot[data-conn='disconnected'] {
+  background: var(--bad);
+}
+
+.hud-dot[data-conn='reconnecting'] {
+  background: var(--warn);
+  animation: pulse-warn 0.9s infinite;
+}
+
+@keyframes pulse-ok {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+@keyframes pulse-warn {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---------- 滚动区 ---------- */
+.scroller {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  scroll-behavior: auto; /* 所有位移由 rAF 引擎驱动，避免 CSS 平滑滚动与引擎打架 */
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  /* 上下各留一个视口多一点的空白，让任意段落都能对齐读词线 */
+  padding: var(--guide-y) 12vw calc(100vh - var(--guide-y) - 90px);
+  position: relative;
+}
+
+.cue {
+  position: relative;
+  margin: 0 0 0.9em;
+  padding: 0.35em 0.5em;
+  border-radius: 18px;
+  border-left: 6px solid transparent;
+  transition: background-color 160ms ease, border-color 160ms ease;
+  will-change: transform;
+}
+
+.cue-index {
+  display: block;
+  font-size: 0.34em;
+  letter-spacing: 0.32em;
+  color: var(--ink-dim);
+  margin-bottom: 0.5em;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-text {
+  margin: 0;
+  font-size: var(--cue-font);
+  line-height: var(--cue-line);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(244, 246, 255, 0.72);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 当前段：高亮 + 强调色左边条；其余段落压暗，保证台上一眼看到当前页 */
+.cue[data-active='true'] {
+  background: linear-gradient(90deg, var(--accent-soft) 0%, rgba(255, 209, 102, 0.04) 55%, transparent 100%);
+  border-left-color: var(--accent);
+}
+
+.cue[data-active='true'] .cue-text {
+  color: var(--ink);
+}
+
+.cue[data-active='true'] .cue-index {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* 切段瞬间的一次轻微提亮，便于肉眼/录屏确认“切段已可见” */
+.cue.cue-cut-flash {
+  animation: cut-flash 520ms ease-out;
+}
+
+@keyframes cut-flash {
+  0% { background-color: rgba(255, 209, 102, 0.34); }
+  100% { background-color: transparent; }
+}
+
+/* ---------- 读词线（固定在视口 38% 处） ---------- */
+.focus-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--guide-y);
+  height: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.focus-guide-line {
+  position: absolute;
+  left: 4vw;
+  right: 4vw;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.85) 12%, rgba(255, 209, 102, 0.85) 88%, transparent);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+}
+
+.focus-guide-tag {
+  position: absolute;
+  right: 4vw;
+  top: -30px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  background: rgba(7, 9, 15, 0.72);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+/* ---------- 底部 HUD ---------- */
+.hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 34px 18px;
+  background: linear-gradient(0deg, rgba(4, 6, 12, 0.94) 0%, rgba(4, 6, 12, 0.55) 70%, transparent 100%);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-segment {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.hud-segment-index {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.hud-segment-id {
+  font-size: 13px;
+  color: var(--ink-dim);
+  letter-spacing: 0.14em;
+}
+
+.hud-speed {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 1px solid rgba(154, 166, 200, 0.28);
+  border-radius: 14px;
+  background: rgba(13, 18, 32, 0.72);
+}
+
+.hud-speed-label {
+  font-size: 13px;
+  color: var(--ink-dim);
+  letter-spacing: 0.18em;
+}
+
+.hud-speed-value {
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+
+.hud-speed-value b {
+  font-size: 26px;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.hud-rev {
+  font-size: 13px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+  min-width: 72px;
+  text-align: right;
+}
+
+/* 离线且没有服务端快照时的整页提示（仍可滚动本地默认稿） */
+.offline-banner {
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(120, 20, 20, 0.82);
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  color: #ffe4e4;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  display: none;
+}
+
+.offline-banner[data-show='true'] {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .track { padding-left: 8vw; padding-right: 8vw; }
+  .hud-top, .hud-bottom { padding-left: 18px; padding-right: 18px; }
+  .hud-segment-id, .hud-rev { display: none; }
+}
