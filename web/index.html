@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <title>地质剖面浏览器 · 智能按需加载版</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="mode-smart">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⛰️</span>
+      <span>地质剖面图浏览</span>
+      <span class="badge badge-smart">智能调度版 v2 · 视口优先 / 可取消 / 缓存</span>
+    </div>
+    <div class="hud">
+      <span class="hud-item" id="hud-zoom">缩放 —</span>
+      <span class="hud-item" id="hud-view">中心区域 —</span>
+      <span class="hud-item" id="hud-net">缩略图模式 · 细图未加载</span>
+      <button class="btn primary" id="btn-enter-detail">进入分区细图</button>
+      <button class="btn ghost" id="btn-reset">复位缩略</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage">
+      <canvas id="canvas" aria-label="地质剖面图画布，可缩放平移并点击分区"></canvas>
+      <div class="stage-hint">滚轮以光标为中心缩放 · 按住拖拽平移 · 点击分区看一句说明</div>
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="fallback-banner" id="fallback-banner" hidden>
+        <span>⚠️ 有 <b id="fallback-count">0</b> 张分区细图暂时取不到，当前用总览缩略图继续导航，平移 / 点击分区不受影响。</span>
+        <button class="btn small" id="btn-retry">重试</button>
+      </div>
+
+      <article class="zone-card" id="zone-card" hidden>
+        <div class="zc-head">
+          <span id="zc-code"></span>
+          <h2 id="zc-name"></h2>
+          <button id="zc-close" aria-label="关闭说明">×</button>
+        </div>
+        <p id="zc-desc"></p>
+        <button class="btn primary" id="zc-zoom">放大查看此分区细图</button>
+      </article>
+
+      <div class="boot-error" id="boot-error"></div>
+    </section>
+
+    <aside class="side">
+      <h3>分区导航（点击定位）</h3>
+      <ul class="zone-list" id="zone-list"></ul>
+
+      <h3>细图缓存状态</h3>
+      <div class="cache-panel" id="cache-panel">尚未加载细图</div>
+
+      <h3>本版加载策略</h3>
+      <ul class="strategy">
+        <li>首屏只加载固定总览小图</li>
+        <li>进入细节才拉取图块清单与加载器</li>
+        <li>只请求当前视口内图块，中心优先</li>
+        <li>快速移动时取消过期在途请求</li>
+        <li>会话缓存：重返旧区零请求命中</li>
+        <li>细图失败自动回退总览缩略图</li>
+      </ul>
+
+      <div class="side-foot">
+        资产由 <code>tools/generate_assets.py</code> 固定种子本地生成；<br>
+        基准对比见 <code>bench/results/report.md</code>。
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/smart/app.js"></script>
+</body>
+</html>

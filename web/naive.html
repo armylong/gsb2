@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <title>地质剖面浏览器 · 基线对照版（全量预取）</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="mode-naive">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⛰️</span>
+      <span>地质剖面图浏览</span>
+      <span class="badge badge-naive">基线版 v1 · 随视角批量请求 / 不取消</span>
+    </div>
+    <div class="hud">
+      <span class="hud-item" id="hud-zoom">缩放 —</span>
+      <span class="hud-item" id="hud-view">中心区域 —</span>
+      <span class="hud-item" id="hud-net">缩略图模式 · 细图未加载</span>
+      <button class="btn primary" id="btn-enter-detail">进入分区细图</button>
+      <button class="btn ghost" id="btn-reset">复位缩略</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage">
+      <canvas id="canvas" aria-label="地质剖面图画布，可缩放平移并点击分区"></canvas>
+      <div class="stage-hint">滚轮以光标为中心缩放 · 按住拖拽平移 · 点击分区看一句说明</div>
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="fallback-banner" id="fallback-banner" hidden>
+        <span>⚠️ 有 <b id="fallback-count">0</b> 张分区细图加载失败。</span>
+        <button class="btn small" id="btn-retry">重试</button>
+      </div>
+
+      <article class="zone-card" id="zone-card" hidden>
+        <div class="zc-head">
+          <span id="zc-code"></span>
+          <h2 id="zc-name"></h2>
+          <button id="zc-close" aria-label="关闭说明">×</button>
+        </div>
+        <p id="zc-desc"></p>
+        <button class="btn primary" id="zc-zoom">放大查看此分区细图</button>
+      </article>
+
+      <div class="boot-error" id="boot-error"></div>
+    </section>
+
+    <aside class="side">
+      <h3>分区导航（点击定位）</h3>
+      <ul class="zone-list" id="zone-list"></ul>
+
+      <h3>细图加载状态</h3>
+      <div class="cache-panel" id="cache-panel">尚未加载细图</div>
+
+      <h3>基线版行为（待优化对照）</h3>
+      <ul class="strategy">
+        <li>首屏同样只显示总览小图</li>
+        <li>进入细节后按视角涉及的分区整区拉取</li>
+        <li>每区 2×3 张全部请求，不做纵向裁剪</li>
+        <li>无并发上限、无优先级、不取消旧请求</li>
+        <li>快速换区时在途请求大量堆积</li>
+        <li>无缓存命中识别，失败处理较弱</li>
+      </ul>
+
+      <div class="side-foot">
+        本页是智能版的对照基线，用于 <code>tools/run_bench.py</code> 同脚本对比。
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/naive/app.js"></script>
+</body>
+</html>
