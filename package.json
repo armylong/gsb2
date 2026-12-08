@@ -1,0 +1,24 @@
+{
+  "name": "wax-rubbing-impression-sample",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "蜡版印痕浏览器样页：固定测试大图 + 选区预览 + 懒加载导出（主线程旧版 / Worker 新版对照）+ 真实浏览器性能记录",
+  "scripts": {
+    "gen:image": "node scripts/generate-image.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:only": "vite build",
+    "preview": "vite preview --port 4319 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "bench": "npm run build:only && node scripts/bench/run-benchmark.mjs",
+    "bench:server": "node scripts/bench/run-benchmark.mjs --base-url http://127.0.0.1:4319"
+  },
+  "devDependencies": {
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0",
+    "playwright": "1.65.2",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5"
+  }
+}

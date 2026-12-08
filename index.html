@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蜡版印痕 · 浏览器样页</title>
+    <meta
+      name="description"
+      content="蜡版印痕查看样页：固定本地测试大图、可调选区、两种明确导出尺寸；导出依赖打开面板时才加载，Worker 版可进度/取消/改尺寸重导。"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">蜡</span>
+          <div>
+            <h1>蜡版印痕 · 样页</h1>
+            <p class="brand-sub">Wax-rubbing impression viewer · 本地大图 / 选区导出对照</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="engine-badge" id="engine-badge" data-engine="worker">
+            <span class="badge-dot"></span><span id="engine-badge-text">Worker 分片管线</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- 预览入口：常年只有这一张固定测试图，不依赖任何导出模块 -->
+        <section class="stage-card" aria-label="印痕预览与选区">
+          <div class="stage-toolbar">
+            <div class="stage-title">
+              <span class="stage-dot" aria-hidden="true"></span>
+              <strong>测试图 · 蜡版印痕</strong>
+              <span class="muted" id="image-meta">正在载入本地大图…</span>
+            </div>
+            <div class="stage-actions">
+              <button type="button" class="btn btn-ghost" id="btn-reset-crop">重置选区</button>
+            </div>
+          </div>
+
+          <div class="stage-scroll" id="stage-scroll">
+            <div class="image-frame" id="image-frame">
+              <img
+                id="source-img"
+                src="/test-rubbing.png"
+                alt="蜡版印痕测试大图：墨色版心内有九栏十三行伪篆字，左下有朱印"
+                draggable="false"
+                width="4960"
+                height="7016"
+              />
+              <div
+                class="crop-overlay"
+                id="crop-overlay"
+                tabindex="0"
+                role="application"
+                aria-label="裁切选区。拖动框选新区域，拖动选框移动，拖动边角调整；方向键微调，按住 Shift 加速。"
+              >
+                <div class="crop-box" id="crop-box">
+                  <span class="crop-handle h-n" data-handle="n"></span>
+                  <span class="crop-handle h-s" data-handle="s"></span>
+                  <span class="crop-handle h-e" data-handle="e"></span>
+                  <span class="crop-handle h-w" data-handle="w"></span>
+                  <span class="crop-handle h-ne" data-handle="ne"></span>
+                  <span class="crop-handle h-nw" data-handle="nw"></span>
+                  <span class="crop-handle h-se" data-handle="se"></span>
+                  <span class="crop-handle h-sw" data-handle="sw"></span>
+                  <span class="crop-tag" id="crop-tag"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span class="crop-readout" id="crop-readout" aria-live="polite"></span>
+            <span class="hint">在图上拖出新选区 · 拖框内移动 · 拖 8 个控制点缩放 · 方向键微调（Shift ×5）</span>
+          </div>
+        </section>
+
+        <aside class="side">
+          <section class="card">
+            <h2>选区预览</h2>
+            <div class="thumb-wrap">
+              <canvas id="crop-preview" width="300" height="424" aria-label="当前选区的裁切预览"></canvas>
+            </div>
+            <p class="muted small" id="thumb-meta">选区变化会实时重绘小预览，不触发导出。</p>
+          </section>
+
+          <section class="card export-entry-card">
+            <h2>导出印痕</h2>
+            <p class="muted">
+              显示区固定使用同一张可重放的本地大图。文件名、两种明确尺寸与压缩设置，
+              都在点击保存后出现的导出面板中填写。
+            </p>
+            <button type="button" class="btn btn-primary btn-large" id="btn-open-export">
+              <span class="btn-label">保存 / 导出印痕</span>
+            </button>
+            <p class="lazy-note" id="lazy-note">
+              预览与导出相互独立：导出面板与管线代码在首次打开时才动态加载。
+            </p>
+            <ul class="feature-list">
+              <li>两种尺寸：标准版 2480×3508 / 高清版 4960×7016</li>
+              <li>进度可见、可取消、改尺寸后重新导出</li>
+              <li>任务代际防护：过期任务的结果不会触发下载</li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <span>本地测试图由 <code>scripts/generate-image.mjs</code> 固定种子确定性生成（4960×7016 PNG）。</span>
+        <span>对照方式：URL 加 <code>?engine=legacy</code> 复现主线程阻塞旧版；默认 <code>?engine=worker</code> 为分片 Worker 版。</span>
+      </footer>
+    </div>
+
+    <div id="dialog-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

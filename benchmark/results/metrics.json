@@ -1,0 +1,2043 @@
+{
+  "task": "49441-wax-rubbing-sample",
+  "generatedAt": "2026-12-08T21:05:57.653Z",
+  "baseUrl": "http://127.0.0.1:4321",
+  "browser": "159.0.8154.6",
+  "image": {
+    "file": "test-rubbing.png",
+    "metaFile": "test-rubbing.meta.json",
+    "width": 4960,
+    "height": 7016,
+    "seed": 20261209,
+    "title": "蜡版印痕 · 固定测试图",
+    "note": "由 scripts/generate-image.mjs 以固定种子确定性生成，重复运行字节一致。",
+    "bytes": 45609160,
+    "sha256": "87a2faeb51ef9cb5617b191efcb8f73e3ddb266e58b0cf26914b87d6db699146",
+    "generatedBy": "scripts/generate-image.mjs"
+  },
+  "params": {
+    "cropA": {
+      "x": 620,
+      "y": 877,
+      "w": 3720,
+      "h": 5262
+    },
+    "cropB": {
+      "x": 900,
+      "y": 1200,
+      "w": 2728,
+      "h": 3859
+    },
+    "presets": [
+      {
+        "id": "a4-standard",
+        "label": "标准版 A4 · 300dpi",
+        "width": 2480,
+        "height": 3508
+      },
+      {
+        "id": "a4-hd",
+        "label": "高清版 A4 · 600dpi",
+        "width": 4960,
+        "height": 7016
+      }
+    ],
+    "quality": 0.85
+  },
+  "runs": [
+    {
+      "engine": "worker",
+      "url": "http://127.0.0.1:4321/?engine=worker",
+      "wallMs": 3281,
+      "job": {
+        "id": 1,
+        "engine": "worker",
+        "status": "done",
+        "phase": "完成，已触发下载",
+        "progress": 1,
+        "presetId": "a4-hd",
+        "width": 4960,
+        "height": 7016,
+        "format": "image/jpeg",
+        "quality": 0.85,
+        "filename": "perf-worker",
+        "startedAt": 1348.8999999985099,
+        "progressSamples": [
+          {
+            "t": 1348.8999999985099,
+            "progress": 0,
+            "phase": "开始"
+          },
+          {
+            "t": 1392.6999999955297,
+            "progress": 0.02,
+            "phase": "Worker 载入本地测试图"
+          },
+          {
+            "t": 1712.6999999955297,
+            "progress": 0.08,
+            "phase": "创建离屏画布并按选区缩放"
+          },
+          {
+            "t": 2302.89999999851,
+            "progress": 0.1588939566704675,
+            "phase": "印痕强化 1%"
+          },
+          {
+            "t": 2310.6999999955297,
+            "progress": 0.167787913340935,
+            "phase": "印痕强化 3%"
+          },
+          {
+            "t": 2317.7999999970198,
+            "progress": 0.1766818700114025,
+            "phase": "印痕强化 4%"
+          },
+          {
+            "t": 2324.5,
+            "progress": 0.18557582668187,
+            "phase": "印痕强化 5%"
+          },
+          {
+            "t": 2331.7999999970198,
+            "progress": 0.1944697833523375,
+            "phase": "印痕强化 7%"
+          },
+          {
+            "t": 2338.5,
+            "progress": 0.20336374002280502,
+            "phase": "印痕强化 8%"
+          },
+          {
+            "t": 2345.39999999851,
+            "progress": 0.21225769669327252,
+            "phase": "印痕强化 10%"
+          },
+          {
+            "t": 2352.2999999970198,
+            "progress": 0.22115165336374004,
+            "phase": "印痕强化 11%"
+          },
+          {
+            "t": 2358.7999999970198,
+            "progress": 0.23004561003420754,
+            "phase": "印痕强化 12%"
+          },
+          {
+            "t": 2365,
+            "progress": 0.23893956670467503,
+            "phase": "印痕强化 14%"
+          },
+          {
+            "t": 2372,
+            "progress": 0.24783352337514253,
+            "phase": "印痕强化 15%"
+          },
+          {
+            "t": 2379,
+            "progress": 0.25672748004561,
+            "phase": "印痕强化 16%"
+          },
+          {
+            "t": 2385.5999999940395,
+            "progress": 0.2656214367160775,
+            "phase": "印痕强化 18%"
+          },
+          {
+            "t": 2392.5999999940395,
+            "progress": 0.27451539338654507,
+            "phase": "印痕强化 19%"
+          },
+          {
+            "t": 2399.5,
+            "progress": 0.2834093500570125,
+            "phase": "印痕强化 21%"
+          },
+          {
+            "t": 2412.1999999955297,
+            "progress": 0.29230330672748006,
+            "phase": "印痕强化 22%"
+          },
+          {
+            "t": 2414.39999999851,
+            "progress": 0.30119726339794756,
+            "phase": "印痕强化 23%"
+          },
+          {
+            "t": 2423,
+            "progress": 0.31009122006841505,
+            "phase": "印痕强化 25%"
+          },
+          {
+            "t": 2429.7999999970198,
+            "progress": 0.31898517673888255,
+            "phase": "印痕强化 26%"
+          },
+          {
+            "t": 2436.0999999940395,
+            "progress": 0.32787913340935004,
+            "phase": "印痕强化 27%"
+          },
+          {
+            "t": 2443,
+            "progress": 0.3367730900798176,
+            "phase": "印痕强化 29%"
+          },
+          {
+            "t": 2450,
+            "progress": 0.34566704675028503,
+            "phase": "印痕强化 30%"
+          },
+          {
+            "t": 2461.6999999955297,
+            "progress": 0.3545610034207526,
+            "phase": "印痕强化 31%"
+          },
+          {
+            "t": 2469.2999999970198,
+            "progress": 0.3634549600912201,
+            "phase": "印痕强化 33%"
+          },
+          {
+            "t": 2476.39999999851,
+            "progress": 0.3723489167616876,
+            "phase": "印痕强化 34%"
+          },
+          {
+            "t": 2482.5,
+            "progress": 0.38124287343215507,
+            "phase": "印痕强化 36%"
+          },
+          {
+            "t": 2489.6999999955297,
+            "progress": 0.39013683010262257,
+            "phase": "印痕强化 37%"
+          },
+          {
+            "t": 2497,
+            "progress": 0.3990307867730901,
+            "phase": "印痕强化 38%"
+          },
+          {
+            "t": 2503.2999999970198,
+            "progress": 0.40792474344355756,
+            "phase": "印痕强化 40%"
+          },
+          {
+            "t": 2511,
+            "progress": 0.4168187001140251,
+            "phase": "印痕强化 41%"
+          },
+          {
+            "t": 2517.5999999940395,
+            "progress": 0.42571265678449255,
+            "phase": "印痕强化 42%"
+          },
+          {
+            "t": 2525.39999999851,
+            "progress": 0.4346066134549601,
+            "phase": "印痕强化 44%"
+          },
+          {
+            "t": 2550.1999999955297,
+            "progress": 0.44350057012542754,
+            "phase": "印痕强化 45%"
+          },
+          {
+            "t": 2550.2999999970198,
+            "progress": 0.4523945267958951,
+            "phase": "印痕强化 47%"
+          },
+          {
+            "t": 2550.2999999970198,
+            "progress": 0.46128848346636264,
+            "phase": "印痕强化 48%"
+          },
+          {
+            "t": 2552.6999999955297,
+            "progress": 0.4701824401368301,
+            "phase": "印痕强化 49%"
+          },
+          {
+            "t": 2559.39999999851,
+            "progress": 0.47907639680729763,
+            "phase": "印痕强化 51%"
+          },
+          {
+            "t": 2566.5999999940395,
+            "progress": 0.4879703534777651,
+            "phase": "印痕强化 52%"
+          },
+          {
+            "t": 2573.0999999940395,
+            "progress": 0.4968643101482326,
+            "phase": "印痕强化 53%"
+          },
+          {
+            "t": 2580.2999999970198,
+            "progress": 0.5057582668187002,
+            "phase": "印痕强化 55%"
+          },
+          {
+            "t": 2587.2999999970198,
+            "progress": 0.5146522234891676,
+            "phase": "印痕强化 56%"
+          },
+          {
+            "t": 2594.5999999940395,
+            "progress": 0.5235461801596352,
+            "phase": "印痕强化 57%"
+          },
+          {
+            "t": 2601,
+            "progress": 0.5324401368301026,
+            "phase": "印痕强化 59%"
+          },
+          {
+            "t": 2608.5999999940395,
+            "progress": 0.5413340935005702,
+            "phase": "印痕强化 60%"
+          },
+          {
+            "t": 2615.0999999940395,
+            "progress": 0.5502280501710376,
+            "phase": "印痕强化 62%"
+          },
+          {
+            "t": 2621.7999999970198,
+            "progress": 0.5591220068415051,
+            "phase": "印痕强化 63%"
+          },
+          {
+            "t": 2629,
+            "progress": 0.5680159635119727,
+            "phase": "印痕强化 64%"
+          },
+          {
+            "t": 2635.2999999970198,
+            "progress": 0.5769099201824401,
+            "phase": "印痕强化 66%"
+          },
+          {
+            "t": 2642.5,
+            "progress": 0.5858038768529077,
+            "phase": "印痕强化 67%"
+          },
+          {
+            "t": 2666.0999999940395,
+            "progress": 0.5946978335233751,
+            "phase": "印痕强化 68%"
+          },
+          {
+            "t": 2666.0999999940395,
+            "progress": 0.6035917901938426,
+            "phase": "印痕强化 70%"
+          },
+          {
+            "t": 2666.0999999940395,
+            "progress": 0.6124857468643101,
+            "phase": "印痕强化 71%"
+          },
+          {
+            "t": 2674.7999999970198,
+            "progress": 0.6213797035347777,
+            "phase": "印痕强化 73%"
+          },
+          {
+            "t": 2681.5999999940395,
+            "progress": 0.6302736602052451,
+            "phase": "印痕强化 74%"
+          },
+          {
+            "t": 2688.2999999970198,
+            "progress": 0.6391676168757127,
+            "phase": "印痕强化 75%"
+          },
+          {
+            "t": 2695.5999999940395,
+            "progress": 0.6480615735461802,
+            "phase": "印痕强化 77%"
+          },
+          {
+            "t": 2702.89999999851,
+            "progress": 0.6569555302166478,
+            "phase": "印痕强化 78%"
+          },
+          {
+            "t": 2710.5999999940395,
+            "progress": 0.6658494868871152,
+            "phase": "印痕强化 79%"
+          },
+          {
+            "t": 2717.1999999955297,
+            "progress": 0.6747434435575826,
+            "phase": "印痕强化 81%"
+          },
+          {
+            "t": 2724.5999999940395,
+            "progress": 0.6836374002280502,
+            "phase": "印痕强化 82%"
+          },
+          {
+            "t": 2730.7999999970198,
+            "progress": 0.6925313568985177,
+            "phase": "印痕强化 83%"
+          },
+          {
+            "t": 2737.39999999851,
+            "progress": 0.7014253135689852,
+            "phase": "印痕强化 85%"
+          },
+          {
+            "t": 2744.1999999955297,
+            "progress": 0.7103192702394527,
+            "phase": "印痕强化 86%"
+          },
+          {
+            "t": 2750.2999999970198,
+            "progress": 0.7192132269099203,
+            "phase": "印痕强化 88%"
+          },
+          {
+            "t": 2758.5,
+            "progress": 0.7281071835803877,
+            "phase": "印痕强化 89%"
+          },
+          {
+            "t": 2764.89999999851,
+            "progress": 0.7370011402508552,
+            "phase": "印痕强化 90%"
+          },
+          {
+            "t": 2771.0999999940395,
+            "progress": 0.7458950969213227,
+            "phase": "印痕强化 92%"
+          },
+          {
+            "t": 2781.39999999851,
+            "progress": 0.7547890535917903,
+            "phase": "印痕强化 93%"
+          },
+          {
+            "t": 2790.89999999851,
+            "progress": 0.7636830102622577,
+            "phase": "印痕强化 94%"
+          },
+          {
+            "t": 2798.2999999970198,
+            "progress": 0.7725769669327253,
+            "phase": "印痕强化 96%"
+          },
+          {
+            "t": 2805.0999999940395,
+            "progress": 0.7814709236031927,
+            "phase": "印痕强化 97%"
+          },
+          {
+            "t": 2812.39999999851,
+            "progress": 0.7903648802736603,
+            "phase": "印痕强化 99%"
+          },
+          {
+            "t": 2819.7999999970198,
+            "progress": 0.7992588369441278,
+            "phase": "印痕强化 100%"
+          },
+          {
+            "t": 2820.7999999970198,
+            "progress": 0.8,
+            "phase": "印痕强化 100%"
+          },
+          {
+            "t": 2828.0999999940395,
+            "progress": 0.86,
+            "phase": "编码 image/jpeg"
+          },
+          {
+            "t": 2982.1999999955297,
+            "progress": 0.96,
+            "phase": "计算校验和"
+          }
+        ],
+        "finishedAt": 2990.1999999955297,
+        "elapsedMs": 1596.7000000029802,
+        "bytes": 5673741,
+        "sha256": "04d848f71ba97e01b59ccee4eb915fe761d3eb22c7e3ed4f80410aba0ba220cb",
+        "downloadName": "perf-worker.jpg"
+      },
+      "pageErrors": [],
+      "keyBurst": {
+        "count": 24,
+        "intervalMs": 120,
+        "wallMs": 3265
+      },
+      "download": {
+        "suggested": "perf-worker.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/perf-worker-hd-q85.jpg",
+        "bytes": 5673741,
+        "sha256": "04d848f71ba97e01b59ccee4eb915fe761d3eb22c7e3ed4f80410aba0ba220cb"
+      },
+      "timingMarks": {
+        "open": 842,
+        "beforeStart": 1337,
+        "jobStart": 1349,
+        "jobDone": 2990,
+        "windowStart": 1299,
+        "windowEnd": 3290
+      },
+      "network": {
+        "requests": [
+          {
+            "url": "http://127.0.0.1:4321/?engine=worker",
+            "method": "GET",
+            "resourceType": "document",
+            "nodeAt": 1796763958539,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/app-BFywJsQr.js",
+            "method": "GET",
+            "resourceType": "script",
+            "nodeAt": 1796763958552,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/index-C8XILNq-.css",
+            "method": "GET",
+            "resourceType": "stylesheet",
+            "nodeAt": 1796763958552,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/test-rubbing.png",
+            "method": "GET",
+            "resourceType": "fetch",
+            "nodeAt": 1796763959930,
+            "status": 200,
+            "contentLength": 45609160
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/chunk-dialog-BI0pnVOx.js",
+            "method": "GET",
+            "resourceType": "script",
+            "nodeAt": 1796763959439,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/worker-export.worker-b8HiDSH_.js",
+            "method": "GET",
+            "resourceType": "script",
+            "nodeAt": 1796763959887,
+            "status": 200,
+            "contentLength": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "http://127.0.0.1:4321/assets/app-BFywJsQr.js",
+            "initiatorType": "script",
+            "startTime": 11.9,
+            "duration": 7.3,
+            "transferSize": 4956,
+            "encodedBodySize": 4656,
+            "decodedBodySize": 11462
+          },
+          {
+            "name": "http://127.0.0.1:4321/assets/index-C8XILNq-.css",
+            "initiatorType": "link",
+            "startTime": 12,
+            "duration": 7.4,
+            "transferSize": 4153,
+            "encodedBodySize": 3853,
+            "decodedBodySize": 13044
+          },
+          {
+            "name": "http://127.0.0.1:4321/test-rubbing.png",
+            "initiatorType": "img",
+            "startTime": 12,
+            "duration": 118.1,
+            "transferSize": 45609460,
+            "encodedBodySize": 45609160,
+            "decodedBodySize": 45609160
+          },
+          {
+            "name": "http://127.0.0.1:4321/assets/chunk-dialog-BI0pnVOx.js",
+            "initiatorType": "script",
+            "startTime": 897.1,
+            "duration": 2.6,
+            "transferSize": 6100,
+            "encodedBodySize": 5800,
+            "decodedBodySize": 15406
+          },
+          {
+            "name": "http://127.0.0.1:4321/assets/worker-export.worker-b8HiDSH_.js",
+            "initiatorType": "other",
+            "startTime": 1356.6,
+            "duration": -3.7,
+            "transferSize": 1786,
+            "encodedBodySize": 1486,
+            "decodedBodySize": 2523
+          }
+        ]
+      },
+      "longtasks": {
+        "window": [],
+        "stats": null,
+        "totalDuration": 0
+      },
+      "keys": {
+        "records": [
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 1355,
+            "queueLag": 1.4,
+            "frameDelay": 27.5
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 1493,
+            "queueLag": 0.1,
+            "frameDelay": 20
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 1616,
+            "queueLag": 0.1,
+            "frameDelay": 13.6
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 1942,
+            "queueLag": 0.2,
+            "frameDelay": 5.1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2156,
+            "queueLag": 0,
+            "frameDelay": 7.5
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2280,
+            "queueLag": 0.1,
+            "frameDelay": 0.7
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2404,
+            "queueLag": 0.3,
+            "frameDelay": 2.5
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2527,
+            "queueLag": 0.2,
+            "frameDelay": 17.1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2648,
+            "queueLag": 0.4,
+            "frameDelay": 11.9
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2772,
+            "queueLag": 0.4,
+            "frameDelay": 3.1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2895,
+            "queueLag": 0.1,
+            "frameDelay": 19.7
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3019,
+            "queueLag": 0.1,
+            "frameDelay": 17.8
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3142,
+            "queueLag": 0.1,
+            "frameDelay": 12.4
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3265,
+            "queueLag": 0,
+            "frameDelay": 15.9
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3388,
+            "queueLag": 0.1,
+            "frameDelay": 9.1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3512,
+            "queueLag": 0.1,
+            "frameDelay": 2.2
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3634,
+            "queueLag": 0,
+            "frameDelay": 12.5
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3758,
+            "queueLag": 0.2,
+            "frameDelay": 5.1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3881,
+            "queueLag": 0.1,
+            "frameDelay": 16
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 4005,
+            "queueLag": 0.1,
+            "frameDelay": 9.3
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 4126,
+            "queueLag": 0.1,
+            "frameDelay": 4.1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 4249,
+            "queueLag": 0.1,
+            "frameDelay": 14.2
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 4372,
+            "queueLag": 0.2,
+            "frameDelay": 8.4
+          }
+        ],
+        "queueLag": {
+          "n": 23,
+          "min": 0,
+          "median": 0.1,
+          "p90": 0.4,
+          "p95": 0.4,
+          "max": 1.4,
+          "mean": 0.2
+        },
+        "frameDelay": {
+          "n": 23,
+          "min": 0.7,
+          "median": 11.9,
+          "p90": 19.7,
+          "p95": 20,
+          "max": 27.5,
+          "mean": 11.12
+        },
+        "eventInputDelay": {
+          "n": 22,
+          "min": 0,
+          "median": 0.1,
+          "p90": 0.4,
+          "p95": 0.4,
+          "max": 1.3,
+          "mean": 0.18
+        },
+        "eventDuration": {
+          "n": 22,
+          "min": 40,
+          "median": 48,
+          "p90": 64,
+          "p95": 88,
+          "max": 96,
+          "mean": 51.27
+        },
+        "slowKeysOver100ms": 0
+      },
+      "eventTiming": {
+        "n": 23,
+        "min": 40,
+        "median": 48,
+        "p90": 88,
+        "p95": 96,
+        "max": 96,
+        "mean": 53.22
+      },
+      "frames": {
+        "windowIntervals": [
+          -7.1,
+          16.7,
+          33.3,
+          16.7,
+          16.6,
+          33.3,
+          33.3,
+          33.4,
+          33.4,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          33.3,
+          16.7,
+          33.3,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          33.3,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          33.4,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          33.4,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          33.3,
+          16.7,
+          16.7,
+          16.5,
+          16.7,
+          16.8,
+          33.2,
+          16.7,
+          16.7,
+          16.6,
+          33.4,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          33.4,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          33.4,
+          16.7,
+          16.6,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.5,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          33.4,
+          33.3,
+          16.7,
+          16.7
+        ],
+        "stats": {
+          "n": 224,
+          "min": -7.1,
+          "median": 16.7,
+          "p90": 16.8,
+          "p95": 33.3,
+          "max": 33.4,
+          "mean": 17.82
+        },
+        "jankOver100ms": 0,
+        "totalFrames": 224
+      },
+      "screenshots": [
+        "screenshots/01-initial-worker.png",
+        "screenshots/02-dialog-worker.png",
+        "screenshots/03-running-or-done-worker.png",
+        "screenshots/04-result-worker.png"
+      ],
+      "trace": "traces/perf-worker.zip",
+      "har": "network/har-worker.har",
+      "networkSummary": {
+        "appEntry": {
+          "file": "app-BFywJsQr.js",
+          "encoded": 4656,
+          "transfer": 4956,
+          "start": 11.9
+        },
+        "dialogChunk": {
+          "file": "chunk-dialog-BI0pnVOx.js",
+          "encoded": 5800,
+          "transfer": 6100,
+          "start": 897.1
+        },
+        "workerChunk": {
+          "file": "worker-export.worker-b8HiDSH_.js",
+          "encoded": 1486,
+          "transfer": 1786,
+          "start": 1356.6
+        },
+        "image": {
+          "encoded": 45609160,
+          "transfer": 45609460,
+          "duration": 118.1
+        }
+      }
+    },
+    {
+      "engine": "legacy",
+      "url": "http://127.0.0.1:4321/?engine=legacy",
+      "wallMs": 3728,
+      "job": {
+        "id": 1,
+        "engine": "legacy",
+        "status": "done",
+        "phase": "完成，已触发下载",
+        "progress": 1,
+        "presetId": "a4-hd",
+        "width": 4960,
+        "height": 7016,
+        "format": "image/jpeg",
+        "quality": 0.85,
+        "filename": "perf-legacy",
+        "startedAt": 1341.1000000014901,
+        "progressSamples": [
+          {
+            "t": 1341.1000000014901,
+            "progress": 0,
+            "phase": "开始"
+          },
+          {
+            "t": 1341.2000000029802,
+            "progress": 0.03,
+            "phase": "准备画布（主线程）"
+          },
+          {
+            "t": 1372.1000000014901,
+            "progress": 0.08,
+            "phase": "按选区裁切并缩放"
+          },
+          {
+            "t": 1381.6000000014901,
+            "progress": 0.18,
+            "phase": "印痕强化（同步像素处理，将阻塞主线程）"
+          },
+          {
+            "t": 1985.3999999985099,
+            "progress": 0.82,
+            "phase": "同步编码（toDataURL）"
+          }
+        ],
+        "finishedAt": 2203.2000000029802,
+        "elapsedMs": 861.1000000014901,
+        "bytes": 5550498,
+        "sha256": "f9409ea4f2b87258d3585c06ccbb23265e60b5565b5893cd4aef75e614e5216b",
+        "downloadName": "perf-legacy.jpg"
+      },
+      "pageErrors": [],
+      "keyBurst": {
+        "count": 24,
+        "intervalMs": 120,
+        "wallMs": 3681
+      },
+      "download": {
+        "suggested": "perf-legacy.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/perf-legacy-hd-q85.jpg",
+        "bytes": 5550498,
+        "sha256": "f9409ea4f2b87258d3585c06ccbb23265e60b5565b5893cd4aef75e614e5216b"
+      },
+      "timingMarks": {
+        "open": 784,
+        "beforeStart": 1297,
+        "jobStart": 1341,
+        "jobDone": 2203,
+        "windowStart": 1291,
+        "windowEnd": 2503
+      },
+      "network": {
+        "requests": [
+          {
+            "url": "http://127.0.0.1:4321/?engine=legacy",
+            "method": "GET",
+            "resourceType": "document",
+            "nodeAt": 1796763964025,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/app-BFywJsQr.js",
+            "method": "GET",
+            "resourceType": "script",
+            "nodeAt": 1796763964031,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/index-C8XILNq-.css",
+            "method": "GET",
+            "resourceType": "stylesheet",
+            "nodeAt": 1796763964031,
+            "status": 200,
+            "contentLength": null
+          },
+          {
+            "url": "http://127.0.0.1:4321/test-rubbing.png",
+            "method": "GET",
+            "resourceType": "image",
+            "nodeAt": 1796763964031,
+            "status": 200,
+            "contentLength": 45609160
+          },
+          {
+            "url": "http://127.0.0.1:4321/assets/chunk-dialog-BI0pnVOx.js",
+            "method": "GET",
+            "resourceType": "script",
+            "nodeAt": 1796763964851,
+            "status": 200,
+            "contentLength": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "http://127.0.0.1:4321/assets/index-C8XILNq-.css",
+            "initiatorType": "link",
+            "startTime": 4.5,
+            "duration": 4.7,
+            "transferSize": 4153,
+            "encodedBodySize": 3853,
+            "decodedBodySize": 13044
+          },
+          {
+            "name": "http://127.0.0.1:4321/assets/app-BFywJsQr.js",
+            "initiatorType": "script",
+            "startTime": 4.5,
+            "duration": 4.2,
+            "transferSize": 4956,
+            "encodedBodySize": 4656,
+            "decodedBodySize": 11462
+          },
+          {
+            "name": "http://127.0.0.1:4321/test-rubbing.png",
+            "initiatorType": "img",
+            "startTime": 4.5,
+            "duration": 89.8,
+            "transferSize": 45609460,
+            "encodedBodySize": 45609160,
+            "decodedBodySize": 45609160
+          },
+          {
+            "name": "http://127.0.0.1:4321/assets/chunk-dialog-BI0pnVOx.js",
+            "initiatorType": "script",
+            "startTime": 824.8,
+            "duration": 2.1,
+            "transferSize": 6100,
+            "encodedBodySize": 5800,
+            "decodedBodySize": 15406
+          }
+        ]
+      },
+      "longtasks": {
+        "window": [
+          {
+            "startTime": 1465,
+            "duration": 522,
+            "name": "self"
+          },
+          {
+            "startTime": 1988,
+            "duration": 205,
+            "name": "self"
+          }
+        ],
+        "stats": {
+          "n": 2,
+          "min": 205,
+          "median": 522,
+          "p90": 522,
+          "p95": 522,
+          "max": 522,
+          "mean": 363.5
+        },
+        "totalDuration": 727
+      },
+      "keys": {
+        "records": [
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 1344,
+            "queueLag": 0.2,
+            "frameDelay": 37.9
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 1988,
+            "queueLag": 510.7,
+            "frameDelay": 707.2
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2316,
+            "queueLag": 0.2,
+            "frameDelay": 3.4
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2439,
+            "queueLag": 0.1,
+            "frameDelay": 1
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2562,
+            "queueLag": 0.1,
+            "frameDelay": 10.7
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2685,
+            "queueLag": 0.1,
+            "frameDelay": 3.8
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2809,
+            "queueLag": 0.1,
+            "frameDelay": 13.4
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 2932,
+            "queueLag": 0.2,
+            "frameDelay": 7.2
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3056,
+            "queueLag": 0.1,
+            "frameDelay": 0.6
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3178,
+            "queueLag": 0.1,
+            "frameDelay": 12.4
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3301,
+            "queueLag": 0.1,
+            "frameDelay": 6.5
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3423,
+            "queueLag": 0.1,
+            "frameDelay": 17.4
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3546,
+            "queueLag": 0.2,
+            "frameDelay": 9.5
+          },
+          {
+            "key": "ArrowRight",
+            "code": "ArrowRight",
+            "at": 3670,
+            "queueLag": 0.2,
+            "frameDelay": 3.9
+          }
+        ],
+        "queueLag": {
+          "n": 14,
+          "min": 0.1,
+          "median": 0.1,
+          "p90": 0.2,
+          "p95": 510.7,
+          "max": 510.7,
+          "mean": 36.61
+        },
+        "frameDelay": {
+          "n": 14,
+          "min": 0.6,
+          "median": 9.5,
+          "p90": 37.9,
+          "p95": 707.2,
+          "max": 707.2,
+          "mean": 59.64
+        },
+        "eventInputDelay": {
+          "n": 12,
+          "min": 0,
+          "median": 0.1,
+          "p90": 0.2,
+          "p95": 510.6,
+          "max": 510.6,
+          "mean": 42.64
+        },
+        "eventDuration": {
+          "n": 12,
+          "min": 32,
+          "median": 48,
+          "p90": 80,
+          "p95": 744,
+          "max": 744,
+          "mean": 104.67
+        },
+        "slowKeysOver100ms": 1
+      },
+      "eventTiming": {
+        "n": 13,
+        "min": 32,
+        "median": 48,
+        "p90": 88,
+        "p95": 744,
+        "max": 744,
+        "mean": 103.38
+      },
+      "frames": {
+        "windowIntervals": [
+          9.1,
+          33.4,
+          33.3,
+          33.3,
+          566.7,
+          216.6,
+          16.7,
+          16.7,
+          16.7,
+          16.5,
+          16.8,
+          16.6,
+          16.7,
+          33.3,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          33.3,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.5,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.5,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.5,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          33.4,
+          33.3,
+          16.6,
+          16.6
+        ],
+        "stats": {
+          "n": 215,
+          "min": 9.1,
+          "median": 16.7,
+          "p90": 16.7,
+          "p95": 16.8,
+          "max": 566.7,
+          "mean": 20.66
+        },
+        "jankOver100ms": 2,
+        "totalFrames": 215
+      },
+      "screenshots": [
+        "screenshots/01-initial-legacy.png",
+        "screenshots/02-dialog-legacy.png",
+        "screenshots/03-running-or-done-legacy.png",
+        "screenshots/04-result-legacy.png"
+      ],
+      "trace": "traces/perf-legacy.zip",
+      "har": "network/har-legacy.har",
+      "networkSummary": {
+        "appEntry": {
+          "file": "app-BFywJsQr.js",
+          "encoded": 4656,
+          "transfer": 4956,
+          "start": 4.5
+        },
+        "dialogChunk": {
+          "file": "chunk-dialog-BI0pnVOx.js",
+          "encoded": 5800,
+          "transfer": 6100,
+          "start": 824.8
+        },
+        "workerChunk": null,
+        "image": {
+          "encoded": 45609160,
+          "transfer": 45609460,
+          "duration": 89.8
+        }
+      }
+    }
+  ],
+  "functional": {
+    "artifacts": {
+      "workerStd": {
+        "suggested": "consist-worker-std.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/consist-worker-standard-q85.jpg",
+        "bytes": 1729150,
+        "sha256": "106fcf545792734a005afa9729c8d62384e8acf72a294ed722106fb633ae114b"
+      },
+      "workerHd": {
+        "suggested": "consist-worker-hd.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/consist-worker-hd-q85.jpg",
+        "bytes": 5673741,
+        "sha256": "04d848f71ba97e01b59ccee4eb915fe761d3eb22c7e3ed4f80410aba0ba220cb"
+      },
+      "qualityLow": {
+        "suggested": "quality-low.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/quality-standard-q40.jpg",
+        "bytes": 492233,
+        "sha256": "2073c9e9c921d06adb2d6df2be3e0b011f466363fe05669096c33d3acb1c7875"
+      },
+      "qualityHigh": {
+        "suggested": "quality-high.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/quality-standard-q95.jpg",
+        "bytes": 3601251,
+        "sha256": "ab39533c152d16c573fa40cbdeb6a869f3921bb2a3633e418075029bc936eb43"
+      },
+      "cropB": {
+        "suggested": "cropb-worker-std.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/cropb-worker-standard-q85.jpg",
+        "bytes": 1645913,
+        "sha256": "a4df72b408800fde1e12dbc1033c9835ca04625c12c4f07a0eb9da48e925c210"
+      },
+      "png": {
+        "suggested": "format-worker-png.png",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/format-worker-standard.png",
+        "bytes": 21126884,
+        "sha256": "6954a63a1eb832c99717df26fefa011f3a9271dfefce4cd49ac5930de5ea31a7"
+      },
+      "legacyHd": {
+        "suggested": "parity-legacy-hd.jpg",
+        "path": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/parity-legacy-hd-q85.jpg",
+        "bytes": 5550498,
+        "sha256": "f9409ea4f2b87258d3585c06ccbb23265e60b5565b5893cd4aef75e614e5216b"
+      }
+    },
+    "downloadEventsFunctional": [
+      "consist-worker-std.jpg",
+      "consist-worker-hd.jpg",
+      "quality-low.jpg",
+      "quality-high.jpg",
+      "cropb-worker-std.jpg",
+      "format-worker-png.png",
+      "parity-legacy-hd.jpg"
+    ],
+    "pageErrors": [],
+    "selftest": {
+      "committed": [
+        2
+      ],
+      "discarded": [
+        1
+      ],
+      "order": [
+        2,
+        1
+      ]
+    },
+    "cancelScenario": {
+      "canceledJobStatus": "canceled",
+      "cancelJobProgress": 0.34566704675028503,
+      "downloadsWithin4sAfterCancel": []
+    },
+    "supersedeScenario": {
+      "finalJob": {
+        "id": 5,
+        "status": "done",
+        "presetId": "a4-standard",
+        "downloadName": "stale-c.jpg",
+        "bytes": 1729150
+      },
+      "restartSuggested": "stale-c.jpg",
+      "allDownloadEvents": [
+        "stale-c.jpg"
+      ],
+      "expectedFile": "/Users/zhangzelong/works/gsb2/tasks/49441/repo/benchmark/results/downloads/stale-c-standard.jpg"
+    }
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "perf-worker 导出尺寸=4960×7016",
+        "pass": true,
+        "detail": "4960×7016, 5673741 B",
+        "required": true
+      },
+      {
+        "name": "perf-legacy 导出尺寸=4960×7016",
+        "pass": true,
+        "detail": "4960×7016, 5550498 B",
+        "required": true
+      },
+      {
+        "name": "worker 标准版尺寸=2480×3508",
+        "pass": true,
+        "detail": "{\"width\":2480,\"height\":3508}",
+        "required": true
+      },
+      {
+        "name": "worker 高清版尺寸=4960×7016",
+        "pass": true,
+        "detail": "{\"width\":4960,\"height\":7016}",
+        "required": true
+      },
+      {
+        "name": "CROP_B 产物尺寸=2480×3508",
+        "pass": true,
+        "detail": "{\"width\":2480,\"height\":3508}",
+        "required": true
+      },
+      {
+        "name": "PNG 产物尺寸=2480×3508 且为 PNG",
+        "pass": true,
+        "detail": "format-worker-png.png",
+        "required": true
+      },
+      {
+        "name": "legacy 跨版对照产物尺寸=4960×7016",
+        "pass": true,
+        "detail": "{\"width\":4960,\"height\":7016}",
+        "required": true
+      },
+      {
+        "name": "过期重导产物尺寸=2480×3508",
+        "pass": true,
+        "detail": "{\"width\":2480,\"height\":3508}",
+        "required": true
+      },
+      {
+        "name": "两尺寸内容一致（高清2×下采样 vs 标准版）",
+        "pass": true,
+        "detail": "MAE/通道=3.4, 亮度相关=0.9947",
+        "required": true
+      },
+      {
+        "name": "CROP_A 导出与源选区参照高相关",
+        "pass": true,
+        "detail": "corr=0.9951, MAE=11.98",
+        "required": true
+      },
+      {
+        "name": "CROP_B 导出与 CROP_B 选区参照高相关",
+        "pass": true,
+        "detail": "corr=0.9954, MAE=11.86",
+        "required": true
+      },
+      {
+        "name": "不同选区产物对应各自选区（交叉相关 discrimination）",
+        "pass": true,
+        "detail": "CROP_B产物 vs B参照=0.9954；vs A参照=0.0054",
+        "required": true
+      },
+      {
+        "name": "压缩设置生效：q95 文件 > q40 文件",
+        "pass": true,
+        "detail": "q40=492233 B, q95=3601251 B",
+        "required": true
+      },
+      {
+        "name": "PNG 无损体积大于 JPEG q85",
+        "pass": true,
+        "detail": "png=21126884 B, jpeg85=1729150 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：workerStd",
+        "pass": true,
+        "detail": "consist-worker-std.jpg 1729150 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：workerHd",
+        "pass": true,
+        "detail": "consist-worker-hd.jpg 5673741 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：qualityLow",
+        "pass": true,
+        "detail": "quality-low.jpg 492233 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：qualityHigh",
+        "pass": true,
+        "detail": "quality-high.jpg 3601251 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：cropB",
+        "pass": true,
+        "detail": "cropb-worker-std.jpg 1645913 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：png",
+        "pass": true,
+        "detail": "format-worker-png.png 21126884 B",
+        "required": true
+      },
+      {
+        "name": "产物记录完整：legacyHd",
+        "pass": true,
+        "detail": "parity-legacy-hd.jpg 5550498 B",
+        "required": true
+      },
+      {
+        "name": "worker/legacy 同参数产物内容一致",
+        "pass": true,
+        "detail": "corr=0.9991, MAE=1.46, 字节相同=false",
+        "required": true
+      },
+      {
+        "name": "取消场景任务状态=canceled",
+        "pass": true,
+        "detail": "status=canceled, progress=0.34566704675028503",
+        "required": true
+      },
+      {
+        "name": "取消后 4 秒内无下载",
+        "pass": true,
+        "detail": "[]",
+        "required": true
+      },
+      {
+        "name": "改尺寸重导只产生一份最新尺寸下载",
+        "pass": true,
+        "detail": "events=[\"stale-c.jpg\"]",
+        "required": true
+      },
+      {
+        "name": "重导最终任务为 standard 且 done",
+        "pass": true,
+        "detail": "{\"id\":5,\"status\":\"done\",\"presetId\":\"a4-standard\",\"downloadName\":\"stale-c.jpg\",\"bytes\":1729150}",
+        "required": true
+      },
+      {
+        "name": "代际防护自检：仅最新任务提交",
+        "pass": true,
+        "detail": "{\"committed\":[2],\"discarded\":[1],\"order\":[2,1]}",
+        "required": true
+      },
+      {
+        "name": "[worker] 初始入口包存在",
+        "pass": true,
+        "detail": "app-BFywJsQr.js",
+        "required": true
+      },
+      {
+        "name": "[worker] 导出 chunk 在打开面板后才请求",
+        "pass": true,
+        "detail": "chunk.start=897.1, openMark=842",
+        "required": true
+      },
+      {
+        "name": "[worker] Worker 包在开始导出后才请求",
+        "pass": true,
+        "detail": "worker.start=1356.6, jobStart=1349",
+        "required": true
+      },
+      {
+        "name": "[worker] 首屏未提前加载导出依赖",
+        "pass": true,
+        "detail": "无",
+        "required": true
+      },
+      {
+        "name": "[legacy] 初始入口包存在",
+        "pass": true,
+        "detail": "app-BFywJsQr.js",
+        "required": true
+      },
+      {
+        "name": "[legacy] 导出 chunk 在打开面板后才请求",
+        "pass": true,
+        "detail": "chunk.start=824.8, openMark=784",
+        "required": true
+      },
+      {
+        "name": "[legacy] Worker 包在开始导出后才请求",
+        "pass": true,
+        "detail": "legacy 无 worker 包（符合预期）",
+        "required": true
+      },
+      {
+        "name": "[legacy] 首屏未提前加载导出依赖",
+        "pass": true,
+        "detail": "无",
+        "required": true
+      },
+      {
+        "name": "[对照] Worker 生成窗口主线程无 >200ms 长任务",
+        "pass": true,
+        "detail": "max=0ms total=0ms 窗口 1349→2990",
+        "required": true
+      },
+      {
+        "name": "[对照] Legacy 旧版复现 >500ms 主线程长任务",
+        "pass": true,
+        "detail": "max=522ms total=727ms 窗口 1341→2203",
+        "required": true
+      },
+      {
+        "name": "[对照] Worker 生成期间方向键排队延迟 p95 < 20ms",
+        "pass": true,
+        "detail": "queueLag 中位=0.1 p95=0.4 max=1.4ms；帧延迟 p95=20",
+        "required": true
+      },
+      {
+        "name": "[对照] Worker 生成期间按键到下一帧 max < 150ms",
+        "pass": true,
+        "detail": "frameDelay 中位=11.9 p95=20 max=27.5ms",
+        "required": true
+      },
+      {
+        "name": "[对照] Legacy 生成期间出现 >250ms 按键帧延迟（冻结可感知）",
+        "pass": true,
+        "detail": "frameDelay 中位=9.5 p95=707.2 max=707.2ms；排队 max=510.7ms；EventTiming 输入延迟 max=510.6ms",
+        "required": true
+      },
+      {
+        "name": "[对照] Legacy 按键帧延迟最大值 > Worker 的 5 倍",
+        "pass": true,
+        "detail": "legacyMax=707.2ms vs workerMax=27.5ms",
+        "required": true
+      },
+      {
+        "name": "[对照] 生成窗口长任务总时长 worker 不足 legacy 的 1/5",
+        "pass": true,
+        "detail": "worker=0ms vs legacy=727ms",
+        "required": true
+      },
+      {
+        "name": "[对照] 两版均为单次任务（job id=1，无重复触发）",
+        "pass": true,
+        "detail": "workerJobId=1 legacyJobId=1",
+        "required": true
+      },
+      {
+        "name": "[对照] Worker 版页面无 pageerror",
+        "pass": true,
+        "detail": "无",
+        "required": true
+      },
+      {
+        "name": "[对照] Legacy 版页面无 pageerror",
+        "pass": true,
+        "detail": "无",
+        "required": true
+      }
+    ],
+    "consistency": {
+      "maeChannel": 3.4,
+      "lumaCorr": 0.9947
+    },
+    "parity": {
+      "maeChannel": 1.46,
+      "lumaCorr": 0.9991
+    },
+    "cropMapping": {
+      "corrA": {
+        "maeChannel": 11.98,
+        "lumaCorr": 0.9951
+      },
+      "corrBWithB": {
+        "maeChannel": 11.86,
+        "lumaCorr": 0.9954
+      },
+      "corrBWithA": {
+        "maeChannel": 36.3,
+        "lumaCorr": 0.0054
+      }
+    }
+  }
+}
