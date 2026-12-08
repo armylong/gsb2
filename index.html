@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>设备校对单 · 本地阅读版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5e7a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <!-- 首屏只加载屏幕阅读样式；印刷规则 print/print.css 由打印模块按需注入 -->
+  <link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="4" width="14" height="17" rx="2.2"></rect>
+              <path d="M9 4.5V3.2h6v1.3"></path>
+              <path d="M8.6 12.2l2.3 2.3 4.5-4.8"></path>
+              <path d="M8.8 17h6.4"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">设备校对单 · 本地版</span>
+            <span class="brand-sub">小桌面阅读 · 勾选自动保存在本机 · 需要时再出纸面</span>
+          </span>
+        </div>
+        <span class="topbar-spacer"></span>
+        <div class="top-progress" aria-hidden="true">
+          <span class="top-progress-text"><b id="top-done">0</b>/<span id="top-total">0</span> 已核对</span>
+          <span class="top-progress-bar"><span class="top-progress-fill" id="top-fill"></span></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-open-print">
+          <svg class="btn-icon-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="7" rx="1.2"></rect>
+          </svg>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span>打印预览</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page">
+      <nav class="sheet-tabs" id="sheet-tabs" role="tablist" aria-label="选择校对单"></nav>
+
+      <section class="meta-card" aria-label="单据信息">
+        <div class="meta-grid">
+          <div class="field">
+            <label for="meta-device-code">设备编号</label>
+            <input id="meta-device-code" type="text" autocomplete="off" spellcheck="false" data-meta="deviceCode">
+          </div>
+          <div class="field">
+            <label for="meta-device-name">设备名称</label>
+            <input id="meta-device-name" type="text" autocomplete="off" spellcheck="false" data-meta="deviceName">
+          </div>
+          <div class="field">
+            <label for="meta-station">安装位置 / 工位</label>
+            <input id="meta-station" type="text" autocomplete="off" spellcheck="false" data-meta="station">
+          </div>
+          <div class="field">
+            <label for="meta-date">校对日期</label>
+            <input id="meta-date" type="date" data-meta="date">
+          </div>
+          <div class="field">
+            <label for="meta-operator">校对人</label>
+            <input id="meta-operator" type="text" placeholder="填写姓名" autocomplete="off" spellcheck="false" data-meta="operator">
+          </div>
+        </div>
+      </section>
+
+      <section class="check-toolbar" aria-label="核对进度">
+        <div class="check-toolbar-info">
+          <div class="check-toolbar-title">
+            当前单据：<span id="current-sheet-title">—</span>
+            ｜ 已核对 <span class="count-done" id="bar-done">0</span> / <span class="count-total" id="bar-total">0</span> 项
+          </div>
+          <div class="check-toolbar-bar"><div class="check-toolbar-fill" id="bar-fill"></div></div>
+        </div>
+        <div class="check-toolbar-actions">
+          <button type="button" class="btn btn-sm" id="btn-check-all">全部勾选</button>
+          <button type="button" class="btn btn-sm" id="btn-clear-all">清空勾选</button>
+        </div>
+      </section>
+
+      <section id="sheet-view" aria-live="polite"></section>
+
+      <aside class="page-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 8h.01M11 12h1v5h1"></path>
+        </svg>
+        <div>
+          阅读版首屏只加载 <code>assets/screen.css</code>、<code>assets/data.js</code> 与 <code>assets/app.js</code>；
+          点击「打印预览」后才会获取印刷规则 <code>print/print.css</code>、排版模块 <code>print/print.js</code>
+          和专用字体 <code>print/fonts/checksheet-print.woff2</code>。勾选状态保存在本机浏览器，刷新不丢。
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 打印预览弹层：内容每次打开时按当前勾选重新生成 -->
+  <div class="print-overlay" id="print-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="preview-toolbar">
+      <div class="preview-toolbar-title" id="preview-title">
+        打印预览
+        <span class="pt-sub" id="preview-sheet-sub">—</span>
+      </div>
+      <span class="preview-state-pill" id="preview-state-pill" role="status">准备中</span>
+      <div class="preview-toolbar-actions">
+        <button type="button" class="btn" id="btn-close-preview" data-action="close-preview">关闭</button>
+        <button type="button" class="btn btn-primary" id="btn-do-print" data-action="do-print" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="7" rx="1.2"></rect>
+          </svg>
+          打印 / 另存 PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-body">
+      <div class="preview-status-card" id="preview-status-card">
+        <div class="status-spinner" id="status-spinner" aria-hidden="true"></div>
+        <p class="status-title" id="status-title">正在准备印刷预览</p>
+        <p class="status-desc">印刷专用资源按需加载，完成后会按你当前的勾选内容生成页头、页码和跨页表头。</p>
+        <ul class="phase-list" id="phase-list">
+          <li class="phase" data-phase="module" data-state="pending">
+            <span class="phase-icon"><span class="ic ic-check">✓</span><span class="ic ic-cross">✕</span></span>
+            <span class="phase-name">排版模块</span>
+            <span class="phase-detail">print.js</span>
+          </li>
+          <li class="phase" data-phase="css" data-state="pending">
+            <span class="phase-icon"><span class="ic ic-check">✓</span><span class="ic ic-cross">✕</span></span>
+            <span class="phase-name">印刷规则</span>
+            <span class="phase-detail">print.css</span>
+          </li>
+          <li class="phase" data-phase="font" data-state="pending">
+            <span class="phase-icon"><span class="ic ic-check">✓</span><span class="ic ic-cross">✕</span></span>
+            <span class="phase-name">专用印刷字体</span>
+            <span class="phase-detail">checksheet-print.woff2</span>
+          </li>
+          <li class="phase" data-phase="layout" data-state="pending">
+            <span class="phase-icon"><span class="ic ic-check">✓</span><span class="ic ic-cross">✕</span></span>
+            <span class="phase-name">按勾选内容分页排版</span>
+            <span class="phase-detail">页头 · 页码 · 跨页表头</span>
+          </li>
+        </ul>
+        <div class="status-error">
+          <p id="status-error-text">印刷资源加载失败，请检查本地服务后重试。</p>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-retry-preview">重新准备</button>
+        </div>
+        <p class="preview-tip">若字体还没就绪，预览会停在本提示页等待，不会先显示用回退字体排好的旧版面；关闭后修改勾选再打开，也只会重新生成当前这一次的纸面。</p>
+      </div>
+      <div id="print-stage"></div>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "calibration-checksheet-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "设备校对单本地轻量版：屏幕勾选阅读 + 按需加载印刷资源 + 真实 Chrome 验证",
+  "scripts": {
+    "start": "node tools/serve.mjs 8123",
+    "serve": "node tools/serve.mjs",
+    "verify": "node tools/verify-chrome.mjs",
+    "build-font": "tmp/fontenv/bin/python tools/build-print-font.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

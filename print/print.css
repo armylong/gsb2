@@ -1,0 +1,295 @@
+/* ============================================================
+ * 设备校对单 · 印刷规则（print 专属，进入打印预览时才注入）
+ * 同时决定预览弹层里 A4 纸面的屏幕呈现与真实打印/PDF 输出。
+ * 分页由 print/print.js 按实测行高完成：每页一张 .sheet，
+ * 每张表都带完整 thead（跨页重复表头）与页脚页码。
+ * ============================================================ */
+
+@font-face {
+  font-family: 'ChecksheetPrint';
+  src: url('fonts/checksheet-print.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+:root {
+  --p-ink: #17222e;
+  --p-ink-soft: #2c3947;
+  --p-muted: #586777;
+  --p-line: #33424f;
+  --p-line-soft: #93a3b3;
+  --p-brand: #0f5e7a;
+  --p-brand-dark: #0a465c;
+  --p-head-bg: #e7f0f4;
+  --p-band-bg: #eef3f6;
+  --p-done-bg: #eef6f1;
+}
+
+/* ---------------- A4 纸面 ---------------- */
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 10mm 11mm 9mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--p-ink);
+  font-family: 'ChecksheetPrint', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 8px 30px rgba(15, 30, 45, .28);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------------- 页头（按本次快照的元信息与勾选进度生成） ---------------- */
+
+.sheet-header { margin-bottom: 3mm; flex: 0 0 auto; }
+
+.sh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6mm;
+  border-bottom: 1.6pt solid var(--p-brand);
+  padding-bottom: 1.6mm;
+}
+.sh-brand {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--p-brand);
+  white-space: nowrap;
+}
+.sh-doc {
+  font-size: 8.6pt;
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sh-title {
+  margin: 2.4mm 0 2mm;
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #101a24;
+  line-height: 1.25;
+}
+.sh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm 6mm;
+  font-size: 9pt;
+  color: var(--p-ink-soft);
+}
+.sh-meta span { white-space: nowrap; }
+.sh-meta b { font-weight: 700; color: var(--p-ink); }
+
+.sh-progress {
+  margin-top: 2mm;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+  font-size: 9pt;
+  color: var(--p-ink-soft);
+  border: .6pt solid var(--p-line-soft);
+  background: var(--p-head-bg);
+  border-radius: 1mm;
+  padding: 1.5mm 2.6mm;
+}
+.sh-progress .sh-progress-num {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--p-brand-dark);
+  font-variant-numeric: tabular-nums;
+}
+.sh-progress .sh-progress-pct {
+  font-weight: 700;
+  color: var(--p-brand-dark);
+}
+.sh-progress .sh-progress-hint {
+  margin-left: auto;
+  font-size: 8.4pt;
+  color: var(--p-muted);
+}
+
+/* ---------------- 表格（每页都有完整 thead = 跨页重复表头） ---------------- */
+
+.sheet-body { flex: 1 1 auto; min-height: 0; }
+
+.print-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border-top: 1pt solid var(--p-line);
+  border-left: 1pt solid var(--p-line);
+}
+
+.print-table th,
+.print-table td {
+  border-right: .6pt solid var(--p-line);
+  border-bottom: .6pt solid var(--p-line);
+  padding: 1.5mm 1.6mm;
+  vertical-align: middle;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.print-table thead th {
+  background: var(--p-head-bg);
+  color: var(--p-brand-dark);
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.print-table td.tc-center,
+.print-table th.tc-center { text-align: center; }
+
+.print-table tbody tr.p-row.is-checked td { background: var(--p-done-bg); }
+
+.print-table td.pcol-code {
+  font-weight: 700;
+  color: var(--p-brand-dark);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.print-table td.pcol-tolerance {
+  font-variant-numeric: tabular-nums;
+}
+.print-table td.pcol-_idx {
+  font-variant-numeric: tabular-nums;
+  color: var(--p-muted);
+}
+
+/* 分组带（短/中张单的分组标题行） */
+.print-table tr.group-band td {
+  background: var(--p-band-bg);
+  color: var(--p-brand-dark);
+  font-weight: 700;
+  font-size: 9.4pt;
+  letter-spacing: .6px;
+  padding: 1.7mm 2.2mm;
+}
+
+/* 核对列：不依赖背景色，✓ 用字形绘制，黑白打印也能分辨 */
+.col-check { white-space: nowrap; }
+.pcheck { display: inline-flex; align-items: center; justify-content: center; gap: 1mm; }
+.pcheck-box {
+  width: 3.3mm;
+  height: 3.3mm;
+  flex: 0 0 auto;
+  border: .8pt solid var(--p-ink-soft);
+  border-radius: .6mm;
+  background: #fff;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+.pcheck-box::before {
+  content: '\2713'; /* ✓ */
+  font-size: 2.9mm;
+  font-weight: 700;
+  color: var(--p-brand-dark);
+  opacity: 0;
+  transform: translateY(-.2mm);
+}
+.pcheck--done .pcheck-box { border-color: var(--p-brand-dark); }
+.pcheck--done .pcheck-box::before { opacity: 1; }
+.pcheck-word { font-size: 8.2pt; color: var(--p-muted); letter-spacing: .2px; }
+.pcheck--done .pcheck-word { color: var(--p-brand-dark); font-weight: 700; }
+
+/* ---------------- 页脚（页码） ---------------- */
+
+.sheet-footer {
+  flex: 0 0 auto;
+  margin-top: 2.5mm;
+  padding-top: 1.8mm;
+  border-top: .6pt solid var(--p-line-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4mm;
+  font-size: 8.2pt;
+  color: var(--p-muted);
+}
+.sf-left { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-page {
+  font-weight: 700;
+  color: var(--p-ink);
+  font-size: 8.8pt;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sf-sign { white-space: nowrap; }
+
+/* ---------------- 真实打印 / 另存 PDF：只出纸面 ---------------- */
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    width: auto;
+    height: auto;
+  }
+
+  .app-shell,
+  .preview-toolbar {
+    display: none !important;
+  }
+
+  #print-overlay {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    height: auto !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+  }
+
+  .preview-body {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  #print-stage {
+    display: block !important;
+    width: auto !important;
+    gap: 0 !important;
+  }
+
+  .sheet-scaler {
+    width: auto !important;
+    height: auto !important;
+  }
+  .sheet-scaler .sheet { transform: none !important; }
+
+  .sheet {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
