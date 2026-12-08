@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HX-9-03 紧固件</title>
+  <link rel="stylesheet" href="/site.css" />
+</head>
+<body class="manual" data-chapter="slow-input">
+  <div class="page-top">
+  <header class="masthead compact">
+    <p class="brand">HX-9 服务手册</p>
+    <nav class="crumbs"><a href="/" data-soft>索引</a> / 03</nav>
+    <h1>紧固件</h1>
+    <p class="lede">慢输入样例：注释框每次键入会触发一段同步计算，键入帧探针可测出延迟。</p>
+  </header>
+  </div>
+
+  <main class="content">
+    <figure class="hero small">
+      <img src="/img/fasteners.svg" width="520" height="220" alt="紧固件排布" />
+      <figcaption>图 3 · 紧固件排布</figcaption>
+    </figure>
+    <section>
+      <h2>扭矩表</h2>
+      <table>
+        <thead><tr><th>规格</th><th>扭矩</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>M6</td><td>8 N·m</td><td>涂防松胶</td></tr>
+          <tr><td>M8</td><td>18 N·m</td><td>对角线顺序</td></tr>
+          <tr><td>M10</td><td>32 N·m</td><td>分两级拧紧</td></tr>
+        </tbody>
+      </table>
+      <p>重复拆装超过五次应更换螺栓。螺纹损伤的紧固件不得继续使用。</p>
+    </section>
+    <section>
+      <h2>维修注释</h2>
+      <label class="note-field">
+        在此记录更换情况（键入会触发样例负载（45ms））
+        <textarea rows="3" data-slow-input placeholder="例如：M8 螺栓一套已更换"></textarea>
+      </label>
+    </section>
+    <section>
+      <h2>检查表</h2>
+      <p>外观无锈蚀、螺纹完整、垫片平整即可复用；否则按上表规格整组更换。</p>
+    </section>
+    <nav class="chapter-nav" aria-label="相邻零件">
+      <a href="/chapter/slow-image.html" data-soft>← 02 · 密封圈</a>
+      <a href="/chapter/shift.html" data-soft>04 · 传动带 →</a>
+    </nav>
+  </main>
+
+  <button class="ledger-toggle" data-ledger-toggle aria-expanded="false">体验记账</button>
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>

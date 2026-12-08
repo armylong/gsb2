@@ -1,0 +1,29 @@
+{
+  "name": "repo",
+  "version": "1.0.0",
+  "description": "静态说明册样例 + 本地体验记账（按访问编号归因）",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "python3 scripts/serve.py --port 8787",
+    "test": "node tests/unit.mjs",
+    "verify": "node scripts/verify-chrome.mjs",
+    "bench": "node scripts/bench-overhead.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armylong/gsb2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/armylong/gsb2/issues"
+  },
+  "homepage": "https://github.com/armylong/gsb2#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0"
+  },
+  "type": "module",
+  "private": true
+}

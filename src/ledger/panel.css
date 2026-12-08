@@ -1,0 +1,193 @@
+/* 记账面板样式（仅随 ledger 包加载） */
+#ledger-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  width: min(28rem, 100vw);
+  background: #fff;
+  border-left: 1px solid var(--rule, #d8dee4);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.08);
+  color: #1f2328;
+  font: 400 0.85rem/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+#ledger-panel.is-open {
+  display: flex;
+}
+
+.ledger-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--rule, #d8dee4);
+}
+
+.ledger-head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ledger-sub {
+  margin: 0.2rem 0 0;
+  color: #5f6b76;
+  font-size: 0.75rem;
+}
+
+.ledger-head button {
+  border: 0;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ledger-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.ledger-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ledger-empty {
+  color: #5f6b76;
+}
+
+.ledger-row {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--rule, #d8dee4);
+  border-radius: 6px;
+  background: #fbfaf7;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ledger-row.is-selected {
+  border-color: #8a4b2f;
+  background: #f6efe6;
+}
+
+.row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  overflow: hidden;
+}
+
+.row-top .kind {
+  padding: 0.05rem 0.35rem;
+  border-radius: 3px;
+  background: #ece5d8;
+  color: #6b4a32;
+  font-size: 0.7rem;
+}
+
+.row-top .path {
+  overflow: hidden;
+  color: #5f6b76;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.02rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.68rem;
+}
+
+.badge.good {
+  background: #e3f1e3;
+  color: #23632b;
+}
+
+.badge.neutral {
+  background: #eee;
+  color: #555;
+}
+
+.badge.bad {
+  background: #f7e3e0;
+  color: #8a2a1f;
+}
+
+.ledger-query {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-end;
+  margin: 0.9rem 0 0;
+}
+
+.ledger-query label {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1;
+  color: #5f6b76;
+  font-size: 0.75rem;
+}
+
+.ledger-query input {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--rule, #d8dee4);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.ledger-query button {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--rule, #d8dee4);
+  border-radius: 4px;
+  background: #fbfaf7;
+  cursor: pointer;
+}
+
+.ledger-detail {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem;
+  max-height: 24rem;
+  overflow: auto;
+  border: 1px solid var(--rule, #d8dee4);
+  border-radius: 4px;
+  background: #f6f8fa;
+  font: 400 0.72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ledger-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--rule, #d8dee4);
+}
+
+.ledger-actions button {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--rule, #d8dee4);
+  border-radius: 4px;
+  background: #fbfaf7;
+  cursor: pointer;
+  font: inherit;
+}

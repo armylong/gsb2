@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>零件说明册 · 索引</title>
+  <link rel="stylesheet" href="/site.css" />
+</head>
+<body class="manual">
+  <div class="page-top">
+  <header class="masthead">
+    <p class="brand">HX-9 服务手册</p>
+    <h1>零件说明册</h1>
+    <p class="lede">这是一份用于本地体验测试的样例说明册。索引页列出各零件细页，可切换慢首图、慢输入和版面挪动样例。</p>
+  </header>
+
+  <nav class="toc" aria-label="零件索引">
+    <a href="/chapter/bearing.html" data-soft>01 · 主轴承<br /><small>常规阅读样例</small></a>
+    <a href="/chapter/slow-image.html" data-soft>02 · 密封圈<br /><small>慢首图样例</small></a>
+    <a href="/chapter/slow-input.html" data-soft>03 · 紧固件<br /><small>慢输入样例</small></a>
+    <a href="/chapter/shift.html" data-soft>04 · 传动带<br /><small>版面挪动样例</small></a>
+  </nav>
+  </div>
+
+  <main class="content">
+    <section>
+      <h2>使用方式</h2>
+      <p>每页正文都是可读的零件说明。页面顶部的“体验记账”开关默认关闭；只有点击后才加载记账区，并显示本浏览会话已归档的访问。</p>
+      <p>慢首图：首图延迟数秒返回，正文先到。慢输入：正文里有一个注释框，键入后主线程会被短暂占用。版面挪动：一张无尺寸的图在稍后插入，把正文顶下去。</p>
+    </section>
+    <section>
+      <h2>编号约定</h2>
+      <table>
+        <thead><tr><th>编号</th><th>零件</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>HX-9-01</td><td>主轴承</td><td>常规</td></tr>
+          <tr><td>HX-9-02</td><td>密封圈</td><td>慢首图</td></tr>
+          <tr><td>HX-9-03</td><td>紧固件</td><td>慢输入</td></tr>
+          <tr><td>HX-9-04</td><td>传动带</td><td>版面挪动</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <button class="ledger-toggle" data-ledger-toggle aria-expanded="false">体验记账</button>
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>

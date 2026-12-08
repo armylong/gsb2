@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HX-9-02 密封圈</title>
+  <link rel="stylesheet" href="/site.css" />
+</head>
+<body class="manual" data-chapter="slow-image">
+  <div class="page-top">
+  <header class="masthead compact">
+    <p class="brand">HX-9 服务手册</p>
+    <nav class="crumbs"><a href="/" data-soft>索引</a> / 02</nav>
+    <h1>密封圈</h1>
+    <p class="lede">慢首图样例：正文先到，首图延迟返回；标题与正文不被遮挡。</p>
+  </header>
+  </div>
+
+  <main class="content">
+    <figure class="hero">
+      <img src="/img/bearing.svg?slow=3000" width="640" height="360" alt="密封圈安装位置" />
+      <figcaption>图 2 · 密封圈安装位置（首图延迟 3 秒）</figcaption>
+    </figure>
+    <section>
+      <h2>更换判定</h2>
+      <p>唇口出现硬化、裂纹或明显磨损时更换。安装前在唇口涂少量同牌号润滑脂。</p>
+      <p>密封圈必须与轴同心装入，压入时使用平垫，避免偏斜导致唇口翻转。</p>
+    </section>
+    <section>
+      <h2>存放</h2>
+      <p>避光、避热、避油，平放保存，不宜悬挂。超过两年的库存件使用前复检弹性。</p>
+    </section>
+    <nav class="chapter-nav" aria-label="相邻零件">
+      <a href="/chapter/bearing.html" data-soft>← 01 · 主轴承</a>
+      <a href="/chapter/slow-input.html" data-soft>03 · 紧固件 →</a>
+    </nav>
+  </main>
+
+  <p class="fetch-note">本页还会发起一次“图纸明细”请求，约 2.6 秒后才返回；若你在它返回前离开本页，它会在后一页才完成。</p>
+  <button class="ledger-toggle" data-ledger-toggle aria-expanded="false">体验记账</button>
+  <script>
+    /* 样例负载：晚到的数据请求，用来验证“上一页的延迟不报给新页” */
+    fetch('/img/belt.svg?slow=2600&kind=late-fetch').catch(() => {});
+  </script>
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>
