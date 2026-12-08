@@ -1,0 +1,38 @@
+{
+  "scenario": "race-switch",
+  "sampleCount": 38,
+  "distinctSummaryTitleStyles": [
+    "{\"font-size\":\"16.5px\",\"font-weight\":\"750\",\"color\":\"rgb(22, 32, 46)\",\"letter-spacing\":\"normal\",\"font-family\":\"-apple-system, \\\"system-ui\\\", \\\"Segoe UI\\\", \\\"PingFang SC\\\", \\\"Hiragino Sans GB\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}"
+  ],
+  "distinctChipStyles": [
+    "{\"font-size\":\"12.5px\",\"color\":\"rgb(185, 28, 28)\",\"background-color\":\"rgb(254, 226, 226)\",\"border-radius\":\"999px\"}"
+  ],
+  "distinctRowBorderStyles": [
+    "{\"w\":\"4px\",\"c\":\"rgb(220, 38, 38)\"}"
+  ],
+  "lightNoteRemainedOpen": true,
+  "lateThermalCssAfterClose": {
+    "cssLoadT": 3453.9,
+    "closeT": 2068.9,
+    "lateByMs": 1385
+  },
+  "lateThermalJsAfterClose": 1385.7,
+  "staleDiscards": [
+    {
+      "kind": "thermal",
+      "seq": 1,
+      "currentSeq": 3,
+      "activeKind": null,
+      "t": 3454.7
+    }
+  ],
+  "mounts": [
+    {
+      "kind": "insulation",
+      "seq": 2,
+      "t": 1644.9
+    }
+  ],
+  "violations": [],
+  "pass": true
+}

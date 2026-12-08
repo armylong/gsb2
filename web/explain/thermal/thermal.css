@@ -1,0 +1,362 @@
+/* ============================================================
+   解释包 A：母排接头过热 —— 时序诊断排版（thermal）
+   加载时机：用户首次打开 thermal 项时由 app.js 动态注入 <link>。
+   隔离约定：本文件【所有】选择器都以 [data-explain-panel="thermal"]
+   开头（根元素自身规则也带该属性），不含任何裸元素/全局类选择器；
+   因此即使本文件晚于切换/退回到达，也不可能命中 insulation 面板或
+   摘要区。颜色/尺寸令牌只定义在该作用域根上。
+   ============================================================ */
+
+[data-explain-panel="thermal"] {
+  --ex-thermal-accent: #dc2626;
+  --ex-thermal-accent-deep: #991b1b;
+  --ex-thermal-accent-soft: #fef2f2;
+  --ex-thermal-orange: #ea580c;
+  --ex-thermal-amber: #d97706;
+  --ex-thermal-ink: #2a1414;
+  --ex-thermal-ink-2: #6b3a3a;
+  --ex-thermal-line: #f0d4d4;
+  --ex-thermal-surface: #fffdfc;
+  --ex-thermal-radius: 16px;
+  --ex-thermal-shadow: 0 10px 30px -16px rgba(153, 27, 27, .35);
+  font-size: 14.5px;
+  color: var(--ex-thermal-ink);
+  display: block;
+  animation: ex-thermal-in .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes ex-thermal-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 诊断头：大读数 + 分级徽章 ---------- */
+[data-explain-panel="thermal"] .ex-thermal__hero {
+  display: grid;
+  grid-template-columns: 1.35fr .9fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+[data-explain-panel="thermal"] .ex-thermal__readout {
+  border: 1px solid var(--ex-thermal-line);
+  border-radius: var(--ex-thermal-radius);
+  background: linear-gradient(140deg, #fff 0%, var(--ex-thermal-accent-soft) 100%);
+  box-shadow: var(--ex-thermal-shadow);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+[data-explain-panel="thermal"] .ex-thermal__readout::after {
+  content: "";
+  position: absolute;
+  right: -46px; top: -46px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 38, 38, .16), rgba(220, 38, 38, 0) 70%);
+}
+[data-explain-panel="thermal"] .ex-thermal__readout-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--ex-thermal-accent-deep);
+}
+[data-explain-panel="thermal"] .ex-thermal__temp {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+[data-explain-panel="thermal"] .ex-thermal__temp-num {
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--ex-thermal-accent);
+  letter-spacing: -.03em;
+}
+[data-explain-panel="thermal"] .ex-thermal__temp-unit { font-size: 20px; font-weight: 800; color: var(--ex-thermal-accent-deep); }
+[data-explain-panel="thermal"] .ex-thermal__temp-threshold { font-size: 13px; color: var(--ex-thermal-ink-2); }
+[data-explain-panel="thermal"] .ex-thermal__temp-threshold strong { color: var(--ex-thermal-accent-deep); }
+
+[data-explain-panel="thermal"] .ex-thermal__severity-badge {
+  align-self: stretch;
+  border-radius: var(--ex-thermal-radius);
+  padding: 18px;
+  background: repeating-linear-gradient(-45deg, #7f1d1d 0 14px, #991b1b 14px 28px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  box-shadow: var(--ex-thermal-shadow);
+}
+[data-explain-panel="thermal"] .ex-thermal__severity-level {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  opacity: .85;
+}
+[data-explain-panel="thermal"] .ex-thermal__severity-name { font-size: 26px; font-weight: 900; letter-spacing: .06em; }
+[data-explain-panel="thermal"] .ex-thermal__severity-rule { font-size: 12.5px; opacity: .92; }
+
+/* ---------- 区块通用 ---------- */
+[data-explain-panel="thermal"] .ex-thermal__section {
+  border: 1px solid var(--ex-thermal-line);
+  border-radius: var(--ex-thermal-radius);
+  background: var(--ex-thermal-surface);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+[data-explain-panel="thermal"] .ex-thermal__section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+[data-explain-panel="thermal"] .ex-thermal__section-no {
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  background: var(--ex-thermal-accent);
+  color: #fff;
+  font: 900 13px ui-monospace, Menlo, monospace;
+}
+[data-explain-panel="thermal"] .ex-thermal__section-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--ex-thermal-ink); }
+[data-explain-panel="thermal"] .ex-thermal__section-sub { margin: -8px 0 14px 36px; font-size: 13px; color: var(--ex-thermal-ink-2); }
+
+/* ---------- 温度趋势图（纯 CSS 柱+阈值线） ---------- */
+[data-explain-panel="thermal"] .ex-thermal__chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  gap: 10px;
+  height: 210px;
+  padding: 18px 8px 0;
+  border-bottom: 2px solid var(--ex-thermal-line);
+}
+[data-explain-panel="thermal"] .ex-thermal__chart-threshold {
+  position: absolute;
+  left: 8px; right: 8px;
+  /* 与 thermal.js 的 barHeight 同一映射：h(t) = (t - t-min)/(t-max - t-min) * plot-h */
+  bottom: calc(var(--plot-h, 170px) * (70 - var(--t-min, 40)) / (var(--t-max, 90) - var(--t-min, 40)));
+  border-top: 2px dashed var(--ex-thermal-amber);
+  z-index: 2;
+  pointer-events: none;
+}
+[data-explain-panel="thermal"] .ex-thermal__chart-threshold span {
+  position: absolute;
+  right: 0; top: -20px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ex-thermal-amber);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+[data-explain-panel="thermal"] .ex-thermal__bar {
+  position: relative;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #fca5a5, #dc2626);
+  min-height: 6px;
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
+  outline: none;
+}
+[data-explain-panel="thermal"] .ex-thermal__bar.is-hot {
+  background: linear-gradient(180deg, #f87171, #991b1b);
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, .25);
+}
+[data-explain-panel="thermal"] .ex-thermal__bar:hover,
+[data-explain-panel="thermal"] .ex-thermal__bar:focus-visible,
+[data-explain-panel="thermal"] .ex-thermal__bar.is-selected {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -10px rgba(220, 38, 38, .8);
+}
+[data-explain-panel="thermal"] .ex-thermal__bar-val {
+  position: absolute;
+  top: -21px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ex-thermal-accent-deep);
+  white-space: nowrap;
+}
+[data-explain-panel="thermal"] .ex-thermal__chart-x {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  padding: 6px 8px 0;
+}
+[data-explain-panel="thermal"] .ex-thermal__chart-x span {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ex-thermal-ink-2);
+  font-weight: 700;
+}
+[data-explain-panel="thermal"] .ex-thermal__chart-detail {
+  margin-top: 14px;
+  border-radius: 10px;
+  background: var(--ex-thermal-accent-soft);
+  border: 1px solid #f6d2d2;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: var(--ex-thermal-ink);
+  min-height: 44px;
+}
+[data-explain-panel="thermal"] .ex-thermal__chart-detail strong { color: var(--ex-thermal-accent-deep); }
+
+/* ---------- 时序时间线（排版 A 的主特征） ---------- */
+[data-explain-panel="thermal"] .ex-thermal__timeline {
+  list-style: none;
+  margin: 0; padding: 0 0 0 6px;
+  position: relative;
+}
+[data-explain-panel="thermal"] .ex-thermal__timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px; top: 8px; bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fca5a5, #dc2626 55%, #7f1d1d);
+}
+[data-explain-panel="thermal"] .ex-thermal__tl-item {
+  position: relative;
+  padding: 0 0 18px 42px;
+}
+[data-explain-panel="thermal"] .ex-thermal__tl-item:last-child { padding-bottom: 0; }
+[data-explain-panel="thermal"] .ex-thermal__tl-dot {
+  position: absolute;
+  left: 7px; top: 3px;
+  width: 19px; height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--ex-thermal-accent);
+  box-shadow: 0 0 0 4px #fee2e2;
+}
+[data-explain-panel="thermal"] .ex-thermal__tl-item--alarm .ex-thermal__tl-dot { border-color: #7f1d1d; box-shadow: 0 0 0 4px #fecaca; }
+[data-explain-panel="thermal"] .ex-thermal__tl-time {
+  display: inline-block;
+  font: 800 12.5px var(--base-mono, ui-monospace, Menlo, monospace);
+  color: var(--ex-thermal-accent-deep);
+  background: var(--ex-thermal-accent-soft);
+  border: 1px solid #f6d2d2;
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin-bottom: 5px;
+}
+[data-explain-panel="thermal"] .ex-thermal__tl-title { margin: 0 0 3px; font-size: 15px; font-weight: 850; }
+[data-explain-panel="thermal"] .ex-thermal__tl-text { margin: 0; font-size: 13.5px; color: var(--ex-thermal-ink-2); }
+
+/* ---------- 热成像分级阶梯 ---------- */
+[data-explain-panel="thermal"] .ex-thermal__ladder {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+[data-explain-panel="thermal"] .ex-thermal__rung {
+  border-radius: 12px;
+  padding: 14px 13px;
+  border: 1px solid var(--ex-thermal-line);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+[data-explain-panel="thermal"] .ex-thermal__rung-dot { width: 12px; height: 12px; border-radius: 4px; margin-bottom: 2px; }
+[data-explain-panel="thermal"] .ex-thermal__rung-name { font-weight: 900; font-size: 14.5px; }
+[data-explain-panel="thermal"] .ex-thermal__rung-range { font: 700 12px var(--base-mono, ui-monospace, monospace); color: var(--ex-thermal-ink-2); }
+[data-explain-panel="thermal"] .ex-thermal__rung-action { font-size: 12.5px; color: var(--ex-thermal-ink-2); }
+[data-explain-panel="thermal"] .ex-thermal__rung--normal .ex-thermal__rung-dot { background: #16a34a; }
+[data-explain-panel="thermal"] .ex-thermal__rung--watch .ex-thermal__rung-dot { background: #ca8a04; }
+[data-explain-panel="thermal"] .ex-thermal__rung--warn .ex-thermal__rung-dot { background: var(--ex-thermal-orange); }
+[data-explain-panel="thermal"] .ex-thermal__rung--alarm { border-color: #f3b4b4; background: var(--ex-thermal-accent-soft); }
+[data-explain-panel="thermal"] .ex-thermal__rung--alarm .ex-thermal__rung-dot { background: var(--ex-thermal-accent); }
+[data-explain-panel="thermal"] .ex-thermal__rung--alarm .ex-thermal__rung-name { color: var(--ex-thermal-accent-deep); }
+[data-explain-panel="thermal"] .ex-thermal__rung.is-current {
+  outline: 3px solid rgba(220, 38, 38, .25);
+  outline-offset: 1px;
+  transform: translateY(-2px);
+}
+
+/* ---------- 处置步骤（可勾选，逻辑在 thermal.js） ---------- */
+[data-explain-panel="thermal"] .ex-thermal__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+[data-explain-panel="thermal"] .ex-thermal__step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid var(--ex-thermal-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+[data-explain-panel="thermal"] .ex-thermal__step:hover { border-color: #e3a3a3; }
+[data-explain-panel="thermal"] .ex-thermal__step-check {
+  flex: none;
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  border: 2px solid #d9a7a7;
+  display: grid; place-items: center;
+  color: transparent;
+  font-size: 13px; font-weight: 900;
+  margin-top: 1px;
+}
+[data-explain-panel="thermal"] .ex-thermal__step.is-done .ex-thermal__step-check { background: var(--ex-thermal-accent); border-color: var(--ex-thermal-accent); color: #fff; }
+[data-explain-panel="thermal"] .ex-thermal__step-body { min-width: 0; }
+[data-explain-panel="thermal"] .ex-thermal__step-title { margin: 0; font-size: 14.5px; font-weight: 850; }
+[data-explain-panel="thermal"] .ex-thermal__step-text { margin: 2px 0 0; font-size: 13px; color: var(--ex-thermal-ink-2); }
+[data-explain-panel="thermal"] .ex-thermal__step.is-done .ex-thermal__step-title { text-decoration: line-through; color: #9a7b7b; }
+[data-explain-panel="thermal"] .ex-thermal__progress {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f3e2e2;
+  overflow: hidden;
+}
+[data-explain-panel="thermal"] .ex-thermal__progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f87171, #b91c1c);
+  transition: width .25s ease;
+}
+[data-explain-panel="thermal"] .ex-thermal__progress-text { margin: 7px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ex-thermal-accent-deep); }
+
+/* ---------- 根因假说 / 证据双栏 ---------- */
+[data-explain-panel="thermal"] .ex-thermal__two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-explain-panel="thermal"] .ex-thermal__cause {
+  border-radius: 12px;
+  border: 1px solid var(--ex-thermal-line);
+  padding: 14px 16px;
+  background: #fff;
+}
+[data-explain-panel="thermal"] .ex-thermal__cause h4 { margin: 0 0 8px; font-size: 14.5px; font-weight: 900; }
+[data-explain-panel="thermal"] .ex-thermal__cause ul { margin: 0; padding-left: 18px; }
+[data-explain-panel="thermal"] .ex-thermal__cause li { font-size: 13.5px; color: var(--ex-thermal-ink-2); margin-bottom: 5px; }
+[data-explain-panel="thermal"] .ex-thermal__cause li strong { color: var(--ex-thermal-ink); }
+[data-explain-panel="thermal"] .ex-thermal__cause--suspect { border-left: 4px solid var(--ex-thermal-accent); background: var(--ex-thermal-accent-soft); }
+[data-explain-panel="thermal"] .ex-thermal__cause--ruled { border-left: 4px solid #16a34a; }
+
+[data-explain-panel="thermal"] .ex-thermal__footer-note {
+  font-size: 12.5px;
+  color: var(--ex-thermal-ink-2);
+  border-top: 1px dashed var(--ex-thermal-line);
+  padding-top: 12px;
+  margin: 4px 0 0;
+}
+
+/* ---------- 响应式（仅作用域内） ---------- */
+@media (max-width: 720px) {
+  [data-explain-panel="thermal"] .ex-thermal__hero { grid-template-columns: 1fr; }
+  [data-explain-panel="thermal"] .ex-thermal__ladder { grid-template-columns: repeat(2, 1fr); }
+  [data-explain-panel="thermal"] .ex-thermal__two-col { grid-template-columns: 1fr; }
+  [data-explain-panel="thermal"] .ex-thermal__temp-num { font-size: 42px; }
+  [data-explain-panel="thermal"] .ex-thermal__chart { gap: 5px; }
+  [data-explain-panel="thermal"] .ex-thermal__chart-x { gap: 5px; }
+}

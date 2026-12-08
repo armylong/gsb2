@@ -1,0 +1,111 @@
+{
+  "url": "http://127.0.0.1:8137/",
+  "throttle": {
+    "latency": 250,
+    "downloadThroughput": 307200,
+    "uploadThroughput": 307200
+  },
+  "list": [
+    {
+      "requestId": "08A18D1C22295DF92161821751281599",
+      "url": "http://127.0.0.1:8137/",
+      "method": "GET",
+      "type": "Document",
+      "start": 0,
+      "wallTime": 1796752154.974284,
+      "status": 200,
+      "mime": "text/html",
+      "responseStart": 259.20699999915087,
+      "finish": 296.80399999779183,
+      "encoded": 12591,
+      "failed": null,
+      "requestHeaders": {
+        "Upgrade-Insecure-Requests": "1",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\""
+      },
+      "responseHeaders": {
+        "Connection": "keep-alive",
+        "Date": "Tue, 08 Dec 2026 17:49:14 GMT",
+        "Keep-Alive": "timeout=5",
+        "cache-control": "no-store",
+        "content-length": "12379",
+        "content-type": "text/html; charset=utf-8",
+        "x-bench-delay-ms": "0"
+      }
+    },
+    {
+      "requestId": "87265.2",
+      "url": "http://127.0.0.1:8137/assets/base.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "start": 269.6369999976014,
+      "wallTime": 1796752155.24397,
+      "status": 200,
+      "mime": "text/css",
+      "responseStart": 531.2489999996615,
+      "finish": 610.1610000005167,
+      "encoded": 16137,
+      "failed": null,
+      "requestHeaders": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "Referer": "http://127.0.0.1:8137/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "responseHeaders": {
+        "cache-control": "no-store",
+        "content-length": "15926",
+        "x-bench-delay-ms": "0",
+        "Date": "Tue, 08 Dec 2026 17:49:15 GMT",
+        "Keep-Alive": "timeout=5",
+        "content-type": "text/css; charset=utf-8",
+        "Connection": "keep-alive"
+      }
+    },
+    {
+      "requestId": "87265.3",
+      "url": "http://127.0.0.1:8137/assets/app.js",
+      "method": "GET",
+      "type": "Script",
+      "start": 297.08100000061677,
+      "wallTime": 1796752155.271391,
+      "status": 200,
+      "mime": "text/javascript",
+      "responseStart": 656.3129999994999,
+      "finish": 644.4139999985055,
+      "encoded": 18338,
+      "failed": null,
+      "requestHeaders": {
+        "Origin": "http://127.0.0.1:8137",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "Referer": "http://127.0.0.1:8137/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "responseHeaders": {
+        "cache-control": "no-store",
+        "content-length": "18120",
+        "x-bench-delay-ms": "0",
+        "Date": "Tue, 08 Dec 2026 17:49:15 GMT",
+        "Keep-Alive": "timeout=5",
+        "content-type": "text/javascript; charset=utf-8",
+        "Connection": "keep-alive"
+      }
+    }
+  ],
+  "cssEvents": [
+    {
+      "nodeAtMs": 658.3,
+      "origin": "regular",
+      "sourceURL": "http://127.0.0.1:8137/assets/base.css",
+      "title": "",
+      "disabled": false,
+      "sheetId": "style-sheet-87265-1"
+    }
+  ]
+}

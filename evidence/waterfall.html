@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>资源瀑布对照 · 拆分前后</title>
+<style>
+  body{margin:0;padding:28px 34px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6fa;color:#16202e}
+  h1{font-size:22px;margin:0 0 4px}.sub{color:#5b6b80;font-size:13px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .wf-panel{background:#fff;border:1px solid #dce4f0;border-radius:14px;padding:18px 20px;box-shadow:0 8px 24px -16px rgba(16,24,40,.3)}
+  .wf-panel h2{font-size:16px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .wf-tag{font-size:12px;font-weight:700;color:#1d4ed8;background:#e8efff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .wf-axis{display:flex;justify-content:space-between;font-size:11px;color:#8494ab;margin:0 0 6px 230px}
+  .wf-row{display:grid;grid-template-columns:220px 1fr 64px;align-items:center;gap:10px;margin-bottom:9px}
+  .wf-label{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:#33415c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wf-track{position:relative;height:22px;background:#f0f3f9;border-radius:6px}
+  .wf-bar{position:absolute;top:3px;height:16px;border-radius:5px;min-width:4px}
+  .wf-tip{position:absolute;left:8px;top:2px;font-size:10.5px;color:#fff;font-weight:700;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+  .wf-ms{font-size:11.5px;font-variant-numeric:tabular-nums;color:#46566b;text-align:right}
+  .note{margin-top:18px;font-size:12.5px;color:#5b6b80;line-height:1.7}
+  .kpi{display:flex;gap:14px;margin-bottom:18px}
+  .kpi div{background:#101828;color:#e8eefc;border-radius:12px;padding:10px 16px;font-size:13px}
+  .kpi b{font-size:20px;display:block}
+</style></head><body>
+  <h1>配电柜巡检卡 · 初始资源瀑布对照（真实 Chrome ，弱网 250ms RTT / 300KB·s⁻¹）</h1>
+  <p class="sub">每次加载均经 CDP Network 域录制；条带位置=请求发出相对时刻，长度=到 loadingFinished。代表运行取「摘要样式可见时刻」中位数那次。完整数据见 evidence/har/*.har 与 network-*.json。</p>
+  <div class="kpi">
+    <div>拆分前首屏 CSS<b>46,962 B</b></div>
+    <div>拆分后首屏 CSS<b>15,926 B</b></div>
+    <div>CSS 体积下降<b>66%</b></div>
+    <div>摘要可见中位 · 前<b>814.3 ms</b></div>
+    <div>摘要可见中位 · 后<b>637.7 ms</b></div>
+  </div>
+  <div class="grid">
+    <section class="wf-panel">
+    <h2>拆分前 /legacy/（all.css 单体首屏） <span class="wf-tag">CSS 46,962B 磁盘 / CDP 47,173B</span></h2>
+    <div class="wf-axis"><span>0ms</span><span>771.8ms</span></div>
+    <div class="wf-row">
+      <div class="wf-label" title="/legacy/assets/all.css">/legacy/assets/all.css</div>
+      <div class="wf-track">
+        <div class="wf-bar" style="left:34.08914226483545%;width:65.91085773516454%;background:#b91c1c">
+          <span class="wf-tip">200 · 47,173B · 263.1–771.8ms</span>
+        </div>
+      </div>
+      <div class="wf-ms">771.8ms</div>
+    </div>
+  </section>
+    <section class="wf-panel">
+    <h2>拆分后 /（仅 base.css，解释包按需） <span class="wf-tag">CSS 15,926B 磁盘 / CDP 16,137B</span></h2>
+    <div class="wf-axis"><span>0ms</span><span>615ms</span></div>
+    <div class="wf-row">
+      <div class="wf-label" title="/assets/base.css">/assets/base.css</div>
+      <div class="wf-track">
+        <div class="wf-bar" style="left:44.71544715447154%;width:55.28455284552846%;background:#1d4ed8">
+          <span class="wf-tip">200 · 16,137B · 275–615ms</span>
+        </div>
+      </div>
+      <div class="wf-ms">615ms</div>
+    </div>
+  </section>
+  </div>
+  <p class="note">注：拆分后首次打开「故障解释」时才会出现 /explain/thermal/* 与 /explain/insulation/* 瀑布（见 slow-open.har、race-switch.har）；拆分前 all.css 已包含两套解释的全部样式（46,962B）。</p>
+</body></html>

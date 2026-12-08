@@ -1,0 +1,271 @@
+/* ============================================================
+   解释包 B：绝缘电阻偏低 —— 表格式分级处置排版（insulation）
+   加载时机：用户首次打开 insulation 项时由 app.js 动态注入 <link>。
+   隔离约定：所有选择器均以 [data-explain-panel="insulation"] 开头，
+   令牌守卫 + 作用域选择器双重保证：慢网晚到、快速切项、退回摘要
+   都不会让本包规则命中 thermal 面板或摘要区。
+   ============================================================ */
+
+[data-explain-panel="insulation"] {
+  --ex-ins-accent: #0e7490;
+  --ex-ins-accent-deep: #155e75;
+  --ex-ins-accent-soft: #ecfeff;
+  --ex-ins-blue: #1d4ed8;
+  --ex-ins-amber: #b45309;
+  --ex-ins-red: #b91c1c;
+  --ex-ins-ink: #0f2230;
+  --ex-ins-ink-2: #41586b;
+  --ex-ins-line: #d3e4ec;
+  --ex-ins-surface: #fdfefe;
+  --ex-ins-radius: 14px;
+  --ex-ins-shadow: 0 10px 28px -16px rgba(21, 94, 117, .4);
+  font-size: 14.5px;
+  color: var(--ex-ins-ink);
+  display: block;
+  animation: ex-ins-in .28s ease both;
+}
+@keyframes ex-ins-in {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- 头部：结论条 + 关键数值表 ---------- */
+[data-explain-panel="insulation"] .ex-ins__verdict {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #f3c0c0;
+  background: linear-gradient(100deg, #fff1f2 0%, #fff 55%);
+  border-radius: var(--ex-ins-radius);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--ex-ins-shadow);
+}
+[data-explain-panel="insulation"] .ex-ins__verdict-stamp {
+  flex: none;
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  border: 3px double var(--ex-ins-red);
+  color: var(--ex-ins-red);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.25;
+  transform: rotate(-8deg);
+  background: #fff;
+}
+[data-explain-panel="insulation"] .ex-ins__verdict h3 { margin: 0 0 4px; font-size: 19px; font-weight: 900; color: #7f1d1d; }
+[data-explain-panel="insulation"] .ex-ins__verdict p { margin: 0; font-size: 13.5px; color: var(--ex-ins-ink-2); }
+[data-explain-panel="insulation"] .ex-ins__verdict-nums { display: flex; gap: 10px; flex: none; }
+[data-explain-panel="insulation"] .ex-ins__vnum {
+  border: 1px solid var(--ex-ins-line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 92px;
+}
+[data-explain-panel="insulation"] .ex-ins__vnum b { display: block; font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.15; }
+[data-explain-panel="insulation"] .ex-ins__vnum span { font-size: 11.5px; font-weight: 700; color: var(--ex-ins-ink-2); }
+[data-explain-panel="insulation"] .ex-ins__vnum--bad b { color: var(--ex-ins-red); }
+[data-explain-panel="insulation"] .ex-ins__vnum--limit b { color: var(--ex-ins-accent-deep); }
+
+/* ---------- 卡片区块 ---------- */
+[data-explain-panel="insulation"] .ex-ins__card {
+  border: 1px solid var(--ex-ins-line);
+  border-radius: var(--ex-ins-radius);
+  background: var(--ex-ins-surface);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+[data-explain-panel="insulation"] .ex-ins__card-title {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 0 4px;
+  font-size: 17px; font-weight: 900;
+}
+[data-explain-panel="insulation"] .ex-ins__card-title::before {
+  content: "";
+  width: 5px; height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #22d3ee, var(--ex-ins-accent));
+}
+[data-explain-panel="insulation"] .ex-ins__card-sub { margin: 0 0 14px 14px; font-size: 13px; color: var(--ex-ins-ink-2); }
+
+/* ---------- 检测数据表（排版 B 的主特征） ---------- */
+[data-explain-panel="insulation"] .ex-ins__table-wrap { overflow-x: auto; border: 1px solid var(--ex-ins-line); border-radius: 12px; }
+[data-explain-panel="insulation"] .ex-ins__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 640px;
+}
+[data-explain-panel="insulation"] .ex-ins__table th {
+  background: linear-gradient(180deg, #0e7490, #155e75);
+  color: #f0fdff;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+[data-explain-panel="insulation"] .ex-ins__table td {
+  padding: 10px 12px;
+  border-top: 1px solid #e2eef4;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+[data-explain-panel="insulation"] .ex-ins__table tbody tr:nth-child(even) td { background: #f5fbfd; }
+[data-explain-panel="insulation"] .ex-ins__table tbody tr { cursor: pointer; transition: background .12s ease; }
+[data-explain-panel="insulation"] .ex-ins__table tbody tr:hover td { background: var(--ex-ins-accent-soft); }
+[data-explain-panel="insulation"] .ex-ins__table tbody tr.is-selected td { background: #cffafe; box-shadow: inset 3px 0 0 var(--ex-ins-accent); }
+[data-explain-panel="insulation"] .ex-ins__table .ex-ins__cell-path { font-weight: 800; color: var(--ex-ins-ink); }
+[data-explain-panel="insulation"] .ex-ins__table .ex-ins__cell-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+[data-explain-panel="insulation"] .ex-ins__pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+[data-explain-panel="insulation"] .ex-ins__pill--bad { color: #991b1b; background: #fee2e2; border: 1px solid #fecaca; }
+[data-explain-panel="insulation"] .ex-ins__pill--warn { color: #92400e; background: #fef3c7; border: 1px solid #fde68a; }
+[data-explain-panel="insulation"] .ex-ins__pill--ok { color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; }
+
+[data-explain-panel="insulation"] .ex-ins__row-detail {
+  margin-top: 12px;
+  border-left: 4px solid var(--ex-ins-accent);
+  background: var(--ex-ins-accent-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 11px 15px;
+  font-size: 13.5px;
+  color: var(--ex-ins-ink);
+  min-height: 42px;
+}
+[data-explain-panel="insulation"] .ex-ins__row-detail strong { color: var(--ex-ins-accent-deep); }
+
+/* ---------- 判读矩阵（表格化分级） ---------- */
+[data-explain-panel="insulation"] .ex-ins__matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+[data-explain-panel="insulation"] .ex-ins__matrix-cell {
+  border: 1px solid var(--ex-ins-line);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+}
+[data-explain-panel="insulation"] .ex-ins__matrix-range { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; font-weight: 800; color: var(--ex-ins-ink-2); }
+[data-explain-panel="insulation"] .ex-ins__matrix-level { font-size: 15px; font-weight: 900; }
+[data-explain-panel="insulation"] .ex-ins__matrix-action { font-size: 12.5px; color: var(--ex-ins-ink-2); }
+[data-explain-panel="insulation"] .ex-ins__matrix-cell--ok { border-top: 4px solid #16a34a; }
+[data-explain-panel="insulation"] .ex-ins__matrix-cell--watch { border-top: 4px solid #ca8a04; }
+[data-explain-panel="insulation"] .ex-ins__matrix-cell--bad { border-top: 4px solid var(--ex-ins-amber); }
+[data-explain-panel="insulation"] .ex-ins__matrix-cell--critical { border-top: 4px solid var(--ex-ins-red); background: #fff7f7; }
+[data-explain-panel="insulation"] .ex-ins__matrix-cell--critical .ex-ins__matrix-level { color: var(--ex-ins-red); }
+[data-explain-panel="insulation"] .ex-ins__matrix-cell.is-current { outline: 3px solid rgba(14, 116, 144, .22); outline-offset: 1px; }
+[data-explain-panel="insulation"] .ex-ins__matrix-current-tag {
+  position: absolute; top: -11px; right: 10px;
+  font-size: 11px; font-weight: 900; letter-spacing: .08em;
+  background: var(--ex-ins-accent); color: #fff;
+  border-radius: 999px; padding: 1px 9px;
+}
+
+/* ---------- 处置流程（编号表格风步骤 + 复选） ---------- */
+[data-explain-panel="insulation"] .ex-ins__actions { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--ex-ins-line); border-radius: 12px; overflow: hidden; }
+[data-explain-panel="insulation"] .ex-ins__action-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e2eef4;
+  cursor: pointer;
+  transition: background .12s ease;
+}
+[data-explain-panel="insulation"] .ex-ins__action-row:last-child { border-bottom: 0; }
+[data-explain-panel="insulation"] .ex-ins__action-row:hover { background: #f5fbfd; }
+[data-explain-panel="insulation"] .ex-ins__action-no {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  background: #e0f2fe;
+  color: var(--ex-ins-accent-deep);
+  font: 900 14px ui-monospace, Menlo, monospace;
+}
+[data-explain-panel="insulation"] .ex-ins__action-row.is-done .ex-ins__action-no { background: var(--ex-ins-accent); color: #fff; }
+[data-explain-panel="insulation"] .ex-ins__action-title { margin: 0; font-size: 14.5px; font-weight: 850; }
+[data-explain-panel="insulation"] .ex-ins__action-text { margin: 2px 0 0; font-size: 13px; color: var(--ex-ins-ink-2); }
+[data-explain-panel="insulation"] .ex-ins__action-row.is-done .ex-ins__action-title { text-decoration: line-through; color: #8aa3b3; }
+[data-explain-panel="insulation"] .ex-ins__action-check {
+  flex: none;
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  border: 2px solid #9cc4d4;
+  display: grid; place-items: center;
+  color: transparent; font-weight: 900; font-size: 14px;
+}
+[data-explain-panel="insulation"] .ex-ins__action-row.is-done .ex-ins__action-check { background: var(--ex-ins-accent); border-color: var(--ex-ins-accent); color: #fff; }
+[data-explain-panel="insulation"] .ex-ins__action-meta { display: block; font-size: 11.5px; color: #7d95a6; font-weight: 700; margin-top: 2px; }
+
+[data-explain-panel="insulation"] .ex-ins__summary-bar {
+  margin-top: 14px;
+  display: flex; align-items: center; gap: 12px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ex-ins-accent-deep);
+}
+[data-explain-panel="insulation"] .ex-ins__summary-bar .ex-ins__mini-track { flex: 1; height: 8px; border-radius: 999px; background: #d7ecf5; overflow: hidden; }
+[data-explain-panel="insulation"] .ex-ins__summary-bar .ex-ins__mini-fill { height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #0e7490); transition: width .25s ease; }
+
+/* ---------- 双栏：可能原因 / 安全要点 ---------- */
+[data-explain-panel="insulation"] .ex-ins__grid-2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
+[data-explain-panel="insulation"] .ex-ins__note-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ex-ins-line);
+  background: #fff;
+}
+[data-explain-panel="insulation"] .ex-ins__note-box h4 { margin: 0 0 8px; font-size: 14.5px; font-weight: 900; }
+[data-explain-panel="insulation"] .ex-ins__note-box ul { margin: 0; padding-left: 18px; }
+[data-explain-panel="insulation"] .ex-ins__note-box li { font-size: 13.5px; color: var(--ex-ins-ink-2); margin-bottom: 6px; }
+[data-explain-panel="insulation"] .ex-ins__note-box li strong { color: var(--ex-ins-ink); }
+[data-explain-panel="insulation"] .ex-ins__note-box--safety {
+  border-color: #f3d29a;
+  background: linear-gradient(180deg, #fffdf5, #fff8e6);
+}
+[data-explain-panel="insulation"] .ex-ins__note-box--safety h4 { color: #92400e; }
+[data-explain-panel="insulation"] .ex-ins__note-box--safety li { color: #7c5a1e; }
+
+[data-explain-panel="insulation"] .ex-ins__footer {
+  margin: 2px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ex-ins-line);
+  font-size: 12.5px;
+  color: #6c8496;
+}
+
+/* ---------- 响应式（仅作用域内） ---------- */
+@media (max-width: 760px) {
+  [data-explain-panel="insulation"] .ex-ins__verdict { grid-template-columns: 1fr; justify-items: start; }
+  [data-explain-panel="insulation"] .ex-ins__verdict-nums { width: 100%; }
+  [data-explain-panel="insulation"] .ex-ins__vnum { flex: 1; }
+  [data-explain-panel="insulation"] .ex-ins__matrix { grid-template-columns: repeat(2, 1fr); }
+  [data-explain-panel="insulation"] .ex-ins__grid-2 { grid-template-columns: 1fr; }
+  [data-explain-panel="insulation"] .ex-ins__action-row { grid-template-columns: 36px 1fr; }
+  [data-explain-panel="insulation"] .ex-ins__action-check { grid-column: 2; justify-self: start; }
+}

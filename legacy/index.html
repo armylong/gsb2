@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配电柜巡检卡 · 拆分前对照版（单体样式首屏全量）</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    // 与拆分版相同的轨迹埋点，保证两侧可见时刻可同口径对比
+    window.__BENCH_TRACE__ = {
+      version: 1, variant: 'legacy',
+      navStart: performance.timeOrigin,
+      events: [], samples: [], headMutations: [], marks: {}, assertions: []
+    };
+    (function () {
+      var trace = window.__BENCH_TRACE__;
+      trace.event = function (type, detail) {
+        var rec = { t: Math.round(performance.now() * 100) / 100, type: type };
+        if (detail) Object.keys(detail).forEach(function (k) { rec[k] = detail[k]; });
+        trace.events.push(rec);
+      };
+      trace.mark = function (name) {
+        trace.marks[name] = Math.round(performance.now() * 100) / 100;
+        trace.event('mark:' + name);
+      };
+      trace.event('trace:init');
+      // 同口径早期可见标记：all.css 内含基础令牌 --base-radius:14px
+      (function earlyVisible() {
+        var tries = 0;
+        function check() {
+          var rootEl = document.getElementById('summaryPage');
+          var token = getComputedStyle(document.documentElement).getPropertyValue('--base-radius').trim();
+          if (rootEl && token === '14px' && rootEl.getBoundingClientRect().height > 0) {
+            trace.mark('summary-styled-visible');
+            return;
+          }
+          if (++tries < 120) requestAnimationFrame(check);
+        }
+        requestAnimationFrame(check);
+      })();
+    })();
+  </script>
+  <!-- 拆分前：基础摘要 + 两套长解释样式全部合并在这一个渲染阻塞样式表中 -->
+  <link rel="stylesheet" href="assets/all.css" data-legacy-css>
+</head>
+<body>
+  <div class="legacy-banner" data-legacy-banner>
+    <strong>拆分前对照版</strong>
+    <span>所有样式合并为 <code>assets/all.css</code> 首屏加载；两套解释的 HTML/逻辑在 DOMContentLoaded 时全部预先构建。旧长样式中的未作用域全局规则会同时命中摘要行（见首屏截图）。</span>
+  </div>
+
+  <main class="page" id="summaryPage" data-summary-root>
+    <header class="cab-head">
+      <div class="cab-head__id">
+        <p class="cab-kicker">配电巡检 · 组件试验台 / 拆分前（monolith）</p>
+        <h1 class="cab-title">1# 低压配电柜 <span class="cab-code">AA1</span></h1>
+        <p class="cab-meta">变电所一层 · 巡检人 林舟 · 2026-12-09 09:40 · 巡检单 XJ-20261209-017</p>
+      </div>
+      <div class="status-pill status-pill--warn" id="overallStatus">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        <span>需关注 · 2 项异常</span>
+      </div>
+    </header>
+
+    <section class="stat-grid" aria-label="巡检统计">
+      <article class="stat-tile"><span class="stat-tile__num">12</span><span class="stat-tile__label">检查项</span></article>
+      <article class="stat-tile stat-tile--warn"><span class="stat-tile__num">2</span><span class="stat-tile__label">异常项</span></article>
+      <article class="stat-tile"><span class="stat-tile__num">10</span><span class="stat-tile__label">正常项</span></article>
+      <article class="stat-tile"><span class="stat-tile__num">96%</span><span class="stat-tile__label">巡检完成度</span></article>
+    </section>
+
+    <section class="sum-card" aria-labelledby="sumListTitle">
+      <header class="sum-card__head">
+        <h2 class="sum-card__title" id="sumListTitle">巡检摘要</h2>
+        <p class="sum-card__hint">拆分前：解释样式已随首屏全量下载，长样式里的全局选择器会改写下面的摘要行</p>
+      </header>
+
+      <ul class="sum-list" id="sumList">
+        <li class="sum-row" data-item="thermal">
+          <div class="sum-row__main">
+            <span class="sum-row__index">01</span>
+            <div class="sum-row__text">
+              <h3 class="sum-row__title">母排接头温度</h3>
+              <p class="sum-row__desc">上母排 A/B/C 三相接头红外测温，B 相接头最高
+                <strong class="sum-row__value sum-row__value--danger">78.6℃</strong>
+                （告警阈值 70℃），温升较同回路高 8.6℃。</p>
+            </div>
+          </div>
+          <div class="sum-row__side">
+            <span class="tag tag--danger">异常 · 超阈 8.6℃</span>
+            <button class="btn-explain" type="button" data-open="thermal" aria-haspopup="dialog" aria-controls="explainDrawer">
+              故障解释 <span class="btn-explain__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="sum-row" data-item="insulation">
+          <div class="sum-row__main">
+            <span class="sum-row__index">02</span>
+            <div class="sum-row__text">
+              <h3 class="sum-row__title">绝缘电阻测试</h3>
+              <p class="sum-row__desc">馈线 WL-03 回路 500V 兆欧表实测相对地绝缘电阻
+                <strong class="sum-row__value sum-row__value--danger">0.8 MΩ</strong>
+                （规程限值 ≥ 10 MΩ），低于限值一个数量级。</p>
+            </div>
+          </div>
+          <div class="sum-row__side">
+            <span class="tag tag--danger">异常 · 低于限值</span>
+            <button class="btn-explain" type="button" data-open="insulation" aria-haspopup="dialog" aria-controls="explainDrawer">
+              故障解释 <span class="btn-explain__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="sum-row sum-row--note" data-item="door-note">
+          <div class="sum-row__main">
+            <span class="sum-row__index sum-row__index--muted">03</span>
+            <div class="sum-row__text">
+              <h3 class="sum-row__title">柜门密封与观察窗</h3>
+              <p class="sum-row__desc">下柜门密封条局部有老化压痕，观察窗胶条弹性正常；本轮不构成故障，记录为趋势观察项。</p>
+            </div>
+          </div>
+          <div class="sum-row__side">
+            <span class="tag tag--neutral">观察项</span>
+            <button class="btn-light" type="button" id="lightToggle" aria-expanded="false" aria-controls="lightNote">
+              <span class="btn-light__plus" aria-hidden="true">＋</span> 展开轻量说明
+            </button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="light-note" id="lightNote" hidden>
+        <div class="light-note__icon" aria-hidden="true">i</div>
+        <div class="light-note__body">
+          <h4 class="light-note__title">轻量说明：密封条为什么只记录不派单？</h4>
+          <p>密封条老化压痕目前未造成 IP 防护失效，柜内温湿度与凝露传感器读数正常（湿度 58%RH）。按巡检卡规则，外观老化记入趋势台账，
+          若下次巡检压痕长度超过周长 1/3 或出现凝露，再生成更换工单。</p>
+          <p class="light-note__meta">维护建议：下次季度巡检复核 · 责任人：值班电工 赵启明</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sum-card sum-card--context" aria-labelledby="contextTitle">
+      <h2 class="sum-card__title" id="contextTitle">本轮巡检环境</h2>
+      <div class="context-grid">
+        <div class="context-item"><span class="context-item__k">环境温度</span><span class="context-item__v">26.4℃</span></div>
+        <div class="context-item"><span class="context-item__k">柜内湿度</span><span class="context-item__v">58%RH</span></div>
+        <div class="context-item"><span class="context-item__k">运行电流</span><span class="context-item__v">312 A / 400 A</span></div>
+        <div class="context-item"><span class="context-item__k">巡检方式</span><span class="context-item__v">红外 + 兆欧表 + 目视</span></div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <p>拆分前对照：<code>all.css</code>（基础 + 两套解释样式）与 <code>all.js</code>（基础逻辑 + 两套解释模块）均在首屏加载/执行；
+      本页仅用于与 <code>/web/</code> 拆分版做初始样式体积、可见时刻与串样式风险对比。</p>
+    </footer>
+  </main>
+
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <section class="drawer" id="explainDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <header class="drawer__head">
+      <div class="drawer__heading">
+        <span class="drawer__kind" id="drawerKind">故障解释</span>
+        <h2 class="drawer__title" id="drawerTitle">故障解释</h2>
+      </div>
+      <div class="drawer__switch" role="group" aria-label="切换解释项">
+        <button class="switch-btn" type="button" data-switch="thermal">母排温度 · 时序诊断</button>
+        <button class="switch-btn" type="button" data-switch="insulation">绝缘电阻 · 表格式处置</button>
+        <button class="drawer__close" id="drawerClose" type="button">返回摘要<span aria-hidden="true"> ✕</span></button>
+      </div>
+    </header>
+    <div class="drawer__body" id="drawerBody">
+      <!-- 拆分前：两个解释面板在首屏脚本执行时即全部构建好，仅切换显隐 -->
+      <div id="legacyThermalSlot"></div>
+      <div id="legacyInsulationSlot" hidden></div>
+    </div>
+  </section>
+
+  <script src="assets/all.js" defer></script>
+</body>
+</html>

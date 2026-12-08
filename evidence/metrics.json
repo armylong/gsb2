@@ -1,0 +1,898 @@
+{
+  "generatedAt": "2026-12-08T17:49:12.489Z",
+  "chrome": {
+    "version": "Chrome/158.0.8127.108",
+    "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "headless": true
+  },
+  "node": "v22.23.5",
+  "baseUrl": "http://127.0.0.1:8137",
+  "throttle": {
+    "latency": 250,
+    "downloadThroughput": 307200,
+    "uploadThroughput": 307200
+  },
+  "runs": 3,
+  "compare": {
+    "before": [
+      {
+        "variant": "before",
+        "run": 1,
+        "url": "http://127.0.0.1:8137/legacy/",
+        "fcpMs": 856,
+        "firstPaintMs": 856,
+        "summaryStyledVisibleMs": 814.3,
+        "summaryVisibleMs": 818.8,
+        "windowLoadMs": 818.7,
+        "earlyMarkEvents": [
+          {
+            "type": "mark:summary-styled-visible",
+            "t": 814.3
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 818.7
+          },
+          {
+            "type": "mark:window-load",
+            "t": 818.7
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 818.8
+          }
+        ],
+        "cssRequests": [
+          {
+            "url": "/legacy/assets/all.css",
+            "status": 200,
+            "encodedBytes": 47173,
+            "startMs": 263.1,
+            "finishMs": 771.8
+          }
+        ],
+        "cssDiskBytes": 46962,
+        "cssEncodedTotal": 47173,
+        "totalRequests": 4,
+        "totalEncodedBytes": 87532,
+        "failedRequests": [],
+        "cssSheetAdded": [
+          {
+            "source": "/legacy/assets/all.css",
+            "atNodeMs": 782.9
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "variant": "before",
+        "run": 2,
+        "url": "http://127.0.0.1:8137/legacy/",
+        "fcpMs": 844,
+        "firstPaintMs": 844,
+        "summaryStyledVisibleMs": 812.8,
+        "summaryVisibleMs": 817,
+        "windowLoadMs": 816.9,
+        "earlyMarkEvents": [
+          {
+            "type": "mark:summary-styled-visible",
+            "t": 812.8
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 816.9
+          },
+          {
+            "type": "mark:window-load",
+            "t": 816.9
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 817
+          }
+        ],
+        "cssRequests": [
+          {
+            "url": "/legacy/assets/all.css",
+            "status": 200,
+            "encodedBytes": 47173,
+            "startMs": 268,
+            "finishMs": 775.3
+          }
+        ],
+        "cssDiskBytes": 46962,
+        "cssEncodedTotal": 47173,
+        "totalRequests": 3,
+        "totalEncodedBytes": 86825,
+        "failedRequests": [],
+        "cssSheetAdded": [
+          {
+            "source": "/legacy/assets/all.css",
+            "atNodeMs": 785.9
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "variant": "before",
+        "run": 3,
+        "url": "http://127.0.0.1:8137/legacy/",
+        "fcpMs": 852,
+        "firstPaintMs": 852,
+        "summaryStyledVisibleMs": 822.3,
+        "summaryVisibleMs": 826.8,
+        "windowLoadMs": 826.7,
+        "earlyMarkEvents": [
+          {
+            "type": "mark:summary-styled-visible",
+            "t": 822.3
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 826.7
+          },
+          {
+            "type": "mark:window-load",
+            "t": 826.7
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 826.8
+          }
+        ],
+        "cssRequests": [
+          {
+            "url": "/legacy/assets/all.css",
+            "status": 200,
+            "encodedBytes": 47173,
+            "startMs": 274.7,
+            "finishMs": 786.1
+          }
+        ],
+        "cssDiskBytes": 46962,
+        "cssEncodedTotal": 47173,
+        "totalRequests": 3,
+        "totalEncodedBytes": 86825,
+        "failedRequests": [],
+        "cssSheetAdded": [
+          {
+            "source": "/legacy/assets/all.css",
+            "atNodeMs": 796.3
+          }
+        ],
+        "pageErrors": []
+      }
+    ],
+    "after": [
+      {
+        "variant": "after",
+        "run": 1,
+        "url": "http://127.0.0.1:8137/",
+        "fcpMs": 680,
+        "firstPaintMs": 680,
+        "summaryStyledVisibleMs": 652.3,
+        "summaryVisibleMs": 668.6,
+        "windowLoadMs": 658.4,
+        "earlyMarkEvents": [
+          {
+            "type": "mark:summary-styled-visible",
+            "t": 652.3
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 658.4
+          },
+          {
+            "type": "mark:window-load",
+            "t": 658.4
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 668.6
+          }
+        ],
+        "cssRequests": [
+          {
+            "url": "/assets/base.css",
+            "status": 200,
+            "encodedBytes": 16137,
+            "startMs": 269.6,
+            "finishMs": 610.2
+          }
+        ],
+        "cssDiskBytes": 15926,
+        "cssEncodedTotal": 16137,
+        "totalRequests": 3,
+        "totalEncodedBytes": 47066,
+        "failedRequests": [],
+        "cssSheetAdded": [
+          {
+            "source": "/assets/base.css",
+            "atNodeMs": 658.3
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "variant": "after",
+        "run": 2,
+        "url": "http://127.0.0.1:8137/",
+        "fcpMs": 664,
+        "firstPaintMs": 664,
+        "summaryStyledVisibleMs": 637.5,
+        "summaryVisibleMs": 660,
+        "windowLoadMs": 646.2,
+        "earlyMarkEvents": [
+          {
+            "type": "mark:summary-styled-visible",
+            "t": 637.6
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 646.1
+          },
+          {
+            "type": "mark:window-load",
+            "t": 646.2
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 660
+          }
+        ],
+        "cssRequests": [
+          {
+            "url": "/assets/base.css",
+            "status": 200,
+            "encodedBytes": 16137,
+            "startMs": 268.6,
+            "finishMs": 610.6
+          }
+        ],
+        "cssDiskBytes": 15926,
+        "cssEncodedTotal": 16137,
+        "totalRequests": 3,
+        "totalEncodedBytes": 47066,
+        "failedRequests": [],
+        "cssSheetAdded": [
+          {
+            "source": "/assets/base.css",
+            "atNodeMs": 643.1
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "variant": "after",
+        "run": 3,
+        "url": "http://127.0.0.1:8137/",
+        "fcpMs": 656,
+        "firstPaintMs": 656,
+        "summaryStyledVisibleMs": 637.7,
+        "summaryVisibleMs": 667.7,
+        "windowLoadMs": 652,
+        "earlyMarkEvents": [
+          {
+            "type": "mark:summary-styled-visible",
+            "t": 637.7
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 652
+          },
+          {
+            "type": "mark:window-load",
+            "t": 652
+          },
+          {
+            "type": "mark:summary-visible",
+            "t": 667.7
+          }
+        ],
+        "cssRequests": [
+          {
+            "url": "/assets/base.css",
+            "status": 200,
+            "encodedBytes": 16137,
+            "startMs": 275,
+            "finishMs": 615
+          }
+        ],
+        "cssDiskBytes": 15926,
+        "cssEncodedTotal": 16137,
+        "totalRequests": 3,
+        "totalEncodedBytes": 47066,
+        "failedRequests": [],
+        "cssSheetAdded": [
+          {
+            "source": "/assets/base.css",
+            "atNodeMs": 642.9
+          }
+        ],
+        "pageErrors": []
+      }
+    ]
+  },
+  "scenarios": {
+    "slowOpen": {
+      "name": "slow-open",
+      "config": {
+        "delays": {
+          "thermal": 2600,
+          "insulation": 0
+        }
+      },
+      "background": {
+        "scrimBackground": "rgba(15, 23, 42, 0.34)",
+        "scrimOpacity": "1",
+        "scrimDisplay": "block",
+        "summaryTitleText": "母排接头温度",
+        "summaryTitleColor": "rgb(22, 32, 46)",
+        "summaryTitleFontSize": "16.5px",
+        "summaryRowBorderLeft": "4px rgb(220, 38, 38)",
+        "loadingVisible": true,
+        "drawerHidden": false
+      },
+      "complete": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "animation": "ex-thermal-in",
+        "badgeBackground": "repeating-linear-gradient(-45deg, rgb(127, 29, 29) 0px, rgb(",
+        "chartBars": 8,
+        "steps": 5,
+        "loadingGone": true
+      },
+      "interaction": {
+        "chartSelected": true,
+        "detailText": "09:00 · 58.9℃：B 相开始高于同回路其他接头约 5℃，记录观察。",
+        "stepDone": true,
+        "progressText": "已完成 1 / 5 步"
+      },
+      "keyEvents": [
+        {
+          "type": "open",
+          "kind": "thermal",
+          "t": 477.9
+        },
+        {
+          "type": "css:request",
+          "kind": "thermal",
+          "t": 483.1,
+          "delay": 2600
+        },
+        {
+          "type": "js:request",
+          "kind": "thermal",
+          "t": 483.1,
+          "delay": 2600
+        },
+        {
+          "type": "css:load",
+          "kind": "thermal",
+          "t": 3089.4
+        },
+        {
+          "type": "js:load",
+          "kind": "thermal",
+          "t": 3089.8
+        },
+        {
+          "type": "mount:start",
+          "kind": "thermal",
+          "t": 3089.9
+        },
+        {
+          "type": "mount:complete",
+          "kind": "thermal",
+          "t": 3104.8
+        }
+      ],
+      "cssAudit": {
+        "kind": "thermal",
+        "sheetCount": 1,
+        "sheets": [
+          "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2600"
+        ],
+        "violations": []
+      },
+      "pageErrors": [],
+      "network": [
+        {
+          "url": "/",
+          "type": "Document",
+          "startMs": 0,
+          "finishMs": 1.1,
+          "encoded": 12591,
+          "status": 200
+        },
+        {
+          "url": "/assets/base.css",
+          "type": "Stylesheet",
+          "startMs": 5.6,
+          "finishMs": 6.6,
+          "encoded": 16137,
+          "status": 200
+        },
+        {
+          "url": "/assets/app.js",
+          "type": "Script",
+          "startMs": 5.6,
+          "finishMs": 6.8,
+          "encoded": 18338,
+          "status": 200
+        },
+        {
+          "url": "/explain/thermal/thermal.css?delay=2600",
+          "type": "Stylesheet",
+          "startMs": 482.7,
+          "finishMs": 3088.3,
+          "encoded": 14703,
+          "status": 200
+        },
+        {
+          "url": "/explain/thermal/thermal.js?delay=2600",
+          "type": "Script",
+          "startMs": 482.9,
+          "finishMs": 3088.4,
+          "encoded": 12949,
+          "status": 200
+        }
+      ]
+    },
+    "raceSwitch": {
+      "name": "race-switch",
+      "config": {
+        "delays": {
+          "thermal": 2800,
+          "insulation": 450
+        }
+      },
+      "bStyle": {
+        "scope": "insulation",
+        "accent": "#0e7490",
+        "thBg": "linear-gradient(rgb(14, 116, 144), rgb(21, 94, 117",
+        "rows": 5
+      },
+      "summaryAtReturn": {
+        "drawerHidden": true,
+        "lightNoteOpen": true,
+        "titleFs": "16.5px",
+        "titleColor": "rgb(22, 32, 46)",
+        "panelInDom": false
+      },
+      "afterLate": {
+        "drawerHidden": true,
+        "lightNoteOpen": true,
+        "thermalTitle": {
+          "fs": "16.5px",
+          "fw": "750",
+          "color": "rgb(22, 32, 46)"
+        },
+        "insulationTitle": {
+          "fs": "16.5px",
+          "color": "rgb(22, 32, 46)"
+        },
+        "panelInDom": false,
+        "explainSheets": [
+          {
+            "href": "/explain/thermal/thermal.css?delay=2800",
+            "rules": 75
+          },
+          {
+            "href": "/explain/insulation/insulation.css?delay=450",
+            "rules": 70
+          }
+        ]
+      },
+      "assertion": {
+        "scenario": "race-switch",
+        "sampleCount": 38,
+        "distinctSummaryTitleStyles": [
+          "{\"font-size\":\"16.5px\",\"font-weight\":\"750\",\"color\":\"rgb(22, 32, 46)\",\"letter-spacing\":\"normal\",\"font-family\":\"-apple-system, \\\"system-ui\\\", \\\"Segoe UI\\\", \\\"PingFang SC\\\", \\\"Hiragino Sans GB\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}"
+        ],
+        "distinctChipStyles": [
+          "{\"font-size\":\"12.5px\",\"color\":\"rgb(185, 28, 28)\",\"background-color\":\"rgb(254, 226, 226)\",\"border-radius\":\"999px\"}"
+        ],
+        "distinctRowBorderStyles": [
+          "{\"w\":\"4px\",\"c\":\"rgb(220, 38, 38)\"}"
+        ],
+        "lightNoteRemainedOpen": true,
+        "lateThermalCssAfterClose": {
+          "cssLoadT": 3453.9,
+          "closeT": 2068.9,
+          "lateByMs": 1385
+        },
+        "lateThermalJsAfterClose": 1385.7,
+        "staleDiscards": [
+          {
+            "kind": "thermal",
+            "seq": 1,
+            "currentSeq": 3,
+            "activeKind": null,
+            "t": 3454.7
+          }
+        ],
+        "mounts": [
+          {
+            "kind": "insulation",
+            "seq": 2,
+            "t": 1644.9
+          }
+        ],
+        "violations": [],
+        "pass": true
+      },
+      "cssAudit": [
+        {
+          "kind": "thermal",
+          "sheetCount": 1,
+          "sheets": [
+            "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2800"
+          ],
+          "violations": []
+        },
+        {
+          "kind": "insulation",
+          "sheetCount": 1,
+          "sheets": [
+            "http://127.0.0.1:8137/explain/insulation/insulation.css?delay=450"
+          ],
+          "violations": []
+        }
+      ],
+      "pageErrors": [],
+      "network": [
+        {
+          "url": "/",
+          "type": "Document",
+          "startMs": 0,
+          "responseMs": 2.6,
+          "finishMs": 1.4,
+          "encoded": 12591,
+          "status": 200
+        },
+        {
+          "url": "/assets/base.css",
+          "type": "Stylesheet",
+          "startMs": 5,
+          "responseMs": 7.4,
+          "finishMs": 6.9,
+          "encoded": 16137,
+          "status": 200
+        },
+        {
+          "url": "/assets/app.js",
+          "type": "Script",
+          "startMs": 5.1,
+          "responseMs": 7.9,
+          "finishMs": 6.6,
+          "encoded": 18338,
+          "status": 200
+        },
+        {
+          "url": "/explain/thermal/thermal.css?delay=2800",
+          "type": "Stylesheet",
+          "startMs": 646.8,
+          "responseMs": 3452.8,
+          "finishMs": 3452.5,
+          "encoded": 14703,
+          "status": 200
+        },
+        {
+          "url": "/explain/thermal/thermal.js?delay=2800",
+          "type": "Script",
+          "startMs": 647.2,
+          "responseMs": 3453.9,
+          "finishMs": 3453.1,
+          "encoded": 12949,
+          "status": 200
+        },
+        {
+          "url": "/explain/insulation/insulation.css?delay=450",
+          "type": "Stylesheet",
+          "startMs": 1167.1,
+          "responseMs": 1623.3,
+          "finishMs": 1623.1,
+          "encoded": 12761,
+          "status": 200
+        },
+        {
+          "url": "/explain/insulation/insulation.js?delay=450",
+          "type": "Script",
+          "startMs": 1167.2,
+          "responseMs": 1624.3,
+          "finishMs": 1623.4,
+          "encoded": 12251,
+          "status": 200
+        }
+      ]
+    },
+    "bounce": {
+      "name": "bounce",
+      "config": {
+        "delays": {
+          "thermal": 1700,
+          "insulation": 1400
+        }
+      },
+      "assertion": {
+        "scenario": "bounce",
+        "sampleCount": 26,
+        "distinctSummaryTitleStyles": [
+          "{\"font-size\":\"16.5px\",\"font-weight\":\"750\",\"color\":\"rgb(22, 32, 46)\",\"letter-spacing\":\"normal\",\"font-family\":\"-apple-system, \\\"system-ui\\\", \\\"Segoe UI\\\", \\\"PingFang SC\\\", \\\"Hiragino Sans GB\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}"
+        ],
+        "distinctChipStyles": [
+          "{\"font-size\":\"12.5px\",\"color\":\"rgb(185, 28, 28)\",\"background-color\":\"rgb(254, 226, 226)\",\"border-radius\":\"999px\"}"
+        ],
+        "distinctRowBorderStyles": [
+          "{\"w\":\"4px\",\"c\":\"rgb(220, 38, 38)\"}"
+        ],
+        "lightNoteRemainedOpen": false,
+        "lateThermalCssAfterClose": {
+          "cssLoadT": 2068.1,
+          "closeT": 931.3,
+          "lateByMs": 1136.8
+        },
+        "lateThermalJsAfterClose": 1137.2,
+        "staleDiscards": [
+          {
+            "kind": "insulation",
+            "seq": 2,
+            "currentSeq": 3,
+            "activeKind": null,
+            "t": 2054.2
+          },
+          {
+            "kind": "thermal",
+            "seq": 1,
+            "currentSeq": 3,
+            "activeKind": null,
+            "t": 2068.5
+          }
+        ],
+        "mounts": [],
+        "violations": [],
+        "pass": true
+      },
+      "pageErrors": [],
+      "network": [
+        {
+          "url": "/",
+          "type": "Document",
+          "startMs": 0,
+          "finishMs": 0.9,
+          "encoded": 12591,
+          "status": 200
+        },
+        {
+          "url": "/assets/base.css",
+          "type": "Stylesheet",
+          "startMs": 3.1,
+          "finishMs": 4.1,
+          "encoded": 16137,
+          "status": 200
+        },
+        {
+          "url": "/assets/app.js",
+          "type": "Script",
+          "startMs": 3.2,
+          "finishMs": 4.3,
+          "encoded": 18338,
+          "status": 200
+        },
+        {
+          "url": "/explain/thermal/thermal.css?delay=1700",
+          "type": "Stylesheet",
+          "startMs": 362.1,
+          "finishMs": 2067.1,
+          "encoded": 14703,
+          "status": 200
+        },
+        {
+          "url": "/explain/thermal/thermal.js?delay=1700",
+          "type": "Script",
+          "startMs": 362.5,
+          "finishMs": 2067.3,
+          "encoded": 12949,
+          "status": 200
+        },
+        {
+          "url": "/explain/insulation/insulation.css?delay=1400",
+          "type": "Stylesheet",
+          "startMs": 647,
+          "finishMs": 2052.4,
+          "encoded": 12762,
+          "status": 200
+        },
+        {
+          "url": "/explain/insulation/insulation.js?delay=1400",
+          "type": "Script",
+          "startMs": 647.2,
+          "finishMs": 2052.6,
+          "encoded": 12252,
+          "status": 200
+        }
+      ]
+    }
+  },
+  "cssScopeAudit": [
+    {
+      "kind": "thermal",
+      "sheetCount": 1,
+      "sheets": [
+        "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2600"
+      ],
+      "violations": []
+    },
+    {
+      "kind": "thermal",
+      "sheetCount": 1,
+      "sheets": [
+        "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2800"
+      ],
+      "violations": []
+    },
+    {
+      "kind": "insulation",
+      "sheetCount": 1,
+      "sheets": [
+        "http://127.0.0.1:8137/explain/insulation/insulation.css?delay=450"
+      ],
+      "violations": []
+    }
+  ],
+  "assertions": [
+    {
+      "scenario": "race-switch",
+      "sampleCount": 38,
+      "distinctSummaryTitleStyles": [
+        "{\"font-size\":\"16.5px\",\"font-weight\":\"750\",\"color\":\"rgb(22, 32, 46)\",\"letter-spacing\":\"normal\",\"font-family\":\"-apple-system, \\\"system-ui\\\", \\\"Segoe UI\\\", \\\"PingFang SC\\\", \\\"Hiragino Sans GB\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}"
+      ],
+      "distinctChipStyles": [
+        "{\"font-size\":\"12.5px\",\"color\":\"rgb(185, 28, 28)\",\"background-color\":\"rgb(254, 226, 226)\",\"border-radius\":\"999px\"}"
+      ],
+      "distinctRowBorderStyles": [
+        "{\"w\":\"4px\",\"c\":\"rgb(220, 38, 38)\"}"
+      ],
+      "lightNoteRemainedOpen": true,
+      "lateThermalCssAfterClose": {
+        "cssLoadT": 3453.9,
+        "closeT": 2068.9,
+        "lateByMs": 1385
+      },
+      "lateThermalJsAfterClose": 1385.7,
+      "staleDiscards": [
+        {
+          "kind": "thermal",
+          "seq": 1,
+          "currentSeq": 3,
+          "activeKind": null,
+          "t": 3454.7
+        }
+      ],
+      "mounts": [
+        {
+          "kind": "insulation",
+          "seq": 2,
+          "t": 1644.9
+        }
+      ],
+      "violations": [],
+      "pass": true
+    },
+    {
+      "scenario": "bounce",
+      "sampleCount": 26,
+      "distinctSummaryTitleStyles": [
+        "{\"font-size\":\"16.5px\",\"font-weight\":\"750\",\"color\":\"rgb(22, 32, 46)\",\"letter-spacing\":\"normal\",\"font-family\":\"-apple-system, \\\"system-ui\\\", \\\"Segoe UI\\\", \\\"PingFang SC\\\", \\\"Hiragino Sans GB\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}"
+      ],
+      "distinctChipStyles": [
+        "{\"font-size\":\"12.5px\",\"color\":\"rgb(185, 28, 28)\",\"background-color\":\"rgb(254, 226, 226)\",\"border-radius\":\"999px\"}"
+      ],
+      "distinctRowBorderStyles": [
+        "{\"w\":\"4px\",\"c\":\"rgb(220, 38, 38)\"}"
+      ],
+      "lightNoteRemainedOpen": false,
+      "lateThermalCssAfterClose": {
+        "cssLoadT": 2068.1,
+        "closeT": 931.3,
+        "lateByMs": 1136.8
+      },
+      "lateThermalJsAfterClose": 1137.2,
+      "staleDiscards": [
+        {
+          "kind": "insulation",
+          "seq": 2,
+          "currentSeq": 3,
+          "activeKind": null,
+          "t": 2054.2
+        },
+        {
+          "kind": "thermal",
+          "seq": 1,
+          "currentSeq": 3,
+          "activeKind": null,
+          "t": 2068.5
+        }
+      ],
+      "mounts": [],
+      "violations": [],
+      "pass": true
+    }
+  ],
+  "compareSummary": {
+    "before": {
+      "firstPaint": {
+        "values": [
+          856,
+          844,
+          852
+        ],
+        "median": 852
+      },
+      "fcp": {
+        "values": [
+          856,
+          844,
+          852
+        ],
+        "median": 852
+      },
+      "summaryStyledVisible": {
+        "values": [
+          814.3,
+          812.8,
+          822.3
+        ],
+        "median": 814.3
+      },
+      "summaryVisible": {
+        "values": [
+          818.8,
+          817,
+          826.8
+        ],
+        "median": 818.8
+      },
+      "cssDiskBytes": 46962,
+      "cssEncodedMedian": 47173
+    },
+    "after": {
+      "firstPaint": {
+        "values": [
+          680,
+          664,
+          656
+        ],
+        "median": 664
+      },
+      "fcp": {
+        "values": [
+          680,
+          664,
+          656
+        ],
+        "median": 664
+      },
+      "summaryStyledVisible": {
+        "values": [
+          652.3,
+          637.5,
+          637.7
+        ],
+        "median": 637.7
+      },
+      "summaryVisible": {
+        "values": [
+          668.6,
+          660,
+          667.7
+        ],
+        "median": 667.7
+      },
+      "cssDiskBytes": 15926,
+      "cssEncodedMedian": 16137
+    }
+  },
+  "overallPass": true
+}

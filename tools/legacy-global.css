@@ -1,0 +1,103 @@
+/* ============================================================
+   [拆分前 · 问题复刻] 旧单体样式表中来自两套长解释排版的
+   「未作用域」全局规则。
+
+   历史成因：早期解释区样式直接写在全局 all.css 里，和摘要页
+   共用 h3 / .sum-row / .tag / button 等选择器；合并后这些规则
+   排在基础摘要样式之后，于是首屏摘要那几行也被长说明的视觉
+   规格改掉（标题变大变红、行首加粗红边、底色渐变、标签变成
+   大写方角）。拆分版用 [data-explain-panel="..."] 作用域根 +
+   按需加载彻底消除了这类命中。
+
+   本文件由 tools/build-legacy.mjs 拼进 legacy/assets/all.css，
+   仅用于对照取证，不参与 /web/ 拆分版。
+   ============================================================ */
+
+.legacy-banner {
+  background: #3b1212;
+  color: #fecaca;
+  border-bottom: 1px solid #7f1d1d;
+  padding: 9px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.legacy-banner strong {
+  color: #fff;
+  background: #b91c1c;
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.legacy-banner code {
+  background: rgba(255, 255, 255, .12);
+  color: #fee2e2;
+  border-color: rgba(255, 255, 255, .2);
+}
+
+/* ---- 以下即“长解释样式泄漏到摘要”的规则（故意保留旧写法） ---- */
+
+/* 解释区大标题规格：本意是给长说明里的 h3，却命中了摘要行标题 */
+.sum-row h3 {
+  font-size: 21px !important;
+  font-weight: 900 !important;
+  color: #b91c1c !important;
+  letter-spacing: .05em !important;
+  margin-bottom: 6px;
+}
+
+/* 解释卡片的重边框/渐变底：落到每一条摘要行上 */
+.sum-row {
+  border-left: 8px solid #dc2626 !important;
+  border-radius: 6px !important;
+  background: linear-gradient(90deg, #fff1f2 0%, #ffffff 62%) !important;
+  padding: 20px 22px !important;
+  box-shadow: 0 6px 18px -10px rgba(185, 28, 28, .55) !important;
+}
+.sum-row[data-item="insulation"] {
+  border-left-color: #d97706 !important;
+  background: linear-gradient(90deg, #fffbeb 0%, #ffffff 62%) !important;
+}
+.sum-row--note {
+  border-left-color: #64748b !important;
+  background: linear-gradient(90deg, #f1f5f9 0%, #ffffff 62%) !important;
+}
+
+/* 解释区标签规格（大写、宽内边距、方角）：命中摘要行 .tag */
+.sum-row .tag {
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  padding: 5px 15px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+/* 解释区主按钮规格：命中摘要行按钮 */
+.sum-row .btn-explain {
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  padding: 12px 22px !important;
+  border-radius: 4px !important;
+  letter-spacing: .08em;
+  box-shadow: 0 8px 20px -8px rgba(185, 28, 28, .8) !important;
+}
+.sum-row .btn-light {
+  border-radius: 4px !important;
+  font-weight: 900 !important;
+  letter-spacing: .06em;
+}
+
+/* 页头标题也被解释区的超大标题规格波及 */
+.cab-title {
+  font-size: 34px !important;
+  color: #7f1d1d !important;
+}
+
+/* 旧版长说明里的全局表格/段落兜底（同样在首屏样式表中） */
+.legacy-mono { font-family: ui-monospace, Menlo, Consolas, monospace; }

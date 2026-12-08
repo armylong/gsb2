@@ -1,0 +1,1743 @@
+{
+  "version": 2,
+  "navStart": 1796752166526.1,
+  "events": [
+    {
+      "t": 7.5,
+      "type": "trace:init"
+    },
+    {
+      "t": 7.9,
+      "type": "head-node:add",
+      "tag": "LINK",
+      "href": "http://127.0.0.1:8137/assets/base.css"
+    },
+    {
+      "t": 14.9,
+      "type": "app:ready",
+      "hasConfig": true
+    },
+    {
+      "t": 25.5,
+      "type": "mark:summary-visible",
+      "mark": "summary-visible"
+    },
+    {
+      "t": 25.5,
+      "type": "baseline-captured",
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "baseCssRules": 117
+    },
+    {
+      "t": 25.6,
+      "type": "mark:window-load",
+      "mark": "window-load"
+    },
+    {
+      "t": 26.3,
+      "type": "mark:summary-styled-visible",
+      "mark": "summary-styled-visible"
+    },
+    {
+      "t": 29.6,
+      "type": "mark:summary-visible",
+      "mark": "summary-visible"
+    },
+    {
+      "t": 29.6,
+      "type": "baseline-captured",
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "baseCssRules": 117
+    },
+    {
+      "t": 477.9,
+      "type": "open",
+      "kind": "thermal",
+      "seq": 1
+    },
+    {
+      "t": 483.1,
+      "type": "css:request",
+      "kind": "thermal",
+      "href": "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2600",
+      "delay": 2600
+    },
+    {
+      "t": 483.1,
+      "type": "js:request",
+      "kind": "thermal",
+      "href": "http://127.0.0.1:8137/explain/thermal/thermal.js?delay=2600",
+      "delay": 2600
+    },
+    {
+      "t": 483.2,
+      "type": "head-node:add",
+      "tag": "LINK",
+      "href": "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2600"
+    },
+    {
+      "t": 3089.4,
+      "type": "css:load",
+      "kind": "thermal",
+      "href": "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2600",
+      "sheetRules": 75
+    },
+    {
+      "t": 3089.8,
+      "type": "js:load",
+      "kind": "thermal",
+      "hasMount": true
+    },
+    {
+      "t": 3089.9,
+      "type": "mount:start",
+      "kind": "thermal",
+      "seq": 1
+    },
+    {
+      "t": 3091,
+      "type": "module:thermal:mounted",
+      "rulesHint": "scoped"
+    },
+    {
+      "t": 3104.8,
+      "type": "mount:complete",
+      "kind": "thermal",
+      "seq": 1,
+      "panelScope": "thermal"
+    },
+    {
+      "t": 4355.9,
+      "type": "thermal:chart-select",
+      "idx": 2,
+      "temp": 58.9
+    },
+    {
+      "t": 4379.7,
+      "type": "thermal:steps-progress",
+      "done": 1,
+      "total": 5
+    }
+  ],
+  "samples": [
+    {
+      "t": 9.5,
+      "active": null,
+      "drawerOpen": false,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 112.5,
+      "active": null,
+      "drawerOpen": false,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 209.7,
+      "active": null,
+      "drawerOpen": false,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 312.4,
+      "active": null,
+      "drawerOpen": false,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 409.6,
+      "active": null,
+      "drawerOpen": false,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 510.4,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 611.1,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 710,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 809.5,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 910.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1010.4,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1110,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1210.1,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1309.7,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1409.7,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1510.3,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1610.2,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1709.5,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1809.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 1909.8,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2010.3,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2110.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2210.2,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2311.1,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2409.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2510.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2609.8,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2709.9,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2809.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 2910.1,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 3009.8,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      }
+    },
+    {
+      "t": 3112.1,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3209.5,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3311.1,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3409.8,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3512.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3609.5,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3709.6,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3812.2,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 3910.7,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4011.5,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4112,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4210.7,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4309.7,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4410.5,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4510.9,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    },
+    {
+      "t": 4611,
+      "active": "thermal",
+      "drawerOpen": true,
+      "lightOpen": false,
+      "sumThermalTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)",
+        "letter-spacing": "normal",
+        "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+      },
+      "sumInsulationTitle": {
+        "font-size": "16.5px",
+        "font-weight": "750",
+        "color": "rgb(22, 32, 46)"
+      },
+      "sumThermalRow": {
+        "border-left-width": "4px",
+        "border-left-color": "rgb(220, 38, 38)",
+        "background-color": "rgb(251, 252, 254)"
+      },
+      "sumThermalChip": {
+        "font-size": "12.5px",
+        "color": "rgb(185, 28, 28)",
+        "background-color": "rgb(254, 226, 226)",
+        "border-radius": "999px"
+      },
+      "panelThermal": {
+        "scope": "thermal",
+        "accent": "#dc2626",
+        "layout": "block",
+        "badge": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "fs": "14.5px"
+        }
+      }
+    }
+  ],
+  "headMutations": [
+    {
+      "t": 7.9,
+      "action": "add",
+      "tag": "LINK",
+      "rel": "stylesheet",
+      "href": "http://127.0.0.1:8137/assets/base.css",
+      "dataset": {
+        "baseCss": ""
+      }
+    },
+    {
+      "t": 483.1,
+      "action": "add",
+      "tag": "LINK",
+      "rel": "stylesheet",
+      "href": "http://127.0.0.1:8137/explain/thermal/thermal.css?delay=2600",
+      "dataset": {
+        "explainCss": "thermal"
+      }
+    }
+  ],
+  "marks": {
+    "summary-visible": 29.6,
+    "window-load": 25.6,
+    "summary-styled-visible": 26.3
+  },
+  "assertions": [],
+  "baseline": {
+    "t": 29.6,
+    "sumThermalTitle": {
+      "font-size": "16.5px",
+      "font-weight": "750",
+      "color": "rgb(22, 32, 46)",
+      "letter-spacing": "normal"
+    },
+    "sumInsulationTitle": {
+      "font-size": "16.5px",
+      "font-weight": "750",
+      "color": "rgb(22, 32, 46)"
+    },
+    "sumThermalRow": {
+      "border-left-width": "4px",
+      "border-left-color": "rgb(220, 38, 38)",
+      "background-color": "rgb(251, 252, 254)"
+    },
+    "sumThermalChip": {
+      "font-size": "12.5px",
+      "color": "rgb(185, 28, 28)",
+      "background-color": "rgb(254, 226, 226)",
+      "border-radius": "999px"
+    },
+    "baseCssRules": 117
+  }
+}
