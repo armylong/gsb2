@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>虚构浮雕展 · 部位讲解</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="exhibit">
+  <header class="exhibit__header">
+    <h1>虚构浮雕《山河四季图》</h1>
+    <p class="exhibit__summary" id="overview">
+      本页为一件虚构石质浮雕的数字展页。浮雕以三个可观察部位构成叙事：
+      上部的山峦纹样、中部的人物队列与下部的水波纹带。
+      请将指针移到任一部位上停留以预载讲解，或直接点按；键盘用户可用 Tab
+      移动焦点，按 Enter / Space 打开讲解。
+    </p>
+  </header>
+
+  <div class="exhibit__layout">
+    <!-- 浮雕本体：三个部位热点 -->
+    <section class="relief" aria-label="浮雕图像，含三个可查看部位">
+      <svg viewBox="0 0 400 300" role="img" aria-label="虚构浮雕线描示意图"
+           class="relief__svg" focusable="false">
+        <!-- 上部山峦 -->
+        <path class="relief__shape relief__shape--mountain"
+              d="M0,110 L60,40 L110,95 L160,30 L220,100 L280,50 L340,95 L400,45 L400,0 L0,0 Z" />
+        <!-- 中部人物带 -->
+        <rect class="relief__shape relief__shape--figures"
+              x="0" y="120" width="400" height="90" />
+        <!-- 下部水波 -->
+        <path class="relief__shape relief__shape--water"
+              d="M0,220 Q50,205 100,220 T200,220 T300,220 T400,220 L400,300 L0,300 Z" />
+      </svg>
+
+      <button type="button" class="hotspot" data-part="mountain"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="detail-panel"
+              style="--x:18%; --y:16%;">
+        <span class="hotspot__label">山峦纹样</span>
+      </button>
+      <button type="button" class="hotspot" data-part="figures"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="detail-panel"
+              style="--x:50%; --y:48%;">
+        <span class="hotspot__label">人物队列</span>
+      </button>
+      <button type="button" class="hotspot" data-part="water"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="detail-panel"
+              style="--x:50%; --y:80%;">
+        <span class="hotspot__label">水波纹带</span>
+      </button>
+    </section>
+
+    <!-- 讲解面板 -->
+    <aside class="panel" id="detail-panel" role="dialog" aria-live="polite"
+           aria-label="部位讲解" data-state="idle">
+      <div class="panel__placeholder" data-role="placeholder">
+        <p>选择一个浮雕部位查看讲解。</p>
+        <p class="panel__hint">
+          指针停留可提前准备讲解；键盘按 Enter / Space；触屏直接点按。
+        </p>
+      </div>
+
+      <div class="panel__loading" data-role="loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <p data-role="loading-text">正在准备讲解…</p>
+      </div>
+
+      <article class="panel__body" data-role="body" hidden>
+        <h2 data-role="title"></h2>
+        <p data-role="content"></p>
+        <p class="panel__meta">
+          来源：<code data-role="source"></code>
+          · 状态：<code data-role="state-label"></code>
+        </p>
+      </article>
+    </aside>
+  </div>
+
+  <!-- 可观测状态条：展示三个部位各自的资源阶段 -->
+  <section class="statusbar" aria-label="资源准备状态">
+    <h2 class="statusbar__title">资源阶段（可观测）</h2>
+    <ul class="statusbar__list" id="status-list"></ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

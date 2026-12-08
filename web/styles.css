@@ -1,0 +1,190 @@
+:root {
+  --ink: #2b2620;
+  --paper: #f5f0e6;
+  --stone: #d8cfbd;
+  --accent: #8a5a2b;
+  --accent-soft: #c9a36a;
+  --ready: #2f7d4f;
+  --busy: #b07a1d;
+  --open: #1f5fa8;
+}
+
+* { box-sizing: border-box; }
+
+/* 作者样式的 display 会压过 [hidden] 的 UA 规则，显式兜底 */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+.exhibit {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.exhibit__header h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.exhibit__summary {
+  margin: 0 0 20px;
+  color: #5b5347;
+}
+
+.exhibit__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 720px) {
+  .exhibit__layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- 浮雕与热点 ---------- */
+
+.relief {
+  position: relative;
+  border: 1px solid var(--stone);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #efe7d6;
+  /* 触屏滚过时不应触发 hover 样式 */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.relief__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.relief__shape {
+  stroke: #6f6453;
+  stroke-width: 1.5;
+  fill: #ddd2bc;
+}
+.relief__shape--mountain { fill: #cfc2a6; }
+.relief__shape--figures { fill: #d8cfbd; }
+.relief__shape--water { fill: #c8bfa9; }
+
+.hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  min-width: 96px;
+  padding: 8px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.92);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  /* 阻止双击缩放等默认触屏行为干扰 tap 判定 */
+  touch-action: manipulation;
+}
+
+.hotspot:hover { background: var(--accent-soft); color: #fff; }
+
+.hotspot:focus-visible {
+  outline: 3px solid var(--open);
+  outline-offset: 2px;
+}
+
+.hotspot[aria-expanded="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- 讲解面板 ---------- */
+
+.panel {
+  border: 1px solid var(--stone);
+  border-radius: 10px;
+  padding: 18px;
+  min-height: 220px;
+  background: #fffdf7;
+}
+
+.panel[data-state="prefetching"] { border-color: var(--busy); }
+.panel[data-state="ready"] { border-color: var(--ready); }
+.panel[data-state="opening"] { border-color: var(--busy); }
+.panel[data-state="open"] { border-color: var(--open); }
+
+.panel__hint { color: #8a8175; font-size: 0.9rem; }
+
+.panel__loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--stone);
+  border-top-color: var(--busy);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.panel__body h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.panel__meta { color: #8a8175; font-size: 0.85rem; margin-top: 14px; }
+
+/* ---------- 状态条 ---------- */
+
+.statusbar { margin-top: 24px; }
+
+.statusbar__title {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: #5b5347;
+}
+
+.statusbar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.status-item {
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fffdf7;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-item__state {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  height: fit-content;
+}
+
+.status-item__state[data-state="idle"] { background: #ece5d6; color: #6f6453; }
+.status-item__state[data-state="prefetching"] { background: #f6e3c2; color: var(--busy); }
+.status-item__state[data-state="ready"] { background: #d8efe0; color: var(--ready); }
+.status-item__state[data-state="opening"] { background: #f6e3c2; color: var(--busy); }
+.status-item__state[data-state="open"] { background: #dbe9f8; color: var(--open); }
+.status-item__state[data-state="error"] { background: #f4d6d6; color: #a33; }

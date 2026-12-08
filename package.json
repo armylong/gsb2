@@ -1,0 +1,13 @@
+{
+  "name": "relief-exhibit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "虚构浮雕展页：指针 / 键盘 / 触屏三路径打开部位讲解，含可观测预取与竞态测试",
+  "scripts": {
+    "serve": "node server/server.js",
+    "test": "node test/run-all.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
