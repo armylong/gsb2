@@ -1,0 +1,39 @@
+{
+  "name": "stream-llm-xml-parser",
+  "version": "1.0.0",
+  "description": "Chunk-boundary-independent streaming parser for LLM output: separates answer text, reasoning fragments and XML-style tool calls with JSON params. TypeScript + Node standard runtime only.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./parser": "./src/parser.ts",
+    "./json-stream": "./src/json-stream.ts",
+    "./tag-scan": "./src/tag-scan.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:ts": "node --test test/*.test.ts",
+    "demo": "node scripts/demo.ts",
+    "bench": "node scripts/bench.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "llm",
+    "streaming",
+    "parser",
+    "tool-call",
+    "xml",
+    "json",
+    "chunk-boundary",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
