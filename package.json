@@ -1,0 +1,44 @@
+{
+  "name": "streaming-md-block-parser",
+  "version": "1.0.0",
+  "description": "Incremental streaming Markdown block parser with stable block IDs, arbitrary chunk boundaries and O(new-input) updates.",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "npm run build && node bench/bench.cjs",
+    "demo": "npm run build && node examples/demo.cjs"
+  },
+  "keywords": [
+    "markdown",
+    "streaming",
+    "incremental",
+    "parser",
+    "ast",
+    "markdown-it-alternative",
+    "math"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.10.0",
+    "markdown-it": "^14.1.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
