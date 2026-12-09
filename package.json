@@ -1,0 +1,18 @@
+{
+  "name": "notice-sanitizer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "内部设备故障公告 HTML 安全净化与预览(本地闭环,自研净化器)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

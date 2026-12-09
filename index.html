@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>故障公告安全净化与预览</title>
+  </head>
+  <body>
+    <header>
+      <h1>内部设备故障公告 · HTML 安全净化与预览</h1>
+      <p class="subtitle">自研白名单净化器 · 本地闭环运行 · 不访问外网</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="editor">编辑与预览</button>
+      <button class="tab" data-tab="tests">安全测试(<span id="case-count">0</span> 类攻击用例)</button>
+    </nav>
+
+    <!-- ═══ 编辑与预览 ═══ -->
+    <section id="tab-editor" class="tab-panel active">
+      <div class="editor-grid">
+        <div class="pane">
+          <div class="pane-header">
+            <h2>公告 HTML 输入</h2>
+            <div class="toolbar">
+              <select id="sample-select" title="载入样本">
+                <option value="">载入样本…</option>
+                <option value="benign">正常故障公告(验证零误伤)</option>
+                <optgroup label="攻击样本" id="attack-samples"></optgroup>
+              </select>
+              <button id="btn-sanitize" class="primary">净化并预览</button>
+            </div>
+          </div>
+          <textarea id="input" spellcheck="false" placeholder="在此粘贴带排版的公告 HTML…"></textarea>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <h2>安全预览</h2>
+            <span id="idem-badge" class="badge hidden"></span>
+          </div>
+          <!-- sandbox="":预览帧内禁脚本/禁表单/禁弹窗,净化器之外的第二道防线 -->
+          <iframe id="preview" sandbox="" title="净化后公告预览"></iframe>
+        </div>
+      </div>
+
+      <div class="output-grid">
+        <div class="pane">
+          <h2>净化输出(幂等稳定)</h2>
+          <pre id="output" class="code"></pre>
+        </div>
+        <div class="pane">
+          <h2>风控明细 <span id="risk-count" class="badge">0</span></h2>
+          <div id="risks" class="risks"><p class="muted">尚无净化记录</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 安全测试 ═══ -->
+    <section id="tab-tests" class="tab-panel">
+      <div class="pane">
+        <div class="pane-header">
+          <h2>高阶绕过攻击回归测试</h2>
+          <button id="btn-run-tests" class="primary">运行全部用例</button>
+        </div>
+        <p class="muted">
+          每个用例在主文档(无沙箱)中真实挂载净化结果,插桩检测脚本执行 / 弹窗 / 外部请求,
+          并做 3 轮「浏览器序列化 → 再净化 → 回挂载」验证幂等稳定性。
+        </p>
+        <div id="test-summary" data-done="false" class="summary"></div>
+        <table id="test-table" class="test-table">
+          <thead>
+            <tr><th>ID</th><th>类别</th><th>手法</th><th>拦截项</th><th>幂等</th><th>结果</th></tr>
+          </thead>
+          <tbody id="test-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 测试挂载点(不可见,但在主文档真实渲染) -->
+    <div id="test-mount" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:800px;height:600px;overflow:hidden"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
