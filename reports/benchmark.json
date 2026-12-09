@@ -1,0 +1,113 @@
+{
+  "n": 1000000,
+  "seed": 20261210,
+  "min_speedup_required": 30.0,
+  "gate_pass": true,
+  "speedup_row_vs_naive": 43.55,
+  "speedup_col_vs_naive": 89.67,
+  "speedup_fast_vs_reference_oracle": 11.24,
+  "memory_peak_rss_ratio_naive_over_fast_row": 0.994,
+  "memory_peak_rss_ratio_naive_over_col": 0.995,
+  "window_state_ratio_naive_over_fast": 4.58,
+  "fingerprint_consistent": true,
+  "workers": [
+    {
+      "impl": "naive",
+      "label": "pure-Python prototype (bisect quantile)",
+      "n": 1000000,
+      "gen_sec": 1.34,
+      "trials": 3,
+      "times_ms": [
+        1517.667,
+        1531.842,
+        1503.873
+      ],
+      "median_ms": 1517.667,
+      "min_ms": 1503.873,
+      "peak_rss_mb": 273.4,
+      "current_rss_mb": 273.4,
+      "engine_state_mb": 7.23,
+      "fingerprint": {
+        "groups": 24,
+        "alerts": 772,
+        "mean_sum": 205.531221,
+        "q99_sum": 225.674601
+      }
+    },
+    {
+      "impl": "reference",
+      "label": "pure-Python canonical oracle (lazy quantile)",
+      "n": 1000000,
+      "gen_sec": 1.315,
+      "trials": 5,
+      "times_ms": [
+        391.603,
+        387.913,
+        391.626,
+        389.767,
+        396.304
+      ],
+      "median_ms": 391.603,
+      "min_ms": 387.913,
+      "peak_rss_mb": 274.8,
+      "current_rss_mb": 274.8,
+      "engine_state_mb": 6.38,
+      "fingerprint": {
+        "groups": 24,
+        "alerts": 772,
+        "mean_sum": 205.531221,
+        "q99_sum": 225.674601
+      }
+    },
+    {
+      "impl": "fast",
+      "label": "C++ core, row tuples",
+      "n": 1000000,
+      "gen_sec": 1.312,
+      "trials": 5,
+      "times_ms": [
+        34.846,
+        34.681,
+        34.68,
+        34.871,
+        35.258
+      ],
+      "median_ms": 34.846,
+      "min_ms": 34.68,
+      "peak_rss_mb": 275.0,
+      "current_rss_mb": 275.0,
+      "engine_state_mb": 1.58,
+      "fingerprint": {
+        "groups": 24,
+        "alerts": 772,
+        "mean_sum": 205.531221,
+        "q99_sum": 225.674601
+      }
+    },
+    {
+      "impl": "col",
+      "label": "C++ core, columnar zero-copy",
+      "n": 1000000,
+      "gen_sec": 1.129,
+      "trials": 5,
+      "times_ms": [
+        16.822,
+        17.007,
+        16.926,
+        16.925,
+        16.81
+      ],
+      "median_ms": 16.925,
+      "min_ms": 16.81,
+      "peak_rss_mb": 274.7,
+      "current_rss_mb": 274.7,
+      "engine_state_mb": 1.58,
+      "fingerprint": {
+        "groups": 24,
+        "alerts": 772,
+        "mean_sum": 205.531221,
+        "q99_sum": 225.674601
+      }
+    }
+  ]
+}

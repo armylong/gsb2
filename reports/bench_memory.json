@@ -1,0 +1,44 @@
+{
+  "n": 1000000,
+  "probes": [
+    {
+      "impl": "naive",
+      "n": 1000000,
+      "alerts": 772,
+      "groups": 24,
+      "engine_state_mb": 69.3,
+      "current_rss_mb": 278.4,
+      "peak_rss_mb": 278.4
+    },
+    {
+      "impl": "reference",
+      "n": 1000000,
+      "alerts": 772,
+      "groups": 24,
+      "engine_state_mb": 61.3,
+      "current_rss_mb": 275.1,
+      "peak_rss_mb": 275.1
+    },
+    {
+      "impl": "fast",
+      "n": 1000000,
+      "alerts": 772,
+      "groups": 24,
+      "engine_state_mb": 15.3,
+      "current_rss_mb": 275.6,
+      "peak_rss_mb": 275.6
+    },
+    {
+      "impl": "col",
+      "n": 1000000,
+      "alerts": 772,
+      "groups": 24,
+      "engine_state_mb": 15.3,
+      "current_rss_mb": 275.0,
+      "peak_rss_mb": 275.0
+    }
+  ],
+  "state_ratio_naive_over_fast": 4.53,
+  "rss_ratio_naive_over_fast": 1.01,
+  "rss_ratio_naive_over_col": 1.012
+}

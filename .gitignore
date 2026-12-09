@@ -42,3 +42,14 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- sensor_window 本项目额外产物 ----
+*.dSYM/
+sensor_window/_core_asan*.so
+*.egg-info/
+.venv/
+venv/
+# 基准/验证的机器相关 JSON 快照保留在 reports/ 作为证据; 临时 worker json 可重建
+reports/bench_worker_*.json
+reports/bench_mem_*.json
+reports/bench_streammem_*.json
