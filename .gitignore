@@ -42,3 +42,14 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- gmm_hmm 构建产物（本任务追加） ----
+out/
+build-asan/
+build-leaks/
+cmake-build-*/
+*.o
+*.a
+*.dSYM/
+# 验证脚本在构建目录内生成的日志（*.log 已在上方忽略）
+
