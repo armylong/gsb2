@@ -29,6 +29,11 @@ venv/
 dist/
 build/
 target/
+# C++ 撮合扩展与压力测试的本机构建产物
+*.so
+*.dylib
+*.dSYM/
+tests/cpp/stress
 bin/
 *.exe
 *.test
