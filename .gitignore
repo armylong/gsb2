@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 称量批次工具: 本地运行期产物(记录文件 records/ 需保留, 不忽略) ----
+/weighdata/
+/records/*.tmp
+/records/acceptance-run.log

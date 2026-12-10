@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>称量批次记录 · 本地工作台</title>
+<style>
+  :root { --bg:#f4f6f8; --panel:#ffffff; --ink:#1f2933; --muted:#6b7785; --line:#e2e8f0;
+          --brand:#0f766e; --brand-d:#115e59; --warn:#b45309; --bad:#b91c1c; --ok:#15803d; --chip:#eef2f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:linear-gradient(120deg,#0f766e,#155e75); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:650; letter-spacing:.5px; }
+  header .totals { font-size:13px; opacity:.92; display:flex; gap:14px; }
+  header button { margin-left:auto; }
+  .layout { display:grid; grid-template-columns:340px 1fr; gap:16px; padding:16px 22px; align-items:start; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:0 1px 2px rgba(16,24,40,.04); margin-bottom:16px; }
+  .panel h2 { font-size:15px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
+  input,select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:13px; background:#fff; color:var(--ink); }
+  input:focus,select:focus { outline:2px solid rgba(15,118,110,.25); border-color:var(--brand); }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  button { cursor:pointer; border:0; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; background:var(--brand); color:#fff; transition:background .15s; }
+  button:hover { background:var(--brand-d); }
+  button.ghost { background:#eef2f7; color:var(--ink); }
+  button.ghost:hover { background:#e2e8f0; }
+  button.sm { padding:4px 9px; font-size:12px; border-radius:6px; }
+  button.warn { background:var(--warn); }
+  button.bad { background:var(--bad); }
+  .batch-item { padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; cursor:pointer; transition:all .12s; }
+  .batch-item:hover { border-color:var(--brand); }
+  .batch-item.active { border-color:var(--brand); background:#f0fdfa; box-shadow:inset 3px 0 0 var(--brand); }
+  .batch-item .bid { font-weight:650; }
+  .batch-item .meta { font-size:12px; color:var(--muted); margin-top:2px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:999px; background:var(--chip); font-size:11px; color:#334155; }
+  .chip.collecting { background:#e0f2fe; color:#075985; }
+  .chip.sealed { background:#dcfce7; color:#166534; }
+  .chip.rework { background:#fef3c7; color:#92400e; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; position:sticky; top:0; background:var(--panel); }
+  .table-wrap { max-height:460px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+  .attr { color:var(--muted); white-space:normal; min-width:220px; }
+  .tag { font-size:11px; padding:0 6px; border-radius:5px; }
+  .tag.normal { background:#eef2f7; color:#475569; }
+  .tag.retest { background:#fef3c7; color:#92400e; }
+  .tag.sealed { background:#dcfce7; color:#166534; }
+  .tag.pending { background:#fee2e2; color:#991b1b; }
+  .msg { margin-top:10px; padding:9px 12px; border-radius:8px; font-size:13px; display:none; white-space:pre-wrap; }
+  .msg.ok { display:block; background:#dcfce7; color:#166534; }
+  .msg.err { display:block; background:#fee2e2; color:#991b1b; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .muted { color:var(--muted); font-size:12px; }
+  a.dl { color:var(--brand); text-decoration:none; font-weight:600; }
+  a.dl:hover { text-decoration:underline; }
+  .empty { color:var(--muted); text-align:center; padding:30px 0; }
+  @media (max-width:980px){ .layout{ grid-template-columns:1fr; } .grid2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚖️ 称量批次记录工作台</h1>
+  <div class="totals" id="totals"></div>
+  <button class="ghost" id="verifyBtn" style="color:#1f2933">完整性校验</button>
+</header>
+<div class="layout">
+  <div>
+    <div class="panel">
+      <h2>新建批次</h2>
+      <label>批次编号（重试同编号幂等）</label>
+      <input id="newId" placeholder="例如 B-20261211-01">
+      <label>批次名称</label>
+      <input id="newName" placeholder="例如 合金样品批次">
+      <label>默认单位</label>
+      <input id="newUnit" value="g">
+      <div style="margin-top:10px"><button id="createBtn" style="width:100%">创建批次</button></div>
+      <div class="msg" id="createMsg"></div>
+    </div>
+    <div class="panel">
+      <h2>批次列表 <button class="ghost sm" id="refreshList" style="margin-left:auto">刷新</button></h2>
+      <div id="batchList"><div class="empty">加载中…</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel" id="detailPanel">
+      <div class="empty">← 请选择或创建一个批次</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const api = async (path, opts) => {
+  const r = await fetch(path, opts);
+  const ct = r.headers.get('content-type') || '';
+  const data = ct.includes('json') ? await r.json() : await r.text();
+  if (!r.ok) throw new Error((data && data.error) || ('HTTP ' + r.status));
+  return data;
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusCN = {collecting:'收集中', sealed:'已封存', rework:'返工中'};
+let current = null;
+
+function showMsg(el, text, ok) { el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = text; }
+function clearMsg(el){ el.className='msg'; el.textContent=''; }
+
+async function loadOverview(selectId) {
+  const ov = await api('/api/overview');
+  $('#totals').innerHTML = `批次 <b>${ov.totals.batches}</b> · 读数 <b>${ov.totals.readings.toLocaleString()}</b> · 版号 <b>${ov.totals.versions}</b>`;
+  const list = $('#batchList');
+  if (!ov.batches.length) { list.innerHTML = '<div class="empty">暂无批次</div>'; return; }
+  list.innerHTML = '';
+  for (const b of ov.batches) {
+    const d = document.createElement('div');
+    d.className = 'batch-item' + (current === b.id ? ' active' : '');
+    d.dataset.id = b.id;
+    d.innerHTML = `<div class="bid">${esc(b.id)} <span class="chip ${b.status}">${statusCN[b.status]||b.status}</span></div>
+      <div class="meta"><span>${esc(b.name)}</span><span>读数 ${b.reading_count}</span><span>${b.latest_version? '最新 '+('V'+String(b.latest_version).padStart(4,'0')) : '未封存'}</span></div>`;
+    d.onclick = () => selectBatch(b.id);
+    list.appendChild(d);
+  }
+  if (selectId) await selectBatch(selectId);
+}
+
+async function selectBatch(id) {
+  current = id;
+  await Promise.all([loadDetail(), loadPreview(), loadVersions()]);
+  document.querySelectorAll('.batch-item').forEach(el => el.classList.toggle('active', el.dataset.id === id));
+}
+
+async function loadDetail() {
+  if (!current) return;
+  const d = await api('/api/batches/' + encodeURIComponent(current));
+  const b = d.batch;
+  const pending = (d.pending||[]).map(p => `未确认封存 V${String(p.version).padStart(4,'0')}（key=${esc(p.key)}，重试 seal 可复用）`).join('\n');
+  $('#detailPanel').innerHTML = `
+    <h2>${esc(b.id)} · ${esc(b.name)}
+      <span class="chip ${b.status}">${statusCN[b.status]||b.status}</span>
+      <span class="muted">默认单位 ${esc(b.unit)} · 读数 ${d.reading_count} 条 · 轮次 G${b.generation}${b.cycle_id? ' · '+esc(b.cycle_id):''}</span>
+    </h2>
+    ${pending ? `<div class="msg err" style="display:block">⚠ ${esc(pending)}</div>` : ''}
+    <div class="grid2">
+      <div>
+        <label>添加称量（普通读数）</label>
+        <div class="row">
+          <input id="rSample" placeholder="样品编号 S1">
+          <input id="rValue" placeholder="数值" inputmode="decimal">
+          <input id="rUnit" placeholder="单位" style="max-width:80px">
+        </div>
+        <div class="row" style="margin-top:6px">
+          <input id="rOp" placeholder="称量人(可选)">
+          <button id="addReadingBtn">保存普通读数</button>
+        </div>
+      </div>
+      <div>
+        <label>返工/复测</label>
+        <div class="row">
+          <input id="rwReason" placeholder="返工原因">
+          <button class="warn" id="reworkBtn">开启返工</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <input id="tSample" placeholder="复测样品">
+          <input id="tValue" placeholder="复测值" inputmode="decimal">
+          <button class="warn" id="addRetestBtn">保存复测</button>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px; align-items:end">
+      <div style="flex:2"><label>封存幂等键（重试请复用同一 key；留空按当前轮次幂等）</label><input id="sealKey" placeholder="例如 seal-20261211-01"></div>
+      <button id="sealBtn" style="flex:0 0 auto">🔒 封存当前轮次</button>
+    </div>
+    <div class="msg" id="actionMsg"></div>
+    <h2 style="margin-top:18px">已封存版号（旧版返工期间仍可完整读取）</h2>
+    <div id="versionsBox" class="muted">加载中…</div>
+    <h2 style="margin-top:18px">批次预览 · 固定 200 行（带每条称量归属）</h2>
+    <div class="table-wrap"><table id="previewTable"></table></div>`;
+  bindDetailActions();
+}
+
+function bindDetailActions() {
+  const act = async (fn, ok) => {
+    try {
+      const returned = await fn();
+      await loadOverview(current);
+      await loadDetail();
+      await loadPreview();
+      await loadVersions();
+      showMsg($('#actionMsg'), typeof returned === 'string' && returned ? returned : ok, true);
+    } catch (e) { showMsg($('#actionMsg'), e.message, false); }
+  };
+  $('#addReadingBtn').onclick = () => act(async () => {
+    await api(`/api/batches/${encodeURIComponent(current)}/readings`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({sample_id:$('#rSample').value, value:parseFloat($('#rValue').value), unit:$('#rUnit').value||undefined, operator:$('#rOp').value})});
+    $('#rSample').value=''; $('#rValue').value='';
+  }, '普通读数已保存');
+  $('#addRetestBtn').onclick = () => act(async () => {
+    await api(`/api/batches/${encodeURIComponent(current)}/readings`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({sample_id:$('#tSample').value, value:parseFloat($('#tValue').value), kind:'retest'})});
+    $('#tSample').value=''; $('#tValue').value='';
+  }, '复测记录已保存（归属当前返工周期）');
+  $('#reworkBtn').onclick = () => act(async () => {
+    await api(`/api/batches/${encodeURIComponent(current)}/rework`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({reason:$('#rwReason').value})});
+  }, '已开启返工，旧版仍可导出；现在可保存复测');
+  $('#sealBtn').onclick = () => act(async () => {
+    const r = await api(`/api/batches/${encodeURIComponent(current)}/seal`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({key:$('#sealKey').value})});
+    const m = r.manifest;
+    return `封存${r.reused?'幂等命中（未递增版号）':'完成'}：${m.header.label}，样品 ${m.summary.sample_count}，称量 ${m.summary.reading_count} 条`;
+  }, '操作完成');
+}
+
+async function loadVersions() {
+  if (!current) return;
+  const d = await api('/api/batches/' + encodeURIComponent(current) + '/versions');
+  const box = $('#versionsBox');
+  if (!d.versions.length) { box.className='empty'; box.textContent='尚无已封存版号'; return; }
+  box.className='';
+  box.innerHTML = `<table><thead><tr><th>版号</th><th>封存时间</th><th>样品</th><th>称量</th><th>幂等键</th><th>导出</th></tr></thead><tbody>` +
+    d.versions.slice().reverse().map(v => `<tr>
+      <td><b>${v.label}</b></td><td>${new Date(v.sealed_at).toLocaleString('zh-CN')}</td><td>${v.item_count}</td><td>${v.reading_count}</td>
+      <td class="attr">${esc(v.seal_key)}</td>
+      <td><a class="dl" href="/api/batches/${encodeURIComponent(current)}/export?version=${v.version}&format=json">JSON 清单</a>
+          &nbsp;<a class="dl" href="/api/batches/${encodeURIComponent(current)}/export?version=${v.version}&format=csv">明细 CSV</a>
+          &nbsp;<a class="dl" href="/api/batches/${encodeURIComponent(current)}/export?version=${v.version}&format=ledger">归属台账</a></td>
+    </tr>`).join('') + `</tbody></table>`;
+}
+
+async function loadPreview() {
+  if (!current) return;
+  const d = await api(`/api/batches/${encodeURIComponent(current)}/preview?limit=200`);
+  const t = $('#previewTable');
+  if (!d.rows.length) { t.innerHTML = '<tbody><tr><td class="empty">暂无读数</td></tr></tbody>'; return; }
+  t.innerHTML = `<thead><tr><th>序号</th><th>称量ID</th><th>样品</th><th>数值</th><th>单位</th><th>类型</th><th>轮次/周期</th><th>称量人</th><th>时间</th><th>归属</th></tr></thead><tbody>` +
+    d.rows.map(r => { const x=r.reading;
+      const state = r.attribution_state==='pending'
+        ? '<span class="tag pending">未封存(当前轮)</span>'
+        : `<span class="tag sealed">已采用于 ${esc(r.attribution_state.replace('sealed:',''))}</span>`;
+      return `<tr>
+        <td>${x.seq}</td><td>${esc(x.id)}</td><td>${esc(x.sample_id)}</td><td>${x.value}</td><td>${esc(x.unit)}</td>
+        <td><span class="tag ${x.kind}">${x.kind==='retest'?'复测':'普通'}</span></td>
+        <td>${esc(x.cycle_id || ('G'+x.generation))}</td><td>${esc(x.operator||'-')}</td>
+        <td>${new Date(x.taken_at).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</td>
+        <td class="attr">${state}</td></tr>`;
+    }).join('') + `</tbody>`;
+}
+
+$('#createBtn').onclick = async () => {
+  const msg = $('#createMsg'); clearMsg(msg);
+  try {
+    const r = await api('/api/batches', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({id:$('#newId').value, name:$('#newName').value, unit:$('#newUnit').value})});
+    showMsg(msg, (r.created?'已创建批次 ':'批次已存在(幂等)：') + r.batch.id, true);
+    $('#newId').value=''; $('#newName').value='';
+    await loadOverview(r.batch.id);
+  } catch(e){ showMsg(msg, e.message, false); }
+};
+$('#refreshList').onclick = () => loadOverview(current);
+$('#verifyBtn').onclick = async () => {
+  try { const r = await api('/api/verify');
+    alert((r.ok?'✅ 完整性校验通过\n':'❌ 发现问题\n') + JSON.stringify(r.report.issues||[], null, 2) +
+      `\n批次 ${r.report.batches} / 读数 ${r.report.readings} / 版号 ${r.report.sealed_versions}`);
+  } catch(e){ alert('校验失败: '+e.message); }
+};
+loadOverview();
+// 定时只刷新左侧列表与顶部计数, 不重建右侧表单, 避免打断输入。
+setInterval(() => { if (!document.hidden) loadOverview(); }, 8000);
+</script>
+</body>
+</html>

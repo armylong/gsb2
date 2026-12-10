@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-12-11T05:44:13.364632+08:00",
+  "go_version": "go1.25.0",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "num_cpu": 10,
+  "hostname": "zhangzelongdeMac-mini.local",
+  "command": "wb bench-preview --total 1000000 --target-rows 500 --limit 200 --unrelated 10,100,1000,10000 --iters 51",
+  "config": {
+    "DataDir": "tmp/bench-preview",
+    "TotalReadings": 1000000,
+    "TargetRows": 500,
+    "Limit": 200,
+    "Unrelated": [
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "Iters": 51,
+    "Warmup": 5,
+    "OutJSON": "records/preview-performance.json",
+    "OutMD": "records/preview-performance.md",
+    "KeepData": false
+  },
+  "results": [
+    {
+      "unrelated_batches": 10,
+      "total_batches": 11,
+      "total_readings": 1000000,
+      "target_rows": 500,
+      "preview_limit": 200,
+      "seed_duration_ms": 2128.24,
+      "indexed_preview": {
+        "iters": 51,
+        "min_ns": 4000,
+        "median_ns": 4416,
+        "p95_ns": 4875,
+        "max_ns": 5917,
+        "mean_ns": 4451.745098039216,
+        "median_us": 4.416
+      },
+      "flat_scan_baseline": {
+        "iters": 5,
+        "min_ns": 3681417,
+        "median_ns": 3763417,
+        "p95_ns": 3825167,
+        "max_ns": 4713000,
+        "mean_ns": 3945058.6,
+        "median_us": 3763.417
+      },
+      "scan_scanned_rows": 999700,
+      "correctness": {
+        "ok": true,
+        "returned_rows": 200,
+        "expected_first_id": "R-999501",
+        "actual_first_id": "R-999501",
+        "expected_last_id": "R-999700",
+        "actual_last_id": "R-999700",
+        "ids_and_order_match": true,
+        "all_rows_batch_correct": true,
+        "total_count_match": true,
+        "per_batch_count_sum_ok": true,
+        "reopen_preview_match": true,
+        "verify_ok": true,
+        "checks": [
+          "预览前 200 条 ID/序号/顺序与目标批次索引完全一致",
+          "返回行归属全部为 TARGET",
+          "全库读数总数 = 1000000",
+          "批次数 = 11, 各批计数之和 = 总数"
+        ]
+      }
+    },
+    {
+      "unrelated_batches": 100,
+      "total_batches": 101,
+      "total_readings": 1000000,
+      "target_rows": 500,
+      "preview_limit": 200,
+      "seed_duration_ms": 2824.06,
+      "indexed_preview": {
+        "iters": 51,
+        "min_ns": 4083,
+        "median_ns": 4375,
+        "p95_ns": 5500,
+        "max_ns": 7500,
+        "mean_ns": 4567.9607843137255,
+        "median_us": 4.375
+      },
+      "flat_scan_baseline": {
+        "iters": 5,
+        "min_ns": 3709334,
+        "median_ns": 3727708,
+        "p95_ns": 3781125,
+        "max_ns": 3807250,
+        "mean_ns": 3748666.8,
+        "median_us": 3727.708
+      },
+      "scan_scanned_rows": 999700,
+      "correctness": {
+        "ok": true,
+        "returned_rows": 200,
+        "expected_first_id": "R-999501",
+        "actual_first_id": "R-999501",
+        "expected_last_id": "R-999700",
+        "actual_last_id": "R-999700",
+        "ids_and_order_match": true,
+        "all_rows_batch_correct": true,
+        "total_count_match": true,
+        "per_batch_count_sum_ok": true,
+        "reopen_preview_match": true,
+        "verify_ok": true,
+        "checks": [
+          "预览前 200 条 ID/序号/顺序与目标批次索引完全一致",
+          "返回行归属全部为 TARGET",
+          "全库读数总数 = 1000000",
+          "批次数 = 101, 各批计数之和 = 总数"
+        ]
+      }
+    },
+    {
+      "unrelated_batches": 1000,
+      "total_batches": 1001,
+      "total_readings": 1000000,
+      "target_rows": 500,
+      "preview_limit": 200,
+      "seed_duration_ms": 8573.34,
+      "indexed_preview": {
+        "iters": 51,
+        "min_ns": 4041,
+        "median_ns": 4250,
+        "p95_ns": 4959,
+        "max_ns": 7375,
+        "mean_ns": 4405.21568627451,
+        "median_us": 4.25
+      },
+      "flat_scan_baseline": {
+        "iters": 5,
+        "min_ns": 3805542,
+        "median_ns": 3894333,
+        "p95_ns": 3953125,
+        "max_ns": 3979625,
+        "mean_ns": 3888891.6,
+        "median_us": 3894.333
+      },
+      "scan_scanned_rows": 999700,
+      "correctness": {
+        "ok": true,
+        "returned_rows": 200,
+        "expected_first_id": "R-999501",
+        "actual_first_id": "R-999501",
+        "expected_last_id": "R-999700",
+        "actual_last_id": "R-999700",
+        "ids_and_order_match": true,
+        "all_rows_batch_correct": true,
+        "total_count_match": true,
+        "per_batch_count_sum_ok": true,
+        "reopen_preview_match": true,
+        "verify_ok": true,
+        "checks": [
+          "预览前 200 条 ID/序号/顺序与目标批次索引完全一致",
+          "返回行归属全部为 TARGET",
+          "全库读数总数 = 1000000",
+          "批次数 = 1001, 各批计数之和 = 总数"
+        ]
+      }
+    },
+    {
+      "unrelated_batches": 10000,
+      "total_batches": 10001,
+      "total_readings": 1000000,
+      "target_rows": 500,
+      "preview_limit": 200,
+      "seed_duration_ms": 75832.24,
+      "indexed_preview": {
+        "iters": 51,
+        "min_ns": 6166,
+        "median_ns": 6625,
+        "p95_ns": 7208,
+        "max_ns": 8167,
+        "mean_ns": 6692.941176470588,
+        "median_us": 6.625
+      },
+      "flat_scan_baseline": {
+        "iters": 5,
+        "min_ns": 4103667,
+        "median_ns": 4262042,
+        "p95_ns": 4403958,
+        "max_ns": 4460500,
+        "mean_ns": 4269933.4,
+        "median_us": 4262.042
+      },
+      "scan_scanned_rows": 999700,
+      "correctness": {
+        "ok": true,
+        "returned_rows": 200,
+        "expected_first_id": "R-999501",
+        "actual_first_id": "R-999501",
+        "expected_last_id": "R-999700",
+        "actual_last_id": "R-999700",
+        "ids_and_order_match": true,
+        "all_rows_batch_correct": true,
+        "total_count_match": true,
+        "per_batch_count_sum_ok": true,
+        "reopen_preview_match": true,
+        "verify_ok": true,
+        "checks": [
+          "预览前 200 条 ID/序号/顺序与目标批次索引完全一致",
+          "返回行归属全部为 TARGET",
+          "全库读数总数 = 1000000",
+          "批次数 = 10001, 各批计数之和 = 总数"
+        ]
+      }
+    }
+  ],
+  "linearity": {
+    "median_ns_by_k": {
+      "10": 4416,
+      "100": 4375,
+      "1000": 4250,
+      "10000": 6625
+    },
+    "max_over_min_median_ratio": 1.5588235294117647,
+    "slope_ns_per_unrelated_batch": 0.23319830525326585,
+    "index_median_max_us": 6.625,
+    "verdict": "flat"
+  },
+  "all_ok": true
+}
