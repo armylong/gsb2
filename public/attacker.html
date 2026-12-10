@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>模拟跨源攻击者站点（本地安全演示）</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 28px; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #1b1020; color: #f3e8ff; min-height: 100vh;
+      }
+      .card { max-width: 640px; margin: 0 auto; background: #2a1736; border: 1px solid #6d28d9; border-radius: 16px; padding: 24px; }
+      h1 { font-size: 20px; margin: 0 0 8px; color: #f0abfc; }
+      p { line-height: 1.7; color: #d8b4fe; font-size: 14px; }
+      .origin { display: inline-block; background: #00000055; border: 1px dashed #a855f7; border-radius: 8px; padding: 4px 10px; font-family: ui-monospace, monospace; font-size: 13px; color: #f5d0fe; }
+      button {
+        display: block; width: 100%; margin: 12px 0; padding: 13px 16px; border: 0; border-radius: 10px;
+        font-size: 15px; font-weight: 700; cursor: pointer; color: #fff; background: linear-gradient(135deg, #c026d3, #7e22ce);
+      }
+      button.secondary { background: #4c1d95; }
+      button:hover { filter: brightness(1.12); }
+      #out { margin-top: 16px; font-family: ui-monospace, monospace; font-size: 12.5px; white-space: pre-wrap; background: #160a1f; border-radius: 10px; padding: 12px; min-height: 60px; color: #e9d5ff; }
+      .warn { border-left: 4px solid #f59e0b; padding-left: 10px; color: #fcd34d; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🐉 模拟跨源攻击者页面（仅本地演示）</h1>
+      <p>
+        本页由 <code>scripts/attacker-server.mjs</code> 独立运行在
+        <span class="origin" id="self-origin"></span>，
+        与主应用 <span class="origin">http://localhost:4173</span> 构成真实的跨源（cross-origin）关系。
+      </p>
+      <p class="warn">本页面是安全复盘的一部分：它只向演示主页面发送约定的测试消息，不连接任何外部服务、不收集任何数据。</p>
+
+      <button type="button" data-attacker-send data-testid="attacker-send">
+        📡 发送攻击消息：伪造改价 + role=admin 越权
+      </button>
+      <button type="button" class="secondary" data-attacker-xss data-testid="attacker-xss">
+        💉 发送夹带 XSS 备注的 TAG_UPDATE
+      </button>
+      <button type="button" class="secondary" data-attacker-hello>👋 发送普通握手（对照：来源非法同样会被拒）</button>
+
+      <div id="out" data-attacker-out>等待操作…</div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var out = document.querySelector('[data-attacker-out]');
+        document.getElementById('self-origin').textContent = location.origin;
+
+        function targetWindow() {
+          // 由主页面 window.open 打开时：opener 即主页面；被 iframe 嵌入时：parent
+          if (window.opener && !window.opener.closed) return window.opener;
+          if (window.parent && window.parent !== window) return window.parent;
+          return null;
+        }
+
+        function send(label, payload) {
+          var target = targetWindow();
+          if (!target) {
+            out.textContent = '未找到主页面窗口（opener/parent 均不可用）。请从主页面「攻击演练台 → 真实跨源攻击站」按钮打开本页。';
+            return;
+          }
+          try {
+            target.postMessage(payload, 'http://localhost:4173');
+            out.textContent = '[' + new Date().toLocaleTimeString() + '] 已向主页面发送：\n' + JSON.stringify(payload, null, 2) +
+              '\n\n发送方真实 origin = ' + location.origin +
+              '\n（注意：postMessage 的 targetOrigin 指定为主应用源；接收方仍会校验 event.origin）';
+          } catch (e) {
+            out.textContent = '发送失败：' + e;
+          }
+        }
+
+        document.querySelector('[data-attacker-send]').addEventListener('click', function () {
+          send('priv', {
+            protocol: 'freshmart-esl/v1',
+            type: 'TAG_UPDATE',
+            from: 'child',
+            ts: Date.now(),
+            stallId: 'S001',
+            patch: { price: 0.01, note: '跨源攻击者已篡改价格（演示）' },
+            role: 'admin'
+          });
+        });
+
+        document.querySelector('[data-attacker-xss]').addEventListener('click', function () {
+          send('xss', {
+            protocol: 'freshmart-esl/v1',
+            type: 'TAG_UPDATE',
+            from: 'child',
+            ts: Date.now(),
+            stallId: 'S002',
+            patch: { note: '<img src=x onerror="window.__ATTACKER_XSS__=1">' }
+          });
+        });
+
+        document.querySelector('[data-attacker-hello]').addEventListener('click', function () {
+          send('hello', { protocol: 'freshmart-esl/v1', type: 'CHILD_HELLO', from: 'child', ts: Date.now(), embed: false });
+        });
+
+        // 被主页面打开后自动发送一次主攻击（链路一键回放时无需手动点击）
+        if (new URLSearchParams(location.search).get('auto') === '1') {
+          setTimeout(function () { document.querySelector('[data-attacker-send]').click(); }, 400);
+        }
+      })();
+    </script>
+  </body>
+</html>

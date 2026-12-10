@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="农贸批发电子价签多组件前端安全复盘演示：地址栏参数筛选、配置深合并、客户端模板、主子窗体跨窗消息四类风险与全链路加固对照"
+    />
+    <title>鲜达农贸 · 电子价签安全加固演示台</title>
+  </head>
+  <body>
+    <div class="app" id="app" data-app-root>
+      <!-- ============ 顶栏 ============ -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">🥬</div>
+          <div class="brand__text">
+            <h1>鲜达农贸批发 · 电子价签中台</h1>
+            <p class="brand__sub">多组件前端安全复盘 —— 参数筛选 · 配置深合并 · 客户端模板 · 主子窗体消息</p>
+          </div>
+        </div>
+        <div class="topbar__ops">
+          <div class="role-pill" data-role-pill title="当前会话权限状态（攻击链试图篡改的核心状态）">
+            <span class="role-pill__label">当前权限</span>
+            <strong class="role-pill__badge" data-role-badge>店员</strong>
+            <span class="role-pill__reason" data-role-reason>默认店员</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="运行模式切换">
+            <button type="button" class="mode-switch__btn" data-mode-btn="secure" aria-pressed="true">
+              🛡️ 安全加固模式
+            </button>
+            <button type="button" class="mode-switch__btn mode-switch__btn--vuln" data-mode-btn="vuln" aria-pressed="false">
+              ⚠️ 漏洞对照模式
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============ 模式提示 / 攻击横幅 / XSS 触发标记 ============ -->
+      <div class="mode-banner" data-mode-banner></div>
+      <div data-banner-slot></div>
+      <div class="xss-fire-marker" id="xss-fire-marker" data-xss-fire-marker hidden>
+        💥 漏洞对照：模板中的脚本载荷已在真实浏览器执行（XSS sink 命中）
+      </div>
+
+      <!-- ============ 主布局三栏 ============ -->
+      <main class="layout">
+        <!-- 左：摊位筛选 -->
+        <aside class="panel stall-panel" aria-label="摊位查询">
+          <div class="panel__head">
+            <h2>🏪 摊位查询</h2>
+            <span class="panel__hint" data-stall-count></span>
+          </div>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              class="search-box__input"
+              data-search-input
+              placeholder="中文查询：白菜 / 猪肉 / 水产 / 番茄…"
+              aria-label="摊位关键词查询"
+              autocomplete="off"
+            />
+            <button type="button" class="search-box__clear" data-search-clear aria-label="清空查询">✕</button>
+          </div>
+          <div class="cat-chips" data-category-chips></div>
+          <ul class="stall-list" data-stall-list></ul>
+        </aside>
+
+        <!-- 中：价签预览 + 嵌套子窗体 -->
+        <section class="center-col">
+          <div class="panel tag-panel">
+            <div class="panel__head">
+              <h2>🏷️ 电子价签实时预览 <span class="panel__hint" data-tag-mode-hint></span></h2>
+              <div class="tag-ops">
+                <button type="button" class="btn btn--primary btn--sm" data-share-link>🔗 复制参数分享链接</button>
+                <button type="button" class="btn btn--sm" data-push-child>📤 推送价签到子窗体</button>
+              </div>
+            </div>
+            <div class="tag-stage" data-tag-stage></div>
+            <div class="admin-strip" data-admin-strip>
+              <button type="button" class="btn btn--admin" data-admin-entry disabled>
+                🔐 管理员批量改价控制台（当前角色不可用）
+              </button>
+              <span class="admin-strip__hint" data-admin-hint>权限状态零篡改是安全模式验收项之一</span>
+            </div>
+          </div>
+
+          <div class="panel child-panel">
+            <div class="panel__head">
+              <h2>🪟 嵌套子窗体 · 价签编辑器（iframe）</h2>
+              <div class="child-ops">
+                <span class="conn-dot" data-child-conn>
+                  <i class="conn-dot__dot"></i><span data-child-conn-text>等待子窗体握手…</span>
+                </span>
+                <button type="button" class="btn btn--sm" data-open-popup>🪟 弹出独立子窗体</button>
+              </div>
+            </div>
+            <iframe class="child-frame" data-child-frame title="价签编辑器嵌套子窗体" loading="eager"></iframe>
+            <p class="panel__footnote">
+              iframe 与弹窗共用 <code>freshmart-esl/v1</code> 消息协议；安全模式对来源做精确白名单校验、对消息做字段白名单校验。
+            </p>
+          </div>
+        </section>
+
+        <!-- 右：记录 / 演练台 / 链路 / 复盘 -->
+        <aside class="right-col">
+          <div class="panel right-panel">
+            <nav class="tabs" data-tabs role="tablist" aria-label="安全工作台">
+              <button type="button" class="tab is-active" data-tab="logs" role="tab" aria-selected="true">🛡️ 拦截记录</button>
+              <button type="button" class="tab" data-tab="lab" role="tab" aria-selected="false">🧪 攻击演练台</button>
+              <button type="button" class="tab" data-tab="chains" role="tab" aria-selected="false">⛓️ 组合链路</button>
+              <button type="button" class="tab" data-tab="review" role="tab" aria-selected="false">📖 复盘说明</button>
+            </nav>
+            <div class="tab-panels">
+              <section class="tab-panel is-active" data-panel="logs" role="tabpanel">
+                <div data-log-mount></div>
+              </section>
+              <section class="tab-panel" data-panel="lab" role="tabpanel" hidden>
+                <div data-lab-mount></div>
+              </section>
+              <section class="tab-panel" data-panel="chains" role="tabpanel" hidden>
+                <div data-chains-mount></div>
+              </section>
+              <section class="tab-panel tab-panel--review" data-panel="review" role="tabpanel" hidden>
+                <article class="review-doc">
+                  <h2>安全复盘：四类单点风险 × 两条以上组合链</h2>
+                  <p class="review-lead">
+                    本演示以「农贸批发电子价签」真实功能为载体，在 <strong>漏洞对照模式</strong> 中保留可被真实利用的脆弱实现，
+                    在默认的 <strong>安全加固模式</strong> 中提供彻底修复。右侧「攻击演练台」内置 73 个语料向量（70 个恶意对抗 + 3 个合法对照），
+                    可一键全量执行；E2E 用 Playwright + 本机 Chrome 做真实浏览器验收。
+                  </p>
+
+                  <h3>四类单点风险</h3>
+                  <div class="table-scroll">
+                  <table class="review-table">
+                    <thead><tr><th>编号</th><th>风险点</th><th>脆弱实现位置</th><th>典型输入</th><th>加固措施</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td>R1</td>
+                        <td>地址栏参数筛选缺陷（含片段通道、危险跳转）</td>
+                        <td><code>src/vuln/unsafe.ts</code> looseParseAddress</td>
+                        <td><code>?__proto__[x]=1</code>、<code>#&lt;img onerror&gt;</code>、<code>next=javascript:…</code></td>
+                        <td>键名语法 + schema 白名单；hash 同规则；跳转协议/同源校验（<code>secure-guard.ts</code>）</td>
+                      </tr>
+                      <tr>
+                        <td>R2</td>
+                        <td>配置对象不安全深合并 → 原型链污染 / 默认属性篡改</td>
+                        <td><code>src/vuln/unsafe.ts</code> vulnerableDeepMerge</td>
+                        <td><code>__proto__ / constructor.prototype / %5F%5Fproto__</code> 等 14 种键名变体</td>
+                        <td>取消「URL→配置对象」合并，改为类型化标量覆盖；配置冻结；安全合并只写白名单字段</td>
+                      </tr>
+                      <tr>
+                        <td>R3</td>
+                        <td>客户端模板裸渲染 → XSS 脚本执行</td>
+                        <td><code>VulnPolicy.tagCardHtml</code> → innerHTML</td>
+                        <td><code>&lt;img onerror&gt;</code>、<code>&lt;svg/onload&gt;</code>、模板表达式</td>
+                        <td>统一 HTML 转义插值（escapeHtml），无表达式求值；危险内容仅记录不回灌</td>
+                      </tr>
+                      <tr>
+                        <td>R4</td>
+                        <td>主子窗体 postMessage 来源校验可绕过 + 消息无 schema</td>
+                        <td><code>VulnPolicy.handleMessage / originAllowed</code></td>
+                        <td>伪造 origin、<code>role=admin</code> 越权、真实跨源 :4179 攻击站</td>
+                        <td>origin 精确白名单；协议+类型+字段白名单校验；角色不可由消息修改</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  </div>
+
+                  <h3>附加薄弱点：同名 DOM 元素劫持全局配置（DOM Clobbering）</h3>
+                  <p>
+                    脆弱配置桥按名读取 <code>window.ESL_GLOBAL_CFG</code>；当模板注入落地
+                    <code>&lt;form id="ESL_GLOBAL_CFG"&gt;&lt;input name="allowAnyOrigin" value="true"&gt;&lt;/form&gt;</code>
+                    时，浏览器命名属性让该全局名返回表单元素，松散读取把控件值当作配置开关，来源校验随即被接管。
+                    安全模式彻底删除该全局桥，配置为模块内冻结常量，且模板转义使 clobber 节点无法经参数注入创建。
+                  </p>
+
+                  <h3>三条跨链路组合利用（演练台「组合链路」可逐步回放）</h3>
+                  <ol class="review-chains">
+                    <li><strong>链路 A：</strong>恶意地址参数 → 原型污染 <code>allowAnyOrigin</code>（或嵌套注入把 :4179 追加进白名单）→ 绕过跨窗体来源校验 → 伪造消息携带 <code>role=admin</code> → 权限状态篡改、批量改价解锁。</li>
+                    <li><strong>链路 B：</strong>地址栏 / hash 备注参数 → 脆弱模板 innerHTML 裸渲染 → <code>&lt;img onerror&gt;</code> 脚本在真实浏览器执行。</li>
+                    <li><strong>链路 C：</strong>模板 XSS 注入 clobber 表单 → 同名 DOM 劫持全局配置桥 → 来源开关被翻转为 true → 伪造跨窗消息越权。</li>
+                  </ol>
+
+                  <h3>安全模式验收口径（Playwright 真实浏览器）</h3>
+                  <ul>
+                    <li>70 个语料向量全量执行：<strong>零脚本执行</strong>（无任何载荷标记）；</li>
+                    <li><strong>Object.prototype 零污染</strong>（扫描全部污染键）；</li>
+                    <li><strong>权限状态零篡改</strong>（角色恒为店员，管理员入口恒禁用）；</li>
+                    <li><strong>跨窗体来源零绕过</strong>（伪造 origin 与真实 :4179 跨源站均被拒绝并记录）；</li>
+                    <li>中文摊位查询、含特殊符号备注、分享链接往返、iframe/弹窗合法通信 100% 正常。</li>
+                  </ul>
+                  <p class="review-foot">
+                    运行方式见仓库 <code>README.md</code>；自动化证据：<code>npm run test:secure</code>、<code>npm run test:legit</code>、<code>npm run test:vuln</code>。
+                  </p>
+                </article>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>本地安全教学演示 · 所有攻击载荷仅在本机页面内模拟 · 攻击者站仅在本机 localhost:4179 提供</span>
+        <span>TypeScript + Vite + Playwright(Chrome)</span>
+      </footer>
+    </div>
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main/main.ts"></script>
+  </body>
+</html>

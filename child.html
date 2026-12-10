@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>价签编辑器 · 主子窗体通信子页面</title>
+  </head>
+  <body>
+    <div class="child-app" data-child-app>
+      <header class="child-head">
+        <div class="child-title">
+          <span aria-hidden="true">🏷️</span>
+          <h1>电子价签编辑器</h1>
+          <span class="child-mode" data-child-mode></span>
+        </div>
+        <div class="child-conn" data-child-conn>
+          <span class="conn-dot"><i class="conn-dot__dot" data-child-dot></i><span data-child-conn-text>正在连接主窗体…</span></span>
+        </div>
+      </header>
+
+      <form class="child-form" data-child-form autocomplete="off">
+        <div class="child-field">
+          <label for="f-stall">摊位编号</label>
+          <input id="f-stall" data-f-stall name="stallId" type="text" readonly />
+        </div>
+        <div class="child-field">
+          <label for="f-product">商品名称</label>
+          <input id="f-product" data-f-product name="product" type="text" maxlength="40" />
+        </div>
+        <div class="child-field-row">
+          <div class="child-field">
+            <label for="f-price">价格（数值）</label>
+            <input id="f-price" data-f-price name="price" type="number" step="0.01" min="0.01" max="1000000" />
+          </div>
+          <div class="child-field">
+            <label for="f-unit">计价单位</label>
+            <input id="f-unit" data-f-unit name="unit" type="text" maxlength="12" />
+          </div>
+        </div>
+        <div class="child-field">
+          <label for="f-origin">产地 / 供货</label>
+          <input id="f-origin" data-f-origin name="origin" type="text" maxlength="60" />
+        </div>
+        <div class="child-field">
+          <label for="f-slogan">价签标语</label>
+          <input id="f-slogan" data-f-slogan name="slogan" type="text" maxlength="80" />
+        </div>
+        <div class="child-field">
+          <label for="f-note">商户备注（支持 <code>&lt; &gt; &amp; " '</code> 等特殊符号，安全模式无损）</label>
+          <textarea id="f-note" data-f-note name="note" rows="4" maxlength="300"></textarea>
+        </div>
+        <div class="child-ops">
+          <button type="submit" class="btn btn--primary" data-child-send>📡 同步到主页面</button>
+          <button type="button" class="btn" data-child-request>↩️ 请求主页面数据</button>
+          <button type="button" class="btn btn--ghost" data-child-save-return>💾 保存并按 next 返回</button>
+        </div>
+        <p class="child-hint" data-child-hint>
+          子窗体同样执行来源与消息校验；所有收发事件记录在下方通信日志，并转发给主页面「安全拦截记录」。
+        </p>
+      </form>
+
+      <section class="child-log-panel" aria-label="子窗体通信记录">
+        <h2 class="child-log-panel__title">📋 子窗体通信 / 拦截记录</h2>
+        <div data-child-log-mount></div>
+      </section>
+    </div>
+    <script type="module" src="/src/child/child.ts"></script>
+  </body>
+</html>

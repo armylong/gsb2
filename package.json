@@ -1,0 +1,25 @@
+{
+  "name": "freshmart-esl-security-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "农贸批发电子价签多组件前端安全复盘与全链路加固本地演示（TS + Vite + Playwright）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4173 --strictPort",
+    "attacker": "node scripts/attacker-server.mjs 4179 public",
+    "demo": "node scripts/start-demo.mjs",
+    "test:e2e": "npm run build && playwright test",
+    "test:secure": "npm run build && playwright test tests/e2e/secure-defense.spec.ts",
+    "test:legit": "npm run build && playwright test tests/e2e/legit-flow.spec.ts",
+    "test:vuln": "npm run build && playwright test tests/e2e/vuln-chain.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
