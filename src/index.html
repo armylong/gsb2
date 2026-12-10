@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>温室遮阳 · 开合记录回看</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <h1>温室遮阳 · 开合记录回看</h1>
+    <div class="bar-controls">
+      <label class="switch">
+        <input id="collect-toggle" type="checkbox" checked />
+        <span>采集开启</span>
+      </label>
+      <label class="field">轮次
+        <input id="round-input" type="number" min="1" step="1" value="1" />
+      </label>
+      <button id="play-btn" class="primary" type="button">暂停</button>
+      <button id="restart-btn" type="button">重放本轮</button>
+      <button id="next-round-btn" type="button">下一轮</button>
+      <button id="skip-end-btn" type="button">跳到本轮结束</button>
+      <button id="stall-download-btn" type="button">触发慢下载</button>
+      <button id="stall-execute-btn" type="button">触发慢执行</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="top" aria-label="回放状态">
+      <div class="card state-card">
+        <div class="row-between">
+          <span class="eyebrow">遮阳当前状态</span>
+          <span id="run-badge" class="badge">—</span>
+        </div>
+        <div id="shade" class="shade" data-state="unknown">
+          <div class="shade-canvas" aria-hidden="true"><div class="shade-fabric"></div></div>
+          <div class="shade-meta">
+            <div id="shade-label" class="shade-label">未知</div>
+            <div id="shade-op" class="muted">暂无操作</div>
+          </div>
+        </div>
+        <div class="clock">
+          <span id="clock-occurred" class="mono">发生在 00:00</span>
+          <span id="clock-arrived" class="mono muted">收到于 00:00</span>
+        </div>
+        <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="row-between small muted">
+          <span id="progress-text">0%</span>
+          <span id="delivery-text">已收 0 / 0</span>
+        </div>
+      </div>
+
+      <div class="card live-card">
+        <div class="row-between">
+          <span class="eyebrow">采集</span>
+          <span id="collect-led" class="led on">开</span>
+        </div>
+        <dl class="stats">
+          <dt>帧率</dt><dd id="stat-fps">—</dd>
+          <dt>最大帧间隔</dt><dd id="stat-gap">—</dd>
+          <dt>掉帧</dt><dd id="stat-dropped">—</dd>
+          <dt>长任务</dt><dd id="stat-longtask">—</dd>
+          <dt>采集自身耗时</dt><dd id="stat-cost">—</dd>
+        </dl>
+        <div id="stall-readout" class="stall-readout muted">尚未触发卡顿</div>
+      </div>
+    </section>
+
+    <section class="filter card" aria-label="时段过滤">
+      <span class="eyebrow">按发生时段过滤</span>
+      <div class="filter-controls">
+        <label class="field">起 <input id="filter-from" type="time" step="60" value="09:00" /></label>
+        <label class="field">止 <input id="filter-to" type="time" step="60" value="10:00" /></label>
+        <button id="filter-apply" type="button">应用</button>
+        <button id="filter-clear" type="button">清除</button>
+        <label class="field">视图
+          <select id="order-select">
+            <option value="occurred">按发生顺序</option>
+            <option value="arrival">按到达顺序</option>
+          </select>
+        </label>
+      </div>
+      <div id="filter-summary" class="small muted">显示整轮</div>
+    </section>
+
+    <section class="card timeline-card" aria-label="记录回看">
+      <div class="row-between">
+        <span class="eyebrow">记录回看</span>
+        <span class="small muted">行内：开合指令 · 实际显示 · 脚本任务</span>
+      </div>
+      <div id="timeline" class="timeline" role="log" aria-live="polite"></div>
+      <div id="timeline-empty" class="empty">回放开始后这里会出现记录</div>
+    </section>
+
+    <section class="runs">
+      <div class="card run-card" data-role="current">
+        <div class="row-between"><span class="eyebrow">当前运行</span><span id="current-run-id" class="badge mono">—</span></div>
+        <dl class="stats"><dt>事件</dt><dd id="current-events">0</dd><dt>迟到</dt><dd id="current-late">0</dd><dt>卡顿批次</dt><dd id="current-held">0</dd><dt>对齐缺口</dt><dd id="current-align">—</dd></dl>
+      </div>
+      <div class="card run-card" data-role="previous">
+        <div class="row-between"><span class="eyebrow">上一轮</span><span id="previous-run-id" class="badge mono">—</span></div>
+        <dl class="stats"><dt>事件</dt><dd id="previous-events">0</dd><dt>迟到</dt><dd id="previous-late">0</dd><dt>卡顿批次</dt><dd id="previous-held">0</dd><dt>对齐缺口</dt><dd id="previous-align">—</dd></dl>
+      </div>
+    </section>
+
+    <section class="card rules-card" aria-label="规则解释">
+      <div class="row-between">
+        <span class="eyebrow">规则解释</span>
+        <button id="rules-open" type="button" class="primary">打开规则</button>
+      </div>
+      <div id="rules-tabs" class="tabs" hidden></div>
+      <div id="rules-body" class="rules-body" hidden>
+        <div class="row-between">
+          <h2 id="rules-title">—</h2>
+          <span id="rules-timing" class="small muted"></span>
+        </div>
+        <p id="rules-text" class="rules-text"></p>
+        <div id="rules-cases" class="cases"></div>
+      </div>
+      <div id="rules-placeholder" class="empty">规则解释尚未加载，点击「打开规则」才会请求。</div>
+    </section>
+  </main>
+
+  <footer class="bar small muted">
+    <span>采集与回放均在本机运行；真实数据来自 <span class="mono" id="footer-run">—</span></span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
