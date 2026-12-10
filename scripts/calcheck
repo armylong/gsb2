@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""calcheck 命令行包装：无需安装，从任意目录运行仓库内的 calcheck 包。
+
+用法: bin/calcheck check <输入文件> [其他参数]
+"""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from calcheck.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())
