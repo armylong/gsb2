@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-09T23:16:15.172Z",
+  "scenarioId": "06-compliant",
+  "browser": "Chrome/158.0.8127.108",
+  "stacks": [
+    {
+      "kind": "diagnose",
+      "message": "MED-DIAG-001: 诊断内核句柄未初始化，空指针中断（可控故障演练）",
+      "stack": "DiagnosisEngineError: MED-DIAG-001: 诊断内核句柄未初始化，空指针中断（可控故障演练）\n    at z (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:1:6769)\n    at _ (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:1:7251)\n    at Object.trigger (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:19053)\n    at w (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:7800)\n    at HTMLButtonElement.onclick (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:7020)\n    at <anonymous>:5:15\n    at <anonymous>:7:11"
+    },
+    {
+      "kind": "render",
+      "message": "MED-RENDER-002: 文档章节结构 sections 缺失，渲染中断（可控故障演练）",
+      "stack": "DocRenderError: MED-RENDER-002: 文档章节结构 sections 缺失，渲染中断（可控故障演练）\n    at L (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:68)\n    at Object.trigger (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:19171)\n    at w (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:7800)\n    at HTMLButtonElement.onclick (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:7194)\n    at <anonymous>:5:15\n    at <anonymous>:7:11"
+    },
+    {
+      "kind": "async",
+      "message": "MED-ASYNC-002: 异步诊断报告载荷缺少 kernelOk 字段，解析中断（可控故障演练）",
+      "stack": "ReportParseError: MED-ASYNC-002: 异步诊断报告载荷缺少 kernelOk 字段，解析中断（可控故障演练）\n    at V (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:1098)\n    at async w (http://127.0.0.1:4106/assets/index-CzJ1vxwe.js:14:7792)"
+    }
+  ]
+}

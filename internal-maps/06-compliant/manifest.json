@@ -1,0 +1,27 @@
+{
+  "scenarioId": "06-compliant",
+  "generatedAt": "2026-12-09T23:16:05.697Z",
+  "handling": "内部离线保管：仅供离线堆栈还原（tools/restore-stack.ts / verify-compliant.ts），严禁放入 dist 或任何公开静态目录",
+  "maps": [
+    {
+      "mapFile": "index-CzJ1vxwe.js.map",
+      "servedAsset": "assets/index-CzJ1vxwe.js",
+      "sources": [
+        "../../../../src/observability/error-capture.ts",
+        "../../../../src/data/documents.ts",
+        "../../../../src/features/diagnosis/diagnose.ts",
+        "../../../../src/features/docs/doc-renderer.ts",
+        "../../../../src/config/runtime.ts",
+        "../../../../src/features/diagnosis/report-loader.ts",
+        "../../../../src/config/scenario-meta.ts",
+        "../../../../packages/legacy-med-widget/dist/legacy-widget.js",
+        "../../../../src/features/warranty/serial.ts",
+        "../../../../src/ui/dom.ts",
+        "../../../../src/ui/error-panel.ts",
+        "../../../../src/ui/pages.ts",
+        "../../../../src/main.ts"
+      ],
+      "hasSourcesContent": true
+    }
+  ]
+}

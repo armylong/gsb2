@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-09T23:16:05.697Z",
+  "scenarios": [
+    {
+      "id": "01-public-map",
+      "title": "公开映射暴露",
+      "ok": true,
+      "outputs": {
+        "files": 4,
+        "maps": 1,
+        "bytes": 144516
+      }
+    },
+    {
+      "id": "02-inline-map",
+      "title": "内联编码映射暴露",
+      "ok": true,
+      "outputs": {
+        "files": 3,
+        "maps": 0,
+        "bytes": 175055
+      }
+    },
+    {
+      "id": "03-header-map",
+      "title": "响应头隐式指向映射",
+      "ok": true,
+      "outputs": {
+        "files": 4,
+        "maps": 1,
+        "bytes": 144479
+      }
+    },
+    {
+      "id": "04-dep-residual",
+      "title": "依赖残留与本机路径泄漏",
+      "ok": true,
+      "outputs": {
+        "files": 6,
+        "maps": 1,
+        "bytes": 57817
+      }
+    },
+    {
+      "id": "05-env-leak",
+      "title": "敏感环境变量误打包",
+      "ok": true,
+      "outputs": {
+        "files": 3,
+        "maps": 0,
+        "bytes": 53238
+      }
+    },
+    {
+      "id": "06-compliant",
+      "title": "严格隔离的生产合规版",
+      "ok": true,
+      "outputs": {
+        "files": 4,
+        "maps": 1,
+        "bytes": 144483
+      },
+      "finalized": {
+        "scenarioId": "06-compliant",
+        "distDir": "dist/scenarios/06-compliant",
+        "internalMapDir": "internal-maps/06-compliant",
+        "moved": [
+          {
+            "mapFile": "index-CzJ1vxwe.js.map",
+            "servedAsset": "assets/index-CzJ1vxwe.js",
+            "sources": [
+              "../../../../src/observability/error-capture.ts",
+              "../../../../src/data/documents.ts",
+              "../../../../src/features/diagnosis/diagnose.ts",
+              "../../../../src/features/docs/doc-renderer.ts",
+              "../../../../src/config/runtime.ts",
+              "../../../../src/features/diagnosis/report-loader.ts",
+              "../../../../src/config/scenario-meta.ts",
+              "../../../../packages/legacy-med-widget/dist/legacy-widget.js",
+              "../../../../src/features/warranty/serial.ts",
+              "../../../../src/ui/dom.ts",
+              "../../../../src/ui/error-panel.ts",
+              "../../../../src/ui/pages.ts",
+              "../../../../src/main.ts"
+            ],
+            "hasSourcesContent": true
+          }
+        ],
+        "distMapRemaining": [],
+        "referenceCommentsRemaining": []
+      }
+    }
+  ]
+}

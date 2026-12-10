@@ -1,0 +1,299 @@
+{
+  "pass": true,
+  "at": "2026-12-09T23:16:15.190Z",
+  "scenarioId": "06-compliant",
+  "mapPath": "internal-maps/06-compliant/index-CzJ1vxwe.js.map",
+  "sampleStackPath": "internal-maps/06-compliant/sample-captured-stack.txt",
+  "capturedStacksPath": "reports/captured-stacks.json",
+  "browser": "Chrome/158.0.8127.108",
+  "frameChecks": [
+    {
+      "kind": "diagnose",
+      "triggerCode": "MED-DIAG-001",
+      "sourceFile": "src/features/diagnosis/diagnose.ts",
+      "marker": "@audit-expect: diagnose-throw",
+      "markerLine": 23,
+      "expectedLine": 24,
+      "expectedColumn": 10,
+      "anchorToken": "new",
+      "sourceLine": "throw new DiagnosisEngineError(",
+      "rawFrames": [
+        {
+          "functionName": "z",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 1,
+          "column": 6769
+        },
+        {
+          "functionName": "_",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 1,
+          "column": 7251
+        },
+        {
+          "functionName": "Object.trigger",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 19053
+        },
+        {
+          "functionName": "w",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 7800
+        },
+        {
+          "functionName": "HTMLButtonElement.onclick",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 7020
+        },
+        {
+          "file": "<anonymous>",
+          "line": 5,
+          "column": 15
+        },
+        {
+          "file": "<anonymous>",
+          "line": 7,
+          "column": 11
+        }
+      ],
+      "allRestored": [
+        {
+          "originalFile": "src/features/diagnosis/diagnose.ts",
+          "line": 24,
+          "column": 10,
+          "name": "z",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/features/diagnosis/diagnose.ts",
+          "line": 65,
+          "column": 9,
+          "name": "runDiagnosisEngine",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/main.ts",
+          "line": 104,
+          "column": 10,
+          "name": "diagnoseFault",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/ui/error-panel.ts",
+          "line": 130,
+          "column": 14,
+          "name": "w",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/ui/error-panel.ts",
+          "line": 97,
+          "column": 87,
+          "name": "dispatchTrigger",
+          "mapped": true
+        },
+        {
+          "mapped": false
+        },
+        {
+          "mapped": false
+        }
+      ],
+      "lineMatch": true,
+      "columnMatch": true,
+      "pass": true,
+      "detail": "堆栈帧精确还原到 src/features/diagnosis/diagnose.ts:24:10，与源码锚点（new 关键字，第 24 行第 10 列）完全一致",
+      "restoredThrowFrame": {
+        "generated": "index-CzJ1vxwe.js",
+        "generatedLine": 1,
+        "generatedColumn": 6769,
+        "originalFile": "src/features/diagnosis/diagnose.ts",
+        "originalLine": 24,
+        "originalColumn": 10
+      }
+    },
+    {
+      "kind": "render",
+      "triggerCode": "MED-RENDER-002",
+      "sourceFile": "src/features/docs/doc-renderer.ts",
+      "marker": "@audit-expect: render-throw",
+      "markerLine": 88,
+      "expectedLine": 89,
+      "expectedColumn": 10,
+      "anchorToken": "new",
+      "sourceLine": "throw new DocRenderError(",
+      "rawFrames": [
+        {
+          "functionName": "L",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 68
+        },
+        {
+          "functionName": "Object.trigger",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 19171
+        },
+        {
+          "functionName": "w",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 7800
+        },
+        {
+          "functionName": "HTMLButtonElement.onclick",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 7194
+        },
+        {
+          "file": "<anonymous>",
+          "line": 5,
+          "column": 15
+        },
+        {
+          "file": "<anonymous>",
+          "line": 7,
+          "column": 11
+        }
+      ],
+      "allRestored": [
+        {
+          "originalFile": "src/features/docs/doc-renderer.ts",
+          "line": 89,
+          "column": 10,
+          "name": "L",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/main.ts",
+          "line": 114,
+          "column": 10,
+          "name": "renderDocumentDetail",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/ui/error-panel.ts",
+          "line": 130,
+          "column": 14,
+          "name": "w",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/ui/error-panel.ts",
+          "line": 102,
+          "column": 85,
+          "name": "dispatchTrigger",
+          "mapped": true
+        },
+        {
+          "mapped": false
+        },
+        {
+          "mapped": false
+        }
+      ],
+      "lineMatch": true,
+      "columnMatch": true,
+      "pass": true,
+      "detail": "堆栈帧精确还原到 src/features/docs/doc-renderer.ts:89:10，与源码锚点（new 关键字，第 89 行第 10 列）完全一致",
+      "restoredThrowFrame": {
+        "generated": "index-CzJ1vxwe.js",
+        "generatedLine": 14,
+        "generatedColumn": 68,
+        "originalFile": "src/features/docs/doc-renderer.ts",
+        "originalLine": 89,
+        "originalColumn": 10
+      }
+    },
+    {
+      "kind": "async",
+      "triggerCode": "MED-ASYNC-002",
+      "sourceFile": "src/features/diagnosis/report-loader.ts",
+      "marker": "@audit-expect: async-report-throw",
+      "markerLine": 43,
+      "expectedLine": 44,
+      "expectedColumn": 10,
+      "anchorToken": "new",
+      "sourceLine": "throw new ReportParseError(",
+      "rawFrames": [
+        {
+          "functionName": "V",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 1098
+        },
+        {
+          "functionName": "w",
+          "file": "http://127.0.0.1:4106/assets/index-CzJ1vxwe.js",
+          "line": 14,
+          "column": 7792
+        }
+      ],
+      "allRestored": [
+        {
+          "originalFile": "src/features/diagnosis/report-loader.ts",
+          "line": 44,
+          "column": 10,
+          "name": "V",
+          "mapped": true
+        },
+        {
+          "originalFile": "src/ui/error-panel.ts",
+          "line": 130,
+          "column": 4,
+          "name": "w",
+          "mapped": true
+        }
+      ],
+      "lineMatch": true,
+      "columnMatch": true,
+      "pass": true,
+      "detail": "堆栈帧精确还原到 src/features/diagnosis/report-loader.ts:44:10，与源码锚点（new 关键字，第 44 行第 10 列）完全一致",
+      "restoredThrowFrame": {
+        "generated": "index-CzJ1vxwe.js",
+        "generatedLine": 14,
+        "generatedColumn": 1098,
+        "originalFile": "src/features/diagnosis/report-loader.ts",
+        "originalLine": 44,
+        "originalColumn": 10
+      }
+    }
+  ],
+  "networkChecks": [
+    {
+      "id": "no-map-request",
+      "label": "浏览器网络中无成功的 .map 请求",
+      "pass": true,
+      "detail": "共 0 个 .map 请求（合规版 map 已移走，均 404）"
+    },
+    {
+      "id": "no-map-header",
+      "label": "响应头无 SourceMap/X-SourceMap 隐式指向",
+      "pass": true,
+      "detail": "所有响应均未下发映射头"
+    },
+    {
+      "id": "no-directive-in-body",
+      "label": "浏览器收到的脚本响应体无 sourceMappingURL 指令",
+      "pass": true,
+      "detail": "脚本响应体干净"
+    },
+    {
+      "id": "no-secret-in-body",
+      "label": "浏览器收到的脚本响应体无敏感密钥",
+      "pass": true,
+      "detail": "未检出密钥"
+    },
+    {
+      "id": "scenario-badge",
+      "label": "浏览器实际加载的是 06-compliant 构建",
+      "pass": true,
+      "detail": "getScenarioId() = 06-compliant；浏览器 Chrome/158.0.8127.108"
+    }
+  ]
+}

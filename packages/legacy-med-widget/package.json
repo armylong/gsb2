@@ -1,0 +1,13 @@
+{
+  "name": "@med/legacy-widget",
+  "version": "1.4.2",
+  "description": "康泰售后体系遗留的设备序列号格式化组件（旧版 SDK，仍被保修查询页引用）",
+  "type": "module",
+  "main": "dist/legacy-widget.js",
+  "types": "dist/legacy-widget.d.ts",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "private": true
+}

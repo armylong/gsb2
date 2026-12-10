@@ -1,0 +1,32 @@
+{
+  "name": "med-aftersales-leak-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "医疗器械售后文档前端站：Vite 多场景源码/配置泄漏故障对照、离线审计与堆栈还原工程",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:vendor": "node packages/legacy-med-widget/scripts/build.mjs",
+    "build:all": "npm run build:vendor && tsx scripts/build-all.ts",
+    "build:06": "vite build --config scenarios/06-compliant/vite.config.ts && tsx tools/finalize-internal-maps.ts",
+    "audit": "tsx audit/cli.ts",
+    "audit:static": "tsx audit/cli.ts --mode static",
+    "audit:live": "tsx audit/cli.ts --mode live",
+    "dashboard": "tsx audit/dashboard.ts",
+    "serve": "tsx tools/serve-dist.ts",
+    "serve:06": "tsx tools/serve-dist.ts --scenario 06-compliant --profile strict --port 4106",
+    "verify:stack": "tsx tools/verify-compliant.ts",
+    "check:coverage": "tsx tools/check-coverage.ts",
+    "check:coverage:report": "tsx tools/check-coverage.ts --from-report",
+    "restore": "tsx tools/restore-stack.ts --sample",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist internal-maps reports"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "source-map-js": "^1.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}
