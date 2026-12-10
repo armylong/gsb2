@@ -1,0 +1,261 @@
+{
+  "mode": "quick",
+  "elapsed_sec": 0.26,
+  "metrics": {
+    "quick_pack_sec": 0.01,
+    "quick_peak_rss_bytes": 1835008
+  },
+  "checks": [
+    {
+      "name": "pack 清单打包成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "list --json 可解析",
+      "ok": true,
+      "detail": "description_encoding\":0,\"description_bytes\":0,\"extra_bytes\":0,\"blob_ref\":5,\"size\":2345,\"sha256\":\"c5dba0730f2a9172ff9a4ee478c49541100e6c1e8f7308446c8e833a8682c41e\"}]}]}],\"report_count\":5,\"version_count\":6,\"attachment_count\":12,\"logical_bytes\":1534813,\"distinct_bytes\":733579,\"peak_rss_bytes\":1867776}\n"
+    },
+    {
+      "name": "目录计数 5 报告/6 版本/12 附件",
+      "ok": true,
+      "detail": "{'report_count': 5, 'version_count': 6, 'attachment_count': 12}"
+    },
+    {
+      "name": "内容去重为 6 个 Blob(同内容/空内容合并)",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "逻辑字节=源附件总量且去重后显著更小",
+      "ok": true,
+      "detail": "logical=1534813 distinct=733579"
+    },
+    {
+      "name": "export-all 成功(干净包)",
+      "ok": true,
+      "detail": "{\"ok\":true,\"package\":\"/Users/zhangzelong/works/gsb2/tasks/50128/repo/tmp/acceptance/quick/base.rpack\",\"out_dir\":\"/Users/zhangzelong/works/gsb2/tasks/50128/repo/tmp/acceptance/quick/export-all\",\"exported_files\":12,\"exported_bytes\":1534813,\"failed_versions\":[],\"affected_scope\":[],\"peak_rss_bytes\":3096576}\n"
+    },
+    {
+      "name": "catalog.json 已写出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全量导出 12 条逻辑记录字节归属全部与源一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "特殊附件名被安全转义且未逃出导出目录",
+      "ok": true,
+      "detail": "escaped=[] files=['_version.json', '_.._escape.png', 'a_b_c.png']"
+    },
+    {
+      "name": "UTF-8 可选说明随附件导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改名0后 R-UV/v1 紫外图字节归属(旧版)",
+      "ok": true,
+      "detail": "got=2f6abf8cb57a want=2f6abf8cb57a"
+    },
+    {
+      "name": "改名0后 R-UV/v2 紫外图字节归属(新版)",
+      "ok": true,
+      "detail": "got=42524ffa35eb want=42524ffa35eb"
+    },
+    {
+      "name": "改名0后旧版 GBK 说明原始字节+编码标签保留",
+      "ok": true,
+      "detail": "raw=b'\\xd7\\xcf\\xcd\\xe2\\xb9\\xe2\\xc6\\xd7\\xbe\\xc9\\xb0\\xe6\\xcb\\xb5\\xc3\\xf7' enc=1"
+    },
+    {
+      "name": "改名0轮后整包校验通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改名1后 R-UV/v1 紫外图字节归属(旧版)",
+      "ok": true,
+      "detail": "got=2f6abf8cb57a want=2f6abf8cb57a"
+    },
+    {
+      "name": "改名1后 R-UV/v2 紫外图字节归属(新版)",
+      "ok": true,
+      "detail": "got=42524ffa35eb want=42524ffa35eb"
+    },
+    {
+      "name": "改名1后旧版 GBK 说明原始字节+编码标签保留",
+      "ok": true,
+      "detail": "raw=b'\\xd7\\xcf\\xcd\\xe2\\xb9\\xe2\\xc6\\xd7\\xbe\\xc9\\xb0\\xe6\\xcb\\xb5\\xc3\\xf7' enc=1"
+    },
+    {
+      "name": "改名1轮后整包校验通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改名2后 R-UV/v1 紫外图字节归属(旧版)",
+      "ok": true,
+      "detail": "got=2f6abf8cb57a want=2f6abf8cb57a"
+    },
+    {
+      "name": "改名2后 R-UV/v2 紫外图字节归属(新版)",
+      "ok": true,
+      "detail": "got=42524ffa35eb want=42524ffa35eb"
+    },
+    {
+      "name": "改名2后旧版 GBK 说明原始字节+编码标签保留",
+      "ok": true,
+      "detail": "raw=b'\\xd7\\xcf\\xcd\\xe2\\xb9\\xe2\\xc6\\xd7\\xbe\\xc9\\xb0\\xe6\\xcb\\xb5\\xc3\\xf7' enc=1"
+    },
+    {
+      "name": "改名2轮后整包校验通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改名3后 R-UV/v1 紫外图字节归属(旧版)",
+      "ok": true,
+      "detail": "got=2f6abf8cb57a want=2f6abf8cb57a"
+    },
+    {
+      "name": "改名3后 R-UV/v2 紫外图字节归属(新版)",
+      "ok": true,
+      "detail": "got=42524ffa35eb want=42524ffa35eb"
+    },
+    {
+      "name": "改名3后旧版 GBK 说明原始字节+编码标签保留",
+      "ok": true,
+      "detail": "raw=b'\\xd7\\xcf\\xcd\\xe2\\xb9\\xe2\\xc6\\xd7\\xbe\\xc9\\xb0\\xe6\\xcb\\xb5\\xc3\\xf7' enc=1"
+    },
+    {
+      "name": "改名3轮后整包校验通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改名4后 R-UV/v1 紫外图字节归属(旧版)",
+      "ok": true,
+      "detail": "got=2f6abf8cb57a want=2f6abf8cb57a"
+    },
+    {
+      "name": "改名4后 R-UV/v2 紫外图字节归属(新版)",
+      "ok": true,
+      "detail": "got=42524ffa35eb want=42524ffa35eb"
+    },
+    {
+      "name": "改名4后旧版 GBK 说明原始字节+编码标签保留",
+      "ok": true,
+      "detail": "raw=b'\\xd7\\xcf\\xcd\\xe2\\xb9\\xe2\\xc6\\xd7\\xbe\\xc9\\xb0\\xe6\\xcb\\xb5\\xc3\\xf7' enc=1"
+    },
+    {
+      "name": "改名4轮后整包校验通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改名生效且报告 id/计数不变",
+      "ok": true,
+      "detail": "{'R-UV': '紫外报告-c4', 'R-DIAG': '说明图复用报告', 'R-OTHER': '跨报告同名', 'R-EMPTY': '空报告-c4', 'R-WEIRD': '怪文件名报告'}"
+    },
+    {
+      "name": "损坏包 verify 退出码 2 且 JSON 标记 ok=false",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "name": "损坏 1 个共享 Blob 且精确指出 3 条受影响记录",
+      "ok": true,
+      "detail": "scope=[('R-DIAG', 'v1', '说明图.svg'), ('R-UV', 'v1', '说明图.svg'), ('R-UV', 'v2', '说明图.svg')]"
+    },
+    {
+      "name": "受影响版本导出退出码 2(不静默成功)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同版本未损坏的新紫外图与空附件仍正确导出",
+      "ok": true,
+      "detail": "{'紫外图.png': '42524ffa35eb02486b9ea2c7e958a36093b8fc3ea063cfd0bb2cf6d0fe8f7f0f', '说明图.svg': None, '空附件.txt': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}"
+    },
+    {
+      "name": "导出失败清单点名坏附件并给出全部跨报告受影响范围",
+      "ok": true,
+      "detail": "failed={'说明图.svg'} scope=[('R-DIAG', 'v1', '说明图.svg'), ('R-UV', 'v1', '说明图.svg'), ('R-UV', 'v2', '说明图.svg')]"
+    },
+    {
+      "name": "无关报告 R-OTHER 在损坏后仍可完整导出且字节正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "直接依赖损坏 Blob 的 R-DIAG 导出明确失败(码 2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "垃圾文件 -> bad_magic 退出码 3",
+      "ok": true,
+      "detail": "{\"ok\":false,\"error\":{\"code\":\"bad_magic\",\"message\":\"[bad_magic] 文件头魔数不是 RPAKPAC1，不是 rpack 报告附件包\"}}\n"
+    },
+    {
+      "name": "截断到 0 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=header_truncated"
+    },
+    {
+      "name": "截断到 32 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=header_truncated"
+    },
+    {
+      "name": "截断到 63 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=header_truncated"
+    },
+    {
+      "name": "截断到 64 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=index_truncated"
+    },
+    {
+      "name": "截断到 100 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=index_truncated"
+    },
+    {
+      "name": "截断到 734003 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=index_truncated"
+    },
+    {
+      "name": "截断到 734007 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=index_truncated"
+    },
+    {
+      "name": "截断到 735111 字节给出明确索引/头失败(rc=3)",
+      "ok": true,
+      "detail": "rc=3 code=index_truncated"
+    },
+    {
+      "name": "索引区翻字节 -> index_crc 退出码 3",
+      "ok": true,
+      "detail": "{\"ok\":false,\"error\":{\"code\":\"index_crc\",\"message\":\"[index_crc] 索引 CRC32 不匹配: 头部记录 3102574105, 实际计算 906452561 (索引可能已损坏或被截断改写)\"}}\n"
+    },
+    {
+      "name": "魔数破坏 -> bad_magic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quick 读取峰值 RSS 远低于 96MiB",
+      "ok": true,
+      "detail": "1835008"
+    }
+  ],
+  "all_ok": true
+}

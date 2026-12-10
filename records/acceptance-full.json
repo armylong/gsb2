@@ -1,0 +1,96 @@
+{
+  "mode": "full",
+  "elapsed_sec": 42.28,
+  "metrics": {
+    "reference_logical_bytes": 2147483456,
+    "reference_logical_gib": 2.0,
+    "duplicate_content_byte_ratio": 0.8,
+    "attachment_records": 32004,
+    "full_pack_sec": 23.1,
+    "package_bytes": 433755312,
+    "package_mib": 413.7,
+    "package_ratio_vs_logical": 0.202,
+    "distinct_bytes": 431233424,
+    "blob_count": 8028,
+    "cli_peak_rss_bytes_info": 9814016,
+    "time_l_rss_verify_bytes": 12009472,
+    "full_verify_sec": null,
+    "export_large_version_sec": 0.4,
+    "time_l_rss_export_large_bytes": 11010048,
+    "cli_peak_rss_bytes_export": 10960896,
+    "full_elapsed_sec": 42.3
+  },
+  "checks": [
+    {
+      "name": "2GiB 规模打包成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "生成包大小 <= 原附件总量 40%",
+      "ok": true,
+      "detail": "pkg=413.7 MiB ratio=0.202 (上限 0.40)"
+    },
+    {
+      "name": "info 统计可读且逻辑字节与构造一致",
+      "ok": true,
+      "detail": "info=0"
+    },
+    {
+      "name": "info 进程峰值 RSS <= 96MiB",
+      "ok": true,
+      "detail": "9.4 MiB"
+    },
+    {
+      "name": "2GiB 包全量校验通过(8028 Blob)",
+      "ok": true,
+      "detail": "rc=0 damaged=0"
+    },
+    {
+      "name": "verify 流式遍历峰值 RSS <= 96MiB(time -l 独立测量)",
+      "ok": true,
+      "detail": "11.453125 MiB"
+    },
+    {
+      "name": "含 64MiB 紫外大图的指定版本导出成功",
+      "ok": true,
+      "detail": "{\"ok\":true,\"package\":\"/Users/zhangzelong/works/gsb2/tasks/50128/repo/tmp/acceptance/full/full.rpack\",\"out_dir\":\"/Users/zhangzelong/works/gsb2/tasks/50128/repo/tmp/acceptance/full/sample/R000-v0-json\",\"exported_files\":5,\"exported_bytes\":67343745,\"failed_versions\":[],\"affected_scope\":[],\"peak_rss_bytes\":10960896}\n"
+    },
+    {
+      "name": "大图导出峰值 RSS <= 96MiB(time -l)",
+      "ok": true,
+      "detail": "10.5 MiB"
+    },
+    {
+      "name": "64MiB 大图版本导出字节与构造真值一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "随机 16 个版本(约 64 条记录)导出字节全部一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "规模损坏: 仅 1 个 Blob 受损",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "name": "规模损坏: 受影响记录数与共享引用数精确相等",
+      "ok": true,
+      "detail": "actual=1000 expected=1000"
+    },
+    {
+      "name": "规模损坏下无关版本仍可导出",
+      "ok": true,
+      "detail": "R000/v01"
+    },
+    {
+      "name": "规模损坏下受影响版本明确失败(rc=2)且作用域覆盖全部引用",
+      "ok": true,
+      "detail": "rc=2 scope=1000"
+    }
+  ],
+  "all_ok": true
+}

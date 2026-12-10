@@ -42,3 +42,9 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- rpack 构建/验收运行期产物 ----
+build-cmake/
+cmake-build-*/
+tmp/
+*.part
