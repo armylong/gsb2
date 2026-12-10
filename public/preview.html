@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- No scripts execute here, and nothing may connect out. The frame is
+         sandboxed without allow-scripts by the parent as well. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline' data:; font-src data:; script-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      #preview-root {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      #preview-root {
+        overflow: auto;
+        place-items: start center;
+      }
+      #preview-root svg {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+        background: #fff;
+      }
+      #preview-root img {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preview-root"></div>
+    <script src="/preview.js"></script>
+  </body>
+</html>

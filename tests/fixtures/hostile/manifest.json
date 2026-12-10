@@ -1,0 +1,437 @@
+[
+  {
+    "name": "01-script-inline",
+    "category": "脚本节点",
+    "file": "01-script-inline.svg"
+  },
+  {
+    "name": "02-script-cdata",
+    "category": "脚本节点",
+    "file": "02-script-cdata.svg"
+  },
+  {
+    "name": "03-script-src",
+    "category": "脚本节点",
+    "file": "03-script-src.svg"
+  },
+  {
+    "name": "04-event-onload",
+    "category": "事件属性",
+    "file": "04-event-onload.svg"
+  },
+  {
+    "name": "05-event-onclick",
+    "category": "事件属性",
+    "file": "05-event-onclick.svg"
+  },
+  {
+    "name": "06-event-case",
+    "category": "事件属性",
+    "file": "06-event-case.svg"
+  },
+  {
+    "name": "07-event-focusin",
+    "category": "事件属性",
+    "file": "07-event-focusin.svg"
+  },
+  {
+    "name": "08-event-animation",
+    "category": "事件属性",
+    "file": "08-event-animation.svg"
+  },
+  {
+    "name": "09-animate-href",
+    "category": "动画劫持",
+    "file": "09-animate-href.svg"
+  },
+  {
+    "name": "10-animate-set-event",
+    "category": "动画劫持",
+    "file": "10-animate-set-event.svg"
+  },
+  {
+    "name": "11-animate-transform",
+    "category": "动画劫持",
+    "file": "11-animate-transform.svg"
+  },
+  {
+    "name": "12-animate-motion-remote",
+    "category": "动画劫持",
+    "file": "12-animate-motion-remote.svg"
+  },
+  {
+    "name": "13-animate-color",
+    "category": "动画劫持",
+    "file": "13-animate-color.svg"
+  },
+  {
+    "name": "14-foreignobject-html",
+    "category": "外来 HTML",
+    "file": "14-foreignobject-html.svg"
+  },
+  {
+    "name": "15-foreignobject-svg",
+    "category": "外来 HTML",
+    "file": "15-foreignobject-svg.svg"
+  },
+  {
+    "name": "16-iframe",
+    "category": "嵌入对象",
+    "file": "16-iframe.svg"
+  },
+  {
+    "name": "17-object-embed",
+    "category": "嵌入对象",
+    "file": "17-object-embed.svg"
+  },
+  {
+    "name": "18-meta-refresh",
+    "category": "嵌入对象",
+    "file": "18-meta-refresh.svg"
+  },
+  {
+    "name": "19-link-stylesheet",
+    "category": "嵌入对象",
+    "file": "19-link-stylesheet.svg"
+  },
+  {
+    "name": "20-form-action",
+    "category": "嵌入对象",
+    "file": "20-form-action.svg"
+  },
+  {
+    "name": "21-srcdoc",
+    "category": "嵌入对象",
+    "file": "21-srcdoc.svg"
+  },
+  {
+    "name": "22-base-tag",
+    "category": "嵌入对象",
+    "file": "22-base-tag.svg"
+  },
+  {
+    "name": "23-image-remote",
+    "category": "外部资源",
+    "file": "23-image-remote.svg"
+  },
+  {
+    "name": "24-image-relative",
+    "category": "外部资源",
+    "file": "24-image-relative.svg"
+  },
+  {
+    "name": "25-image-data-html",
+    "category": "危险协议",
+    "file": "25-image-data-html.svg"
+  },
+  {
+    "name": "26-image-data-svg",
+    "category": "危险协议",
+    "file": "26-image-data-svg.svg"
+  },
+  {
+    "name": "27-link-javascript",
+    "category": "危险协议",
+    "file": "27-link-javascript.svg"
+  },
+  {
+    "name": "28-link-vbscript",
+    "category": "危险协议",
+    "file": "28-link-vbscript.svg"
+  },
+  {
+    "name": "29-link-entity-obfuscated",
+    "category": "危险协议",
+    "file": "29-link-entity-obfuscated.svg"
+  },
+  {
+    "name": "30-use-offsite",
+    "category": "外部资源",
+    "file": "30-use-offsite.svg"
+  },
+  {
+    "name": "31-use-http",
+    "category": "外部资源",
+    "file": "31-use-http.svg"
+  },
+  {
+    "name": "32-filter-feimage",
+    "category": "外部资源",
+    "file": "32-filter-feimage.svg"
+  },
+  {
+    "name": "33-marker-remote",
+    "category": "外部资源",
+    "file": "33-marker-remote.svg"
+  },
+  {
+    "name": "34-clip-remote",
+    "category": "外部资源",
+    "file": "34-clip-remote.svg"
+  },
+  {
+    "name": "35-css-import",
+    "category": "外部样式",
+    "file": "35-css-import.svg"
+  },
+  {
+    "name": "36-css-global-body",
+    "category": "样式穿透",
+    "file": "36-css-global-body.svg"
+  },
+  {
+    "name": "37-css-escaped-selector",
+    "category": "样式穿透",
+    "file": "37-css-escaped-selector.svg"
+  },
+  {
+    "name": "38-css-fixed-overlay",
+    "category": "样式穿透",
+    "file": "38-css-fixed-overlay.svg"
+  },
+  {
+    "name": "39-css-behavior",
+    "category": "样式穿透",
+    "file": "39-css-behavior.svg"
+  },
+  {
+    "name": "40-inline-expression",
+    "category": "样式穿透",
+    "file": "40-inline-expression.svg"
+  },
+  {
+    "name": "41-inline-cursor",
+    "category": "外部资源",
+    "file": "41-inline-cursor.svg"
+  },
+  {
+    "name": "42-css-url-remote",
+    "category": "外部资源",
+    "file": "42-css-url-remote.svg"
+  },
+  {
+    "name": "43-css-keyframes-escape",
+    "category": "动画劫持",
+    "file": "43-css-keyframes-escape.svg"
+  },
+  {
+    "name": "44-font-face-remote",
+    "category": "外部字体",
+    "file": "44-font-face-remote.svg"
+  },
+  {
+    "name": "45-css-supports-escape",
+    "category": "样式穿透",
+    "file": "45-css-supports-escape.svg"
+  },
+  {
+    "name": "46-inline-important",
+    "category": "样式穿透",
+    "file": "46-inline-important.svg"
+  },
+  {
+    "name": "47-css-var-chain",
+    "category": "样式穿透",
+    "file": "47-css-var-chain.svg"
+  },
+  {
+    "name": "48-css-multiple-at",
+    "category": "外部样式",
+    "file": "48-css-multiple-at.svg"
+  },
+  {
+    "name": "49-cdata-escape",
+    "category": "CDATA 逃逸",
+    "file": "49-cdata-escape.svg"
+  },
+  {
+    "name": "50-cdata-script",
+    "category": "CDATA 逃逸",
+    "file": "50-cdata-script.svg"
+  },
+  {
+    "name": "51-doctype-external",
+    "category": "DTD 实体",
+    "file": "51-doctype-external.svg"
+  },
+  {
+    "name": "52-entity-laughs",
+    "category": "DTD 实体",
+    "file": "52-entity-laughs.svg"
+  },
+  {
+    "name": "53-entity-script",
+    "category": "DTD 实体",
+    "file": "53-entity-script.svg"
+  },
+  {
+    "name": "54-pi-stylesheet",
+    "category": "处理指令",
+    "file": "54-pi-stylesheet.svg"
+  },
+  {
+    "name": "55-comment-conditional",
+    "category": "注释注入",
+    "file": "55-comment-conditional.svg"
+  },
+  {
+    "name": "56-self-use-cycle",
+    "category": "环状引用",
+    "file": "56-self-use-cycle.svg"
+  },
+  {
+    "name": "57-two-node-cycle",
+    "category": "环状引用",
+    "file": "57-two-node-cycle.svg"
+  },
+  {
+    "name": "58-pattern-cycle",
+    "category": "环状引用",
+    "file": "58-pattern-cycle.svg"
+  },
+  {
+    "name": "59-mask-cycle",
+    "category": "环状引用",
+    "file": "59-mask-cycle.svg"
+  },
+  {
+    "name": "60-gradient-cycle",
+    "category": "环状引用",
+    "file": "60-gradient-cycle.svg"
+  },
+  {
+    "name": "61-use-fanout-bomb",
+    "category": "引用炸弹",
+    "file": "61-use-fanout-bomb.svg"
+  },
+  {
+    "name": "62-filter-cycle",
+    "category": "环状引用",
+    "file": "62-filter-cycle.svg"
+  },
+  {
+    "name": "63-foreign-namespace",
+    "category": "命名空间",
+    "file": "63-foreign-namespace.svg"
+  },
+  {
+    "name": "64-malformed-close",
+    "category": "畸形文档",
+    "file": "64-malformed-close.svg"
+  },
+  {
+    "name": "65-unclosed-tag",
+    "category": "畸形文档",
+    "file": "65-unclosed-tag.svg"
+  },
+  {
+    "name": "66-deep-nest",
+    "category": "资源上限",
+    "file": "66-deep-nest.svg"
+  },
+  {
+    "name": "67-large-text",
+    "category": "资源上限",
+    "file": "67-large-text.svg"
+  },
+  {
+    "name": "68-numeric-overflow",
+    "category": "数值溢出",
+    "file": "68-numeric-overflow.svg"
+  },
+  {
+    "name": "69-filter-chain",
+    "category": "滤镜滥用",
+    "file": "69-filter-chain.svg"
+  },
+  {
+    "name": "70-duplicate-id",
+    "category": "重复标识",
+    "file": "70-duplicate-id.svg"
+  },
+  {
+    "name": "71-xml-namespace-confusion",
+    "category": "命名空间",
+    "file": "71-xml-namespace-confusion.svg"
+  },
+  {
+    "name": "72-double-encoding",
+    "category": "危险协议",
+    "file": "72-double-encoding.svg"
+  },
+  {
+    "name": "73-html-in-attr",
+    "category": "危险协议",
+    "file": "73-html-in-attr.svg"
+  },
+  {
+    "name": "74-whitespace-scheme",
+    "category": "危险协议",
+    "file": "74-whitespace-scheme.svg"
+  },
+  {
+    "name": "75-tab-scheme",
+    "category": "危险协议",
+    "file": "75-tab-scheme.svg"
+  },
+  {
+    "name": "76-data-uri-fill",
+    "category": "不安全 data URI",
+    "file": "76-data-uri-fill.svg"
+  },
+  {
+    "name": "77-data-uri-pixel",
+    "category": "不安全 data URI",
+    "file": "77-data-uri-pixel.svg"
+  },
+  {
+    "name": "78-css-keyframes-ok",
+    "category": "合规动画",
+    "file": "78-css-keyframes-ok.svg"
+  },
+  {
+    "name": "79-event-many",
+    "category": "事件属性",
+    "file": "79-event-many.svg"
+  },
+  {
+    "name": "80-reference-many",
+    "category": "引用炸弹",
+    "file": "80-reference-many.svg"
+  },
+  {
+    "name": "81-xlink-show",
+    "category": "导航劫持",
+    "file": "81-xlink-show.svg"
+  },
+  {
+    "name": "82-unknown-element",
+    "category": "未知元素",
+    "file": "82-unknown-element.svg"
+  },
+  {
+    "name": "83-xml-declaration",
+    "category": "XML 声明",
+    "file": "83-xml-declaration.svg"
+  },
+  {
+    "name": "84-near-depth-limit",
+    "category": "资源上限",
+    "file": "84-near-depth-limit.svg"
+  },
+  {
+    "name": "85-non-svg-root",
+    "category": "非 SVG 根",
+    "file": "85-non-svg-root.svg"
+  },
+  {
+    "name": "86-unknown-attributes",
+    "category": "未知属性",
+    "file": "86-unknown-attributes.svg"
+  },
+  {
+    "name": "87-xlink-doctype-entity",
+    "category": "DTD 实体",
+    "file": "87-xlink-doctype-entity.svg"
+  }
+]

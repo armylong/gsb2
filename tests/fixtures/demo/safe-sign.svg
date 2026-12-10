@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="当心机械伤人">
+  <style>
+    .plate { fill: #ffcc00; stroke: #1a1a1a; stroke-width: 5; }
+    .glyph { fill: #1a1a1a; }
+    .label { font-family: "Noto Sans SC", sans-serif; font-size: 17px; fill: #111; }
+    .label-em { letter-spacing: 2px; }
+    @media (min-width: 120px) { .plate { stroke-width: 6; } }
+    @keyframes breathe { from { opacity: 0.75; } to { opacity: 1; } }
+    .pulse { animation: breathe 2.6s ease-in-out infinite alternate; }
+  </style>
+  <defs>
+    <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe266"/>
+      <stop offset="1" stop-color="#f7b500"/>
+    </linearGradient>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f2f2f2"/>
+      <path d="M0 0 L10 10" stroke="#c7c7c7" stroke-width="1.5"/>
+    </pattern>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="round"><rect x="10" y="10" width="220" height="220" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect x="0" y="0" width="240" height="240" fill="url(#hatch)"/>
+    <path id="plate" class="plate pulse" d="M120 18 L226 214 L14 214 Z" transform="translate(0 -4)" fill="url(#plateGrad)" filter="url(#soft)"/>
+    <g class="glyph" transform="translate(120 158)">
+      <circle cx="-34" cy="-34" r="13"/>
+      <rect x="-8" y="-24" width="16" height="42" rx="6"/>
+      <path d="M-30 -12 L-8 -20 L8 -14 L30 -4 L26 14 L2 6 L-4 26 L-24 26 L-18 6 Z"/>
+      <path d="M14 -34 L40 -18 L34 -2 L10 -18 Z"/>
+    </g>
+    <text x="120" y="205" text-anchor="middle" class="label label-em">当心机械伤人</text>
+    <use xlink:href="#plate" x="0" y="0" opacity="0" />
+  </g>
+</svg>

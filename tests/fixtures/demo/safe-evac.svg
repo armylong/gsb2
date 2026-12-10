@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <style>
+    .bg { fill: #1b7f3b; }
+    .arrow { fill: #ffffff; }
+    .txt { fill: #ffffff; font-family: sans-serif; font-size: 16px; letter-spacing: 1px; }
+    #route { stroke: #ffe066; stroke-width: 4; stroke-dasharray: 8 6; fill: none; }
+  </style>
+  <rect class="bg" x="0" y="0" width="240" height="160"/>
+  <path id="route" d="M18 118 H 96 Q 118 118 118 96 V 48 H 176"/>
+  <path class="arrow" d="M170 32 L206 48 L170 64 Z"/>
+  <circle cx="34" cy="52" r="10" fill="#fff"/>
+  <path d="M34 64 L34 92 M34 74 L52 80 M34 76 L18 84 M34 92 L24 112 M34 92 L46 112" stroke="#fff" stroke-width="3" fill="none"/>
+  <text class="txt" x="18" y="146">疏散通道 · EVACUATION</text>
+</svg>
