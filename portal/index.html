@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>档案室借阅凭证 CSP 严格策略工程 · 门户</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal/portal.css">
+</head>
+<body>
+  <header class="portal-hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Content Security Policy · 零放宽项 · 全链路闭环</p>
+      <h1>档案室借阅凭证单页应用<br><span class="hero-accent">严格 CSP 合规重构工程</span></h1>
+      <p class="hero-desc">
+        同一套业务（查询 / 排序 / 模板导出 / 异步按需模块 / 打印版式切换）的两种构建对照：
+        老旧产物在严格策略下全面冲突瘫痪，合规重构版在真实浏览器中零违规流畅运行；
+        本地服务下发严格 CSP 并收集违规报告，静态检查器发版前拦截残留执行点，审计台完成收集—分类—处置闭环。
+      </p>
+      <div class="hero-actions">
+        <a class="portal-btn primary" href="/app/">进入合规重构版 →</a>
+        <a class="portal-btn danger" href="/legacy/">查看老旧冲突版</a>
+        <a class="portal-btn" href="/audit/">违规审计台</a>
+      </div>
+      <p class="hero-policy" id="policy-line">策略加载中…</p>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <section class="card-grid">
+      <article class="portal-card card-app">
+        <h2>① 合规重构构建</h2>
+        <p>TypeScript + esbuild 分包，外部 ES Module 与外部 CSS；查询、排序、CSV 模板导出、统计看板动态 import、标准/紧凑打印版式全部在严格 CSP 下运行。</p>
+        <ul>
+          <li>script-src 'self' / style-src 'self'，无 unsafe-inline / unsafe-eval</li>
+          <li>业务交互真实浏览器零 CSP 违规</li>
+          <li>内置可控注入演练实验室，攻击被彻底阻断并留痕</li>
+        </ul>
+        <a class="card-link" href="/app/" data-testid="portal-link-app">打开 /app/</a>
+      </article>
+
+      <article class="portal-card card-legacy">
+        <h2>② 老旧问题构建</h2>
+        <p>刻意保留 2010 年代老旧产物形态：内联引导脚本、onclick 事件、&lt;style&gt; 与 style 属性、new Function 模板、动态脚本注入与违规外联。</p>
+        <ul>
+          <li>六类冲突在严格 CSP 下稳定复现并上报</li>
+          <li>内联脚本被拦 → 查询/排序/导出/切换瘫痪</li>
+          <li>页面内冲突自检日志实时显示拦截事件</li>
+        </ul>
+        <a class="card-link" href="/legacy/" data-testid="portal-link-legacy">打开 /legacy/</a>
+      </article>
+
+      <article class="portal-card card-audit">
+        <h2>③ 严格策略服务 + 审计闭环</h2>
+        <p>Node 零依赖 HTTP 服务对所有响应下发同一套严格 CSP 头，接收 <code>/csp/report</code> 报告，JSONL 事件溯源存储，提供汇总/筛选/处置/导出 API 与审计台。</p>
+        <ul>
+          <li>收集 → 分类（六冲突族）→ 处置流转 → Markdown 复核</li>
+          <li>演练探针与 CSP 报告按场景关联</li>
+          <li>CLI：<code>npm run audit -- summary</code></li>
+        </ul>
+        <a class="card-link" href="/audit/" data-testid="portal-link-audit">打开 /audit/</a>
+      </article>
+
+      <article class="portal-card card-check">
+        <h2>④ 产物合规检查 + 真浏览器验证</h2>
+        <p>AST 检查器扫描打包产物中的内联执行点、eval/Function 危险求值与未授权资源引用，作为发版门禁；Playwright 驱动真实 Chromium 跑全链路断言。</p>
+        <ul>
+          <li><code>npm run check:app</code> 合规产物必须零阻断</li>
+          <li><code>npm run check:legacy</code> 老旧产物六族必须全部检出</li>
+          <li><code>npm run verify</code> 一键构建 + 检查 + E2E + 证据报告</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="commands">
+      <h2>快速开始</h2>
+      <div class="cmd-grid">
+        <pre><code>npm install
+npm run build        # 编译 Node 工具 + 老旧/合规/Web 三套产物
+npm run serve        # 启动严格 CSP 服务（默认 127.0.0.1:8080）</code></pre>
+        <pre><code>npm run check        # 合规门禁：app/audit/portal 通过 + legacy 冲突全检出
+npm run test         # node:test 策略/分类/检查器/存储单测
+npm run verify       # 一键全链路：构建→检查→真实浏览器 E2E→审计断言</code></pre>
+      </div>
+      <p class="curl-hint">验证响应头（应只见 <code>'self'</code> 与 <code>report-uri</code>，无任何 unsafe 放宽）：</p>
+      <pre><code>curl -sI http://127.0.0.1:8080/app/ | grep -i content-security-policy</code></pre>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    档案室藏馆数字化 · CSP 工程演练交付物 · 本地服务仅监听 127.0.0.1 · 所有「恶意注入」均为页面内受控演练
+  </footer>
+
+  <script type="module" src="/portal/portal.js"></script>
+</body>
+</html>

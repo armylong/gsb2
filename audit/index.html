@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSP 违规审计台 · 档案室借阅凭证工程</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/audit.css">
+</head>
+<body>
+  <header class="audit-topbar">
+    <div class="audit-brand">
+      <span class="audit-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <path d="M16 3l11 4v8c0 7-4.8 11.6-11 14-6.2-2.4-11-7-11-14V7l11-4z" fill="none" stroke="#f3e3b3" stroke-width="2"/>
+          <path d="M10 16l4 4 8-9" fill="none" stroke="#8fe3a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div>
+        <h1>CSP 违规审计台</h1>
+        <p>浏览器 report-uri 上报 · 冲突族分类 · 处置流转闭环</p>
+      </div>
+    </div>
+    <nav class="audit-nav">
+      <a class="audit-nav-link" href="/app/" data-testid="audit-goto-app">合规版应用</a>
+      <a class="audit-nav-link" href="/legacy/" data-testid="audit-goto-legacy">老旧冲突版</a>
+      <a class="audit-nav-link" href="/">工程门户</a>
+      <a class="audit-nav-link audit-export" href="/api/csp-reports/export?format=md" data-testid="audit-export-md" download>导出 Markdown 报告</a>
+    </nav>
+  </header>
+
+  <main class="audit-main">
+    <section class="audit-cards" data-testid="audit-summary" aria-label="审计汇总">
+      <article class="audit-card card-total">
+        <span class="card-label">违规记录总数</span>
+        <strong class="card-value" data-testid="summary-total">–</strong>
+      </article>
+      <article class="audit-card card-open">
+        <span class="card-label">待处置</span>
+        <strong class="card-value" data-testid="summary-open">–</strong>
+      </article>
+      <article class="audit-card card-resolved">
+        <span class="card-label">已处置</span>
+        <strong class="card-value" data-testid="summary-resolved">–</strong>
+      </article>
+      <article class="audit-card card-probe">
+        <span class="card-label">演练探针</span>
+        <strong class="card-value" data-testid="summary-probes">–</strong>
+      </article>
+    </section>
+
+    <section class="audit-panel">
+      <div class="audit-filters" aria-label="筛选">
+        <div class="filter-item">
+          <label for="filter-doc">文档来源</label>
+          <select id="filter-doc" data-testid="audit-filter-doc">
+            <option value="">全部文档</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-category">冲突族</label>
+          <select id="filter-category" data-testid="audit-filter-category">
+            <option value="">全部冲突族</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-status">处置状态</label>
+          <select id="filter-status" data-testid="audit-filter-status">
+            <option value="">全部状态</option>
+            <option value="open">待处置</option>
+            <option value="resolved">已处置</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="audit-btn primary" id="refresh-btn" data-testid="audit-refresh">刷新</button>
+          <label class="auto-refresh"><input type="checkbox" id="auto-refresh" checked data-testid="audit-auto"> 5 秒自动刷新</label>
+        </div>
+      </div>
+
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>接收时间</th>
+              <th>文档</th>
+              <th>冲突族</th>
+              <th>指令 / blocked-uri</th>
+              <th>位置</th>
+              <th>关联场景</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="audit-table-body" data-testid="audit-table-body">
+            <tr class="audit-loading-row"><td colspan="8">正在加载审计记录…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="audit-footnote" id="audit-count-line" data-testid="audit-count-line"></p>
+    </section>
+
+    <section class="audit-panel audit-help">
+      <h2>审计闭环说明</h2>
+      <ol>
+        <li><strong>收集</strong>：本地服务对所有响应下发严格 CSP（无 unsafe-inline / unsafe-eval / 通配源），浏览器把拦截详情 POST 到 <code>/csp/report</code>，原样写入 <code>.runtime/audit/events.jsonl</code>。</li>
+        <li><strong>分类</strong>：服务端按指令与 blocked-uri 归入六类冲突族，并与页面演练探针按文档 + 时间窗关联。</li>
+        <li><strong>处置</strong>：在本表对记录执行「标记已处置 / 重新打开」，状态事件追加进同一事件流；CLI 等价命令：<code>npm run audit -- resolve &lt;id&gt;</code>。</li>
+        <li><strong>复核</strong>：<code>npm run check</code> 对发版产物做静态门禁；<code>npm run verify</code> 跑真实浏览器全链路断言并产出证据报告。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="audit-footer">CSP Violation Audit Console · 同源外部脚本 / 样式 · 严格策略下零自身违规</footer>
+
+  <script type="module" src="./assets/audit.js"></script>
+</body>
+</html>

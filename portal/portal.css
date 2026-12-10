@@ -1,0 +1,90 @@
+/* 工程门户样式（同源外部 CSS） */
+:root {
+  --ink: #241a10;
+  --paper: #f7f1e3;
+  --card: #fffdf7;
+  --brand: #7a1f1f;
+  --brand-dark: #5c1616;
+  --gold: #b08d57;
+  --gold-light: #e8d5a3;
+  --line: #d9c9a3;
+  --danger: #b3261e;
+  --info: #1f4e79;
+  --ok: #1e6b3a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #efe6d0; padding: 1px 6px; border-radius: 5px; font-size: .88em; }
+
+.portal-hero {
+  background:
+    radial-gradient(900px 360px at 85% -120px, rgba(176,141,87,.35), transparent 60%),
+    linear-gradient(135deg, var(--brand-dark), var(--brand));
+  color: #f6e7c4;
+  border-bottom: 5px solid var(--gold);
+  padding: 64px 24px 56px;
+}
+.hero-inner { max-width: 1080px; margin: 0 auto; }
+.hero-eyebrow { letter-spacing: 3px; font-size: .82rem; color: var(--gold-light); margin: 0 0 14px; font-weight: 700; }
+.portal-hero h1 { margin: 0 0 16px; font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.25; letter-spacing: 2px; }
+.hero-accent { color: #ffd98a; }
+.hero-desc { max-width: 860px; font-size: 1.02rem; color: #f0e2c2; margin: 0 0 26px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.portal-btn {
+  display: inline-block; padding: 12px 26px; border-radius: 999px; text-decoration: none;
+  font-weight: 700; font-size: .98rem; border: 1px solid rgba(232,213,163,.6);
+  transition: transform .12s ease, background .15s ease;
+}
+.portal-btn:hover { transform: translateY(-2px); }
+.portal-btn.primary { background: #f3e3b3; color: var(--brand-dark); border-color: #d8b25a; }
+.portal-btn.danger { background: rgba(179,38,30,.85); color: #ffe9e6; border-color: #e08a82; }
+.portal-btn:not(.primary):not(.danger) { background: rgba(0,0,0,.18); color: #f6e7c4; }
+.hero-policy {
+  margin-top: 26px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem;
+  background: rgba(0,0,0,.28); border: 1px solid rgba(232,213,163,.3); border-radius: 8px;
+  padding: 10px 14px; color: #d8c9a3; word-break: break-all; max-width: 1000px;
+}
+.hero-policy.policy-strict { color: #9fe8b0; border-color: rgba(120,220,150,.4); }
+
+.portal-main { max-width: 1180px; margin: 34px auto; padding: 0 24px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.portal-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px; box-shadow: 0 4px 16px rgba(60,40,10,.07); display: flex; flex-direction: column;
+  border-top: 5px solid var(--gold);
+}
+.card-app { border-top-color: var(--ok); }
+.card-legacy { border-top-color: var(--danger); }
+.card-audit { border-top-color: var(--info); }
+.card-check { border-top-color: #6b21a8; }
+.portal-card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--brand-dark); }
+.portal-card p { margin: 0 0 10px; font-size: .9rem; color: #4a3d2c; }
+.portal-card ul { margin: 0 0 16px; padding-left: 20px; color: #5c4d3a; font-size: .86rem; display: flex; flex-direction: column; gap: 5px; }
+.card-link {
+  margin-top: auto; display: inline-block; align-self: flex-start;
+  color: var(--brand); font-weight: 700; text-decoration: none; font-size: .92rem;
+  border-bottom: 2px solid var(--gold-light); padding-bottom: 2px;
+}
+.card-link:hover { border-bottom-color: var(--brand); }
+
+.commands { margin-top: 34px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(60,40,10,.07); }
+.commands h2 { margin: 0 0 14px; color: var(--brand-dark); }
+.cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+.commands pre {
+  background: #2b2118; color: #e8d5a3; border-radius: 10px; padding: 16px 18px;
+  font-size: .82rem; line-height: 1.7; overflow-x: auto; margin: 0;
+}
+.commands pre code { background: none; padding: 0; color: inherit; }
+.curl-hint { margin: 16px 0 6px; font-size: .88rem; color: #5c4d3a; }
+.portal-footer { text-align: center; color: #8a7a5c; font-size: .78rem; padding: 26px 20px 40px; }
+
+@media (max-width: 640px) {
+  .cmd-grid { grid-template-columns: 1fr; }
+  .portal-hero { padding: 44px 18px 40px; }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "archive-voucher-csp-engineering",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "档案室借阅凭证单页应用 · 严格 CSP 全链路工程：老旧问题构建 / 合规重构构建 / 严格策略本地服务 / 违规审计闭环 / 打包产物合规检查 / 真实浏览器验证",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build:node": "tsc -p tsconfig.node.json",
+    "typecheck:app": "tsc -p app/tsconfig.json",
+    "build:legacy": "node build/node/tools/build-legacy.js",
+    "build:web": "node build/node/tools/build-web.js",
+    "build": "npm run build:node && npm run typecheck:app && npm run build:legacy && npm run build:web",
+    "check": "node build/node/tools/check-artifacts.js --config config/compliance-check.json --target all",
+    "check:app": "node build/node/tools/check-artifacts.js --config config/compliance-check.json --target compliant-app",
+    "check:audit": "node build/node/tools/check-artifacts.js --config config/compliance-check.json --target compliant-audit",
+    "check:legacy": "node build/node/tools/check-artifacts.js --config config/compliance-check.json --target legacy-problem-build",
+    "serve": "node build/node/src/server/server.js",
+    "start": "npm run serve",
+    "audit": "node build/node/src/cli/audit-cli.js",
+    "test": "npm run build:node && node --test \"build/node/test/*.test.js\"",
+    "e2e": "node build/node/e2e/browser-verify.js",
+    "verify": "npm run build && node build/node/tools/verify-all.js",
+    "clean": "rm -rf build dist .runtime"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.59.0",
+    "typescript": "^5.9.2"
+  }
+}

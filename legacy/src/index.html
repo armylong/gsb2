@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>档案室借阅凭证系统 v1.4（老旧构建 · CSP 冲突复现版）</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- 冲突锚点 unauthorized-resource：未授权跨源样式（严格 style-src 'self' 下被拦） -->
+  <link rel="stylesheet" href="https://fonts.legacy-cdn.example.test/legacy-system.css">
+
+  <!-- 冲突锚点 unauthorized-script：未授权跨源脚本标签（解析期即被 script-src 'self' 拦截） -->
+  <script src="https://cdn.legacy-cdn.example.test/legacy-vendor.js"></script>
+
+  <!-- 冲突锚点 inline-style：整段内联样式表（严格 style-src 'self' 下被拦，页面将失去样式） -->
+  <style>
+    body { font-family: "宋体", SimSun, serif; background: #f4ecd8; color: #2b2118; margin: 0; }
+    .legacy-header { background: #7a1f1f; color: #ffe9b0; padding: 14px 22px; border-bottom: 6px double #d8b25a; }
+    .legacy-header h1 { margin: 0; font-size: 24px; letter-spacing: 4px; }
+    .legacy-header .ver { font-size: 12px; color: #e8c98a; }
+    .legacy-banner { margin: 12px 22px; padding: 10px 14px; border: 2px solid #b3261e; background: #fdecea; color: #8a1c13; font-weight: bold; }
+    .legacy-toolbar { margin: 12px 22px; padding: 12px; background: #fff8e7; border: 1px solid #c9a86a; }
+    .legacy-toolbar input, .legacy-toolbar select { padding: 5px; border: 1px solid #8a6d3b; font-size: 14px; }
+    .legacy-btn { padding: 6px 14px; margin: 0 4px; background: #8a6d3b; color: #fff; border: 1px solid #5c4720; cursor: pointer; font-family: inherit; }
+    .legacy-btn:active { background: #5c4720; }
+    table.legacy-table { margin: 12px 22px; border-collapse: collapse; width: calc(100% - 44px); background: #fffdf5; }
+    table.legacy-table th, table.legacy-table td { border: 1px solid #b08d57; padding: 7px 9px; font-size: 13px; text-align: left; }
+    table.legacy-table th { background: #e8d5a3; }
+    .legacy-log { margin: 12px 22px 30px; padding: 10px 14px; background: #1e1a14; color: #9fe88a; font-family: Menlo, Consolas, monospace; font-size: 12px; white-space: pre-wrap; min-height: 120px; border: 1px solid #4a3d28; }
+    .legacy-logo { width: 48px; height: 48px; vertical-align: middle; margin-right: 10px; }
+    .stamp { color: #b3261e; border: 2px solid #b3261e; padding: 2px 8px; transform: rotate(-6deg); display: inline-block; font-size: 12px; }
+  </style>
+</head>
+<body style="background:#f4ecd8;">
+  <header class="legacy-header" style="border-radius:0 0 4px 4px;">
+    <img class="legacy-logo" src="https://assets.legacy-cdn.example.test/archive-logo.png" alt="老旧档案系统标志">
+    <h1>档案室借阅凭证系统 <span class="ver">v1.4.2 老旧构建</span></h1>
+    <div class="ver">本页面用于在严格 CSP 下稳定复现老旧前端的全部典型冲突，请勿作为生产系统使用。</div>
+  </header>
+
+  <div class="legacy-banner" id="legacy-csp-banner">
+    ⚠ 严格内容安全策略已生效：内联脚本引导块、内联事件、内联样式、eval 模板与跨源资源均被浏览器阻断，
+    页面查询 / 排序 / 导出 / 页面切换已瘫痪，下方「冲突自检日志」记录每一类拦截。
+  </div>
+
+  <section class="legacy-toolbar" aria-label="老旧查询工具栏">
+    <label for="legacy-search">关键词：</label>
+    <input id="legacy-search" data-testid="legacy-search" type="text" value="" placeholder="凭证号 / 借阅人" style="width:220px;">
+    <button type="button" class="legacy-btn" data-testid="legacy-btn-query" onclick="legacyQuery()">🔍 查询</button>
+    <button type="button" class="legacy-btn" data-testid="legacy-btn-sort" onclick="legacySort('borrowDate')">↕ 按借阅日期排序</button>
+    <button type="button" class="legacy-btn" data-testid="legacy-btn-export" onclick="legacyExport()">📄 导出凭证模板</button>
+    <button type="button" class="legacy-btn" data-testid="legacy-btn-page" onclick="legacySwitchPage('stats')">📊 切换统计页</button>
+    <span class="stamp">老旧产物</span>
+  </section>
+
+  <main>
+    <section id="legacy-page-vouchers">
+      <table class="legacy-table" data-testid="legacy-table">
+        <thead>
+          <tr>
+            <th>凭证号</th><th>借阅人</th><th>档案号</th><th>档案名称</th><th>借阅日期</th><th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="legacy-tbody">
+          <tr><td>JY-2026-0101</td><td>沈砚秋</td><td>WS-2018-0117</td><td>2018年度局务会议纪要汇编</td><td>2026-09-02</td><td>已归还</td></tr>
+          <tr><td>JY-2026-0102</td><td>陆则明</td><td>KJ-2021-0304</td><td>2021年基建项目付款凭证册（第3册）</td><td>2026-09-18</td><td>借阅中</td></tr>
+          <tr><td>JY-2026-0103</td><td>苏婉清</td><td>RS-1999-0088</td><td>1999年干部任免审批表（第一批）</td><td>2026-08-21</td><td>逾期</td></tr>
+          <tr><td>JY-2026-0104</td><td>顾长舟</td><td>KJ-2022-0156</td><td>中心机房建设工程竣工验收图纸</td><td>2026-10-08</td><td>借阅中</td></tr>
+          <tr><td>JY-2026-0105</td><td>叶知秋</td><td>SX-2019-0042</td><td>2019年档案室开放日活动照片合集</td><td>2026-09-27</td><td>已归还</td></tr>
+          <tr><td>JY-2026-0106</td><td>程亦白</td><td>WS-2020-0233</td><td>2020年行政执法案卷评查材料</td><td>2026-10-12</td><td>借阅中</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="legacy-page-stats" hidden>
+      <table class="legacy-table"><tbody><tr><td>统计页（旧的按需切换目标）——本应在点击后显示。</td></tr></tbody></table>
+    </section>
+
+    <h2 style="margin:18px 22px 6px;font-size:16px;">冲突自检日志（由同源外部引擎 legacy-engine.js 输出）</h2>
+    <pre id="legacy-conflict-log" class="legacy-log" data-testid="legacy-log">等待老旧冲突自检引擎启动…\n</pre>
+  </main>
+
+  <!--
+    冲突锚点 inline-script：老旧应用主引导（全部业务函数与数据都内联在此）。
+    严格 CSP 下该脚本块整体不执行 -> window.LEGACY_INLINE_BOOT 不会出现，
+    所有 onclick="legacyXxx()" 内联事件也被拒绝编译 -> 业务全面瘫痪。
+  -->
+  <script>
+    /* 老旧档案室借阅凭证系统 v1.4 —— 内联架构（故意保留的问题产物） */
+    window.LEGACY_INLINE_BOOT = true;
+
+    var LEGACY_VOUCHERS = [
+      { voucherNo: 'JY-2026-0101', borrower: '沈砚秋', archiveCode: 'WS-2018-0117', title: '局务会议纪要汇编', borrowDate: '2026-09-02', status: '已归还' },
+      { voucherNo: 'JY-2026-0102', borrower: '陆则明', archiveCode: 'KJ-2021-0304', title: '基建项目付款凭证册', borrowDate: '2026-09-18', status: '借阅中' },
+      { voucherNo: 'JY-2026-0103', borrower: '苏婉清', archiveCode: 'RS-1999-0088', title: '干部任免审批表', borrowDate: '2026-08-21', status: '逾期' }
+    ];
+
+    /* 冲突锚点 dangerous-eval：老旧模板引擎用 new Function 编译 {{field}} 模板 */
+    function legacyCompileTemplate(tpl) {
+      var body = 'var out = ""; var re = /{{(\\w+)}}/g; ' +
+        'return ' + JSON.stringify(tpl) + '.replace(re, function (_, k) { return data[k] == null ? "" : data[k]; });';
+      return new Function('data', body);
+    }
+
+    function legacyRender(rows) {
+      var fn = legacyCompileTemplate('<tr><td>{{voucherNo}}</td><td>{{borrower}}</td><td>{{archiveCode}}</td><td>{{title}}</td><td>{{borrowDate}}</td><td>{{status}}</td></tr>');
+      var html = '';
+      for (var i = 0; i < rows.length; i++) html += fn(rows[i]);
+      document.getElementById('legacy-tbody').innerHTML = html;
+    }
+
+    function legacyQuery() {
+      var kw = (document.getElementById('legacy-search').value || '').trim();
+      var rows = LEGACY_VOUCHERS.filter(function (r) {
+        return r.voucherNo.indexOf(kw) >= 0 || r.borrower.indexOf(kw) >= 0 || r.archiveCode.indexOf(kw) >= 0;
+      });
+      legacyRender(rows);
+    }
+
+    var legacySortAsc = true;
+    function legacySort(key) {
+      legacySortAsc = !legacySortAsc;
+      LEGACY_VOUCHERS.sort(function (a, b) {
+        return legacySortAsc ? String(a[key]).localeCompare(b[key]) : String(b[key]).localeCompare(a[key]);
+      });
+      legacyRender(LEGACY_VOUCHERS);
+    }
+
+    /* 老旧模板导出：拼整页 HTML 后 document.write 到新窗口（CSP 下内联脚本已死，不会被调用） */
+    function legacyExport() {
+      var tpl = legacyCompileTemplate('<p>{{voucherNo}} {{borrower}} {{title}}</p>');
+      var body = LEGACY_VOUCHERS.map(function (r) { return tpl(r); }).join('');
+      var win = window.open('', '_blank');
+      win.document.write('<html><head><title>借阅凭证模板</title></head><body><h1>档案室借阅凭证</h1>' + body + '</body></html>');
+      win.document.close();
+    }
+
+    function legacySwitchPage(name) {
+      document.getElementById('legacy-page-vouchers').hidden = name !== 'vouchers';
+      document.getElementById('legacy-page-stats').hidden = name !== 'stats';
+    }
+
+    /* 老旧初始化：直接把查询绑到内联事件之外的 DOM 上（同样位于被拦截的内联块中） */
+    document.getElementById('legacy-search').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') legacyQuery();
+    });
+    legacyRender(LEGACY_VOUCHERS);
+  </script>
+
+  <!-- 同源外部老旧引擎：在严格 CSP 下仍可执行，但它内部的 eval / 动态注入 / 外联全部被拦并上报 -->
+  <script src="./assets/legacy-engine.js" defer></script>
+</body>
+</html>

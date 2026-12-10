@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>档案室借阅凭证 · CSP 合规重构版</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/main.css">
+</head>
+<body data-print-layout="standard">
+  <a class="skip-link" href="#voucher-tbody">跳到凭证列表</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" role="img" aria-label="档案柜标识">
+          <rect x="3" y="5" width="26" height="22" rx="2" fill="#f3e3b3" stroke="#7a1f1f" stroke-width="2"/>
+          <path d="M3 12h26M13 12v15M19 12v15" stroke="#7a1f1f" stroke-width="1.6"/>
+          <circle cx="16" cy="18.5" r="1.6" fill="#7a1f1f"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>档案室借阅凭证单页应用</h1>
+        <p class="subtitle">CSP 严格策略合规重构版 · 脚本/样式仅同源外部资源 · 无内联、无 eval</p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="工程导航">
+      <span id="csp-badge" class="csp-badge" data-state="checking" data-testid="csp-badge">CSP 策略读取中…</span>
+      <a class="nav-link" href="/audit/" data-testid="nav-audit">违规审计台</a>
+      <a class="nav-link nav-link-warn" href="/legacy/" data-testid="nav-legacy">老旧冲突版</a>
+      <a class="nav-link" href="/">工程门户</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- 查询工具栏 -->
+    <section class="panel toolbar-panel" aria-label="查询条件">
+      <div class="field field-keyword">
+        <label for="search-input">关键词</label>
+        <input id="search-input" data-testid="search-input" type="search"
+               placeholder="凭证号 / 借阅人 / 档案号 / 档案名称 / 用途" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="status-filter">状态</label>
+        <select id="status-filter" data-testid="status-filter">
+          <option value="all">全部状态</option>
+          <option value="borrowing">借阅中</option>
+          <option value="returned">已归还</option>
+          <option value="overdue">逾期</option>
+        </select>
+      </div>
+      <div class="field field-actions">
+        <button id="query-btn" data-testid="query-btn" class="btn btn-primary" type="button">查询</button>
+        <button id="reset-btn" data-testid="reset-btn" class="btn" type="button">重置</button>
+      </div>
+      <div class="toolbar-meta" aria-live="polite">
+        <span id="result-count" data-testid="result-count" class="result-count">加载中…</span>
+      </div>
+    </section>
+
+    <!-- 视图切换：统计看板为异步按需模块 -->
+    <nav class="tabs" role="tablist" aria-label="视图切换">
+      <button class="tab is-active" data-tab="vouchers" data-testid="tab-vouchers"
+              role="tab" aria-selected="true" aria-controls="view-vouchers" type="button">凭证列表</button>
+      <button class="tab" data-tab="stats" data-testid="tab-stats"
+              role="tab" aria-selected="false" aria-controls="view-stats" type="button">
+        统计看板 <span class="tab-lazy-tag">按需加载 chunk</span>
+      </button>
+    </nav>
+
+    <!-- 凭证列表视图 -->
+    <section id="view-vouchers" class="panel view" data-view="vouchers" role="tabpanel" aria-labelledby="tab-vouchers">
+      <div class="table-toolbar">
+        <div class="segmented" role="group" aria-label="打印版式切换">
+          <button id="layout-standard-btn" data-testid="layout-standard" class="btn btn-seg is-active"
+                  data-layout="standard" type="button" aria-pressed="true">标准凭证版式</button>
+          <button id="layout-compact-btn" data-testid="layout-compact" class="btn btn-seg"
+                  data-layout="compact" type="button" aria-pressed="false">紧凑归档版式</button>
+        </div>
+        <div class="table-actions">
+          <button id="export-btn" data-testid="export-btn" class="btn btn-primary" type="button">
+            导出凭证模板（CSV）
+          </button>
+          <button id="print-btn" data-testid="print-btn" class="btn" type="button">打印 / 另存 PDF</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="voucher-table" data-testid="voucher-table">
+          <thead>
+            <tr>
+              <th scope="col" class="sortable" data-sort="voucherNo" data-testid="sort-voucherNo" tabindex="0" aria-sort="ascending">
+                凭证号 <span class="sort-indicator" aria-hidden="true">▲</span>
+              </th>
+              <th scope="col" class="sortable" data-sort="borrower" data-testid="sort-borrower" tabindex="0" aria-sort="none">
+                借阅人 <span class="sort-indicator" aria-hidden="true">↕</span>
+              </th>
+              <th scope="col" class="sortable" data-sort="archiveCode" data-testid="sort-archiveCode" tabindex="0" aria-sort="none">
+                档案号 <span class="sort-indicator" aria-hidden="true">↕</span>
+              </th>
+              <th scope="col" class="sortable" data-sort="archiveTitle" data-testid="sort-archiveTitle" tabindex="0" aria-sort="none">
+                档案名称 <span class="sort-indicator" aria-hidden="true">↕</span>
+              </th>
+              <th scope="col" class="sortable" data-sort="borrowDate" data-testid="sort-borrowDate" tabindex="0" aria-sort="none">
+                借阅日期 <span class="sort-indicator" aria-hidden="true">↕</span>
+              </th>
+              <th scope="col" class="sortable" data-sort="dueDate" data-testid="sort-dueDate" tabindex="0" aria-sort="none">
+                应还日期 <span class="sort-indicator" aria-hidden="true">↕</span>
+              </th>
+              <th scope="col" class="sortable" data-sort="status" data-testid="sort-status" tabindex="0" aria-sort="none">
+                状态 <span class="sort-indicator" aria-hidden="true">↕</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="voucher-tbody" data-testid="voucher-tbody"></tbody>
+        </table>
+      </div>
+      <p id="empty-hint" class="empty-hint" data-testid="empty-hint" hidden>没有符合条件的借阅凭证，请调整查询条件。</p>
+    </section>
+
+    <!-- 统计看板视图（内容由 chunks/stats.js 异步渲染） -->
+    <section id="view-stats" class="panel view" data-view="stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div id="stats-mount" data-testid="stats-mount" class="stats-mount">
+        <p class="loading-hint" data-testid="stats-loading">统计模块将在首次打开时通过动态 import 按需加载…</p>
+      </div>
+    </section>
+
+    <!-- 需求4：可控的模拟恶意注入入口（演练模块同样按需加载） -->
+    <section class="panel lab-panel" id="injection-lab" aria-labelledby="lab-title">
+      <details id="lab-details" open>
+        <summary class="lab-summary">
+          <h2 id="lab-title">🛡️ 安全演练实验室 · 可控模拟恶意注入</h2>
+          <span class="lab-summary-hint">所有攻击均为受控演练，严格 CSP 应在浏览器层彻底阻断并上报审计台</span>
+        </summary>
+        <div class="lab-body">
+          <p class="lab-desc">
+            以下按钮在<strong>本合规页面</strong>发起模拟攻击：内联脚本、内联事件、eval 动态求值、内联样式、
+            未授权脚本加载与违规外联。每个动作都会先发送同源演练探针，浏览器的 CSP 拦截报告由本地服务收集，
+            可在 <a href="/audit/" target="_blank" rel="noopener">违规审计台</a> 查看完整闭环。
+          </p>
+          <div class="lab-grid" data-testid="lab-grid">
+            <button type="button" class="btn btn-lab" data-lab="inline-script" data-testid="lab-inline-script">注入内联 &lt;script&gt;</button>
+            <button type="button" class="btn btn-lab" data-lab="inline-handler" data-testid="lab-inline-handler">触发内联事件处理器</button>
+            <button type="button" class="btn btn-lab" data-lab="eval" data-testid="lab-eval">eval 动态求值</button>
+            <button type="button" class="btn btn-lab" data-lab="function-ctor" data-testid="lab-function">new Function 模板</button>
+            <button type="button" class="btn btn-lab" data-lab="inline-style" data-testid="lab-inline-style">注入内联样式</button>
+            <button type="button" class="btn btn-lab" data-lab="bad-script" data-testid="lab-bad-script">加载未授权外部脚本</button>
+            <button type="button" class="btn btn-lab" data-lab="exfil-fetch" data-testid="lab-exfil-fetch">违规外联 fetch</button>
+            <button type="button" class="btn btn-lab" data-lab="exfil-img" data-testid="lab-exfil-img">违规外联图片信标</button>
+            <button type="button" class="btn btn-danger" id="lab-run-all" data-testid="lab-run-all">▶ 执行全部演练（顺序）</button>
+          </div>
+          <div id="lab-log" data-testid="lab-log" class="lab-log" aria-live="polite">
+            <p class="lab-log-placeholder">尚未执行演练。点击任意按钮或「执行全部演练」，此处与审计台将同步显示拦截证据。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>档案室藏馆数字化项目 · CSP 严格策略工程演示 · 本页所有脚本/样式均为同源外部资源，无内联执行点、无动态求值</p>
+  </footer>
+
+  <script type="module" src="./assets/main.js"></script>
+</body>
+</html>

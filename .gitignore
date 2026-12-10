@@ -42,3 +42,10 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本工程运行期产物（CSP 审计事件、E2E 证据、检查报告） ----
+.runtime/
+test-results/
+playwright-report/
+.playwright-browsers/
+

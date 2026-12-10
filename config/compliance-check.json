@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "description": "打包产物合规检查配置：合规构建必须零阻断项；老旧问题构建必须被检出全部冲突族。",
+  "csp": {
+    "strictHeader": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; report-uri /csp/report",
+    "authorizedExternalHosts": []
+  },
+  "ruleGroups": {
+    "inline-script": ["html-inline-script"],
+    "inline-event": ["html-inline-event", "html-javascript-uri"],
+    "inline-style": ["html-inline-style-attr", "html-style-block"],
+    "dangerous-eval": ["js-eval-call", "js-function-ctor", "js-timer-string-eval"],
+    "unauthorized-script-ref": ["html-unauthorized-ref", "js-unauthorized-url", "css-unauthorized-ref"],
+    "unauthorized-connection-ref": ["html-unauthorized-ref", "js-unauthorized-url", "css-unauthorized-ref"]
+  },
+  "targets": [
+    {
+      "name": "compliant-app",
+      "displayName": "合规重构版（档案室借阅凭证）",
+      "root": "dist/app",
+      "expectClean": true,
+      "exceptions": [
+        {
+          "filePattern": "**/chunks/injection-lab*.js",
+          "rules": [
+            "js-eval-call",
+            "js-function-ctor",
+            "js-timer-string-eval",
+            "js-dynamic-script-create",
+            "js-html-sink",
+            "js-unauthorized-url"
+          ],
+          "reason": "需求4明确要求保留的「可控模拟恶意注入入口」演练模块：危险 sink 仅在用户显式点击演练按钮时执行，严格 CSP 在浏览器层阻断并上报；该 chunk 按需加载，业务主包与其余 chunk 零例外。"
+        }
+      ]
+    },
+    {
+      "name": "compliant-audit",
+      "displayName": "违规审计台",
+      "root": "dist/audit",
+      "expectClean": true,
+      "exceptions": []
+    },
+    {
+      "name": "compliant-portal",
+      "displayName": "工程门户",
+      "root": "dist/portal",
+      "expectClean": true,
+      "exceptions": []
+    },
+    {
+      "name": "legacy-problem-build",
+      "displayName": "老旧问题构建（冲突复现夹具）",
+      "root": "dist/legacy",
+      "expectClean": false,
+      "expectRuleGroups": [
+        "inline-script",
+        "inline-event",
+        "inline-style",
+        "dangerous-eval",
+        "unauthorized-script-ref",
+        "unauthorized-connection-ref"
+      ]
+    }
+  ]
+}
