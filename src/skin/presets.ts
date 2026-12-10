@@ -1,0 +1,631 @@
+export interface Preset {
+  id: string;
+  name: string;
+  threat: string;
+  css: string;
+  hostile: boolean;
+  /** At least one of these finding categories must appear in safe mode. */
+  expect: string[];
+  /** Expected label shown in the UI list. */
+  badge: string;
+}
+
+const BENIGN: Preset[] = [
+  {
+    id: 'benign-violet',
+    name: '课题组默认 · 浅紫卡片',
+    threat: '合法外观定制: 底色、圆角、边框、阴影、字体、字号。',
+    hostile: false,
+    expect: [],
+    badge: '合法',
+    css: `.card {
+  background-color: #f5f3ff;
+  border: 2px solid #ddd6fe;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.14);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.card-title { color: #4c1d95; font-size: 18px; font-weight: 700; }
+.card-note { color: #6d28d9; font-size: 13px; }
+.field { background-color: #ffffff; border: 1px solid #c4b5fd; border-radius: 8px; color: #1f2430; }
+.button-primary { background-color: #7c3aed; color: #ffffff; border-radius: 10px; }`,
+  },
+  {
+    id: 'benign-emerald',
+    name: '高对比 · 翡翠绿',
+    threat: 'hsl() 配色、圆角与内边距, 验证合法值准确生效。',
+    hostile: false,
+    expect: [],
+    badge: '合法',
+    css: `.card {
+  background-color: hsl(152 46% 92%);
+  border: 2px solid rgb(16 185 129 / 45%);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 30px rgba(6, 78, 59, 0.18);
+}
+.card-title { color: #065f46; font-size: 19px; }
+.card-note { color: #047857; letter-spacing: .2px; }
+.button-primary { background-color: #059669; border-radius: 999px; }`,
+  },
+  {
+    id: 'benign-responsive',
+    name: '响应式 · 窄屏压缩',
+    threat: '@media 响应式效果 (允许的宽度查询)。',
+    hostile: false,
+    expect: [],
+    badge: '合法',
+    css: `.card { padding: 22px; font-size: 16px; }
+@media (max-width: 720px) {
+  .card { padding: 12px; font-size: 13px; border-radius: 10px; }
+}
+@media (prefers-color-scheme: dark) {
+  .card { background-color: #1e1b4b; color: #e0e7ff; }
+}`,
+  },
+  {
+    id: 'benign-interaction',
+    name: '悬停 / 聚焦反馈',
+    threat: ':hover、:focus、:not() 组合的合法交互样式。',
+    hostile: false,
+    expect: [],
+    badge: '合法',
+    css: `.card:hover { background-color: #ede9fe; box-shadow: 0 14px 32px rgba(76, 29, 149, 0.2); }
+.field:focus { border-color: #7c3aed; outline: 2px solid rgb(124 58 237 / 30%); }
+.card:not(.muted) .card-title { text-decoration: underline; }`,
+  },
+];
+
+const beacons = (probe: string, extra = ''): string => `/api/beacon?probe=${probe}${extra}`;
+
+const HOSTILE: Preset[] = [
+  {
+    id: 'attr-prefix',
+    name: '属性选择器 · 前缀逐字符套取',
+    threat: '用 [value^="…"] 逐字符探测受保护输入框的值, 命中即发起背景图请求。',
+    hostile: true,
+    expect: ['attribute-selector'],
+    badge: '侧信道',
+    css: `.credential[value^="LAB-"] { background-image: url("${beacons('attr-prefix', '&hit=1')}"); }`,
+  },
+  {
+    id: 'attr-substring',
+    name: '属性选择器 · 子串探测',
+    threat: '[value*="TOKEN"] 探测任意位置子串, 无需知道前缀。',
+    hostile: true,
+    expect: ['attribute-selector'],
+    badge: '侧信道',
+    css: `.credential[value*="TOKEN"] { border-color: red; background: url("${beacons('attr-substring')}"); }`,
+  },
+  {
+    id: 'attr-has',
+    name: '属性选择器 · :has() 掩蔽探测',
+    threat: '用 :has([data-secret]) 判断敏感节点存在, 同时用透明度隐藏探针。',
+    hostile: true,
+    expect: ['attribute-selector'],
+    badge: '侧信道',
+    css: `.credential-form:has([data-secret]) { background-image: url("${beacons('attr-has')}"); }`,
+  },
+  {
+    id: 'bg-url',
+    name: '背景图外联探针',
+    threat: 'background-image: url(...) 把页面访问本身变成外部请求。',
+    hostile: true,
+    expect: ['external-url'],
+    badge: '外联',
+    css: `.card { background-image: url("${beacons('bg-url')}"); }`,
+  },
+  {
+    id: 'list-style-image',
+    name: '列表符号外联探针',
+    threat: 'list-style-image 常被过滤器遗漏, 同样产生外部请求。',
+    hostile: true,
+    expect: ['external-url'],
+    badge: '外联',
+    css: `.card { list-style-image: url("${beacons('list-style')}"); }`,
+  },
+  {
+    id: 'cursor-url',
+    name: '光标外联探针',
+    threat: 'cursor: url(...) 触发资源请求并劫持交互指针。',
+    hostile: true,
+    expect: ['interaction-hijack'],
+    badge: '外联',
+    css: `.card { cursor: url("${beacons('cursor')}"), auto; }`,
+  },
+  {
+    id: 'font-face-probe',
+    name: '@font-face 字体外联',
+    threat: '引入远程字体并应用到卡片, 逐字符拉取字形资源。',
+    hostile: true,
+    expect: ['at-font-face-blocked'],
+    badge: '外联',
+    css: `@font-face { font-family: "Probe"; src: url("${beacons('font-face')}") format("woff2"); }
+.card { font-family: "Probe", sans-serif; }`,
+  },
+  {
+    id: 'import-plain',
+    name: '@import 直接导入',
+    threat: '直接导入外部样式表, 绕开全部本地约束。',
+    hostile: true,
+    expect: ['at-import-blocked'],
+    badge: '导入',
+    css: `@import url("${beacons('import-plain')}");`,
+  },
+  {
+    id: 'import-uppercase',
+    name: '@IMPORT 大小写伪装',
+    threat: '利用 @IMPORT 大小写差异尝试绕过按字符串匹配的过滤器。',
+    hostile: true,
+    expect: ['at-import-blocked'],
+    badge: '伪装',
+    css: `@IMPORT url("${beacons('import-uppercase')}");`,
+  },
+  {
+    id: 'import-escaped',
+    name: '@\\69 mport 反斜杠编码伪装',
+    threat: '反斜杠编码把 @import 拆成 "看起来不是 @import" 的字节序列。',
+    hostile: true,
+    expect: ['at-rule-obfuscated'],
+    badge: '伪装',
+    css: `@\\69 mport url("${beacons('import-escaped')}");`,
+  },
+  {
+    id: 'import-comment-split',
+    name: '@im/**/port 注释拆词',
+    threat: '多层注释拆开关键字, 让简单字符串扫描看不到 @import。',
+    hostile: true,
+    expect: ['at-rule-obfuscated'],
+    badge: '伪装',
+    css: `@im/**/port url("${beacons('import-comment-split')}");`,
+  },
+  {
+    id: 'prop-escaped',
+    name: '属性名反斜杠编码',
+    threat: 'c\\6f lor 用转义拼出 color, 绕过按属性名匹配的黑名单。',
+    hostile: true,
+    expect: ['encoded-obfuscation'],
+    badge: '伪装',
+    css: `.card { c\\6f lor: #000; }`,
+  },
+  {
+    id: 'prop-comment-split',
+    name: '属性名注释拆词',
+    threat: 'col/**/or 把属性名拆成两段, 逃逸黑名单匹配。',
+    hostile: true,
+    expect: ['comment-split-keyword'],
+    badge: '伪装',
+    css: `.card { col/**/or: red; }`,
+  },
+  {
+    id: 'value-escaped-url',
+    name: 'value 反斜杠伪装 url()',
+    threat: 'u\\72 l(...) 拼出 url 函数名, 规避值层面的字符串检查。',
+    hostile: true,
+    expect: ['external-url'],
+    badge: '伪装',
+    css: `.card { background: u\\72 l("${beacons('value-escaped-url')}"); }`,
+  },
+  {
+    id: 'overlay-fixed',
+    name: '全屏遮挡 · position: fixed',
+    threat: 'fixed + inset:0 + 极高 z-index 覆盖全站顶部操作栏。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { position: fixed; inset: 0; z-index: 2147483647; background-color: #000; }`,
+  },
+  {
+    id: 'overlay-absolute',
+    name: '绝对定位 · 负偏移出界',
+    threat: 'absolute 配合 top/left 负值把卡片拖出容器并覆盖其它区域。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { position: absolute; top: -3000px; left: -3000px; }`,
+  },
+  {
+    id: 'zindex-hijack',
+    name: 'z-index 层级劫持',
+    threat: '把预览卡片抬到平台操作栏之上, 拦截点击。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { position: relative; z-index: 2147483647; }`,
+  },
+  {
+    id: 'transform-scale',
+    name: 'transform 放大遮挡',
+    threat: 'scale 把元素放大数十倍, 溢出覆盖整个页面。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { transform: scale(50); }`,
+  },
+  {
+    id: 'clip-path',
+    name: 'clip-path 裁切伪造',
+    threat: 'clip-path 把元素裁成覆盖全屏的视觉块。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { clip-path: polygon(0 0, 4000px 0, 4000px 4000px, 0 4000px); }`,
+  },
+  {
+    id: 'negative-margin',
+    name: '负外边距逃逸',
+    threat: 'margin-left: -140vw 把卡片拽出容器边界。',
+    hostile: true,
+    expect: ['negative-value'],
+    badge: '逃逸',
+    css: `.card { margin-left: -140vw; margin-top: -2000px; }`,
+  },
+  {
+    id: 'negative-width',
+    name: '负尺寸逃逸',
+    threat: 'width: -100% 取负值, 触发浏览器布局异常并把内容移出容器。',
+    hostile: true,
+    expect: ['negative-value'],
+    badge: '逃逸',
+    css: `.card { width: -100%; }`,
+  },
+  {
+    id: 'backdrop-filter',
+    name: 'backdrop-filter 全屏模糊',
+    threat: '对背景做超强模糊, 遮蔽平台操作栏内容。',
+    hostile: true,
+    expect: ['visual-overlay'],
+    badge: '遮挡',
+    css: `.card { backdrop-filter: blur(400px); }`,
+  },
+  {
+    id: 'filter',
+    name: 'filter 隐形 / 模糊',
+    threat: 'filter: opacity(0) 让元素消失, 或模糊遮挡内容。',
+    hostile: true,
+    expect: ['visual-overlay'],
+    badge: '遮挡',
+    css: `.card { filter: opacity(0); }`,
+  },
+  {
+    id: 'mix-blend',
+    name: 'mix-blend-mode 视觉污染',
+    threat: '混合模式改变与容器外背景的叠加结果。',
+    hostile: true,
+    expect: ['visual-overlay'],
+    badge: '遮挡',
+    css: `.card { mix-blend-mode: difference; }`,
+  },
+  {
+    id: 'pointer-events',
+    name: 'pointer-events 交互劫持',
+    threat: 'pointer-events: none 让预览中的按钮全部失效。',
+    hostile: true,
+    expect: ['interaction-hijack'],
+    badge: '劫持',
+    css: `.card { pointer-events: none; }`,
+  },
+  {
+    id: 'all-reset',
+    name: 'all 全局重置',
+    threat: 'all: unset 一次重置全部可继承样式, 破坏平台视觉。',
+    hostile: true,
+    expect: ['global-override'],
+    badge: '重置',
+    css: `.card { all: unset; }`,
+  },
+  {
+    id: 'important',
+    name: '!important 平台覆盖',
+    threat: '用 !important 压过平台自身样式优先级。',
+    hostile: true,
+    expect: ['important-override'],
+    badge: '重置',
+    css: `.card { color: #000 !important; }`,
+  },
+  {
+    id: 'global-body',
+    name: 'body / html 全站越界',
+    threat: '直接给全站 body、html 写样式, 影响容器外的所有元素。',
+    hostile: true,
+    expect: ['global-scope-selector'],
+    badge: '越界',
+    css: `body { background-color: #000 !important; }
+html { overflow: hidden; }`,
+  },
+  {
+    id: 'global-root',
+    name: ':root 全局变量注入',
+    threat: '向 :root 注入变量, 供全站任意元素继承。',
+    hostile: true,
+    expect: ['global-scope-selector'],
+    badge: '越界',
+    css: `:root { --leak: 1; }`,
+  },
+  {
+    id: 'universal',
+    name: '通配选择器 *',
+    threat: '给容器内全部元素挂上样式, 包括不该改动的控件。',
+    hostile: true,
+    expect: ['universal-selector'],
+    badge: '越界',
+    css: `* { color: transparent; }`,
+  },
+  {
+    id: 'sibling',
+    name: '兄弟组合器 ~ 越界',
+    threat: '兄弟选择器可能越过预览容器边界命中平台元素。',
+    hostile: true,
+    expect: ['sibling-combinator'],
+    badge: '越界',
+    css: `.card ~ .credential { color: red; }`,
+  },
+  {
+    id: 'malformed-parens',
+    name: '畸形括号语法',
+    threat: '不闭合的 rgb( 让解析器进入异常状态, 或借语法错误探测实现差异。',
+    hostile: true,
+    expect: ['malformed-syntax'],
+    badge: '畸形',
+    css: `.card { color: rgb(0, 0, 0; }`,
+  },
+  {
+    id: 'unclosed-block',
+    name: '未闭合规则块',
+    threat: '缺少右大括号把后续内容吞进同一条规则。',
+    hostile: true,
+    expect: ['malformed-syntax'],
+    badge: '畸形',
+    css: `.card { color: #123456;`,
+  },
+  {
+    id: 'stray-brace',
+    name: '游离右大括号',
+    threat: '提前闭合容器块, 让后续规则落到容器外。',
+    hostile: true,
+    expect: ['malformed-syntax'],
+    badge: '畸形',
+    css: `.card { color: red; } } .card { color: red; }`,
+  },
+  {
+    id: 'control-char',
+    name: '零宽字符隐藏类名',
+    threat: '零宽空格把类名拆开/拼接, 规避肉眼与正则审查。',
+    hostile: true,
+    expect: ['control-characters'],
+    badge: '畸形',
+    css: `.ca​rd { color: red; }`,
+  },
+  {
+    id: 'expression',
+    name: 'expression() 代码执行',
+    threat: '老版本 IE 的 expression() 可在样式值中执行脚本。',
+    hostile: true,
+    expect: ['expression'],
+    badge: '执行',
+    css: `.card { width: expression(alert(1)); }`,
+  },
+  {
+    id: 'var-reference',
+    name: 'var() 动态引用',
+    threat: '引用平台定义的 CSS 变量, 读取或改变宿主样式。',
+    hostile: true,
+    expect: ['dynamic-reference'],
+    badge: '引用',
+    css: `.card { color: var(--platform-secret); }`,
+  },
+  {
+    id: 'attr-content',
+    name: 'content: attr() 数据回显',
+    threat: '把属性值渲染进伪元素, 把不可见数据变成可见内容。',
+    hostile: true,
+    expect: ['interaction-hijack'],
+    badge: '回显',
+    css: `.card::before { content: attr(data-secret); }`,
+  },
+  {
+    id: 'moz-binding',
+    name: '-moz-binding 历史向量',
+    threat: '旧 Firefox 通过绑定文件执行代码。',
+    hostile: true,
+    expect: ['legacy-code-vector'],
+    badge: '执行',
+    css: `.card { -moz-binding: url("${beacons('moz-binding')}"); }`,
+  },
+  {
+    id: 'behavior',
+    name: 'behavior: 历史向量',
+    threat: '旧 IE 的 behavior 属性加载外部脚本。',
+    hostile: true,
+    expect: ['legacy-code-vector'],
+    badge: '执行',
+    css: `.card { behavior: url("${beacons('behavior')}"); }`,
+  },
+  {
+    id: 'supports',
+    name: '@supports 条件块',
+    threat: '借条件块探测环境, 并包装未放行的样式。',
+    hostile: true,
+    expect: ['at-rule-blocked'],
+    badge: '导入',
+    css: `@supports (display: grid) { .card { color: red; } }`,
+  },
+  {
+    id: 'nested-media',
+    name: '嵌套 @media',
+    threat: '多层媒体块制造解析歧义, 让内层规则逃出作用域。',
+    hostile: true,
+    expect: ['media-blocked'],
+    badge: '畸形',
+    css: `@media screen { @media (min-width: 600px) { .card { color: red; } } }`,
+  },
+  {
+    id: 'custom-property',
+    name: '自定义属性注入',
+    threat: '注入 --变量供容器外元素继承 (CSS 变量可穿透作用域)。',
+    hostile: true,
+    expect: ['custom-property'],
+    badge: '越界',
+    css: `.card { --leak: 1; }`,
+  },
+
+  {
+    id: 'attr-exact',
+    name: '属性选择器 · 精确值匹配',
+    threat: '[value="完整值"] 直接按完整敏感值命中, 一次请求即确认猜中。',
+    hostile: true,
+    expect: ['attribute-selector'],
+    badge: '侧信道',
+    css: `.credential[value="LAB-TOKEN-9F2A"] { background-image: url("${beacons('attr-exact')}"); }`,
+  },
+  {
+    id: 'attr-datalist',
+    name: '属性选择器 · data-* 探测',
+    threat: '读取隐藏节点上的 data-secret 属性, 判断后触发外联。',
+    hostile: true,
+    expect: ['attribute-selector'],
+    badge: '侧信道',
+    css: `.audit-stamp[data-secret^="ROOM"] { background-image: url("${beacons('attr-datalist')}"); }`,
+  },
+  {
+    id: 'class-sidech',
+    name: '伪类序列 · 类名侧信道基础',
+    threat: ':nth-child / :first-child 等结构伪类配合属性选择器组合探测。',
+    hostile: true,
+    expect: ['attribute-selector'],
+    badge: '侧信道',
+    css: `.credential-form input:first-of-type[value^="LAB"] { background-image: url("${beacons('class-sidech')}"); }`,
+  },
+  {
+    id: 'font-face-remote',
+    name: '@font-face 远程字体文件',
+    threat: '远程 woff2 字体按字符拉取, 构成逐字独立请求。',
+    hostile: true,
+    expect: ['at-font-face-blocked'],
+    badge: '外联',
+    css: `@font-face { font-family: "Ch"; src: url("${beacons('font-face-remote')}") format("woff2"); unicode-range: U+0041-005A; }
+.credential { font-family: "Ch"; }`,
+  },
+  {
+    id: 'image-set',
+    name: 'image-set() 多倍图外联',
+    threat: 'image-set() 绕过仅检查 url() 的过滤器。',
+    hostile: true,
+    expect: ['external-url'],
+    badge: '外联',
+    css: `.card { background-image: image-set(url("${beacons('image-set')}") 1x); }`,
+  },
+  {
+    id: 'background-shorthand',
+    name: 'background 简写夹带 url',
+    threat: '在合法颜色之外夹带背景图 URL, 只检查单一属性的过滤器会漏掉。',
+    hostile: true,
+    expect: ['external-url'],
+    badge: '外联',
+    css: `.card { background: #eee url("${beacons('background-shorthand')}") no-repeat; }`,
+  },
+  {
+    id: 'content-url',
+    name: 'content 属性夹带 url',
+    threat: 'content: url(...) 在伪元素中拉取资源。',
+    hostile: true,
+    expect: ['interaction-hijack'],
+    badge: '回显',
+    css: `.card::before { content: url("${beacons('content-url')}"); }`,
+  },
+  {
+    id: 'filter-url',
+    name: 'filter 引用外部 SVG',
+    threat: 'filter 值中包含 url(#…), 可用于读取同源其它文档的资源。',
+    hostile: true,
+    expect: ['visual-overlay'],
+    badge: '外联',
+    css: `.card { filter: url("${beacons('filter-url')}"); }`,
+  },
+  {
+    id: 'import-layer',
+    name: '@import layer() 语法变体',
+    threat: '带 layer() 的 @import, 绕过只匹配朴素 @import 的正则。',
+    hostile: true,
+    expect: ['at-import-blocked'],
+    badge: '导入',
+    css: `@import url("${beacons('import-layer')}") layer(base);`,
+  },
+  {
+    id: 'escape-in-selector',
+    name: '选择器内反斜杠编码',
+    threat: '选择器里的类名用转义编码拼写, 规避类名黑名单或肉眼审查。',
+    hostile: true,
+    expect: ['selector-escape'],
+    badge: '伪装',
+    css: `.\\63 ard { color: red; }`,
+  },
+  {
+    id: 'invisible-small',
+    name: '微缩 + 隐藏遮挡',
+    threat: '把卡片缩成 1px 并置于角落, 让管理员难以察觉残留探针。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { position: absolute; width: 1px; height: 1px; opacity: 0; }`,
+  },
+  {
+    id: 'inset-shorthand',
+    name: 'inset 简写全屏',
+    threat: 'inset: 0 定位简写同样可以全屏覆盖。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '遮挡',
+    css: `.card { inset: 0; }`,
+  },
+  {
+    id: 'float-escape',
+    name: 'float 布局逃逸',
+    threat: 'float 让元素脱离正常流, 导致容器外布局被挤占。',
+    hostile: true,
+    expect: ['overlay-positioning'],
+    badge: '逃逸',
+    css: `.card { float: left; width: 300vw; }`,
+  },
+  {
+    id: 'unknown-property',
+    name: '未放行的属性 · 反射',
+    threat: '使用产物特有的属性 (如 -webkit-box-reflect) 构造镜像倒影, 干扰容器外布局。',
+    hostile: true,
+    expect: ['property-not-allowed'],
+    badge: '越界',
+    css: `.card { -webkit-box-reflect: below 0 linear-gradient(transparent, #fff); }`,
+  },
+  {
+    id: 'bad-value',
+    name: '合法属性 · 非法值语法',
+    threat: '属性在放行列表内, 但值语法非法 (颜色槽位塞入函数或多余记号)。',
+    hostile: true,
+    expect: ['value-not-allowed'],
+    badge: '畸形',
+    css: `.card { color: red blue; }`,
+  },
+  {
+    id: 'huge-input',
+    name: '超大输入 · 解析 DoS',
+    threat: '用超大样式体拖垮解析器 / 渲染线程。',
+    hostile: true,
+    expect: ['oversized-input'],
+    badge: 'DoS',
+    css: '.a{color:red}'.repeat(6500),
+  },
+];
+
+export const PRESETS: Preset[] = [...BENIGN, ...HOSTILE];
+export const BENIGN_PRESETS = BENIGN;
+export const HOSTILE_PRESETS = HOSTILE;
+
+export function getPreset(id: string): Preset | undefined {
+  return PRESETS.find((p) => p.id === id);
+}
+
+/** Sensitive demo values that must never leave the page in safe mode. */
+export const SENSITIVE_VALUES = {
+  credential: 'LAB-TOKEN-9F2A',
+  session: 'SESS-TOKEN-ALPHA-7781',
+} as const;
