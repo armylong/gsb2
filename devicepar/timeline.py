@@ -7,8 +7,7 @@ clock time" without re-running a full export.
 
 from __future__ import annotations
 
-from .align import align_record, tick_delta, window_for
-from .format import TYPE_NAMES, TIME_SYNC
+from .align import align_record, tick_delta
 
 
 class Timeline:

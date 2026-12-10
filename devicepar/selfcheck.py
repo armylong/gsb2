@@ -44,11 +44,6 @@ def _parse_with_plan(data: bytes, plan: list[int]) -> list[dict]:
     return events
 
 
-def event_signature(events: list[dict]) -> list[dict]:
-    """Stable comparable form: drop runtime-only keys."""
-    return events
-
-
 def verify_file(path: str, batch: int = 65536) -> dict:
     data = _read_all(path)
     whole = parse_bytes(data)

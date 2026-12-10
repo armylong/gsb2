@@ -22,10 +22,6 @@ from .stream import StreamParser
 _FLUSH_EVERY = 8192
 
 
-def _jsonable(ev: dict) -> dict:
-    return ev
-
-
 def _batched_reader(path: str, max_bytes: int) -> StreamParser:
     """Yield events incrementally; the file is never fully buffered.
 

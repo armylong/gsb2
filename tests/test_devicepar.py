@@ -271,5 +271,61 @@ class FormatValidation(unittest.TestCase):
         self.assertEqual(rec["text_hex"], text.hex())
 
 
+class StreamFileTests(unittest.TestCase):
+    """End-to-end: committed samples through the CLI's incremental reader."""
+
+    def test_cli_parse_matches_expected_output(self):
+        import json
+        import tempfile
+
+        from devicepar.cli import main
+
+        here = os.path.dirname(os.path.abspath(__file__))
+        samples = os.path.join(os.path.dirname(here), "samples")
+        cap = os.path.join(samples, "misaligned.cap")
+        expected_path = os.path.join(samples, "misaligned.expected.jsonl")
+        with tempfile.NamedTemporaryFile(suffix=".jsonl", delete=False) as tf:
+            out_path = tf.name
+        try:
+            rc = main(["parse", cap, "-o", out_path, "--allow-errors"])
+            self.assertEqual(rc, 0)
+            with open(out_path, encoding="utf-8") as fh:
+                got = [json.loads(line) for line in fh if line.strip()]
+            with open(expected_path, encoding="utf-8") as fh:
+                want = [json.loads(line) for line in fh if line.strip()]
+            self.assertEqual(got, want)
+        finally:
+            os.unlink(out_path)
+
+    def test_cli_reports_nonzero_on_corruption_by_default(self):
+        from devicepar.cli import main
+
+        here = os.path.dirname(os.path.abspath(__file__))
+        cap = os.path.join(os.path.dirname(here), "samples", "misaligned.cap")
+        self.assertEqual(main(["parse", cap, "-o", os.devnull]), 2)
+
+    def test_batch_size_does_not_change_output(self):
+        import json
+        import tempfile
+
+        from devicepar.cli import main
+
+        here = os.path.dirname(os.path.abspath(__file__))
+        cap = os.path.join(os.path.dirname(here), "samples", "interleaved.cap")
+        outputs = []
+        for batch in (1024, 4097, 65536):
+            with tempfile.NamedTemporaryFile(suffix=".jsonl", delete=False) as tf:
+                out_path = tf.name
+            try:
+                self.assertEqual(main(["parse", cap, "-o", out_path,
+                                       "--batch", str(batch)]), 0)
+                with open(out_path, encoding="utf-8") as fh:
+                    outputs.append([json.loads(line) for line in fh if line.strip()])
+            finally:
+                os.unlink(out_path)
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(outputs[0], outputs[2])
+
+
 if __name__ == "__main__":
     unittest.main()
