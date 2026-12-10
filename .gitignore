@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 50120 验收运行期数据（结果 JSON/REPORT 保留，大数据目录不入库） ----
+acceptance/data/
+acceptance/bin/
+acceptance/results/*.tmp

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>货位调拨记录库 · 本地控制台</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --line:#334155; --txt:#e2e8f0; --mut:#94a3b8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --accent:#38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; font-weight:650; }
+  #stats { color:var(--mut); font-size:12.5px; display:flex; gap:14px; flex-wrap:wrap; }
+  #stats b { color:var(--txt); font-variant-numeric:tabular-nums; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap:14px; padding:16px 20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card h2 { font-size:14px; margin:0 0 10px; color:var(--accent); }
+  label { display:block; font-size:12px; color:var(--mut); margin:8px 0 3px; }
+  input,select { width:100%; padding:7px 9px; border-radius:7px; border:1px solid var(--line); background:#0b1220; color:var(--txt); font-size:13px; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  button { margin-top:12px; padding:8px 14px; border:0; border-radius:7px; background:var(--accent); color:#082f49; font-weight:650; cursor:pointer; font-size:13px; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  pre.out { margin-top:10px; background:#0b1220; border:1px solid var(--line); border-radius:7px; padding:9px 11px; max-height:240px; overflow:auto; font-size:12px; white-space:pre-wrap; word-break:break-all; }
+  .ok { color:var(--ok); } .err { color:var(--err); } .warn { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12.5px; }
+  th,td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th { color:var(--mut); font-weight:600; position:sticky; top:0; background:var(--panel); }
+  .tablewrap { max-height:380px; overflow:auto; border:1px solid var(--line); border-radius:7px; }
+  .hint { color:var(--mut); font-size:12px; margin-top:6px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; border:1px solid var(--line); color:var(--mut); }
+</style>
+</head>
+<body>
+<header>
+  <h1>货位调拨记录库</h1>
+  <span class="pill">Go · WAL + MVCC 快照</span>
+  <div id="stats">加载统计中…</div>
+  <button class="ghost" style="margin:0 0 0 auto" onclick="loadStats()">刷新统计</button>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <h2>1. 初始化货位（一笔种子交易）</h2>
+    <div class="row">
+      <div><label>货位数</label><input id="seedN" type="number" value="20" min="1" max="100000"></div>
+      <div><label>每货位初始库存</label><input id="seedB" type="number" value="1000000" min="1"></div>
+    </div>
+    <label>种子业务号（重试同号幂等）</label><input id="seedBiz" value="seed">
+    <button onclick="seed()">写入种子</button>
+    <pre class="out" id="seedOut">尚未执行。</pre>
+  </section>
+
+  <section class="card">
+    <h2>2. 调拨 / 冲销</h2>
+    <label>调拨业务号（相同号重试只生效一次）</label><input id="tBiz" placeholder="例如 T-0000001">
+    <div class="row">
+      <div><label>源货位</label><input id="tFrom" value="L00000"></div>
+      <div><label>目标货位</label><input id="tTo" value="L00001"></div>
+      <div><label>数量</label><input id="tQty" type="number" value="10"></div>
+    </div>
+    <button onclick="transfer()">办理调拨</button>
+    <label style="margin-top:14px">冲销业务号</label><input id="rBiz" placeholder="例如 R-0000001">
+    <label>被冲销的调拨业务号</label><input id="rRef" placeholder="例如 T-0000001">
+    <button class="ghost" onclick="reverse()">办理冲销</button>
+    <pre class="out" id="txnOut">尚未办理。</pre>
+  </section>
+
+  <section class="card">
+    <h2>3. 盘点视图（快照）</h2>
+    <label>读者标签</label><input id="snapLabel" value="仓管-旧盘点">
+    <button onclick="openSnap()">打开旧视图（固定时点）</button>
+    <label>快照 ID / 序号查询参数</label>
+    <div class="row">
+      <div><input id="viewSnap" placeholder="snapshot id，如 1"></div>
+      <div><input id="viewSeq" placeholder="或 seq，如 5"></div>
+    </div>
+    <div class="row">
+      <button class="ghost" onclick="exportInventory()">导出全表(JSON)</button>
+      <button class="ghost" onclick="exportCSV()">导出 CSV</button>
+    </div>
+    <label>单货位查询</label>
+    <div class="row">
+      <div><input id="locId" value="L00000"></div>
+      <div style="flex:0 0 auto"><button class="ghost" style="margin-top:0" onclick="queryLoc()">查询</button></div>
+    </div>
+    <pre class="out" id="viewOut">尚未查询。</pre>
+  </section>
+
+  <section class="card">
+    <h2>4. 库存全表</h2>
+    <div class="row">
+      <div><label>视图参数（留空=最新；可填 snapshot=ID 或 seq=N）</label><input id="tableView" placeholder="留空查最新"></div>
+      <div style="flex:0 0 auto"><button onclick="loadTable()">查询</button></div>
+    </div>
+    <label>过滤货位</label><input id="filter" oninput="renderTable()" placeholder="输入货位编号关键字">
+    <div class="tablewrap"><table id="invTable"><thead><tr><th>货位</th><th>余额</th></tr></thead><tbody></tbody></table></div>
+    <div class="hint">同一视图下全表与单货位查询都取自同一个提交序号，整理与重开后仍然一致。</div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function out(id, obj, ok=true) {
+  const el = $(id);
+  el.className = 'out ' + (ok ? '' : 'err');
+  el.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+}
+async function api(path, opts={}) {
+  const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+  const text = await r.text();
+  let data; try { data = JSON.parse(text); } catch { data = text; }
+  if (!r.ok) throw new Error((data && data.error) || ('HTTP ' + r.status));
+  return data;
+}
+async function loadStats() {
+  try {
+    const s = await api('/v1/stats');
+    $('stats').innerHTML =
+      `<span>已确认交易 <b>${s.committed_txns}</b></span>` +
+      `<span>提交序号 <b>${s.applied_seq}</b></span>` +
+      `<span>货位 <b>${s.locations}</b></span>` +
+      `<span>活跃快照 <b>${s.active_snapshots}</b></span>` +
+      `<span>整理次数 <b>${s.compactions}</b></span>` +
+      `<span>检查点序号 <b>${s.last_checkpoint_seq}</b></span>` +
+      `<span>WAL <b>${(s.wal_bytes/1048576).toFixed(2)}MB</b></span>`;
+  } catch (e) { $('stats').textContent = '统计获取失败: ' + e.message; }
+}
+async function seed() {
+  try {
+    const n = +$('seedN').value, b = +$('seedB').value;
+    const locs = [];
+    for (let i=0;i<n;i++) locs.push({id:'L'+String(i).padStart(5,'0'), balance:b});
+    const r = await api('/v1/admin/seed', {method:'POST', body:JSON.stringify({business_id:$('seedBiz').value||'seed', locations:locs})});
+    out('seedOut', r); loadStats();
+  } catch(e) { out('seedOut', e.message, false); }
+}
+async function transfer() {
+  try {
+    const r = await api('/v1/transfers', {method:'POST', body:JSON.stringify({
+      business_id:$('tBiz').value, from:$('tFrom').value, to:$('tTo').value, quantity:+$('tQty').value})});
+    out('txnOut', r); loadStats();
+  } catch(e) { out('txnOut', e.message, false); }
+}
+async function reverse() {
+  try {
+    const r = await api('/v1/reversals', {method:'POST', body:JSON.stringify({
+      business_id:$('rBiz').value, ref_business_id:$('rRef').value})});
+    out('txnOut', r); loadStats();
+  } catch(e) { out('txnOut', e.message, false); }
+}
+async function openSnap() {
+  try {
+    const r = await api('/v1/snapshots', {method:'POST', body:JSON.stringify({label:$('snapLabel').value})});
+    $('viewSnap').value = r.id; $('tableView').value = 'snapshot=' + r.id;
+    out('viewOut', r); loadStats();
+  } catch(e) { out('viewOut', e.message, false); }
+}
+function viewQS() {
+  const s = $('viewSnap').value.trim(), q = $('viewSeq').value.trim();
+  if (s) return '?snapshot=' + encodeURIComponent(s);
+  if (q) return '?seq=' + encodeURIComponent(q);
+  return '';
+}
+async function exportInventory() {
+  try { out('viewOut', await api('/v1/inventory' + viewQS())); }
+  catch(e) { out('viewOut', e.message, false); }
+}
+function exportCSV() {
+  window.open('/v1/inventory' + viewQS() + (viewQS() ? '&' : '?') + 'format=csv', '_blank');
+}
+async function queryLoc() {
+  try {
+    const qs = viewQS();
+    out('viewOut', await api('/v1/locations/' + encodeURIComponent($('locId').value) + qs));
+  } catch(e) { out('viewOut', e.message, false); }
+}
+let lastTable = null;
+async function loadTable() {
+  try {
+    let qs = '';
+    const v = $('tableView').value.trim();
+    if (v.startsWith('snapshot=')) qs = '?' + v;
+    else if (v.startsWith('seq=')) qs = '?' + v;
+    else if (v) qs = '?seq=' + encodeURIComponent(v);
+    lastTable = await api('/v1/inventory' + qs);
+    renderTable();
+  } catch(e) { out('viewOut', e.message, false); }
+}
+function renderTable() {
+  const tb = document.querySelector('#invTable tbody');
+  if (!lastTable) return;
+  const f = $('filter').value.trim().toLowerCase();
+  const ids = Object.keys(lastTable.balances).sort().filter(id => !f || id.toLowerCase().includes(f));
+  tb.innerHTML = ids.map(id => `<tr><td>${id}</td><td style="text-align:right">${lastTable.balances[id].toLocaleString()}</td></tr>`).join('');
+}
+loadStats(); setInterval(loadStats, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-11T05:58:07.771306+08:00",
+  "go_version": "go1.25.0",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "num_cpu": 10,
+  "threshold": 0.6,
+  "driver": "lib",
+  "workers": 32,
+  "batch_wait_ms": 1,
+  "compact_every": 50000,
+  "reader_poll_ms": 5,
+  "round_count": 1,
+  "workload_config": {
+    "Seed": 50120,
+    "Locations": 1000,
+    "InitialBal": 1000000000,
+    "Pairs": 250000,
+    "Prefix": "",
+    "QtyMax": 100
+  },
+  "workload_sha256": "66f21de243e2b738fb3da1423a6b75664ed54024f38adb1f8b9a192bd5845651",
+  "rounds": [
+    {
+      "round": 1,
+      "no_reader": {
+        "name": "round1-no-readers",
+        "driver": "lib",
+        "dir_or_addr": "acceptance/data/bench/round1-no-reader",
+        "pairs": 250000,
+        "records": 500000,
+        "workers": 32,
+        "elapsed_ms": 979052,
+        "records_per_sec": 510.6976301578111,
+        "pairs_per_sec": 255.34881507890555,
+        "failed_pairs": 0,
+        "idempotent_retries": 256,
+        "idempotent_failures": 0,
+        "committed_txns": 500001,
+        "compactions": 18,
+        "last_checkpoint_seq": 457985,
+        "wal_bytes": 3844464,
+        "checkpoint_bytes": 37831755
+      },
+      "with_two_old_readers": {
+        "name": "round1-two-readers",
+        "driver": "lib",
+        "dir_or_addr": "acceptance/data/bench/round1-two-readers",
+        "pairs": 250000,
+        "records": 500000,
+        "workers": 32,
+        "elapsed_ms": 789537,
+        "records_per_sec": 633.2823545121778,
+        "pairs_per_sec": 316.6411772560889,
+        "failed_pairs": 0,
+        "reader_count": 2,
+        "reader_iterations": 30486,
+        "reader_point_checks": 487776,
+        "exhaustive_location_checks": 2000,
+        "idempotent_retries": 256,
+        "idempotent_failures": 0,
+        "committed_txns": 500001,
+        "compactions": 18,
+        "last_checkpoint_seq": 456038,
+        "wal_bytes": 4022709,
+        "checkpoint_bytes": 52264217,
+        "snapshot_seqs": {
+          "bench-reader-A": 1,
+          "bench-reader-B": 1
+        }
+      },
+      "throughput_ratio_reader_over_baseline": 1.2400338617519855,
+      "gate_pass": true
+    }
+  ],
+  "median_ratio": 1.2400338617519855,
+  "pass": true
+}

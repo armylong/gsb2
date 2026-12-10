@@ -1,0 +1,188 @@
+{
+  "started_at": "2026-12-11T06:27:37.205187+08:00",
+  "finished_at": "2026-12-11T06:27:44.567912+08:00",
+  "server_bin": "acceptance/bin/transferd",
+  "workdir": "acceptance/data/crash",
+  "port": 51919,
+  "locations": 120,
+  "initial_balance": 10000000,
+  "pairs_per_phase": 3000,
+  "workers": 32,
+  "old_snapshots": [
+    {
+      "id": 1,
+      "seq": 1
+    },
+    {
+      "id": 2,
+      "seq": 1
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "prefix": "P1-",
+      "pairs": 3000,
+      "total_ops": 6000,
+      "started_at": "2026-12-11T06:27:37.364561+08:00",
+      "kill_target_requests": 3016,
+      "requests_at_kill": 3018,
+      "kill_fired": true,
+      "kill_at": "2026-12-11T06:27:38.609465+08:00",
+      "kill_latency_ms": 1244,
+      "restarted_at": "2026-12-11T06:27:38.663771+08:00",
+      "worker_failures": 0,
+      "acked_before_kill": 2989,
+      "acked_verified": 2989,
+      "idempotent_sweep_checked": 6000,
+      "idempotent_sweep_failures": 0,
+      "snapshot_location_checks": 240,
+      "checks": [
+        {
+          "name": "workers-completed",
+          "ok": true,
+          "detail": "all 3000 pairs retried to success"
+        },
+        {
+          "name": "kill-landed-mid-batch",
+          "ok": true,
+          "detail": "target=3016 attemptsAtKill=3018 killAfter=1244ms"
+        },
+        {
+          "name": "committed-count",
+          "ok": true,
+          "detail": "committed=6001 expected=6001 compactions=16"
+        },
+        {
+          "name": "acked-before-kill-durable",
+          "ok": true,
+          "detail": "verified 2989/2989 acknowledged transactions with identical sequence"
+        },
+        {
+          "name": "retry-at-most-once",
+          "ok": true,
+          "detail": "re-swept 6000 business operations; failures=0"
+        },
+        {
+          "name": "count-stable-after-sweep",
+          "ok": true,
+          "detail": "committed=6001 expected=6001"
+        },
+        {
+          "name": "latest-net-zero-oracle",
+          "ok": true,
+          "detail": "locations=120 total=1200000000 mismatches=0"
+        },
+        {
+          "name": "old-views-survive-restart-and-compaction",
+          "ok": true,
+          "detail": "240 snapshot/location point checks across 2 persisted old snapshots; bad=0"
+        },
+        {
+          "name": "new-reader-view-parity",
+          "ok": true,
+          "detail": "new snapshot id=3 seq=6001 location checks=120 bad=0"
+        },
+        {
+          "name": "new-write-after-restart",
+          "ok": true,
+          "detail": "fresh transfer+reversal settled; L00000=10000000 (seed 10000000), L00001=10000000 (seed 10000000)"
+        },
+        {
+          "name": "background-compaction-ran",
+          "ok": true,
+          "detail": "compactions=16 checkpointSeq=5776"
+        },
+        {
+          "name": "forced-compaction",
+          "ok": true,
+          "detail": "POST /v1/admin/compact ok"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": 2,
+      "prefix": "P2-",
+      "pairs": 3000,
+      "total_ops": 6000,
+      "started_at": "2026-12-11T06:27:41.520942+08:00",
+      "kill_target_requests": 2307,
+      "requests_at_kill": 2333,
+      "kill_fired": true,
+      "kill_at": "2026-12-11T06:27:42.225744+08:00",
+      "kill_latency_ms": 704,
+      "restarted_at": "2026-12-11T06:27:42.279956+08:00",
+      "worker_failures": 0,
+      "acked_before_kill": 2301,
+      "acked_verified": 2301,
+      "idempotent_sweep_checked": 6000,
+      "idempotent_sweep_failures": 0,
+      "snapshot_location_checks": 240,
+      "checks": [
+        {
+          "name": "workers-completed",
+          "ok": true,
+          "detail": "all 3000 pairs retried to success"
+        },
+        {
+          "name": "kill-landed-mid-batch",
+          "ok": true,
+          "detail": "target=2307 attemptsAtKill=2333 killAfter=704ms"
+        },
+        {
+          "name": "committed-count",
+          "ok": true,
+          "detail": "committed=12003 expected=12003 compactions=18"
+        },
+        {
+          "name": "acked-before-kill-durable",
+          "ok": true,
+          "detail": "verified 2301/2301 acknowledged transactions with identical sequence"
+        },
+        {
+          "name": "retry-at-most-once",
+          "ok": true,
+          "detail": "re-swept 6000 business operations; failures=0"
+        },
+        {
+          "name": "count-stable-after-sweep",
+          "ok": true,
+          "detail": "committed=12003 expected=12003"
+        },
+        {
+          "name": "latest-net-zero-oracle",
+          "ok": true,
+          "detail": "locations=120 total=1200000000 mismatches=0"
+        },
+        {
+          "name": "old-views-survive-restart-and-compaction",
+          "ok": true,
+          "detail": "240 snapshot/location point checks across 2 persisted old snapshots; bad=0"
+        },
+        {
+          "name": "new-reader-view-parity",
+          "ok": true,
+          "detail": "new snapshot id=4 seq=12003 location checks=120 bad=0"
+        },
+        {
+          "name": "new-write-after-restart",
+          "ok": true,
+          "detail": "fresh transfer+reversal settled; L00000=10000000 (seed 10000000), L00001=10000000 (seed 10000000)"
+        },
+        {
+          "name": "background-compaction-ran",
+          "ok": true,
+          "detail": "compactions=18 checkpointSeq=11701"
+        },
+        {
+          "name": "forced-compaction",
+          "ok": true,
+          "detail": "POST /v1/admin/compact ok"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
