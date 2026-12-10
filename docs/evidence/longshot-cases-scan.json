@@ -1,0 +1,357 @@
+{
+  "files": [
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/01-healthy-shootA.psq",
+      "shoot_id": "SHOOT-A-001",
+      "records": [
+        {
+          "seq": 1,
+          "photo_id": "A-0001",
+          "content_type": "image/png",
+          "size": 1234,
+          "sha256": "f9cc7d706f573e3f8a37acf41d2cca951428c2bada1a74fa7c6a587440886e49"
+        },
+        {
+          "seq": 2,
+          "photo_id": "A-0002",
+          "content_type": "image/jpeg",
+          "size": 1500000,
+          "sha256": "e1b0199babbc59fb1f950abb4f8062415dcf6dde8a7ffffe385a23fb2c571319"
+        },
+        {
+          "seq": 3,
+          "photo_id": "A-0003",
+          "content_type": "application/x-ps-photo",
+          "size": 777,
+          "sha256": "0be788962a3fa8bf60e92066ec26f37ef261ce6a0cd16d8b35e361103b1a1cfd"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unknown_annotation",
+          "severity": "info",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/01-healthy-shootA.psq",
+          "shoot_id": "SHOOT-A-001",
+          "record_seq": 2,
+          "photo_id": "A-0002",
+          "offset_start": 1583,
+          "offset_end": 1693,
+          "message": "unknown annotation \"实验说明\"=\"对准刻度 3\" preserved"
+        }
+      ],
+      "bytes_read": 1502744
+    },
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/02-half-photo.psq",
+      "shoot_id": "SHOOT-HALF",
+      "records": [
+        {
+          "seq": 1,
+          "photo_id": "HALF-0001",
+          "content_type": "application/x-ps-photo",
+          "size": 64,
+          "sha256": "436487e2d8a16d250908f07259c6a99349fe529bf1e2de23049bff2e8b306c2f"
+        },
+        {
+          "seq": 2,
+          "photo_id": "HALF-0002",
+          "content_type": "application/x-ps-photo",
+          "size": 4096,
+          "sha256": "e198547884b9bf0615fb9778c8072b577ac091bdd39ef51d2c2637e361064189"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "truncated_payload",
+          "severity": "error",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/02-half-photo.psq",
+          "offset_start": 4675,
+          "offset_end": 17032,
+          "message": "block type 0x0020 payload truncated: declared 200000, got 12345: unexpected EOF"
+        },
+        {
+          "code": "truncated_record",
+          "severity": "error",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/02-half-photo.psq",
+          "shoot_id": "SHOOT-HALF",
+          "record_seq": 3,
+          "photo_id": "HALF-0003",
+          "offset_start": 4602,
+          "offset_end": 17032,
+          "message": "photo record is incomplete (missing RecordEnd or cut mid-frame); earlier committed photos remain available"
+        }
+      ],
+      "bytes_read": 17032
+    },
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/03-bad-crc.psq",
+      "shoot_id": "SHOOT-CRC",
+      "records": [
+        {
+          "seq": 1,
+          "photo_id": "CRC-0001",
+          "content_type": "application/x-ps-photo",
+          "size": 300,
+          "sha256": "5fbad0f6fa2497ccd9ad3b0909fe6881d4cbb2e63cbdf5761937a525b11b2916"
+        },
+        {
+          "seq": 3,
+          "photo_id": "CRC-0003",
+          "content_type": "application/x-ps-photo",
+          "size": 300,
+          "sha256": "a27074034519580d3e44a86201fd707ad180475f69ba05a26e47d2f0037e9b0e"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "checksum_mismatch",
+          "severity": "error",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/03-bad-crc.psq",
+          "shoot_id": "SHOOT-CRC",
+          "record_seq": 2,
+          "photo_id": "CRC-0002",
+          "offset_start": 595,
+          "offset_end": 5611,
+          "message": "block type 0x0020 CRC mismatch: want 934c963b got 566a8786"
+        },
+        {
+          "code": "record_corrupt",
+          "severity": "error",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/03-bad-crc.psq",
+          "shoot_id": "SHOOT-CRC",
+          "record_seq": 2,
+          "photo_id": "CRC-0002",
+          "offset_start": 523,
+          "offset_end": 5689,
+          "message": "record contains a block with a bad CRC; record discarded"
+        }
+      ],
+      "bytes_read": 6155
+    },
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+      "shoot_id": "SHOOT-UNKNOWN",
+      "records": [
+        {
+          "seq": 1,
+          "photo_id": "UNKNOWN-0001",
+          "content_type": "application/x-ps-photo",
+          "size": 2048,
+          "sha256": "8603fd032c870c1c6205d32e8634b8810664de3e9ee6bb0233f99cc6d7fc4a9b"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unknown_annotation",
+          "severity": "info",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+          "shoot_id": "SHOOT-UNKNOWN",
+          "record_seq": 1,
+          "photo_id": "UNKNOWN-0001",
+          "offset_start": 137,
+          "offset_end": 264,
+          "message": "unknown annotation \"x-future-tag\"=\"forward-compatible-value\" preserved"
+        },
+        {
+          "code": "unknown_annotation",
+          "severity": "info",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+          "shoot_id": "SHOOT-UNKNOWN",
+          "record_seq": 1,
+          "photo_id": "UNKNOWN-0001",
+          "offset_start": 137,
+          "offset_end": 264,
+          "message": "unknown annotation \"实验条件\"=\"气压 1013hPa\" preserved"
+        },
+        {
+          "code": "unknown_block_type",
+          "severity": "info",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+          "shoot_id": "SHOOT-UNKNOWN",
+          "offset_start": 264,
+          "offset_end": 300,
+          "message": "unknown block type 0x7777 (20 bytes) skipped"
+        }
+      ],
+      "bytes_read": 2442
+    },
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/05-bad-magic.psq",
+      "records": [],
+      "diagnostics": [
+        {
+          "code": "bad_magic",
+          "severity": "error",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/05-bad-magic.psq",
+          "offset_start": 0,
+          "offset_end": 8,
+          "message": "bad magic \"this is \", expected \"PSQSEQ01\""
+        }
+      ],
+      "bytes_read": 12
+    },
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/06-next-healthy.psq",
+      "shoot_id": "SHOOT-NEXT-OK",
+      "records": [
+        {
+          "seq": 1,
+          "photo_id": "NEXT-0001",
+          "content_type": "application/x-ps-photo",
+          "size": 512,
+          "sha256": "206e04d046ee94cb7eef2a648c11f03db987406c2a6fa75803b49a36fbcc19ce"
+        },
+        {
+          "seq": 2,
+          "photo_id": "NEXT-0002",
+          "content_type": "image/png",
+          "size": 4096,
+          "sha256": "2eaa99d8535121f2412f15f4b097cf18cfa177ee04c079a67955190b98dc5a40"
+        }
+      ],
+      "diagnostics": null,
+      "bytes_read": 5080
+    },
+    {
+      "path": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/07-resend.psq",
+      "shoot_id": "SHOOT-RESEND",
+      "records": [
+        {
+          "seq": 1,
+          "photo_id": "RESEND-0001",
+          "content_type": "application/x-ps-photo",
+          "size": 1024,
+          "sha256": "67a39ff4d0ad49299a9659631fca8c76d511211e48677dd5d97787118a1e0715"
+        },
+        {
+          "seq": 1,
+          "photo_id": "RESEND-0001",
+          "content_type": "application/x-ps-photo",
+          "size": 1024,
+          "sha256": "67a39ff4d0ad49299a9659631fca8c76d511211e48677dd5d97787118a1e0715"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "duplicate_record",
+          "severity": "warning",
+          "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/07-resend.psq",
+          "shoot_id": "SHOOT-RESEND",
+          "record_seq": 1,
+          "photo_id": "RESEND-0001",
+          "offset_start": 1297,
+          "offset_end": 2534,
+          "message": "resend/duplicate of committed record #1 at byte range [60,1297); both are listed, ingestion dedupes on import"
+        }
+      ],
+      "bytes_read": 2534
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "unknown_annotation",
+      "severity": "info",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/01-healthy-shootA.psq",
+      "shoot_id": "SHOOT-A-001",
+      "record_seq": 2,
+      "photo_id": "A-0002",
+      "offset_start": 1583,
+      "offset_end": 1693,
+      "message": "unknown annotation \"实验说明\"=\"对准刻度 3\" preserved"
+    },
+    {
+      "code": "truncated_payload",
+      "severity": "error",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/02-half-photo.psq",
+      "offset_start": 4675,
+      "offset_end": 17032,
+      "message": "block type 0x0020 payload truncated: declared 200000, got 12345: unexpected EOF"
+    },
+    {
+      "code": "truncated_record",
+      "severity": "error",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/02-half-photo.psq",
+      "shoot_id": "SHOOT-HALF",
+      "record_seq": 3,
+      "photo_id": "HALF-0003",
+      "offset_start": 4602,
+      "offset_end": 17032,
+      "message": "photo record is incomplete (missing RecordEnd or cut mid-frame); earlier committed photos remain available"
+    },
+    {
+      "code": "checksum_mismatch",
+      "severity": "error",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/03-bad-crc.psq",
+      "shoot_id": "SHOOT-CRC",
+      "record_seq": 2,
+      "photo_id": "CRC-0002",
+      "offset_start": 595,
+      "offset_end": 5611,
+      "message": "block type 0x0020 CRC mismatch: want 934c963b got 566a8786"
+    },
+    {
+      "code": "record_corrupt",
+      "severity": "error",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/03-bad-crc.psq",
+      "shoot_id": "SHOOT-CRC",
+      "record_seq": 2,
+      "photo_id": "CRC-0002",
+      "offset_start": 523,
+      "offset_end": 5689,
+      "message": "record contains a block with a bad CRC; record discarded"
+    },
+    {
+      "code": "unknown_annotation",
+      "severity": "info",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+      "shoot_id": "SHOOT-UNKNOWN",
+      "record_seq": 1,
+      "photo_id": "UNKNOWN-0001",
+      "offset_start": 137,
+      "offset_end": 264,
+      "message": "unknown annotation \"x-future-tag\"=\"forward-compatible-value\" preserved"
+    },
+    {
+      "code": "unknown_annotation",
+      "severity": "info",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+      "shoot_id": "SHOOT-UNKNOWN",
+      "record_seq": 1,
+      "photo_id": "UNKNOWN-0001",
+      "offset_start": 137,
+      "offset_end": 264,
+      "message": "unknown annotation \"实验条件\"=\"气压 1013hPa\" preserved"
+    },
+    {
+      "code": "unknown_block_type",
+      "severity": "info",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/04-unknown-fields.psq",
+      "shoot_id": "SHOOT-UNKNOWN",
+      "offset_start": 264,
+      "offset_end": 300,
+      "message": "unknown block type 0x7777 (20 bytes) skipped"
+    },
+    {
+      "code": "bad_magic",
+      "severity": "error",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/05-bad-magic.psq",
+      "offset_start": 0,
+      "offset_end": 8,
+      "message": "bad magic \"this is \", expected \"PSQSEQ01\""
+    },
+    {
+      "code": "duplicate_record",
+      "severity": "warning",
+      "file": "/Users/zhangzelong/works/gsb2/tasks/50129/repo/testdata/cases/07-resend.psq",
+      "shoot_id": "SHOOT-RESEND",
+      "record_seq": 1,
+      "photo_id": "RESEND-0001",
+      "offset_start": 1297,
+      "offset_end": 2534,
+      "message": "resend/duplicate of committed record #1 at byte range [60,1297); both are listed, ingestion dedupes on import"
+    }
+  ],
+  "healthy_files": 4,
+  "damaged_files": 3,
+  "records": 12
+}
