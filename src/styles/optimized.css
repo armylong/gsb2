@@ -1,0 +1,46 @@
+/* ============================================================
+   优化版专属：把“抽屉展开 + 长文滚动”被迫重算/重画的范围
+   限制在抽屉内部，动画颜色条与页面外壳不被波及。
+   这些规则不改变任何元素的尺寸、文字与边框（对齐验证会逐项核对）。
+   ============================================================ */
+
+/* 抽屉面板自身形成布局/绘制包含边界：内部滚动与失效不向外扩散 */
+.drawer {
+  contain: layout paint;
+  will-change: transform; /* 开合过渡与后续合成保持独立层 */
+}
+
+/* 滚动容器是独立的滚动/裁剪上下文，滚动只在该子树内产生更新 */
+.drawer__scroll {
+  contain: layout paint;
+}
+
+/* 长图文按章节跳过离屏内容的布局与绘制；
+   auto + 固定回退尺寸保证未渲染章节也有稳定占位，滚动条高度不跳 */
+.doc-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+/* 图文卡片同样可以跳过离屏 SVG 的光栅化 */
+.doc-figure {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 230px;
+}
+
+/* 颜色条：画布是独立合成层，增量列更新只上传新列，
+   舞台帧区域形成包含边界，内部重绘不蔓延到卡片其他部分 */
+.spectro__frame {
+  contain: layout paint;
+}
+
+#color-canvas {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 顶栏/卡片保持自身绘制边界，避免抽屉开关时整页重绘 */
+.topbar,
+.stage-card {
+  contain: layout paint;
+}

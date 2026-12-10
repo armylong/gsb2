@@ -1,0 +1,23 @@
+{
+  "name": "spectral-fault-drawer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "光谱实验说明页：生成信号滚动颜色条 + 故障说明抽屉拆包与性能对照（含真实 Chrome CDP 证据采集）",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:opt && npm run build:base",
+    "build:opt": "VARIANT=optimized vite build",
+    "build:base": "VARIANT=baseline vite build",
+    "serve": "node scripts/static-server.mjs",
+    "align": "node scripts/verify-alignment.mjs",
+    "profile": "node scripts/collect-evidence.mjs",
+    "report": "node scripts/build-report.mjs",
+    "evidence": "npm run build && node scripts/verify-alignment.mjs && node scripts/collect-evidence.mjs && node scripts/build-report.mjs",
+    "start": "npm run build && node scripts/static-server.mjs"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "vite": "^6.3.5"
+  }
+}

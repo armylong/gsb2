@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="baseline">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231a1a19'/%3E%3Cpath d='M3 12h2.5l1.8-6 3.2 13 2.6-9 1.8 4H21' stroke='%23f0a23a' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>光谱实验台 · 实时光谱瀑布与故障说明（基线对照版）</title>
+    <meta
+      name="description"
+      content="基线对照版：抽屉与长图文首屏打包、全量重绘与滚动读写抖动，用于布局扩散对照。"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2 12h2.5l1.8-6 3.2 13 2.6-9 1.8 4H22"
+              stroke="#fff"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name">光谱实验台 · Spectral Lab</span><br />
+          <span class="brand__sub">Local Signal Experiment · 49445</span>
+        </span>
+      </div>
+      <nav class="topbar__actions" aria-label="故障说明入口">
+        <button type="button" class="btn" id="open-short">故障说明 · 短稿</button>
+        <button type="button" class="btn btn--primary" id="open-long">故障说明 · 长图文</button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-card" aria-labelledby="stage-title">
+        <div class="stage-card__head">
+          <h1 class="stage-card__title" id="stage-title">
+            <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+            实时光谱瀑布图（生成信号）
+          </h1>
+          <div class="controls">
+            <label for="speed">
+              滚动速度
+              <input
+                type="range"
+                class="speed-range"
+                id="speed"
+                min="0.25"
+                max="3"
+                step="0.25"
+                value="1"
+                aria-valuetext="1.00 倍速"
+              />
+              <span class="speed-value" id="speed-value">1.00×</span>
+            </label>
+            <button type="button" class="btn" id="pause-btn">暂停</button>
+            <span class="fps-meter" id="fps" aria-live="off"><b>--</b> fps</span>
+          </div>
+        </div>
+
+        <div class="spectro">
+          <div class="spectro__plot">
+            <div class="spectro__yaxis" aria-hidden="true">
+              <span>1000</span>
+              <span>780</span>
+              <span>560</span>
+              <span>340</span>
+              <span>120</span>
+            </div>
+            <div class="spectro__frame" id="spectro-frame">
+              <canvas
+                id="color-canvas"
+                width="960"
+                height="384"
+                aria-label="实时光谱瀑布颜色条：横轴时间，纵轴频率，颜色表示相对强度"
+              ></canvas>
+            </div>
+          </div>
+          <div class="spectro__xaxis">
+            <div aria-hidden="true"></div>
+            <div class="spectro__xaxis-labels" aria-hidden="true">
+              <span style="left: 0%">−12 s</span>
+              <span style="left: 25%">−9 s</span>
+              <span style="left: 50%">−6 s</span>
+              <span style="left: 75%">−3 s</span>
+              <span style="left: 100%">现在</span>
+            </div>
+          </div>
+          <div class="spectro__axis-title">时间 / s（新列从右缘进入，向左滚动；纵轴单位 MHz）</div>
+
+          <div class="spectro__legend">
+            <div>
+              <div class="scale-bar" aria-hidden="true"></div>
+              <div class="scale-ticks" aria-hidden="true">
+                <span style="left: 0%">−60 dB</span>
+                <span style="left: 25%">−45</span>
+                <span style="left: 50%">−30</span>
+                <span style="left: 75%">−15</span>
+                <span style="left: 100%">0 dB</span>
+              </div>
+            </div>
+            <span class="scale-caption">相对强度色标（inferno 感知均匀色带）</span>
+          </div>
+
+          <div class="meta-strip" role="list" aria-label="信号参数">
+            <div class="meta-item" role="listitem">
+              <span class="meta-item__k">列周期</span>
+              <span class="meta-item__v">50 ms / 列</span>
+            </div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-item__k">滚动窗口</span>
+              <span class="meta-item__v">240 列 · 12 s</span>
+            </div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-item__k">频率范围</span>
+              <span class="meta-item__v">120 – 1000 MHz</span>
+            </div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-item__k">确定性种子</span>
+              <span class="meta-item__v">49445</span>
+            </div>
+          </div>
+
+          <p class="stage-card__caption">
+            信号由 <code>src/core/signal.js</code> 按固定种子生成：5 个漂移载波峰、周期扫频 chirp、370 MHz
+            固定干扰线与噪声底，并按 360 列周期注入掉线、饱和、瞬态三类故障签名。点击右上角
+            <strong>「故障说明 · 短稿 / 长图文」</strong>打开抽屉；支持 <code>#fault=short</code> 与
+            <code>#fault=long</code> 深链直达，Esc 或点击遮罩关闭。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+      data-open="false"
+    >
+      <header class="drawer__head">
+        <div>
+          <p class="drawer__kicker">FAULT NOTE</p>
+          <h2 class="drawer__title" id="drawer-title">故障说明</h2>
+        </div>
+        <button type="button" class="drawer__close" id="drawer-close" aria-label="关闭故障说明抽屉">
+          ×
+        </button>
+      </header>
+
+      <div class="drawer__tabs" role="tablist" aria-label="故障稿版本">
+        <button type="button" class="drawer__doc-tab" data-doc="short" role="tab">短稿 · 速查</button>
+        <button type="button" class="drawer__doc-tab" data-doc="long" role="tab">长图文 · 完整手册</button>
+      </div>
+
+      <div class="drawer__progress" aria-hidden="true">
+        <span id="drawer-progress-bar"></span>
+      </div>
+
+      <div class="drawer__scroll" id="drawer-scroll">
+        <article class="drawer__body" id="drawer-body">
+          <div class="drawer__loading">选择「短稿」或「长图文」加载故障说明…</div>
+        </article>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/baseline/baseline-main.js"></script>
+  </body>
+</html>

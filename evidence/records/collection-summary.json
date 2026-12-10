@@ -1,0 +1,139 @@
+{
+  "startedAt": "2026-12-10T21:24:21.285Z",
+  "node": "v22.23.5",
+  "platform": "darwin",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dsf": 1
+  },
+  "headless": true,
+  "quick": false,
+  "command": "node scripts/collect-evidence.mjs",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "variants": {},
+  "checks": [
+    {
+      "name": "opt-initial-split",
+      "pass": true,
+      "detail": "首屏资源种类: styles.css, entry-index.js"
+    },
+    {
+      "name": "speed-control-2x",
+      "pass": true,
+      "detail": "2× 实测列速率 40.0 列/s（期望约 40）"
+    },
+    {
+      "name": "opt-short-chunks-on-click",
+      "pass": true,
+      "detail": "抽屉包加入时刻(相对导航): loader=3189.7ms short=3202.7ms figures=3202.7ms"
+    },
+    {
+      "name": "esc-closes-drawer",
+      "pass": true,
+      "detail": "Esc 后 open=false"
+    },
+    {
+      "name": "opt-long-chunk-on-click",
+      "pass": true,
+      "detail": "长稿包加入时刻 5152.7ms"
+    },
+    {
+      "name": "lifecycle-single-chrome-bindings",
+      "pass": true,
+      "detail": "chromeBindings=1 openCount=5 closeCount=4"
+    },
+    {
+      "name": "lifecycle-animation-keeps-running",
+      "pass": true,
+      "detail": "开合循环后 1s 内 rAF 回调 60 次"
+    },
+    {
+      "name": "lifecycle-no-duplicate-doc-requests",
+      "pass": true,
+      "detail": "long 请求 1 次, short 请求 1 次（模块/缓存复用）"
+    },
+    {
+      "name": "single-scroll-no-task-stack",
+      "pass": true,
+      "detail": "一次滚动后 scrollEvents=1 handlerRuns=1 rafSchedules=1"
+    },
+    {
+      "name": "optimized-concurrent-long-updates",
+      "pass": true,
+      "detail": "列推进 216（阈值 140）, 最大滚动 5625/5625"
+    },
+    {
+      "name": "optimized-concurrent-short-updates",
+      "pass": true,
+      "detail": "短稿并发列推进 107（阈值 64）"
+    },
+    {
+      "name": "base-initial-eager-bundle",
+      "pass": true,
+      "detail": "baseline-bundle encoded=39940B transfer=40240B"
+    },
+    {
+      "name": "speed-control-2x",
+      "pass": true,
+      "detail": "2× 实测列速率 40.0 列/s（期望约 40）"
+    },
+    {
+      "name": "base-short-no-new-chunk",
+      "pass": true,
+      "detail": "基线开短稿新增请求: 无"
+    },
+    {
+      "name": "esc-closes-drawer",
+      "pass": true,
+      "detail": "Esc 后 open=false"
+    },
+    {
+      "name": "lifecycle-single-chrome-bindings",
+      "pass": true,
+      "detail": "chromeBindings=1 openCount=5 closeCount=4"
+    },
+    {
+      "name": "lifecycle-animation-keeps-running",
+      "pass": true,
+      "detail": "开合循环后 1s 内 rAF 回调 60 次"
+    },
+    {
+      "name": "lifecycle-baseline-eager-single-bundle",
+      "pass": true,
+      "detail": "基线无独立文稿 chunk（long=0 short=0），单 bundle 请求 1 次"
+    },
+    {
+      "name": "single-scroll-no-task-stack",
+      "pass": true,
+      "detail": "一次滚动后 scrollEvents=1 handlerRuns=1"
+    },
+    {
+      "name": "baseline-concurrent-long-updates",
+      "pass": true,
+      "detail": "列推进 216（阈值 140）, 最大滚动 5625/5625"
+    },
+    {
+      "name": "baseline-concurrent-short-updates",
+      "pass": true,
+      "detail": "短稿并发列推进 108（阈值 64）"
+    },
+    {
+      "name": "deeplink-short-usable",
+      "pass": true,
+      "detail": "深链直达短稿 sections=5"
+    },
+    {
+      "name": "deeplink-drawer-bundles-in-boot",
+      "pass": true,
+      "detail": "抽屉包启动期时刻: drawer-loader.js@46.4ms, doc-short.js@72.6ms, shared-figures.js@72.6ms; long 包未请求=true"
+    },
+    {
+      "name": "throttled-longframe-contrast",
+      "pass": true,
+      "detail": "rate10: 基线 long=19 jank=53 fps=53 | 优化 long=0 jank=1 fps=60"
+    }
+  ],
+  "finishedAt": "2026-12-10T21:26:13.927Z",
+  "allChecksPass": true
+}

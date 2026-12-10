@@ -1,0 +1,198 @@
+{
+  "variant": "baseline",
+  "capturedAt": "2026-12-10T21:25:25.310Z",
+  "life": {
+    "open": true,
+    "docId": "long",
+    "openCount": 5,
+    "closeCount": 4,
+    "showCount": 5,
+    "chromeBindings": 1,
+    "cachedDocs": [
+      "short",
+      "long"
+    ],
+    "inflight": [],
+    "scrollTop": 0,
+    "scrollHeight": 6385,
+    "clientHeight": 760,
+    "sectionCount": 8,
+    "strategy": "baseline-thrash",
+    "strategyStats": {
+      "kind": "baseline-thrash",
+      "scrollEvents": 0,
+      "handlerRuns": 6,
+      "forcedLayoutReads": 124,
+      "widthWrites": 31,
+      "ring": [
+        {
+          "t": 71.19999999552965,
+          "ms": 21.7,
+          "sections": 0
+        },
+        {
+          "t": 3326.7999999970198,
+          "ms": 0.2,
+          "sections": 5
+        },
+        {
+          "t": 4488.79999999702,
+          "ms": 0.1,
+          "sections": 5
+        },
+        {
+          "t": 5155.79999999702,
+          "ms": 0.3,
+          "sections": 8
+        },
+        {
+          "t": 6417.19999999553,
+          "ms": 0.1,
+          "sections": 5
+        },
+        {
+          "t": 7080.10000000149,
+          "ms": 0.2,
+          "sections": 8
+        }
+      ]
+    }
+  },
+  "rafRate": 60,
+  "longRequests": 0,
+  "shortRequests": 0,
+  "scrollCount": {
+    "kind": "baseline-thrash",
+    "scrollEvents": 1,
+    "handlerRuns": 1,
+    "forcedLayoutReads": 156,
+    "widthWrites": 39,
+    "ring": [
+      {
+        "t": 71.19999999552965,
+        "ms": 21.7,
+        "sections": 0
+      },
+      {
+        "t": 3326.7999999970198,
+        "ms": 0.2,
+        "sections": 5
+      },
+      {
+        "t": 4488.79999999702,
+        "ms": 0.1,
+        "sections": 5
+      },
+      {
+        "t": 5155.79999999702,
+        "ms": 0.3,
+        "sections": 8
+      },
+      {
+        "t": 6417.19999999553,
+        "ms": 0.1,
+        "sections": 5
+      },
+      {
+        "t": 7080.10000000149,
+        "ms": 0.2,
+        "sections": 8
+      },
+      {
+        "t": 8432.29999999702,
+        "ms": 0.2,
+        "sections": 8
+      }
+    ]
+  },
+  "cycleLog": [
+    {
+      "action": "open:short",
+      "openCount": 2,
+      "cached": [
+        "short"
+      ]
+    },
+    {
+      "action": "close",
+      "closeCount": 2,
+      "open": false
+    },
+    {
+      "action": "open:long",
+      "openCount": 3,
+      "cached": [
+        "short",
+        "long"
+      ]
+    },
+    {
+      "action": "close",
+      "closeCount": 3,
+      "open": false
+    },
+    {
+      "action": "open:short",
+      "openCount": 4,
+      "cached": [
+        "short",
+        "long"
+      ]
+    },
+    {
+      "action": "close",
+      "closeCount": 4,
+      "open": false
+    },
+    {
+      "action": "open:long",
+      "openCount": 5,
+      "cached": [
+        "short",
+        "long"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "lifecycle-single-chrome-bindings",
+      "pass": true,
+      "detail": "chromeBindings=1 openCount=5 closeCount=4"
+    },
+    {
+      "name": "lifecycle-animation-keeps-running",
+      "pass": true,
+      "detail": "开合循环后 1s 内 rAF 回调 60 次"
+    },
+    {
+      "name": "lifecycle-no-duplicate-doc-requests",
+      "pass": true,
+      "detail": "long 请求 1 次, short 请求 1 次（模块/缓存复用）"
+    },
+    {
+      "name": "single-scroll-no-task-stack",
+      "pass": true,
+      "detail": "一次滚动后 scrollEvents=1 handlerRuns=1 rafSchedules=1"
+    },
+    {
+      "name": "lifecycle-single-chrome-bindings",
+      "pass": true,
+      "detail": "chromeBindings=1 openCount=5 closeCount=4"
+    },
+    {
+      "name": "lifecycle-animation-keeps-running",
+      "pass": true,
+      "detail": "开合循环后 1s 内 rAF 回调 60 次"
+    },
+    {
+      "name": "lifecycle-baseline-eager-single-bundle",
+      "pass": true,
+      "detail": "基线无独立文稿 chunk（long=0 short=0），单 bundle 请求 1 次"
+    },
+    {
+      "name": "single-scroll-no-task-stack",
+      "pass": true,
+      "detail": "一次滚动后 scrollEvents=1 handlerRuns=1"
+    }
+  ]
+}

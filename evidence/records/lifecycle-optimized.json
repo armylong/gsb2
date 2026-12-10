@@ -1,0 +1,180 @@
+{
+  "variant": "optimized",
+  "capturedAt": "2026-12-10T21:24:30.518Z",
+  "life": {
+    "open": true,
+    "docId": "long",
+    "openCount": 5,
+    "closeCount": 4,
+    "showCount": 5,
+    "chromeBindings": 1,
+    "cachedDocs": [
+      "short",
+      "long"
+    ],
+    "inflight": [],
+    "scrollTop": 0,
+    "scrollHeight": 6850,
+    "clientHeight": 760,
+    "sectionCount": 8,
+    "strategy": "optimized-batched-transform",
+    "strategyStats": {
+      "kind": "optimized-batched-transform",
+      "scrollEvents": 0,
+      "handlerRuns": 6,
+      "rafSchedules": 0,
+      "rafRuns": 0,
+      "geometryReads": 31,
+      "ring": [
+        {
+          "t": 3202.2000000029802,
+          "ms": 0.1,
+          "sections": 0
+        },
+        {
+          "t": 3207.2000000029802,
+          "ms": 0.1,
+          "sections": 5
+        },
+        {
+          "t": 4502.5,
+          "ms": 0,
+          "sections": 5
+        },
+        {
+          "t": 5181.89999999851,
+          "ms": 0.1,
+          "sections": 8
+        },
+        {
+          "t": 6561,
+          "ms": 0,
+          "sections": 5
+        },
+        {
+          "t": 7218.10000000149,
+          "ms": 0,
+          "sections": 8
+        }
+      ]
+    }
+  },
+  "rafRate": 60,
+  "longRequests": 1,
+  "shortRequests": 1,
+  "scrollCount": {
+    "kind": "optimized-batched-transform",
+    "scrollEvents": 1,
+    "handlerRuns": 1,
+    "rafSchedules": 1,
+    "rafRuns": 1,
+    "geometryReads": 39,
+    "ring": [
+      {
+        "t": 3202.2000000029802,
+        "ms": 0.1,
+        "sections": 0
+      },
+      {
+        "t": 3207.2000000029802,
+        "ms": 0.1,
+        "sections": 5
+      },
+      {
+        "t": 4502.5,
+        "ms": 0,
+        "sections": 5
+      },
+      {
+        "t": 5181.89999999851,
+        "ms": 0.1,
+        "sections": 8
+      },
+      {
+        "t": 6561,
+        "ms": 0,
+        "sections": 5
+      },
+      {
+        "t": 7218.10000000149,
+        "ms": 0,
+        "sections": 8
+      },
+      {
+        "t": 8567.89999999851,
+        "ms": 0,
+        "sections": 8
+      }
+    ]
+  },
+  "cycleLog": [
+    {
+      "action": "open:short",
+      "openCount": 2,
+      "cached": [
+        "short"
+      ]
+    },
+    {
+      "action": "close",
+      "closeCount": 2,
+      "open": false
+    },
+    {
+      "action": "open:long",
+      "openCount": 3,
+      "cached": [
+        "short",
+        "long"
+      ]
+    },
+    {
+      "action": "close",
+      "closeCount": 3,
+      "open": false
+    },
+    {
+      "action": "open:short",
+      "openCount": 4,
+      "cached": [
+        "short",
+        "long"
+      ]
+    },
+    {
+      "action": "close",
+      "closeCount": 4,
+      "open": false
+    },
+    {
+      "action": "open:long",
+      "openCount": 5,
+      "cached": [
+        "short",
+        "long"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "lifecycle-single-chrome-bindings",
+      "pass": true,
+      "detail": "chromeBindings=1 openCount=5 closeCount=4"
+    },
+    {
+      "name": "lifecycle-animation-keeps-running",
+      "pass": true,
+      "detail": "开合循环后 1s 内 rAF 回调 60 次"
+    },
+    {
+      "name": "lifecycle-no-duplicate-doc-requests",
+      "pass": true,
+      "detail": "long 请求 1 次, short 请求 1 次（模块/缓存复用）"
+    },
+    {
+      "name": "single-scroll-no-task-stack",
+      "pass": true,
+      "detail": "一次滚动后 scrollEvents=1 handlerRuns=1 rafSchedules=1"
+    }
+  ]
+}

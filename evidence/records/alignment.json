@@ -1,0 +1,1197 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-10T20:51:40.679Z",
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "dpr": 1
+    },
+    "frameChecks": [
+      120,
+      300
+    ],
+    "scrollY": 1400,
+    "canvasHashPass": true,
+    "hashComparisons": {
+      "f120": {
+        "baseline": "dfdf05b5",
+        "optimized": "dfdf05b5",
+        "equal": true
+      },
+      "f300": {
+        "baseline": "78076365",
+        "optimized": "78076365",
+        "equal": true
+      },
+      "f300Snapshot": {
+        "baseline": "78076365",
+        "optimized": "78076365",
+        "equal": true
+      }
+    },
+    "geometry": {
+      "selectors": 38,
+      "failures": 0,
+      "pass": true
+    },
+    "styles": {
+      "comparedFields": 8,
+      "failures": 0,
+      "pass": true
+    },
+    "text": {
+      "selectorFailures": 0,
+      "drawerTextEqual": true,
+      "sectionTitlesEqual": true,
+      "structureEqual": true,
+      "baselineSections": 8,
+      "optimizedSections": 8,
+      "baselineFigures": 10,
+      "optimizedFigures": 10,
+      "baselineSvgNodes": 2871,
+      "optimizedSvgNodes": 2871,
+      "pass": true
+    },
+    "pixelDiff": {
+      "full": {
+        "region": "full",
+        "pixels": 1296000,
+        "changedChannelSamples": 22548,
+        "changedPixelRatio": 0.0058,
+        "meanChannelDelta": 0.236,
+        "maxChannelDelta": 209
+      },
+      "stageCanvas": {
+        "region": {
+          "x": 234,
+          "y": 171,
+          "w": 1024,
+          "h": 409.59375
+        },
+        "pixels": 419840,
+        "changedChannelSamples": 1320,
+        "changedPixelRatio": 0.001,
+        "meanChannelDelta": 0.026,
+        "maxChannelDelta": 13
+      },
+      "drawer": {
+        "region": {
+          "x": 980,
+          "y": 0,
+          "w": 460,
+          "h": 900
+        },
+        "pixels": 414000,
+        "changedChannelSamples": 22223,
+        "changedPixelRatio": 0.0179,
+        "meanChannelDelta": 0.719,
+        "maxChannelDelta": 209
+      }
+    },
+    "pixelPass": true,
+    "allPass": true,
+    "failureSelectors": []
+  },
+  "comparisons": [
+    {
+      "selector": ".topbar",
+      "box": {
+        "baseline": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 62
+        },
+        "optimized": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 62
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".brand__name",
+      "box": {
+        "baseline": {
+          "x": 70,
+          "y": 10.75,
+          "w": 181.46875,
+          "h": 18
+        },
+        "optimized": {
+          "x": 70,
+          "y": 10.75,
+          "w": 181.46875,
+          "h": 18
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".topbar__actions",
+      "box": {
+        "baseline": {
+          "x": 1155.03125,
+          "y": 12.5,
+          "w": 260.96875,
+          "h": 36
+        },
+        "optimized": {
+          "x": 1155.03125,
+          "y": 12.5,
+          "w": 260.96875,
+          "h": 36
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#open-short",
+      "box": {
+        "baseline": {
+          "x": 1155.03125,
+          "y": 12.5,
+          "w": 118.96875,
+          "h": 36
+        },
+        "optimized": {
+          "x": 1155.03125,
+          "y": 12.5,
+          "w": 118.96875,
+          "h": 36
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#open-long",
+      "box": {
+        "baseline": {
+          "x": 1284,
+          "y": 12.5,
+          "w": 132,
+          "h": 36
+        },
+        "optimized": {
+          "x": 1284,
+          "y": 12.5,
+          "w": 132,
+          "h": 36
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".stage-card",
+      "box": {
+        "baseline": {
+          "x": 160,
+          "y": 84,
+          "w": 1120,
+          "h": 728.6875
+        },
+        "optimized": {
+          "x": 160,
+          "y": 84,
+          "w": 1120,
+          "h": 728.6875
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".stage-card__head",
+      "box": {
+        "baseline": {
+          "x": 161,
+          "y": 85,
+          "w": 1118,
+          "h": 67
+        },
+        "optimized": {
+          "x": 161,
+          "y": 85,
+          "w": 1118,
+          "h": 67
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".stage-card__title",
+      "box": {
+        "baseline": {
+          "x": 181,
+          "y": 106,
+          "w": 226,
+          "h": 24
+        },
+        "optimized": {
+          "x": 181,
+          "y": 106,
+          "w": 226,
+          "h": 24
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".controls",
+      "box": {
+        "baseline": {
+          "x": 845,
+          "y": 100,
+          "w": 414,
+          "h": 36
+        },
+        "optimized": {
+          "x": 845,
+          "y": 100,
+          "w": 414,
+          "h": 36
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#speed",
+      "box": {
+        "baseline": {
+          "x": 905,
+          "y": 110,
+          "w": 148,
+          "h": 16
+        },
+        "optimized": {
+          "x": 905,
+          "y": 110,
+          "w": 148,
+          "h": 16
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#speed-value",
+      "box": {
+        "baseline": {
+          "x": 1063,
+          "y": 108.625,
+          "w": 44,
+          "h": 18.75
+        },
+        "optimized": {
+          "x": 1063,
+          "y": 108.625,
+          "w": 44,
+          "h": 18.75
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#pause-btn",
+      "box": {
+        "baseline": {
+          "x": 1119,
+          "y": 100,
+          "w": 56,
+          "h": 36
+        },
+        "optimized": {
+          "x": 1119,
+          "y": 100,
+          "w": 56,
+          "h": 36
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#fps",
+      "box": {
+        "baseline": {
+          "x": 1187,
+          "y": 108.625,
+          "w": 72,
+          "h": 18.75
+        },
+        "optimized": {
+          "x": 1187,
+          "y": 108.625,
+          "w": 72,
+          "h": 18.75
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".spectro",
+      "box": {
+        "baseline": {
+          "x": 161,
+          "y": 152,
+          "w": 1118,
+          "h": 659.6875
+        },
+        "optimized": {
+          "x": 161,
+          "y": 152,
+          "w": 1118,
+          "h": 659.6875
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".spectro__plot",
+      "box": {
+        "baseline": {
+          "x": 181,
+          "y": 170,
+          "w": 1078,
+          "h": 411.59375
+        },
+        "optimized": {
+          "x": 181,
+          "y": 170,
+          "w": 1078,
+          "h": 411.59375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".spectro__yaxis",
+      "box": {
+        "baseline": {
+          "x": 181,
+          "y": 170,
+          "w": 42,
+          "h": 411.59375
+        },
+        "optimized": {
+          "x": 181,
+          "y": 170,
+          "w": 42,
+          "h": 411.59375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".spectro__frame",
+      "box": {
+        "baseline": {
+          "x": 233,
+          "y": 170,
+          "w": 1026,
+          "h": 411.59375
+        },
+        "optimized": {
+          "x": 233,
+          "y": 170,
+          "w": 1026,
+          "h": 411.59375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#color-canvas",
+      "box": {
+        "baseline": {
+          "x": 234,
+          "y": 171,
+          "w": 1024,
+          "h": 409.59375
+        },
+        "optimized": {
+          "x": 234,
+          "y": 171,
+          "w": 1024,
+          "h": 409.59375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".spectro__xaxis-labels",
+      "box": {
+        "baseline": {
+          "x": 233,
+          "y": 587.59375,
+          "w": 1026,
+          "h": 16
+        },
+        "optimized": {
+          "x": 233,
+          "y": 587.59375,
+          "w": 1026,
+          "h": 16
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".spectro__legend",
+      "box": {
+        "baseline": {
+          "x": 233,
+          "y": 636.84375,
+          "w": 1026,
+          "h": 24
+        },
+        "optimized": {
+          "x": 233,
+          "y": 636.84375,
+          "w": 1026,
+          "h": 24
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".scale-bar",
+      "box": {
+        "baseline": {
+          "x": 233,
+          "y": 636.84375,
+          "w": 240,
+          "h": 10
+        },
+        "optimized": {
+          "x": 233,
+          "y": 636.84375,
+          "w": 240,
+          "h": 10
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".meta-strip",
+      "box": {
+        "baseline": {
+          "x": 201,
+          "y": 674.84375,
+          "w": 1038,
+          "h": 61.75
+        },
+        "optimized": {
+          "x": 201,
+          "y": 674.84375,
+          "w": 1038,
+          "h": 61.75
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".stage-card__caption",
+      "box": {
+        "baseline": {
+          "x": 201,
+          "y": 748.59375,
+          "w": 1038,
+          "h": 41.09375
+        },
+        "optimized": {
+          "x": 201,
+          "y": 748.59375,
+          "w": 1038,
+          "h": 41.09375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer",
+      "box": {
+        "baseline": {
+          "x": 980,
+          "y": 0,
+          "w": 460,
+          "h": 900
+        },
+        "optimized": {
+          "x": 980,
+          "y": 0,
+          "w": 460,
+          "h": 900
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer-backdrop",
+      "box": {
+        "baseline": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "optimized": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".drawer__head",
+      "box": {
+        "baseline": {
+          "x": 981,
+          "y": 0,
+          "w": 459,
+          "h": 75.140625
+        },
+        "optimized": {
+          "x": 981,
+          "y": 0,
+          "w": 459,
+          "h": 75.140625
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer-title",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": 38.75,
+          "w": 252,
+          "h": 23.390625
+        },
+        "optimized": {
+          "x": 1001,
+          "y": 38.75,
+          "w": 252,
+          "h": 23.390625
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer-close",
+      "box": {
+        "baseline": {
+          "x": 1386,
+          "y": 18,
+          "w": 34,
+          "h": 34
+        },
+        "optimized": {
+          "x": 1386,
+          "y": 18,
+          "w": 34,
+          "h": 34
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".drawer__tabs",
+      "box": {
+        "baseline": {
+          "x": 981,
+          "y": 75.140625,
+          "w": 459,
+          "h": 50
+        },
+        "optimized": {
+          "x": 981,
+          "y": 75.140625,
+          "w": 459,
+          "h": 50
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".drawer__doc-tab",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": 87.140625,
+          "w": 206.5,
+          "h": 38
+        },
+        "optimized": {
+          "x": 1001,
+          "y": 87.140625,
+          "w": 206.5,
+          "h": 38
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".drawer__progress",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": 137.140625,
+          "w": 419,
+          "h": 3
+        },
+        "optimized": {
+          "x": 1001,
+          "y": 137.140625,
+          "w": 419,
+          "h": 3
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer-progress-bar",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": 137.140625,
+          "w": 104.28125,
+          "h": 3
+        },
+        "optimized": {
+          "x": 1001,
+          "y": 137.140625,
+          "w": 104.284423828125,
+          "h": 3
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer-scroll",
+      "box": {
+        "baseline": {
+          "x": 981,
+          "y": 140.140625,
+          "w": 459,
+          "h": 759.859375
+        },
+        "optimized": {
+          "x": 981,
+          "y": 140.140625,
+          "w": 459,
+          "h": 759.859375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": "#drawer-body",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": -1241.859375,
+          "w": 408,
+          "h": 6293.140625
+        },
+        "optimized": {
+          "x": 1001,
+          "y": -1241.859375,
+          "w": 408,
+          "h": 6293.140625
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".doc-section",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": -1233.859375,
+          "w": 408,
+          "h": 590.890625
+        },
+        "optimized": {
+          "x": 1001,
+          "y": -1233.859375,
+          "w": 408,
+          "h": 590.890625
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".doc-section h3",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": -1233.859375,
+          "w": 408,
+          "h": 21.75
+        },
+        "optimized": {
+          "x": 1001,
+          "y": -1233.859375,
+          "w": 408,
+          "h": 21.75
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".doc-figure",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": -1045.671875,
+          "w": 408,
+          "h": 181.59375
+        },
+        "optimized": {
+          "x": 1001,
+          "y": -1045.671875,
+          "w": 408,
+          "h": 181.59375
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    },
+    {
+      "selector": ".doc-table",
+      "box": {
+        "baseline": {
+          "x": 1001,
+          "y": 2385.0625,
+          "w": 408,
+          "h": 147.875
+        },
+        "optimized": {
+          "x": 1001,
+          "y": 2385.0625,
+          "w": 408,
+          "h": 147.875
+        },
+        "delta": {
+          "dx": 0,
+          "dy": 0,
+          "dw": 0,
+          "dh": 0
+        },
+        "maxDelta": 0
+      },
+      "boxPass": true,
+      "styleDiffs": {},
+      "stylePass": true,
+      "textEqual": true
+    }
+  ],
+  "pixelDiff": {
+    "full": {
+      "region": "full",
+      "pixels": 1296000,
+      "changedChannelSamples": 22548,
+      "changedPixelRatio": 0.0058,
+      "meanChannelDelta": 0.236,
+      "maxChannelDelta": 209
+    },
+    "stageCanvas": {
+      "region": {
+        "x": 234,
+        "y": 171,
+        "w": 1024,
+        "h": 409.59375
+      },
+      "pixels": 419840,
+      "changedChannelSamples": 1320,
+      "changedPixelRatio": 0.001,
+      "meanChannelDelta": 0.026,
+      "maxChannelDelta": 13
+    },
+    "drawer": {
+      "region": {
+        "x": 980,
+        "y": 0,
+        "w": 460,
+        "h": 900
+      },
+      "pixels": 414000,
+      "changedChannelSamples": 22223,
+      "changedPixelRatio": 0.0179,
+      "meanChannelDelta": 0.719,
+      "maxChannelDelta": 209
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "capturedAt": "2026-12-10T21:26:13.007Z",
+  "url": "http://127.0.0.1:4187/optimized/?dl=1#fault=short",
+  "drawerState": {
+    "open": true,
+    "docId": "short",
+    "openCount": 1,
+    "closeCount": 0,
+    "showCount": 1,
+    "chromeBindings": 1,
+    "cachedDocs": [
+      "short"
+    ],
+    "inflight": [],
+    "scrollTop": 0,
+    "scrollHeight": 1874,
+    "clientHeight": 760,
+    "sectionCount": 5,
+    "strategy": "optimized-batched-transform",
+    "strategyStats": {
+      "kind": "optimized-batched-transform",
+      "scrollEvents": 0,
+      "handlerRuns": 2,
+      "rafSchedules": 0,
+      "rafRuns": 0,
+      "geometryReads": 5,
+      "ring": [
+        {
+          "t": 72.29999999701977,
+          "ms": 0.1,
+          "sections": 0
+        },
+        {
+          "t": 77.70000000298023,
+          "ms": 0,
+          "sections": 5
+        }
+      ]
+    }
+  },
+  "waterfall": [
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/index-DMu3myUY.css",
+      "path": "/optimized/assets/index-DMu3myUY.css",
+      "kind": "styles.css",
+      "startMs": 7.7,
+      "durationMs": 4.6,
+      "transferSize": 12778,
+      "encodedBodySize": 12478,
+      "decodedBodySize": 12478,
+      "initiatorType": "link"
+    },
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/index-CnWyu3-2.js",
+      "path": "/optimized/assets/index-CnWyu3-2.js",
+      "kind": "entry-index.js",
+      "startMs": 7.7,
+      "durationMs": 4.7,
+      "transferSize": 12670,
+      "encodedBodySize": 12370,
+      "decodedBodySize": 12370,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/drawer-loader-BTMhPRwV.js",
+      "path": "/optimized/assets/drawer-loader-BTMhPRwV.js",
+      "kind": "drawer-loader.js",
+      "startMs": 46.4,
+      "durationMs": 3.6,
+      "transferSize": 5702,
+      "encodedBodySize": 5402,
+      "decodedBodySize": 5402,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/short-75LSN4ow.js",
+      "path": "/optimized/assets/short-75LSN4ow.js",
+      "kind": "doc-short.js",
+      "startMs": 72.6,
+      "durationMs": 1.8,
+      "transferSize": 4084,
+      "encodedBodySize": 3784,
+      "decodedBodySize": 3784,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/figures-CRtBFh0c.js",
+      "path": "/optimized/assets/figures-CRtBFh0c.js",
+      "kind": "shared-figures.js",
+      "startMs": 72.6,
+      "durationMs": 2.1,
+      "transferSize": 8964,
+      "encodedBodySize": 8664,
+      "decodedBodySize": 8664,
+      "initiatorType": "script"
+    }
+  ],
+  "drawerAssets": [
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/drawer-loader-BTMhPRwV.js",
+      "path": "/optimized/assets/drawer-loader-BTMhPRwV.js",
+      "kind": "drawer-loader.js",
+      "startMs": 46.4,
+      "durationMs": 3.6,
+      "transferSize": 5702,
+      "encodedBodySize": 5402,
+      "decodedBodySize": 5402,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/short-75LSN4ow.js",
+      "path": "/optimized/assets/short-75LSN4ow.js",
+      "kind": "doc-short.js",
+      "startMs": 72.6,
+      "durationMs": 1.8,
+      "transferSize": 4084,
+      "encodedBodySize": 3784,
+      "decodedBodySize": 3784,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:4187/optimized/assets/figures-CRtBFh0c.js",
+      "path": "/optimized/assets/figures-CRtBFh0c.js",
+      "kind": "shared-figures.js",
+      "startMs": 72.6,
+      "durationMs": 2.1,
+      "transferSize": 8964,
+      "encodedBodySize": 8664,
+      "decodedBodySize": 8664,
+      "initiatorType": "script"
+    }
+  ],
+  "longAbsent": true
+}
