@@ -1,0 +1,24 @@
+# rd_solver run configuration
+Du = 0.05
+Dv = 0.025
+F = 0.030
+Lx = 47
+Ly = 47
+bc = periodic
+case = gray_scott
+dt = 1.0
+init = gs_seed
+integrator = split
+k = 0.062
+nx = 48
+ny = 48
+out_dir = results/selftest/gs_smoke
+seed = 20261210
+seed_half = 0.07
+seed_noise = 0.02
+snap_count = 2
+t_end = 12
+write_png = 1
+write_vtk = 1
+# wall_seconds = 0.0140011
+# final_t = 12

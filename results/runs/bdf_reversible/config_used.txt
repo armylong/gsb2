@@ -1,0 +1,24 @@
+# rd_solver run configuration
+Du = 0.2
+Dv = 0.2
+K = 1.0e4
+Lx = 1.0
+Ly = 1.0
+bc = neumann
+bdf_order = 2
+case = reversible
+dt = 2.0e-3
+init = smooth
+integrator = bdf
+log_every = 5
+nx = 32
+ny = 32
+out_dir = results/runs/bdf_reversible
+smooth_amp_u = 0.2
+smooth_amp_v = 0.1
+snap_count = 3
+t_end = 0.2
+tag = bdf_rev
+u0 = 1.0,0.5
+# wall_seconds = 3.30093
+# final_t = 0.2

@@ -1,0 +1,24 @@
+# rd_solver run configuration
+Du = 0.2
+Dv = 3.0
+Lx = 127.0
+Ly = 127.0
+a = 0.1
+b = 0.9
+bc = periodic
+case = schnakenberg
+dt = 0.5
+init = noise
+integrator = split
+log_every = 10
+noise_amp = 0.05
+nx = 128
+ny = 128
+out_dir = results/runs/schnakenberg
+seed = 20261210
+snap_count = 7
+t_end = 800.0
+tag = schnakenberg
+u0 = 1.0,0.9
+# wall_seconds = 14.3479
+# final_t = 800

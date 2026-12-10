@@ -1,0 +1,24 @@
+# rd_solver run configuration
+Du = 0.2
+Dv = 0.2
+K = 1.0e4
+Lx = 1.0
+Ly = 1.0
+auto_cfl = true
+bc = neumann
+case = reversible
+dt = 1.0e-4
+init = smooth
+integrator = rk4
+log_every = 200
+nx = 48
+ny = 48
+out_dir = results/runs/rk4_reversible
+smooth_amp_u = 0.2
+smooth_amp_v = 0.1
+snap_count = 3
+t_end = 0.5
+tag = rk4_rev
+u0 = 1.0,0.5
+# wall_seconds = 0.293787
+# final_t = 0.5
