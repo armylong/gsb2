@@ -1,0 +1,10 @@
+{"aligned_ms": 1700000000000, "aligned_us": 1700000000000000, "byte_end": 26, "byte_offset": 0, "device": 0, "kind": "record", "scope": "global", "sync_offset": 0, "tick_delta": 0, "tick_us": 20, "ticks": 1000, "type": "time_sync", "wall_ms": 1700000000000}
+{"aligned_ms": 1700000000000, "aligned_us": 1700000000000200, "byte_end": 42, "byte_offset": 26, "channel": 11, "device": 3, "kind": "record", "sync_offset": 0, "tick_delta": 10, "ticks": 1010, "type": "probe_open"}
+{"aligned_ms": 1700000000000, "aligned_us": 1700000000000800, "byte_end": 60, "byte_offset": 42, "device": 3, "kind": "record", "sync_offset": 0, "tick_delta": 40, "ticks": 1040, "type": "measurement", "value": 120}
+{"byte_end": 85, "byte_offset": 60, "detail": "declared 48 byte note", "kind": "error", "reason": "crc mismatch"}
+{"aligned_ms": 1700000060000, "aligned_us": 1700000060000000, "byte_end": 111, "byte_offset": 85, "device": 3, "kind": "record", "scope": "device", "sync_offset": 85, "tick_delta": 0, "tick_us": 25, "ticks": 1100, "type": "time_sync", "wall_ms": 1700000060000}
+{"aligned_ms": 1700000000002, "aligned_us": 1700000000002200, "byte_end": 129, "byte_offset": 111, "device": 7, "kind": "record", "sync_offset": 0, "tick_delta": 110, "ticks": 1110, "type": "measurement", "value": 55}
+{"aligned_ms": 1700000060000, "aligned_us": 1700000060000500, "byte_end": 189, "byte_offset": 129, "device": 3, "kind": "record", "sync_offset": 85, "text": "after the glitch the timeline is aligned again", "tick_delta": 20, "ticks": 1120, "type": "note"}
+{"aligned_ms": 1700000000004, "aligned_us": 1700000000004000, "byte_end": 207, "byte_offset": 189, "device": 7, "kind": "record", "sync_offset": 0, "tick_delta": 200, "ticks": 1200, "type": "measurement", "value": 66}
+{"byte_end": 207, "byte_offset": 0, "device": 0, "kind": "calibration_window", "scope": "global", "tick_us": 20, "ticks": 1000, "wall_ms": 1700000000000}
+{"byte_end": 207, "byte_offset": 85, "device": 3, "kind": "calibration_window", "scope": "device", "tick_us": 25, "ticks": 1100, "wall_ms": 1700000060000}

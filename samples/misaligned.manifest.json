@@ -1,0 +1,23 @@
+{
+  "expected_records": [
+    "time_sync",
+    "probe_open",
+    "measurement",
+    "time_sync",
+    "measurement",
+    "note",
+    "measurement"
+  ],
+  "expected_errors": [
+    {
+      "byte_offset": 60,
+      "byte_end": 85,
+      "reason": "crc mismatch"
+    }
+  ],
+  "description": "note truncated by a cable glitch; following sync lies inside the truncated note's declared span",
+  "corrupt_offset": 60,
+  "corrupt_end": 85,
+  "surviving_sync_offset": 85,
+  "expected_output": "misaligned.expected.jsonl"
+}
