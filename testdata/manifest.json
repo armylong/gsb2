@@ -1,0 +1,12 @@
+{
+  "terminators": ["\n", "\r\n"],
+  "quotes": [
+    {"open": "\"", "close": "\"", "escape": "\\"},
+    {"open": "'", "close": "'", "escape": "\\"},
+    {"open": "`", "close": "`"},
+    {"open": "\"\"\"", "close": "\"\"\""}
+  ],
+  "line_comments": ["#", "##"],
+  "block_comments": [{"open": "/*", "close": "*/", "nested": true}],
+  "skip_bom": true
+}

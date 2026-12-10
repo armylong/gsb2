@@ -1,0 +1,18 @@
+# Reproducible sample: exercises multi-line quotes, nested comments,
+# delimiter-like text inside comments and quotes, CRLF, and an unclosed
+# quote at the end of the stream.
+alpha := 1
+beta := "line one
+# this is inside the quote, not a comment
+still inside /* also literal */
+end of quote"
+gamma := 'it\'s
+fine' # trailing comment
+/* outer
+   /* nested */
+   still comment */
+delta := `raw
+"delim`
+epsilon := "a\\"
+last := "never closed
+more text
