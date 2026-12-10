@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资源优先级演习台 · 星野指南</title>
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171f1d'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23f4efe4'/%3E%3Cpolyline points='5,25 12,18 20,23 28,15' fill='none' stroke='%23b3502f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/harness/console.css">
+</head>
+<body>
+<div class="console">
+
+  <header class="console-head">
+    <div class="console-title">
+      <p class="console-kicker">真实 Chrome · 固定慢网 · 两组生产入口</p>
+      <h1>资源优先级演习台</h1>
+      <p class="console-sub">同一份内容、同一套视觉，两种加载安排。看清关键图何时被发现、何时才真正开始下载，以及它和谁一起挤在慢速管道上。</p>
+    </div>
+    <div class="console-meta">
+      <span class="chrome-badge" id="chrome-badge">Chrome —</span>
+      <a class="console-link" href="/eager/" target="_blank" rel="noopener">方案 A 生产入口 ↗</a>
+      <a class="console-link" href="/priority/" target="_blank" rel="noopener">方案 B 生产入口 ↗</a>
+    </div>
+  </header>
+
+  <section class="panel conditions" aria-label="实验条件">
+    <div class="condition-block">
+      <p class="condition-label">固定慢网</p>
+      <div class="seg" id="preset-picker" role="radiogroup" aria-label="慢网档位"></div>
+    </div>
+    <div class="condition-block">
+      <p class="condition-label">操作路径</p>
+      <div class="seg" id="path-picker" role="radiogroup" aria-label="操作路径">
+        <button type="button" role="radio" data-path="browse">只浏览</button>
+        <button type="button" role="radio" data-path="click">立即打开高清图</button>
+      </div>
+    </div>
+    <div class="condition-block">
+      <p class="condition-label">方案</p>
+      <div class="seg" id="entry-picker" role="radiogroup" aria-label="方案">
+        <button type="button" role="radio" data-entry="eager">A · 全部提前</button>
+        <button type="button" role="radio" data-entry="priority">B · 关键图优先</button>
+        <button type="button" role="radio" data-entry="eager,priority">并排对比</button>
+      </div>
+    </div>
+    <div class="condition-block condition-run">
+      <p class="condition-label">重新实测</p>
+      <button type="button" class="run-btn" id="run-btn">按当前条件再跑一次</button>
+      <span class="run-state" id="run-state" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel consistency-panel" aria-labelledby="consistency-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="consistency-title">两份产物确实是同一份东西</h3>
+        <p class="panel-sub">两个入口由同一个模板与同一套资源构建，差异只允许出现在网络提示与入口脚本上。下面是对构建产物的逐文件比对结果。</p>
+      </div>
+      <span class="consistency-badge" id="consistency-badge">读取中 …</span>
+    </div>
+    <div class="consistency-grid" id="consistency-grid"></div>
+  </section>
+
+  <section class="panel verdict" aria-labelledby="verdict-title">
+    <div class="verdict-lead">
+      <p class="verdict-kicker" id="verdict-kicker">结论</p>
+      <h2 id="verdict-title">把关键图放到最前面，慢网下的首屏就少了一整个可选包。</h2>
+      <p class="verdict-body" id="verdict-body"></p>
+    </div>
+    <dl class="metrics" aria-label="关键指标">
+      <div class="metric">
+        <dt>关键图开始下载</dt>
+        <dd><span id="m-key-a">—</span><span class="metric-vs">A</span> / <span id="m-key-b">—</span><span class="metric-vs">B</span></dd>
+      </div>
+      <div class="metric">
+        <dt>首屏请求字节</dt>
+        <dd><span id="m-first-a">—</span><span class="metric-vs">A</span> / <span id="m-first-b">—</span><span class="metric-vs">B</span></dd>
+      </div>
+      <div class="metric">
+        <dt>点击阶段请求字节</dt>
+        <dd><span id="m-click-a">—</span><span class="metric-vs">A</span> / <span id="m-click-b">—</span><span class="metric-vs">B</span></dd>
+      </div>
+      <div class="metric">
+        <dt>首屏完成</dt>
+        <dd><span id="m-load-a">—</span><span class="metric-vs">A</span> / <span id="m-load-b">—</span><span class="metric-vs">B</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="panel figure-panel" aria-labelledby="waterfall-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="waterfall-title">请求时间线</h3>
+        <p class="panel-sub">每条横条的起点是浏览器发现它的时刻，实色段是字节真正在管道上流动的时间。颜色按 Chrome 自己给出的优先级分道。<span id="waterfall-live"></span></p>
+      </div>
+      <div class="lane-legend" id="lane-legend" aria-label="优先级图例"></div>
+    </div>
+    <div class="waterfall" id="waterfall">
+      <div class="waterfall-empty">正在读取实测记录 …</div>
+    </div>
+    <div class="waterfall-foot">
+      <span id="waterfall-range"></span>
+      <span class="waterfall-note">横条左端的小竖线 = 发现；实色条 = 实际占用管道的区间；淡色尾巴 = 已发现但还在排队。</span>
+    </div>
+  </section>
+
+  <section class="panel concurrency-panel" aria-labelledby="concurrency-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="concurrency-title">关键图身边的竞争者</h3>
+        <p class="panel-sub" id="concurrency-sub">关键图自己的下载窗口里，还有哪些请求在同时占用网络。</p>
+      </div>
+      <div class="phase-toggle" id="concurrency-target" role="radiogroup" aria-label="查看哪个资源的竞争窗口">
+        <button type="button" role="radio" data-target="key" class="is-active">关键图</button>
+        <button type="button" role="radio" data-target="hires">高清图</button>
+      </div>
+    </div>
+    <div class="concurrency-grid" id="concurrency-grid">
+      <div class="concurrency-empty">—</div>
+    </div>
+  </section>
+
+  <section class="panel bytes-panel" aria-labelledby="bytes-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="bytes-title">两个阶段的请求字节</h3>
+        <p class="panel-sub">首屏 = 页面加载完成之前发出的请求；点击阶段 = 打开高清细节之后才发出的请求。</p>
+      </div>
+      <table class="bytes-table" id="bytes-table" aria-label="阶段请求字节明细"></table>
+    </div>
+    <div class="bytes-chart" id="bytes-chart">
+      <div class="bytes-empty">—</div>
+    </div>
+  </section>
+
+  <section class="panel shots-panel" aria-labelledby="shots-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="shots-title">首屏与点击之后</h3>
+        <p class="panel-sub" id="shots-sub">同一次实测里，首屏加载完成后与打开高清细节之后的截图。</p>
+      </div>
+    </div>
+    <div class="shots-grid" id="shots-grid"></div>
+  </section>
+
+  <section class="panel chrome-panel" aria-labelledby="chrome-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="chrome-title">Chrome 自己的发送顺序</h3>
+        <p class="panel-sub">直接取自 Chrome trace 的 ResourceSendRequest 事件：浏览器按自己的优先级与队列顺序把请求发出去的时刻，和它在页面上真正开始收字节的时刻。</p>
+      </div>
+    </div>
+    <div class="chrome-grid" id="chrome-grid"></div>
+  </section>
+
+  <section class="panel findings-panel" aria-labelledby="findings-title">
+    <div class="panel-head">
+      <div>
+        <h3 id="findings-title">调整优先级到底改了什么</h3>
+        <p class="panel-sub">基于上面这几条真实时间线的差异，不是推断。</p>
+      </div>
+    </div>
+    <ol class="findings" id="findings"></ol>
+  </section>
+
+  <footer class="console-foot">
+    <p id="foot-meta">记录目录：records/ · 由 harness/run.mjs 采集，harness/analyze.mjs 整理。</p>
+  </footer>
+</div>
+
+<script src="/harness/console.js"></script>
+</body>
+</html>

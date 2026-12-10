@@ -1,0 +1,653 @@
+{
+ "meta": {
+  "entry": "eager",
+  "path": "click",
+  "preset": "slow-b",
+  "presetLabel": "慢网 B",
+  "presetDetail": "RTT 120 ms · 下行 900 kbps · 上行 400 kbps",
+  "measuredAt": "2026-12-10T23:04:47.179Z",
+  "chromeVersion": {
+   "Browser": "Chrome/159.0.8154.59",
+   "File-Path-Style": "posix",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "V8-Version": "15.9.128.52",
+   "WebKit-Version": "537.36 (@feb46ee808abee961e9321277b70b55697d3f8ad)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9610/devtools/browser/856c4e99-c450-47cd-af76-6b136aa97156"
+  },
+  "url": "eager/",
+  "cacheDisabled": true,
+  "clickDelayMs": 1200,
+  "screenshots": {
+   "first": "/Users/zhangzelong/works/gsb2/tasks/49452/repo/records/shots/eager-click-slow-b-first.png",
+   "click": "/Users/zhangzelong/works/gsb2/tasks/49452/repo/records/shots/eager-click-slow-b-click.png"
+  }
+ },
+ "clickAtPageMs": 3435.60000000149,
+ "completion": {
+  "detail": {
+   "stage": "ready",
+   "imageComplete": true,
+   "imageWidth": 2400,
+   "layerVisible": true
+  },
+  "document": {
+   "readyState": "complete",
+   "loadMs": 1788.956083000001
+  }
+ },
+ "page": {
+  "beforeClick": {
+   "timeOrigin": 1796943882631.7,
+   "nav": {
+    "domContentLoaded": 1005.8999999985099,
+    "loadEvent": 1667.8999999985099,
+    "responseStart": 121.29999999701977,
+    "responseEnd": 210.5,
+    "type": "navigate",
+    "pageLoadMs": 1788.956083000001
+   },
+   "performance": {
+    "firstPaint": {
+     "name": "first-paint",
+     "startTime": 700
+    },
+    "firstContentfulPaint": {
+     "name": "first-contentful-paint",
+     "startTime": 700
+    },
+    "lcp": null
+   },
+   "observed": {
+    "element": [
+     {
+      "name": "image-paint",
+      "identifier": "hero-figure",
+      "startTime": 944,
+      "renderTime": 944,
+      "loadTime": 937.7000000029802,
+      "url": "http://127.0.0.1:8787/eager/assets/img/hero-poster.webp"
+     }
+    ],
+    "paint": [
+     {
+      "name": "first-paint",
+      "startTime": 700
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 700
+     }
+    ],
+    "mark": []
+   },
+   "covers": {
+    "hero": {
+     "x": 585.125,
+     "y": 156.796875,
+     "w": 579.875,
+     "h": 362.421875
+    },
+    "button": {
+     "x": 1034.3125,
+     "y": 535.21875,
+     "w": 112.6875,
+     "h": 55
+    },
+    "plateRect": null
+   }
+  },
+  "afterClick": {
+   "timeOrigin": 1796943882631.7,
+   "nav": {
+    "domContentLoaded": 1005.8999999985099,
+    "loadEvent": 1667.8999999985099,
+    "responseStart": 121.29999999701977,
+    "responseEnd": 210.5,
+    "type": "navigate",
+    "pageLoadMs": 1788.956083000001
+   },
+   "performance": {
+    "firstPaint": {
+     "name": "first-paint",
+     "startTime": 700
+    },
+    "firstContentfulPaint": {
+     "name": "first-contentful-paint",
+     "startTime": 700
+    },
+    "lcp": null
+   },
+   "observed": {
+    "element": [
+     {
+      "name": "image-paint",
+      "identifier": "hero-figure",
+      "startTime": 944,
+      "renderTime": 944,
+      "loadTime": 937.7000000029802,
+      "url": "http://127.0.0.1:8787/eager/assets/img/hero-poster.webp"
+     }
+    ],
+    "paint": [
+     {
+      "name": "first-paint",
+      "startTime": 700
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 700
+     }
+    ],
+    "mark": []
+   },
+   "covers": {
+    "hero": {
+     "x": 585.125,
+     "y": 156.796875,
+     "w": 579.875,
+     "h": 362.421875
+    },
+    "button": {
+     "x": 1034.3125,
+     "y": 535.21875,
+     "w": 112.6875,
+     "h": 55
+    },
+    "plateRect": null
+   }
+  }
+ },
+ "phases": {
+  "splitAtPageMs": 3435.60000000149,
+  "firstScreen": {
+   "requests": [
+    "/eager/assets/styles.css",
+    "/eager/assets/img/hero-hires.webp",
+    "/eager/assets/img/support-dawn.webp",
+    "/eager/assets/img/support-trail.webp",
+    "/eager/assets/img/support-camp.webp",
+    "/eager/assets/img/support-wind.webp",
+    "/eager/assets/data/constellation-catalog.json",
+    "/eager/assets/js/extra/guide-motion.js",
+    "/eager/assets/js/extra/guide-gallery.js",
+    "/eager/assets/js/extra/guide-analytics.js",
+    "/eager/assets/img/hero-poster.webp",
+    "/eager/assets/js/guide-core.js",
+    "/eager/assets/js/entry.js",
+    "/eager/"
+   ],
+   "count": 14,
+   "encodedBytes": 149414
+  },
+  "clickPhase": {
+   "requests": [],
+   "count": 0,
+   "encodedBytes": 0
+  }
+ },
+ "requests": [
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/styles.css",
+   "path": "/eager/assets/styles.css",
+   "kind": "css",
+   "type": "Stylesheet",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "VeryHigh",
+   "traceTs": 59731567470,
+   "netTimestamp": 59731.56747,
+   "netEncodedBytes": 12276,
+   "timing": {
+    "startTime": 144,
+    "fetchStart": 144,
+    "requestStart": 144.70000000298023,
+    "responseStart": 264.6000000014901,
+    "responseEnd": 676.5,
+    "duration": 532.5,
+    "transferSize": 12353,
+    "encodedBodySize": 12053,
+    "decodedBodySize": 12053,
+    "initiatorType": "link",
+    "renderBlockingStatus": "blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/img/hero-hires.webp",
+   "path": "/eager/assets/img/hero-hires.webp",
+   "kind": "hero-hires",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567593,
+   "netTimestamp": 59731.567593,
+   "netEncodedBytes": 61462,
+   "timing": {
+    "startTime": 144.10000000149012,
+    "fetchStart": 144.10000000149012,
+    "requestStart": 144.79999999701977,
+    "responseStart": 264.79999999701977,
+    "responseEnd": 1667.7999999970198,
+    "duration": 1523.6999999955297,
+    "transferSize": 61552,
+    "encodedBodySize": 61252,
+    "decodedBodySize": 61252,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/img/support-dawn.webp",
+   "path": "/eager/assets/img/support-dawn.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567619,
+   "netTimestamp": 59731.567619,
+   "netEncodedBytes": 1779,
+   "timing": {
+    "startTime": 144.20000000298023,
+    "fetchStart": 144.20000000298023,
+    "requestStart": 144.79999999701977,
+    "responseStart": 264.79999999701977,
+    "responseEnd": 365,
+    "duration": 220.79999999701977,
+    "transferSize": 1870,
+    "encodedBodySize": 1570,
+    "decodedBodySize": 1570,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/img/support-trail.webp",
+   "path": "/eager/assets/img/support-trail.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567640,
+   "netTimestamp": 59731.56764,
+   "netEncodedBytes": 2653,
+   "timing": {
+    "startTime": 144.20000000298023,
+    "fetchStart": 144.20000000298023,
+    "requestStart": 144.79999999701977,
+    "responseStart": 264.8999999985099,
+    "responseEnd": 377,
+    "duration": 232.79999999701977,
+    "transferSize": 2744,
+    "encodedBodySize": 2444,
+    "decodedBodySize": 2444,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/img/support-camp.webp",
+   "path": "/eager/assets/img/support-camp.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567659,
+   "netTimestamp": 59731.567659,
+   "netEncodedBytes": 1413,
+   "timing": {
+    "startTime": 144.20000000298023,
+    "fetchStart": 144.20000000298023,
+    "requestStart": 144.89999999850988,
+    "responseStart": 264.8999999985099,
+    "responseEnd": 327.1000000014901,
+    "duration": 182.89999999850988,
+    "transferSize": 1504,
+    "encodedBodySize": 1204,
+    "decodedBodySize": 1204,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/img/support-wind.webp",
+   "path": "/eager/assets/img/support-wind.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567677,
+   "netTimestamp": 59731.567677,
+   "netEncodedBytes": 3071,
+   "timing": {
+    "startTime": 144.20000000298023,
+    "fetchStart": 144.20000000298023,
+    "requestStart": 210.60000000149012,
+    "responseStart": 330.6000000014901,
+    "responseEnd": 471.1000000014901,
+    "duration": 326.8999999985099,
+    "transferSize": 3162,
+    "encodedBodySize": 2862,
+    "decodedBodySize": 2862,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/data/constellation-catalog.json",
+   "path": "/eager/assets/data/constellation-catalog.json",
+   "kind": "data",
+   "type": "Other",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567695,
+   "netTimestamp": 59731.567695,
+   "netEncodedBytes": 49648,
+   "timing": {
+    "startTime": 144.20000000298023,
+    "fetchStart": 144.20000000298023,
+    "requestStart": 327.20000000298023,
+    "responseStart": 447.29999999701977,
+    "responseEnd": 1614.8999999985099,
+    "duration": 1470.6999999955297,
+    "transferSize": 49717,
+    "encodedBodySize": 49417,
+    "decodedBodySize": 49417,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/js/extra/guide-motion.js",
+   "path": "/eager/assets/js/extra/guide-motion.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567719,
+   "netTimestamp": 59731.567719,
+   "netEncodedBytes": 646,
+   "timing": {
+    "startTime": 144.29999999701977,
+    "fetchStart": 144.29999999701977,
+    "requestStart": 365,
+    "responseStart": 485.1000000014901,
+    "responseEnd": 537.2000000029802,
+    "duration": 392.90000000596046,
+    "transferSize": 718,
+    "encodedBodySize": 418,
+    "decodedBodySize": 418,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/js/extra/guide-gallery.js",
+   "path": "/eager/assets/js/extra/guide-gallery.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567740,
+   "netTimestamp": 59731.56774,
+   "netEncodedBytes": 690,
+   "timing": {
+    "startTime": 144.29999999701977,
+    "fetchStart": 144.29999999701977,
+    "requestStart": 377.1000000014901,
+    "responseStart": 497.20000000298023,
+    "responseEnd": 560.5,
+    "duration": 416.20000000298023,
+    "transferSize": 762,
+    "encodedBodySize": 462,
+    "decodedBodySize": 462,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/js/extra/guide-analytics.js",
+   "path": "/eager/assets/js/extra/guide-analytics.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731567761,
+   "netTimestamp": 59731.567761,
+   "netEncodedBytes": 574,
+   "timing": {
+    "startTime": 144.29999999701977,
+    "fetchStart": 144.29999999701977,
+    "requestStart": 471.1000000014901,
+    "responseStart": 591.1000000014901,
+    "responseEnd": 641.2999999970198,
+    "duration": 497,
+    "transferSize": 646,
+    "encodedBodySize": 346,
+    "decodedBodySize": 346,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/img/hero-poster.webp",
+   "path": "/eager/assets/img/hero-poster.webp",
+   "kind": "hero-poster",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59731579562,
+   "netTimestamp": 59731.579562,
+   "netEncodedBytes": 7421,
+   "timing": {
+    "startTime": 156.10000000149012,
+    "fetchStart": 156.10000000149012,
+    "requestStart": 537.3999999985099,
+    "responseStart": 657.2999999970198,
+    "responseEnd": 937.5,
+    "duration": 781.3999999985099,
+    "transferSize": 7512,
+    "encodedBodySize": 7212,
+    "decodedBodySize": 7212,
+    "initiatorType": "img",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/js/guide-core.js",
+   "path": "/eager/assets/js/guide-core.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59731634123,
+   "netTimestamp": 59731.634123,
+   "netEncodedBytes": 8602,
+   "timing": {
+    "startTime": 210.60000000149012,
+    "fetchStart": 210.60000000149012,
+    "requestStart": 560.6000000014901,
+    "responseStart": 680.7000000029802,
+    "responseEnd": 1004.8999999985099,
+    "duration": 794.2999999970198,
+    "transferSize": 8673,
+    "encodedBodySize": 8373,
+    "decodedBodySize": 8373,
+    "initiatorType": "script",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/assets/js/entry.js",
+   "path": "/eager/assets/js/entry.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59731634187,
+   "netTimestamp": 59731.634187,
+   "netEncodedBytes": 2030,
+   "timing": {
+    "startTime": 210.70000000298023,
+    "fetchStart": 210.70000000298023,
+    "requestStart": 641.3999999985099,
+    "responseStart": 761.3999999985099,
+    "responseEnd": 888.5,
+    "duration": 677.7999999970198,
+    "transferSize": 2101,
+    "encodedBodySize": 1801,
+    "decodedBodySize": 1801,
+    "initiatorType": "script",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/eager/",
+   "path": "/eager/",
+   "kind": "document",
+   "type": "Document",
+   "initiator": "other",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "VeryHigh",
+   "traceTs": 59731554594,
+   "netTimestamp": 59731.424147,
+   "netEncodedBytes": 9695,
+   "timing": null
+  }
+ ],
+ "trace": {
+  "sendRequests": [
+   {
+    "ts": 59731554594,
+    "url": "http://127.0.0.1:8787/eager/",
+    "priority": "VeryHigh",
+    "requestId": "767DC0258499B1431AB19BEC7E14AF7C"
+   },
+   {
+    "ts": 59731567470,
+    "url": "http://127.0.0.1:8787/eager/assets/styles.css",
+    "priority": "VeryHigh",
+    "requestId": "12219.2"
+   },
+   {
+    "ts": 59731567593,
+    "url": "http://127.0.0.1:8787/eager/assets/img/hero-hires.webp",
+    "priority": "High",
+    "requestId": "12219.3"
+   },
+   {
+    "ts": 59731567619,
+    "url": "http://127.0.0.1:8787/eager/assets/img/support-dawn.webp",
+    "priority": "High",
+    "requestId": "12219.4"
+   },
+   {
+    "ts": 59731567640,
+    "url": "http://127.0.0.1:8787/eager/assets/img/support-trail.webp",
+    "priority": "High",
+    "requestId": "12219.5"
+   },
+   {
+    "ts": 59731567659,
+    "url": "http://127.0.0.1:8787/eager/assets/img/support-camp.webp",
+    "priority": "High",
+    "requestId": "12219.6"
+   },
+   {
+    "ts": 59731567677,
+    "url": "http://127.0.0.1:8787/eager/assets/img/support-wind.webp",
+    "priority": "High",
+    "requestId": "12219.7"
+   },
+   {
+    "ts": 59731567695,
+    "url": "http://127.0.0.1:8787/eager/assets/data/constellation-catalog.json",
+    "priority": "High",
+    "requestId": "12219.8"
+   },
+   {
+    "ts": 59731567719,
+    "url": "http://127.0.0.1:8787/eager/assets/js/extra/guide-motion.js",
+    "priority": "High",
+    "requestId": "12219.9"
+   },
+   {
+    "ts": 59731567740,
+    "url": "http://127.0.0.1:8787/eager/assets/js/extra/guide-gallery.js",
+    "priority": "High",
+    "requestId": "12219.10"
+   },
+   {
+    "ts": 59731567761,
+    "url": "http://127.0.0.1:8787/eager/assets/js/extra/guide-analytics.js",
+    "priority": "High",
+    "requestId": "12219.11"
+   },
+   {
+    "ts": 59731579562,
+    "url": "http://127.0.0.1:8787/eager/assets/img/hero-poster.webp",
+    "priority": "High",
+    "requestId": "12219.22"
+   },
+   {
+    "ts": 59731634123,
+    "url": "http://127.0.0.1:8787/eager/assets/js/guide-core.js",
+    "priority": "Low",
+    "requestId": "12219.27"
+   },
+   {
+    "ts": 59731634187,
+    "url": "http://127.0.0.1:8787/eager/assets/js/entry.js",
+    "priority": "Low",
+    "requestId": "12219.28"
+   }
+  ],
+  "paints": [
+   {
+    "kind": "LargestImagePaint::Candidate",
+    "ts": 59732365291,
+    "size": 209914,
+    "url": "http://127.0.0.1:8787/eager/assets/img/hero-poster.webp"
+   }
+  ]
+ }
+}

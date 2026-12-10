@@ -1,0 +1,25 @@
+{
+  "note": "Fixed, deterministic slow-network presets. Throughput in kbps, latency in ms (one-way RTT applied by Chrome's network emulation).",
+  "clickDelayMs": 1200,
+  "scrollAfterLoadMs": 900,
+  "presets": [
+    {
+      "id": "slow-a",
+      "label": "慢网 A",
+      "detail": "RTT 300 ms · 下行 400 kbps · 上行 200 kbps",
+      "latencyMs": 300,
+      "downloadKbps": 400,
+      "uploadKbps": 200
+    },
+    {
+      "id": "slow-b",
+      "label": "慢网 B",
+      "detail": "RTT 120 ms · 下行 900 kbps · 上行 400 kbps",
+      "latencyMs": 120,
+      "downloadKbps": 900,
+      "uploadKbps": 400
+    }
+  ],
+  "entries": ["eager", "priority"],
+  "paths": ["browse", "click"]
+}

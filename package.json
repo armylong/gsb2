@@ -1,0 +1,19 @@
+{
+  "name": "priority-drill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "两套电子指南生产入口 + 真实 Chrome 的资源优先级演习台",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node server/serve.mjs",
+    "measure": "node harness/run.mjs",
+    "analyze": "node harness/analyze.mjs",
+    "report": "node tools/report.mjs",
+    "assets": "python3 tools/make-assets.py",
+    "check": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

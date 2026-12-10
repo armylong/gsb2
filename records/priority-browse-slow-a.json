@@ -1,0 +1,476 @@
+{
+ "meta": {
+  "entry": "priority",
+  "path": "browse",
+  "preset": "slow-a",
+  "presetLabel": "慢网 A",
+  "presetDetail": "RTT 300 ms · 下行 400 kbps · 上行 200 kbps",
+  "measuredAt": "2026-12-10T23:04:33.243Z",
+  "chromeVersion": {
+   "Browser": "Chrome/159.0.8154.59",
+   "File-Path-Style": "posix",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "V8-Version": "15.9.128.52",
+   "WebKit-Version": "537.36 (@feb46ee808abee961e9321277b70b55697d3f8ad)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9848/devtools/browser/240e700d-36ea-49e4-b061-44b9575f3e49"
+  },
+  "url": "priority/",
+  "cacheDisabled": true,
+  "clickDelayMs": null,
+  "screenshots": {
+   "first": "/Users/zhangzelong/works/gsb2/tasks/49452/repo/records/shots/priority-browse-slow-a-first.png"
+  }
+ },
+ "clickAtPageMs": null,
+ "completion": {
+  "document": {
+   "readyState": "complete",
+   "loadMs": 1484.0722499999993
+  }
+ },
+ "page": {
+  "beforeClick": {
+   "timeOrigin": 1796943871163.6,
+   "nav": {
+    "domContentLoaded": 1397.7999999970198,
+    "loadEvent": 1398.1000000014901,
+    "responseStart": 301.20000000298023,
+    "responseEnd": 508.79999999701977,
+    "type": "navigate",
+    "pageLoadMs": 1484.0722499999993
+   },
+   "performance": {
+    "firstPaint": {
+     "name": "first-paint",
+     "startTime": 1416
+    },
+    "firstContentfulPaint": {
+     "name": "first-contentful-paint",
+     "startTime": 1416
+    },
+    "lcp": null
+   },
+   "observed": {
+    "element": [
+     {
+      "name": "image-paint",
+      "identifier": "hero-figure",
+      "startTime": 1416,
+      "renderTime": 1416,
+      "loadTime": 1383.6000000014901,
+      "url": "http://127.0.0.1:8787/priority/assets/img/hero-poster.webp"
+     }
+    ],
+    "paint": [
+     {
+      "name": "first-paint",
+      "startTime": 1416
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 1416
+     }
+    ],
+    "mark": []
+   },
+   "covers": {
+    "hero": {
+     "x": 585.125,
+     "y": 156.796875,
+     "w": 579.875,
+     "h": 362.421875
+    },
+    "button": {
+     "x": 1034.3125,
+     "y": 535.21875,
+     "w": 112.6875,
+     "h": 55
+    },
+    "plateRect": null
+   }
+  },
+  "afterClick": {
+   "timeOrigin": 1796943871163.6,
+   "nav": {
+    "domContentLoaded": 1397.7999999970198,
+    "loadEvent": 1398.1000000014901,
+    "responseStart": 301.20000000298023,
+    "responseEnd": 508.79999999701977,
+    "type": "navigate",
+    "pageLoadMs": 1484.0722499999993
+   },
+   "performance": {
+    "firstPaint": {
+     "name": "first-paint",
+     "startTime": 1416
+    },
+    "firstContentfulPaint": {
+     "name": "first-contentful-paint",
+     "startTime": 1416
+    },
+    "lcp": null
+   },
+   "observed": {
+    "element": [
+     {
+      "name": "image-paint",
+      "identifier": "hero-figure",
+      "startTime": 1416,
+      "renderTime": 1416,
+      "loadTime": 1383.6000000014901,
+      "url": "http://127.0.0.1:8787/priority/assets/img/hero-poster.webp"
+     }
+    ],
+    "paint": [
+     {
+      "name": "first-paint",
+      "startTime": 1416
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 1416
+     }
+    ],
+    "mark": []
+   },
+   "covers": {
+    "hero": {
+     "x": 585.125,
+     "y": 156.796875,
+     "w": 579.875,
+     "h": 362.421875
+    },
+    "button": {
+     "x": 1034.3125,
+     "y": 535.21875,
+     "w": 112.6875,
+     "h": 55
+    },
+    "plateRect": null
+   }
+  }
+ },
+ "phases": {
+  "splitAtPageMs": 1398.1000000014901,
+  "firstScreen": {
+   "requests": [
+    "/priority/assets/styles.css",
+    "/priority/assets/img/hero-poster.webp",
+    "/priority/assets/img/support-dawn.webp",
+    "/priority/assets/img/support-trail.webp",
+    "/priority/assets/js/guide-core.js",
+    "/priority/assets/js/entry.js",
+    "/priority/assets/img/support-camp.webp",
+    "/priority/assets/img/support-wind.webp",
+    "/priority/"
+   ],
+   "count": 9,
+   "encodedBytes": 36714
+  },
+  "clickPhase": {
+   "requests": [],
+   "count": 0,
+   "encodedBytes": 0
+  }
+ },
+ "requests": [
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/styles.css",
+   "path": "/priority/assets/styles.css",
+   "kind": "css",
+   "type": "Stylesheet",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "VeryHigh",
+   "traceTs": 59720317519,
+   "netTimestamp": 59720.317519,
+   "netEncodedBytes": 12276,
+   "timing": {
+    "startTime": 362.1000000014901,
+    "fetchStart": 362.1000000014901,
+    "requestStart": 362.6000000014901,
+    "responseStart": 662.6000000014901,
+    "responseEnd": 1382.1000000014901,
+    "duration": 1020,
+    "transferSize": 12353,
+    "encodedBodySize": 12053,
+    "decodedBodySize": 12053,
+    "initiatorType": "link",
+    "renderBlockingStatus": "blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/img/hero-poster.webp",
+   "path": "/priority/assets/img/hero-poster.webp",
+   "kind": "hero-poster",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "High",
+   "traceTs": 59720317639,
+   "netTimestamp": 59720.317639,
+   "netEncodedBytes": 7421,
+   "timing": {
+    "startTime": 362.20000000298023,
+    "fetchStart": 362.20000000298023,
+    "requestStart": 362.70000000298023,
+    "responseStart": 662.7000000029802,
+    "responseEnd": 1178.3999999985099,
+    "duration": 816.1999999955297,
+    "transferSize": 7512,
+    "encodedBodySize": 7212,
+    "decodedBodySize": 7212,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/img/support-dawn.webp",
+   "path": "/priority/assets/img/support-dawn.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59720317663,
+   "netTimestamp": 59720.317663,
+   "netEncodedBytes": 1779,
+   "timing": {
+    "startTime": 362.20000000298023,
+    "fetchStart": 362.20000000298023,
+    "requestStart": 362.79999999701977,
+    "responseStart": 662.7999999970198,
+    "responseEnd": 861.2999999970198,
+    "duration": 499.09999999403954,
+    "transferSize": 1870,
+    "encodedBodySize": 1570,
+    "decodedBodySize": 1570,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/img/support-trail.webp",
+   "path": "/priority/assets/img/support-trail.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59720317683,
+   "netTimestamp": 59720.317683,
+   "netEncodedBytes": 2653,
+   "timing": {
+    "startTime": 362.20000000298023,
+    "fetchStart": 362.20000000298023,
+    "requestStart": 362.79999999701977,
+    "responseStart": 662.7999999970198,
+    "responseEnd": 889.3999999985099,
+    "duration": 527.1999999955297,
+    "transferSize": 2744,
+    "encodedBodySize": 2444,
+    "decodedBodySize": 2444,
+    "initiatorType": "link",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/js/guide-core.js",
+   "path": "/priority/assets/js/guide-core.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59720464487,
+   "netTimestamp": 59720.464487,
+   "netEncodedBytes": 8602,
+   "timing": {
+    "startTime": 509,
+    "fetchStart": 509,
+    "requestStart": 509.5,
+    "responseStart": 809.6000000014901,
+    "responseEnd": 1358.1000000014901,
+    "duration": 849.1000000014901,
+    "transferSize": 8673,
+    "encodedBodySize": 8373,
+    "decodedBodySize": 8373,
+    "initiatorType": "script",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/js/entry.js",
+   "path": "/priority/assets/js/entry.js",
+   "kind": "script",
+   "type": "Script",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59720464561,
+   "netTimestamp": 59720.464561,
+   "netEncodedBytes": 1224,
+   "timing": {
+    "startTime": 509.1000000014901,
+    "fetchStart": 509.1000000014901,
+    "requestStart": 509.3999999985099,
+    "responseStart": 809.5,
+    "responseEnd": 944.6000000014901,
+    "duration": 435.5,
+    "transferSize": 1296,
+    "encodedBodySize": 996,
+    "decodedBodySize": 996,
+    "initiatorType": "script",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/img/support-camp.webp",
+   "path": "/priority/assets/img/support-camp.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59721352994,
+   "netTimestamp": 59721.352994,
+   "netEncodedBytes": 1413,
+   "timing": {
+    "startTime": 1397.5,
+    "fetchStart": 1397.5,
+    "requestStart": 1398.1000000014901,
+    "responseStart": 1698.1000000014901,
+    "responseEnd": 1701.2000000029802,
+    "duration": 303.70000000298023,
+    "transferSize": 1504,
+    "encodedBodySize": 1204,
+    "decodedBodySize": 1204,
+    "initiatorType": "img",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/assets/img/support-wind.webp",
+   "path": "/priority/assets/img/support-wind.webp",
+   "kind": "thumbnail",
+   "type": "Image",
+   "initiator": "parser",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "Low",
+   "traceTs": 59721353042,
+   "netTimestamp": 59721.353042,
+   "netEncodedBytes": 3071,
+   "timing": {
+    "startTime": 1397.6000000014901,
+    "fetchStart": 1397.6000000014901,
+    "requestStart": 1398.1000000014901,
+    "responseStart": 1698.2000000029802,
+    "responseEnd": 1795.1000000014901,
+    "duration": 397.5,
+    "transferSize": 3162,
+    "encodedBodySize": 2862,
+    "decodedBodySize": 2862,
+    "initiatorType": "img",
+    "renderBlockingStatus": "non-blocking"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8787/priority/",
+   "path": "/priority/",
+   "kind": "document",
+   "type": "Document",
+   "initiator": "other",
+   "status": 200,
+   "fromCache": false,
+   "failed": null,
+   "priority": "VeryHigh",
+   "traceTs": 59720285671,
+   "netTimestamp": 59719.95621,
+   "netEncodedBytes": 9122,
+   "timing": null
+  }
+ ],
+ "trace": {
+  "sendRequests": [
+   {
+    "ts": 59720285671,
+    "url": "http://127.0.0.1:8787/priority/",
+    "priority": "VeryHigh",
+    "requestId": "886080734437C8A52E6965A485E6F4A9"
+   },
+   {
+    "ts": 59720317519,
+    "url": "http://127.0.0.1:8787/priority/assets/styles.css",
+    "priority": "VeryHigh",
+    "requestId": "12057.2"
+   },
+   {
+    "ts": 59720317639,
+    "url": "http://127.0.0.1:8787/priority/assets/img/hero-poster.webp",
+    "priority": "High",
+    "requestId": "12057.3"
+   },
+   {
+    "ts": 59720317663,
+    "url": "http://127.0.0.1:8787/priority/assets/img/support-dawn.webp",
+    "priority": "Low",
+    "requestId": "12057.4"
+   },
+   {
+    "ts": 59720317683,
+    "url": "http://127.0.0.1:8787/priority/assets/img/support-trail.webp",
+    "priority": "Low",
+    "requestId": "12057.5"
+   },
+   {
+    "ts": 59720464487,
+    "url": "http://127.0.0.1:8787/priority/assets/js/guide-core.js",
+    "priority": "Low",
+    "requestId": "12057.15"
+   },
+   {
+    "ts": 59720464561,
+    "url": "http://127.0.0.1:8787/priority/assets/js/entry.js",
+    "priority": "Low",
+    "requestId": "12057.16"
+   },
+   {
+    "ts": 59721352994,
+    "url": "http://127.0.0.1:8787/priority/assets/img/support-camp.webp",
+    "priority": "Low",
+    "requestId": "12057.13"
+   },
+   {
+    "ts": 59721353042,
+    "url": "http://127.0.0.1:8787/priority/assets/img/support-wind.webp",
+    "priority": "Low",
+    "requestId": "12057.14"
+   }
+  ],
+  "paints": [
+   {
+    "kind": "LargestImagePaint::Candidate",
+    "ts": 59721368605,
+    "size": 209914,
+    "url": "http://127.0.0.1:8787/priority/assets/img/hero-poster.webp"
+   }
+  ]
+ }
+}
