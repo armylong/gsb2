@@ -28,6 +28,9 @@ __pycache__/
 venv/
 dist/
 build/
+build-asan/
+*.o
+*.a
 target/
 bin/
 *.exe
@@ -36,6 +39,7 @@ bin/
 coverage/
 .coverage
 .pytest_cache/
+*.dat
 
 # ---- 系统与IDE ----
 .DS_Store
