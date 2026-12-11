@@ -42,3 +42,11 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- scalefast 本项目运行期产物 ----
+scalefast/native/*.dylib
+scalefast/native/*.so
+scalefast/native/*.dSYM
+build/
+bench/benchmark_result.json
+*.profraw
