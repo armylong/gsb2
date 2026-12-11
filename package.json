@@ -1,0 +1,23 @@
+{
+  "name": "window-frame-review",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "窗框测量读数本机复核页（TypeScript 单页应用）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "perf": "node perf/run-perf.mjs",
+    "size": "node scripts/size-check.mjs",
+    "reports": "esbuild scripts/gen-reports.ts --bundle --platform=node --format=esm --outfile=tmp/gen-reports.mjs && node tmp/gen-reports.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}
