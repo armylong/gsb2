@@ -1,0 +1,39 @@
+using binary: /var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/astrocheck-bin-lkio3grl
+
+== Scenario A: review list, night void, overlapping groups, reopen resume ==
+  PASS  open store
+  PASS  first version V-000001 pinned after ingest
+  PASS  V1 first page is frames 1..37
+  PASS  first page returns a continuation cursor
+  PASS  V1 full walk = frames 1..120 in order
+  PASS  V1 snapshot keeps every marker active (pre-void)
+  PASS  V2 active count 69 want 69
+  PASS  V2 excludes both revoked ranges
+  PASS  dispute signoff covers 21 frames
+  PASS  frames 105..110: status winner day-A void, focus winner day-B correction
+  PASS  frame 100 status provenance day-A
+  PASS  frame 115 active with day-B focus
+  PASS  signoff groups include all submitters: ['day-A', 'day-B', 'ingest']
+  PASS  dispute signoff verifies ()
+  PASS  versions survive reopen: ['V-000001', 'V-000002']
+  PASS  recovered version is marked closed/recovered but restorable
+  PASS  saved cursor resumes at frame 38 (got [38, 39, 40]...)
+  PASS  cursor continuation walks frames 38..120 with no gap/dup
+  PASS  reopened V1 still shows the same pre-void snapshot
+  PASS  signed batches queryable after restart: ['SO-000001', 'SO-000002']
+  PASS  signoff SO-000001 verifies after restart
+  PASS  signoff SO-000002 verifies after restart
+  PASS  reading position restored
+  PASS  old cursor still works after compaction
+
+== Scenario B: torn tail, interrupted recovery, hard exit ==
+  PASS  torn bytes appended to data.wal
+  PASS  recovery-phase crash exits 99 (rc=99)
+  PASS  crash hook reported injection on stderr
+  PASS  second recovery opens the trusted prefix: trusted_seq=1 boundary=[{'file': 'data.wal', 'good_offset': 6407, 'good_seq': 1, 'bad_offset': 0, 'lost_bytes': 0, 'repaired': False}]
+  PASS  trusted 60-frame prefix intact after double recovery
+  PASS  writes after interrupted recovery apply atomically (11/11 voided)
+  PASS  commit-stage hard exit returns 99 (rc=99)
+  PASS  crash-target range is uniform (no half void): {'void'}
+
+==== verify_scenario: 32 passed, 0 failed ====
