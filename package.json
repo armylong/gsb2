@@ -1,0 +1,34 @@
+{
+  "name": "illustration-annotation-stream",
+  "version": "1.0.0",
+  "description": "Chunking-invariant streaming parser for illustration annotation sections in design files",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "parse-annotations": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/bench",
+    "README.md",
+    "FORMAT.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "bench": "npm run build && node --expose-gc --max-old-space-size=64 dist/bench/memory.js --mb 100 --budget 24",
+    "bench:file": "npm run build && node --expose-gc --max-old-space-size=64 dist/bench/memory.js --file",
+    "cli": "node dist/src/cli.js",
+    "bench:big": "npm run build && node --expose-gc dist/bench/memory.js --mb 400 --budget 24"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
