@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windowstats"
+version = "0.1.0"
+description = "Vectorised local count / extremes / quantiles over a 2-D reading board"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[tool.setuptools]
+packages = ["windowstats"]
+
+[tool.setuptools.package-data]
+windowstats = ["src/*.cpp"]

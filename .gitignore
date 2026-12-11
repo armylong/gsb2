@@ -37,6 +37,12 @@ coverage/
 .coverage
 .pytest_cache/
 
+# ---- 编译产物 ----
+*.so
+*.dylib
+*.o
+windowstats/.build.lock
+
 # ---- 系统与IDE ----
 .DS_Store
 .idea/
