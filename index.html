@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d5c63%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f4efe3%27/%3E%3C/svg%3E" />
+    <title>光迹 · 互动讲解</title>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/visitor.css" />
+  </head>
+  <body>
+    <main class="stage" data-variant="lean">
+      <header class="stage__header">
+        <div class="stage__id">
+          <p class="eyebrow">Gallery floor · 互动计时讲解</p>
+          <h1 class="stage__title">光迹：城市影像档案</h1>
+        </div>
+        <div class="stage__badges">
+          <span class="pill" data-bind="round-pill">第 <strong data-bind="round-seq">1</strong> 轮</span>
+          <span class="pill pill--muted" data-bind="mode-pill">本机答题</span>
+        </div>
+      </header>
+
+      <section class="timer card" aria-label="本轮剩余时间">
+        <div class="timer__meta">
+          <span class="eyebrow">剩余时间</span>
+          <span class="timer__value" data-bind="timer">45</span>
+          <span class="status-line" data-bind="timer-state">秒</span>
+        </div>
+        <div
+          class="timer__track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="100"
+          data-bind="timer-bar"
+        >
+          <span class="timer__fill" data-bind="timer-fill"></span>
+        </div>
+      </section>
+
+      <section class="question card" aria-labelledby="question-prompt">
+        <div class="question__head">
+          <span class="pill pill--muted" data-bind="question-code">Q01</span>
+          <span class="eyebrow" data-bind="question-state">请作答</span>
+        </div>
+        <h2 class="question__prompt" id="question-prompt" data-bind="question-prompt">
+          正在准备本轮题目…
+        </h2>
+        <div class="options" data-bind="options" role="group" aria-label="备选答案"></div>
+      </section>
+
+      <section class="feedback-region card" aria-label="作答反馈">
+        <div class="feedback__head">
+          <span class="feedback__verdict" data-bind="feedback-verdict">等待作答</span>
+          <span class="status-line" data-bind="feedback-meta"></span>
+        </div>
+        <p class="feedback__text" data-bind="feedback-text" role="status" aria-live="polite">
+          按数字键 1–4 或点击选项即可作答，结果会立即出现在这里。
+        </p>
+      </section>
+
+      <section class="guide-strip card" aria-label="讲解条" data-bind="guide-strip">
+        <div class="guide-strip__head">
+          <span class="eyebrow">讲解条</span>
+          <span class="pill pill--muted" data-bind="guide-ref">未开启录像说明</span>
+        </div>
+        <p class="guide-strip__heading" data-bind="guide-heading">—</p>
+        <p class="guide-strip__note" data-bind="guide-note">
+          主持人尚未打开录像说明；本页不会下载录像相关代码或数据。
+        </p>
+      </section>
+
+      <footer class="stage__footer">
+        <span class="status-line" data-bind="status">本机模式：无需主持人，直接作答。</span>
+        <span class="status-line" data-bind="build-line"></span>
+      </footer>
+    </main>
+    <script type="module" src="/src/visitor/entry-lean.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d5c63%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f4efe3%27/%3E%3C/svg%3E" />
+    <title>光迹 · 主持人面板</title>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/host.css" />
+  </head>
+  <body class="host-body">
+    <main class="host">
+      <header class="host__bar">
+        <div>
+          <p class="eyebrow">Gallery floor · host console</p>
+          <h1 class="host__title">光迹：城市影像档案</h1>
+        </div>
+        <div class="host__meta">
+          <span class="pill pill--live" data-bind="round-chip">轮次 <strong data-bind="round-seq">—</strong></span>
+          <span class="pill pill--muted" data-bind="session-chip">本机会话</span>
+        </div>
+      </header>
+
+      <section class="host__controls card">
+        <div class="control">
+          <label class="control__label" for="question-select">下一轮题目</label>
+          <select id="question-select" data-bind="question-select"></select>
+        </div>
+        <div class="control control--actions">
+          <button class="btn btn--primary" type="button" data-action="start-round">开始新轮次</button>
+        </div>
+        <div class="control">
+          <label class="control__label" for="round-select">切到已有轮次</label>
+          <div class="control--inline">
+            <select id="round-select" data-bind="round-select"></select>
+            <button class="btn" type="button" data-action="goto-round">切换</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="host__grid">
+        <div class="host__col">
+          <div class="panel card">
+            <div class="panel__head">
+              <h2 class="panel__title">录像说明</h2>
+              <button class="btn" type="button" data-action="toggle-reel" data-bind="toggle-reel">打开录像</button>
+            </div>
+            <p class="status-line" data-bind="reel-status">录像播放器尚未载入。</p>
+            <div class="reel-slot" data-bind="reel-slot" data-open="false">
+              <p class="reel-placeholder" data-bind="reel-placeholder">录像未开启 · 画面区域已预留</p>
+            </div>
+            <div class="guide" data-bind="guide" data-active="false">
+              <p class="eyebrow" data-bind="guide-heading">录像说明未开启</p>
+              <p class="guide__note" data-bind="guide-note">
+                打开录像后可查看片段说明，并在此切换参考答案。
+              </p>
+              <div class="guide__ref" data-bind="guide-ref-row" data-active="false">
+                <span class="guide__ref-label">参考答案</span>
+                <strong data-bind="guide-ref">—</strong>
+                <label class="visually-hidden" for="reference-select">切换参考答案</label>
+                <select id="reference-select" data-bind="reference-select" disabled></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="host__col">
+          <div class="panel card">
+            <div class="panel__head">
+              <h2 class="panel__title">本轮作答</h2>
+              <span class="pill pill--muted" data-bind="answer-count">0 条</span>
+            </div>
+            <ul class="answers" data-bind="answers"></ul>
+            <p class="status-line" data-bind="answers-empty">暂无作答。</p>
+          </div>
+          <div class="panel card">
+            <div class="panel__head">
+              <h2 class="panel__title">全部轮次</h2>
+            </div>
+            <ul class="rounds" data-bind="rounds"></ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="host__footer">
+        <span class="status-line" data-bind="footer-status">—</span>
+        <span class="status-line">
+          慢网重放：地址后加 <code>?lag=1200</code>，或在控制台执行 <code>__stageHost.setLag(1200)</code>。
+        </span>
+      </footer>
+    </main>
+    <script type="module" src="/src/host/main.js"></script>
+  </body>
+</html>

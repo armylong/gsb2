@@ -1,0 +1,22 @@
+{
+  "name": "gallery-answer-stage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive timed gallery quiz with a lazy host reel panel, built to replay the stale-result path locally.",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:lean && npm run build:control",
+    "build:lean": "BUILD_VARIANT=lean vite build",
+    "build:control": "BUILD_VARIANT=control vite build",
+    "serve": "node scripts/server.mjs",
+    "measure": "node scripts/measure.mjs",
+    "scenario": "node scripts/scenario.mjs",
+    "verify": "node scripts/verify.mjs --serve",
+    "media": "node scripts/make-media.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "vite": "^7.3.8",
+    "video.js": "^8.23.7"
+  }
+}
