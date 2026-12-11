@@ -1,0 +1,17 @@
+{
+  "name": "handout-ref-index",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地培训讲义引用目录：流式、字节切分无关、绑定冻结的引用解析引擎",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "demo": "node --experimental-strip-types examples/demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
