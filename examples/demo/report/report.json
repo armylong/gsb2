@@ -1,0 +1,563 @@
+{
+  "tool": "falseaudit",
+  "version": "1.0.0",
+  "confidence": 0.95,
+  "time_unit": "seconds",
+  "meta": {
+    "n_shifts": 2,
+    "n_stations": 3,
+    "n_alarms": 11,
+    "n_rounds": 6,
+    "n_segments": 8,
+    "n_reviews_raw": 15,
+    "n_reviewed_alarms": 9,
+    "n_reviewers": 5,
+    "input_counts": {
+      "shifts": 2,
+      "running": 7,
+      "conditions": 9,
+      "alarms": 11,
+      "rounds": 6,
+      "segments": 8,
+      "reviews": 15
+    },
+    "warnings": [],
+    "dispute_csv": "examples/demo/report/disputes.csv",
+    "audit_csv": "examples/demo/report/audit_alarm_weights.csv",
+    "strata_csv": "examples/demo/report/strata.csv"
+  },
+  "line": {
+    "production_seconds": 169200.0,
+    "design_covered_production_seconds": 144000.0,
+    "design_coverage_fraction": 0.851064,
+    "alarm_count_census": 11,
+    "alarm_duration_census_seconds": 620.0,
+    "false_duration_hat_seconds": 520.0,
+    "false_count_hat": 7.5,
+    "false_time_rate": 0.0030732860520094564,
+    "alarm_false_rate": 0.6818181818181818,
+    "false_alarms_per_hour": 0.1595744680851064,
+    "false_time_rate_ci95": {
+      "estimate": 0.0030732860520094564,
+      "se": 0.0006527991144909729,
+      "low": 0.0017938232984675106,
+      "high": 0.004352748805551402,
+      "z": 1.9599639845400532,
+      "method": "HT cluster variance (Poisson segment sampling), normal approx"
+    },
+    "alarm_false_rate_ci95": {
+      "estimate": 0.6818181818181818,
+      "se": 0.18181818181818182,
+      "low": 0.32546109371999027,
+      "high": 1.0,
+      "z": 1.9599639845400532,
+      "method": "HT cluster variance (Poisson segment sampling), normal approx"
+    },
+    "review_wilson95_alarm": [
+      0.35420213558039637,
+      0.879416181613089
+    ],
+    "identification_bounds": {
+      "false_time_rate_lower": 0.0030732860520094564,
+      "false_time_rate_upper": 0.003368794326241135,
+      "uncovered_production_seconds": 25200.0,
+      "uncovered_alarm_count": 1,
+      "uncovered_alarm_seconds": 50.0,
+      "note": "下界把未纳入抽查设计的工况视为零误报; 上界把这些工况的全部报警时长视为误报"
+    },
+    "dispute_alarm_count": 2,
+    "dispute_seconds": 90.0,
+    "reviewed_alarm_count": 9,
+    "reviewer_count": 5,
+    "segment_count": 8,
+    "round_count": 6
+  },
+  "shifts": [
+    {
+      "shift_id": "D1",
+      "start_seconds": 1767254400.0,
+      "end_seconds": 1767283200.0,
+      "start_iso": "2026-01-01T08:00:00Z",
+      "end_iso": "2026-01-01T16:00:00Z",
+      "production_seconds": 86400.0,
+      "alarm_count_census": 8,
+      "alarm_duration_census_seconds": 420.0,
+      "false_duration_hat_seconds": 310.0,
+      "false_count_hat": 4.5,
+      "false_time_rate": 0.003587962962962963,
+      "alarm_false_rate": 0.5625,
+      "false_time_rate_ci95": {
+        "estimate": 0.003587962962962963,
+        "se": 0.0008184106263733189,
+        "low": 0.001983907610706392,
+        "high": 0.005192018315219534,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 0.5625,
+        "se": 0.1767766952966369,
+        "low": 0.21602404391258068,
+        "high": 0.9089759560874193,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "dispute_count": 2,
+      "dispute_seconds": 90.0,
+      "unsampled_cells": 0,
+      "status": "ok"
+    },
+    {
+      "shift_id": "N1",
+      "start_seconds": 1767283200.0,
+      "end_seconds": 1767312000.0,
+      "start_iso": "2026-01-01T16:00:00Z",
+      "end_iso": "2026-01-02T00:00:00Z",
+      "production_seconds": 82800.0,
+      "alarm_count_census": 3,
+      "alarm_duration_census_seconds": 200.0,
+      "false_duration_hat_seconds": 210.0,
+      "false_count_hat": 3.0,
+      "false_time_rate": 0.002536231884057971,
+      "alarm_false_rate": 1.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.002536231884057971,
+        "se": 0.0010247924365022428,
+        "low": 0.0005276756168845257,
+        "high": 0.0045447881512314155,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 1.0,
+        "se": 0.47140452079103173,
+        "low": 0.0760641171002151,
+        "high": 1.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "dispute_count": 0,
+      "dispute_seconds": 0.0,
+      "unsampled_cells": 1,
+      "status": "partial_unsampled"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "异响工况",
+      "status": "sparse_estimated",
+      "production_seconds": 28800.0,
+      "alarm_count_census": 4,
+      "alarm_duration_census_seconds": 300.0,
+      "false_duration_hat_seconds": 240.0,
+      "false_count_hat": 2.5,
+      "false_time_rate": 0.008333333333333333,
+      "alarm_false_rate": 0.625,
+      "false_time_rate_ci95": {
+        "estimate": 0.008333333333333333,
+        "se": 0.0,
+        "low": 0.008333333333333333,
+        "high": 0.008333333333333333,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_alarms_home": 4,
+      "review_wilson95": [
+        0.2194265200653629,
+        0.9081007708209878
+      ],
+      "cell_count": 2,
+      "coverage_gap_cells": 0
+    },
+    {
+      "condition": "换型稀少",
+      "status": "partial_coverage",
+      "production_seconds": 3600.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 40.0,
+      "false_duration_hat_seconds": 0.0,
+      "false_count_hat": 0.0,
+      "false_time_rate": 0.0,
+      "alarm_false_rate": 0.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.0,
+        "se": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_alarms_home": 0,
+      "review_wilson95": null,
+      "cell_count": 1,
+      "coverage_gap_cells": 1
+    },
+    {
+      "condition": "正常工况",
+      "status": "partial_coverage",
+      "production_seconds": 136800.0,
+      "alarm_count_census": 6,
+      "alarm_duration_census_seconds": 280.0,
+      "false_duration_hat_seconds": 280.0,
+      "false_count_hat": 5.0,
+      "false_time_rate": 0.0020467836257309943,
+      "alarm_false_rate": 0.8333333333333334,
+      "false_time_rate_ci95": {
+        "estimate": 0.0020467836257309943,
+        "se": 0.0008074094310809402,
+        "low": 0.00046429022003437724,
+        "high": 0.0036292770314276116,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_alarms_home": 5,
+      "review_wilson95": [
+        0.29879105407239354,
+        0.9274159600143366
+      ],
+      "cell_count": 6,
+      "coverage_gap_cells": 2
+    }
+  ],
+  "condition_cells": [
+    {
+      "shift_id": "D1",
+      "station_id": "S1",
+      "condition": "正常工况",
+      "status": "sparse_estimated",
+      "sparse": true,
+      "production_seconds": 28800.0,
+      "alarm_count_census": 2,
+      "alarm_duration_census_seconds": 90.0,
+      "false_duration_hat_seconds": 100.0,
+      "false_count_hat": 2.0,
+      "false_time_rate": 0.003472222222222222,
+      "alarm_false_rate": 1.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.003472222222222222,
+        "se": 0.002455231879119957,
+        "low": 0.0,
+        "high": 0.008284388278991934,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 1.0,
+        "se": 0.7071067811865476,
+        "low": 0.0,
+        "high": 1.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_pieces": 2,
+      "reviewed_alarms_home": 2,
+      "reviewed_clusters": 1,
+      "review_wilson95": [
+        0.19786745576231135,
+        0.9733226579910154
+      ],
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": null
+    },
+    {
+      "shift_id": "D1",
+      "station_id": "S2",
+      "condition": "异响工况",
+      "status": "sparse_estimated",
+      "sparse": true,
+      "production_seconds": 14400.0,
+      "alarm_count_census": 3,
+      "alarm_duration_census_seconds": 210.0,
+      "false_duration_hat_seconds": 150.0,
+      "false_count_hat": 1.5,
+      "false_time_rate": 0.010416666666666666,
+      "alarm_false_rate": 0.5,
+      "false_time_rate_ci95": {
+        "estimate": 0.010416666666666666,
+        "se": 0.0,
+        "low": 0.010416666666666666,
+        "high": 0.010416666666666666,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 0.5,
+        "se": 0.0,
+        "low": 0.5,
+        "high": 0.5,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_pieces": 3,
+      "reviewed_alarms_home": 3,
+      "reviewed_clusters": 1,
+      "review_wilson95": [
+        0.1253344719102633,
+        0.8746655280897366
+      ],
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": null
+    },
+    {
+      "shift_id": "D1",
+      "station_id": "S2",
+      "condition": "正常工况",
+      "status": "sparse_estimated",
+      "sparse": true,
+      "production_seconds": 14400.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 60.0,
+      "false_duration_hat_seconds": 60.0,
+      "false_count_hat": 1.0,
+      "false_time_rate": 0.004166666666666667,
+      "alarm_false_rate": 1.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.004166666666666667,
+        "se": 0.0,
+        "low": 0.004166666666666667,
+        "high": 0.004166666666666667,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 1.0,
+        "se": 0.0,
+        "low": 1.0,
+        "high": 1.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_pieces": 1,
+      "reviewed_alarms_home": 1,
+      "reviewed_clusters": 1,
+      "review_wilson95": [
+        0.20654931437723761,
+        1.0
+      ],
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": null
+    },
+    {
+      "shift_id": "D1",
+      "station_id": "S3",
+      "condition": "换型稀少",
+      "status": "not_observed",
+      "sparse": true,
+      "production_seconds": 3600.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 40.0,
+      "false_duration_hat_seconds": 0.0,
+      "false_count_hat": 0.0,
+      "false_time_rate": 0.0,
+      "alarm_false_rate": 0.0,
+      "false_time_rate_ci95": null,
+      "alarm_false_rate_ci95": null,
+      "reviewed_pieces": 0,
+      "reviewed_alarms_home": 0,
+      "reviewed_clusters": 0,
+      "review_wilson95": null,
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": 0.011111111111111112
+    },
+    {
+      "shift_id": "D1",
+      "station_id": "S3",
+      "condition": "正常工况",
+      "status": "zero_false_evidence",
+      "sparse": true,
+      "production_seconds": 25200.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 20.0,
+      "false_duration_hat_seconds": 0.0,
+      "false_count_hat": 0.0,
+      "false_time_rate": 0.0,
+      "alarm_false_rate": 0.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.0,
+        "se": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 0.0,
+        "se": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_pieces": 1,
+      "reviewed_alarms_home": 1,
+      "reviewed_clusters": 1,
+      "review_wilson95": [
+        0.0,
+        0.7934506856227624
+      ],
+      "zero_event_cp_upper_alarm_rate": 0.95,
+      "identification_rate_high": null
+    },
+    {
+      "shift_id": "N1",
+      "station_id": "S1",
+      "condition": "正常工况",
+      "status": "sparse_estimated",
+      "sparse": true,
+      "production_seconds": 28800.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 60.0,
+      "false_duration_hat_seconds": 120.0,
+      "false_count_hat": 2.0,
+      "false_time_rate": 0.004166666666666667,
+      "alarm_false_rate": 2.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.004166666666666667,
+        "se": 0.002946278254943948,
+        "low": 0.0,
+        "high": 0.009941265934790323,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 2.0,
+        "se": 1.4142135623730951,
+        "low": 0.0,
+        "high": 1.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_pieces": 1,
+      "reviewed_alarms_home": 1,
+      "reviewed_clusters": 1,
+      "review_wilson95": [
+        0.20654931437723761,
+        1.0
+      ],
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": null
+    },
+    {
+      "shift_id": "N1",
+      "station_id": "S2",
+      "condition": "异响工况",
+      "status": "sparse_estimated",
+      "sparse": true,
+      "production_seconds": 14400.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 90.0,
+      "false_duration_hat_seconds": 90.0,
+      "false_count_hat": 1.0,
+      "false_time_rate": 0.00625,
+      "alarm_false_rate": 1.0,
+      "false_time_rate_ci95": {
+        "estimate": 0.00625,
+        "se": 0.0,
+        "low": 0.00625,
+        "high": 0.00625,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "alarm_false_rate_ci95": {
+        "estimate": 1.0,
+        "se": 0.0,
+        "low": 1.0,
+        "high": 1.0,
+        "z": 1.9599639845400532,
+        "method": "HT cluster variance (Poisson segment sampling), normal approx"
+      },
+      "reviewed_pieces": 1,
+      "reviewed_alarms_home": 1,
+      "reviewed_clusters": 1,
+      "review_wilson95": [
+        0.20654931437723761,
+        1.0
+      ],
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": null
+    },
+    {
+      "shift_id": "N1",
+      "station_id": "S2",
+      "condition": "正常工况",
+      "status": "not_observed",
+      "sparse": true,
+      "production_seconds": 14400.0,
+      "alarm_count_census": 0,
+      "alarm_duration_census_seconds": 0.0,
+      "false_duration_hat_seconds": 0.0,
+      "false_count_hat": 0.0,
+      "false_time_rate": 0.0,
+      "alarm_false_rate": 0.0,
+      "false_time_rate_ci95": null,
+      "alarm_false_rate_ci95": null,
+      "reviewed_pieces": 0,
+      "reviewed_alarms_home": 0,
+      "reviewed_clusters": 0,
+      "review_wilson95": null,
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": 0.0
+    },
+    {
+      "shift_id": "N1",
+      "station_id": "S3",
+      "condition": "正常工况",
+      "status": "unsampled",
+      "sparse": true,
+      "production_seconds": 25200.0,
+      "alarm_count_census": 1,
+      "alarm_duration_census_seconds": 50.0,
+      "false_duration_hat_seconds": 0.0,
+      "false_count_hat": 0.0,
+      "false_time_rate": null,
+      "alarm_false_rate": null,
+      "false_time_rate_ci95": null,
+      "alarm_false_rate_ci95": null,
+      "reviewed_pieces": 0,
+      "reviewed_alarms_home": 0,
+      "reviewed_clusters": 0,
+      "review_wilson95": null,
+      "zero_event_cp_upper_alarm_rate": null,
+      "identification_rate_high": 0.001984126984126984
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "shift_id": "D1",
+      "station_id": "S3",
+      "condition": "换型稀少",
+      "production_seconds": 3600.0,
+      "alarm_count": 1,
+      "alarm_seconds": 40.0,
+      "reason": "轮次范围覆盖但本轮抽到的段没有落在该工况时间内"
+    },
+    {
+      "shift_id": "N1",
+      "station_id": "S2",
+      "condition": "正常工况",
+      "production_seconds": 14400.0,
+      "alarm_count": 0,
+      "alarm_seconds": 0.0,
+      "reason": "轮次范围覆盖但本轮抽到的段没有落在该工况时间内"
+    },
+    {
+      "shift_id": "N1",
+      "station_id": "S3",
+      "condition": "正常工况",
+      "production_seconds": 25200.0,
+      "alarm_count": 1,
+      "alarm_seconds": 50.0,
+      "reason": "该(班次,工位)没有任何抽查轮次范围覆盖, 设计上不可估计"
+    }
+  ],
+  "disputes": {
+    "count": 2,
+    "seconds": 90.0,
+    "csv": "examples/demo/report/disputes.csv"
+  },
+  "output_files": {
+    "disputes_csv": "examples/demo/report/disputes.csv",
+    "audit_csv": "examples/demo/report/audit_alarm_weights.csv",
+    "strata_csv": "examples/demo/report/strata.csv"
+  }
+}

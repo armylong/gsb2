@@ -1,0 +1,4 @@
+# falseaudit 仅使用 Python 标准库 (csv, sqlite3, json, math, random, argparse, ...)
+# 无需安装任何第三方依赖; Python >= 3.9 即可。
+# 运行测试: python3 -m unittest discover -s tests
+# 千次验收: python3 -m falseaudit mc --reps 1000
