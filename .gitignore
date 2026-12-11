@@ -42,3 +42,9 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本场景运行期产物 ----
+native/*.dylib
+native/*.so
+sample.bin
+__pycache__/
