@@ -1,0 +1,33 @@
+=== RUN   TestSwapAtomicAcrossPaging
+--- PASS: TestSwapAtomicAcrossPaging (0.00s)
+=== RUN   TestPerPairEqualsBatchSwap
+--- PASS: TestPerPairEqualsBatchSwap (0.00s)
+=== RUN   TestConcurrentSwapsAndPaging
+--- PASS: TestConcurrentSwapsAndPaging (0.01s)
+=== RUN   TestCrashAtEachCommitStage
+=== RUN   TestCrashAtEachCommitStage/pages-synced
+=== RUN   TestCrashAtEachCommitStage/super-written
+=== RUN   TestCrashAtEachCommitStage/published
+--- PASS: TestCrashAtEachCommitStage (0.00s)
+=== RUN   TestCompactionPreservesVersionsAndData
+--- PASS: TestCompactionPreservesVersionsAndData (0.00s)
+=== RUN   TestCrashAfterEachConfirmedBatchKeepsAllLocatable
+--- PASS: TestCrashAfterEachConfirmedBatchKeepsAllLocatable (0.00s)
+=== RUN   TestCursorRetiredVersionIsRejectedNotMixed
+--- PASS: TestCursorRetiredVersionIsRejectedNotMixed (0.00s)
+=== RUN   TestRandomizedModelCheck
+=== RUN   TestRandomizedModelCheck/seed-1
+=== RUN   TestRandomizedModelCheck/seed-2
+=== RUN   TestRandomizedModelCheck/seed-3
+=== RUN   TestRandomizedModelCheck/seed-4
+=== RUN   TestRandomizedModelCheck/seed-5
+=== RUN   TestRandomizedModelCheck/seed-6
+=== RUN   TestRandomizedModelCheck/seed-7
+=== RUN   TestRandomizedModelCheck/seed-8
+=== RUN   TestRandomizedModelCheck/seed-9
+=== RUN   TestRandomizedModelCheck/seed-10
+=== RUN   TestRandomizedModelCheck/seed-11
+=== RUN   TestRandomizedModelCheck/seed-12
+--- PASS: TestRandomizedModelCheck (1.22s)
+PASS
+ok  	gsb2/tasks/repo/catalog	1.357s

@@ -1,0 +1,5 @@
+=== RUN   TestMillionRecordSteadyPagingMemory
+    harness_test.go:96: retained versions=20 heap before=2.0MB after=39.0MB extra=37.0MB sys extra=1.6MB cache=38.2MB
+--- PASS: TestMillionRecordSteadyPagingMemory (4.23s)
+PASS
+ok  	gsb2/tasks/repo/catalog	4.542s
