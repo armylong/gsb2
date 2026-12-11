@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensile-review"
+version = "0.1.0"
+description = "机械拉力读数复核：区间删失正态模型的中心与离散程度估计"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+reference = ["mpmath"]
+test = ["pytest", "mpmath"]
+
+[tool.setuptools.packages.find]
+include = ["tensile_review*"]
