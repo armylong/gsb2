@@ -1,0 +1,33 @@
+{
+  "name": "cutlist-stream-parser",
+  "version": "1.0.0",
+  "description": "Streaming, byte-position-preserving receiver for the cloth cutter cut-list text format",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --expose-gc --test --test-concurrency=1 dist/test/*.test.js",
+    "test:unit": "npm run build && node --test --test-concurrency=1 dist/test/parser.test.js",
+    "bench": "npm run build && node --expose-gc dist/scripts/bench-memory.js",
+    "parse": "npm run build && node dist/scripts/parse.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}
