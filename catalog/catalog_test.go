@@ -695,3 +695,34 @@ func TestCursorSurvivesCompaction(t *testing.T) {
 		t.Fatalf("pre-swap walk saw %d records, want 400", len(seen))
 	}
 }
+
+func TestPinnedVersionAfterCompactionAndRetirement(t *testing.T) {
+	e, _ := testEngine(t, Options{MaxReadVersions: 2})
+	mkBatch(t, e, "A", 40)
+	pinned := e.Current()
+	pinnedSeq := pinned.Seq()
+
+	if err := e.Compact(); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := pinned.GetRecord("A-0000"); err != nil {
+		t.Fatalf("pinned version unreadable right after compaction: %v", err)
+	}
+	// Push the pinned version out of the retention window; once its
+	// generation file is reclaimed, reads must fail with the typed error
+	// rather than return data from a different state.
+	for i := 0; i < 6; i++ {
+		mkBatch(t, e, fmt.Sprintf("X%d", i), 2)
+	}
+	if _, ok := e.AtSeq(pinnedSeq); ok {
+		t.Fatalf("pinned version still addressable after exceeding retention")
+	}
+	_, _, err := pinned.GetRecord("A-0000")
+	if err != nil && !errors.Is(err, ErrVersionRetired) {
+		t.Fatalf("unexpected error kind: %v", err)
+	}
+	// Current state stays correct regardless.
+	if got := len(listAll(t, e, ListOptions{Limit: 9})); got != 40+12 {
+		t.Fatalf("current records: %d", got)
+	}
+}

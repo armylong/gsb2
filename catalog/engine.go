@@ -19,8 +19,9 @@ import (
 var ErrClosed = errors.New("catalog: engine is closed")
 
 // ErrVersionRetired is returned when a cursor names a version that is no
-// longer retained. Callers must restart the listing against the current
-// version rather than silently reading a newer state.
+// longer retained, or when a held Version pointer outlives its generation file.
+// Callers restart the listing against the current version rather than silently
+// reading a newer state.
 var ErrVersionRetired = errors.New("catalog: version is no longer retained")
 
 // Options configures an Engine.
@@ -554,7 +555,9 @@ func (r readerSource) ReadAt(p []byte, off int64) (int, error) {
 
 func (e *Engine) page(gen uint64, fr *fileRef, id uint64) (pageView, error) {
 	if !fr.acquire() {
-		return pageView{}, fmt.Errorf("catalog: generation %d file is closed", gen)
+		// The generation file was retired and deleted. A reader still holding
+		// a stale Version pointer gets a typed error rather than a bogus page.
+		return pageView{}, fmt.Errorf("%w: generation %d has been reclaimed", ErrVersionRetired, gen)
 	}
 	defer fr.release()
 	raw, err := e.cache.get(gen, id, readerSource{fr})
