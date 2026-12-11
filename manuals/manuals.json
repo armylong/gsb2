@@ -1,0 +1,51 @@
+{
+  "manuals": [
+    {
+      "id": "gate-controller",
+      "title": "闸机控制器 SC-01",
+      "summary": "站厅东侧闸机组主控单元，含门机驱动与票卡读写接口。",
+      "items": [
+        { "id": "lock", "label": "柜门锁闭到位，钥匙已归还" },
+        { "id": "led", "label": "运行指示灯绿色常亮" },
+        { "id": "fan", "label": "散热风扇无异响" },
+        { "id": "term", "label": "端子排无松动、无烧蚀痕迹" },
+        { "id": "log", "label": "最近一条故障日志已登记" }
+      ],
+      "diagrams": [
+        { "key": "door", "label": "柜门示意图", "file": "door-a.svg" },
+        { "key": "wiring", "label": "走线示意图", "file": "wiring-a.svg" }
+      ]
+    },
+    {
+      "id": "fare-gate",
+      "title": "自动检票机 AG-02",
+      "summary": "进站检票通道，含回收机构、读写器与工控机。",
+      "items": [
+        { "id": "lock", "label": "维护门锁闭到位" },
+        { "id": "led", "label": "方向指示器显示正常" },
+        { "id": "fan", "label": "工控机风扇运转正常" },
+        { "id": "term", "label": "读写器天线线缆固定良好" }
+      ],
+      "diagrams": [
+        { "key": "door", "label": "柜门示意图", "file": "door-b.svg" },
+        { "key": "wiring", "label": "走线示意图", "file": "wiring-b.svg" }
+      ]
+    },
+    {
+      "id": "screen-door",
+      "title": "屏蔽门控制柜 PSD-03",
+      "summary": "站台屏蔽门就地控制柜，含 PEDC 与监视单元。",
+      "items": [
+        { "id": "lock", "label": "控制柜门锁闭到位" },
+        { "id": "led", "label": "PEDC 自检指示灯正常" },
+        { "id": "fan", "label": "柜内温度正常、无焦味" },
+        { "id": "term", "label": "硬线回路端子压接牢固" },
+        { "id": "log", "label": "监视单元无未确认告警" }
+      ],
+      "diagrams": [
+        { "key": "door", "label": "柜门示意图", "file": "door-c.svg" },
+        { "key": "wiring", "label": "走线示意图", "file": "wiring-c.svg" }
+      ]
+    }
+  ]
+}

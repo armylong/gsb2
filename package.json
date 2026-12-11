@@ -1,0 +1,20 @@
+{
+  "name": "gsb2-station-manuals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "车站设备说明与检查表 · 本地实际构建样例",
+  "scripts": {
+    "gen:diagrams": "node manuals/gen-diagrams.mjs",
+    "build": "node build.mjs --version v1",
+    "build:v2": "node build.mjs --version v2",
+    "serve": "node server/serve.mjs",
+    "verify": "node verify/verify.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "playwright-core": "^1.49.0",
+    "typescript": "^5.7.0"
+  }
+}
