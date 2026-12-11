@@ -1,0 +1,23 @@
+{
+  "name": "ws-station",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "start": "node server/server.mjs",
+    "test": "npm run build && node tests/e2e.mjs",
+    "shots": "node tests/screenshot.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.180.0",
+    "playwright-core": "^1.56.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}
