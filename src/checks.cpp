@@ -448,7 +448,7 @@ int runGridConvergenceCheck() {
         }
     }
 
-    auto runOnce = [&](int nx, int nz, double &area, double &massDrift) {
+    auto runOnce = [&](int nx, int nz, double &area, double &wholeCell, double &massDrift) {
         Config c = baseConfig(Lx, H, nx, nz);
         c.dt_max = 0.004;
         c.min_steps = 4;
@@ -466,22 +466,31 @@ int runGridConvergenceCheck() {
         c.stages.push_back(s);
         Simulation sim(c);
         sim.runAll({});
-        area = sim.cureInfo().area;
+        CureInfo ci = sim.cureInfo();
+        area = ci.area;
+        // The naive readout: count cells whose centre exceeds the threshold.
+        // It is what a coarse output would report and it drifts with the grid,
+        // so it is printed alongside the contour area to make the difference
+        // explicit.
+        wholeCell = (double)ci.cells * sim.grid().dx * sim.grid().dz;
         MassAccount m = sim.massAccount();
         massDrift = std::fabs(m.mass - sim.initialMass()) / sim.initialMass();
     };
 
-    double a1, d1, a2, d2;
-    runOnce(3000, 600, a1, d1);
-    runOnce(6000, 1200, a2, d2);
+    double a1, w1, d1, a2, w2, d2;
+    runOnce(3000, 600, a1, w1, d1);
+    runOnce(6000, 1200, a2, w2, d2);
     double err1 = std::fabs(a1 - refArea) / refArea;
     double err2 = std::fabs(a2 - refArea) / refArea;
-    // Refining must reduce (never inflate) the error, and the two resolutions
-    // must agree closely.
+    double errW1 = std::fabs(w1 - refArea) / refArea;
+    double errW2 = std::fabs(w2 - refArea) / refArea;
+    // Refining must reduce (never inflate) the contour error, and the two
+    // resolutions must agree closely.
     double change = std::fabs(a2 - a1) / a1;
-    std::printf("gridconv   ref_area %.6f area_coarse %.6f (err %.2f%%) area_fine %.6f "
-                "(err %.2f%%) refine_change %.2f%% mass %.1e/%.1e\n",
-                refArea, a1, 100.0 * err1, a2, 100.0 * err2, 100.0 * change, d1, d2);
+    std::printf("gridconv   ref_area %.6f  contour %0.6f->%.6f (err %.2f%%->%.2f%%)  "
+                "wholecell %0.6f->%.6f (err %.2f%%->%.2f%%)  refine_change %.2f%%  mass %.1e/%.1e\n",
+                refArea, a1, a2, 100.0 * err1, 100.0 * err2, w1, w2,
+                100.0 * errW1, 100.0 * errW2, 100.0 * change, d1, d2);
     return (change <= 0.01 && err2 <= err1 && err2 <= 0.01 && d1 <= 1e-6 && d2 <= 1e-6) ? 0 : 1;
 }
 
