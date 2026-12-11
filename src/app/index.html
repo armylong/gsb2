@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长卷装裱前后复核</title>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<header id="bar">
+  <strong>长卷装裱前后复核</strong>
+  <span id="hint">总览:拖动平移,滚轮缩放;点击缺损或列表条目打开两版对照</span>
+  <span id="ovStatus"></span>
+</header>
+<div id="overviewRow">
+  <div id="ovWrap"><canvas id="overview"></canvas></div>
+  <aside id="side">
+    <h2>缺损</h2>
+    <ul id="defectList" class="itemList"></ul>
+    <h2>标记与备注</h2>
+    <ul id="annoList" class="itemList"></ul>
+  </aside>
+</div>
+<div id="detailHost">
+  <div id="detailPlaceholder">对照细看按需加载:在总览中点击缺损或标记后,这里并排显示装裱前/后的同一纸面位置。</div>
+</div>
+<script type="module" src="app/overview.js"></script>
+</body>
+</html>

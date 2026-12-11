@@ -1,0 +1,18 @@
+{
+  "name": "scroll-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/gen-sample.ts",
+    "build": "node esbuild.mjs",
+    "serve": "node tools/serve.ts",
+    "verify": "node verify/verify.ts",
+    "all": "npm run gen && npm run build && npm run verify"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.24.0",
+    "playwright": "^1.49.0",
+    "typescript": "^5.6.0"
+  }
+}

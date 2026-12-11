@@ -1,0 +1,919 @@
+{
+  "coldMs": 2999,
+  "coldJsCss": 14889,
+  "detailHi": 5760051,
+  "detailAll": 5776098,
+  "extraBytes": 98162,
+  "grand": 7260765,
+  "rows": [
+    {
+      "check": "C01",
+      "errA": 0,
+      "serialDarkA": 212,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 183,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 155269
+    },
+    {
+      "check": "C02",
+      "errA": 0,
+      "serialDarkA": 485,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 472,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 606365
+    },
+    {
+      "check": "C03",
+      "errA": 0,
+      "serialDarkA": 295,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 286,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 527466
+    },
+    {
+      "check": "C04",
+      "errA": 0,
+      "serialDarkA": 216,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 240,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 443878
+    },
+    {
+      "check": "C05",
+      "errA": 0,
+      "serialDarkA": 869,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 841,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 459916
+    },
+    {
+      "check": "C06",
+      "errA": 0,
+      "serialDarkA": 750,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 652,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 573431
+    },
+    {
+      "check": "C07",
+      "errA": 0,
+      "serialDarkA": 215,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 190,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 306942
+    },
+    {
+      "check": "C08",
+      "errA": 0,
+      "serialDarkA": 294,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 287,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 740562
+    },
+    {
+      "check": "C09",
+      "errA": 0,
+      "serialDarkA": 783,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 796,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 447218
+    },
+    {
+      "check": "C10",
+      "errA": 0,
+      "serialDarkA": 391,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 339,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 447498
+    },
+    {
+      "check": "C11",
+      "errA": 0,
+      "serialDarkA": 151,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 148,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 531210
+    },
+    {
+      "check": "C12",
+      "errA": 0,
+      "serialDarkA": 196,
+      "scaleA": 1.2,
+      "levelA": 0,
+      "errB": 0,
+      "serialDarkB": 178,
+      "scaleB": 1.2,
+      "levelB": 0,
+      "tileBytes": 520296
+    }
+  ],
+  "results": [
+    {
+      "name": "冷开脚本+样式 ≤120KiB",
+      "pass": true,
+      "detail": "实际 14.5KiB,到可操作 2999ms"
+    },
+    {
+      "name": "冷开不取对照细看代码",
+      "pass": true,
+      "detail": "未请求"
+    },
+    {
+      "name": "冷开不取高清瓦片(L0-L2)",
+      "pass": true,
+      "detail": "未请求"
+    },
+    {
+      "name": "12 处标记两版误差 ≤2px",
+      "pass": true,
+      "detail": "最大误差 0.00px"
+    },
+    {
+      "name": "12 处两版细小编号均可读(全分辨率)",
+      "pass": true,
+      "detail": "见 result.json 各行 serialDark/level"
+    },
+    {
+      "name": "两版细图合计 ≤18MiB",
+      "pass": true,
+      "detail": "实际 5.49MiB(含重复传输;含低清层共 5.51MiB)"
+    },
+    {
+      "name": "细图加载失败有可见状态",
+      "pass": true,
+      "detail": "[{\"pending\":0,\"failed\":2},{\"pending\":2,\"failed\":0}]"
+    },
+    {
+      "name": "失败细图可重试恢复",
+      "pass": true,
+      "detail": "[{\"pending\":0,\"failed\":0},{\"pending\":0,\"failed\":0}]"
+    },
+    {
+      "name": "仅装裱后拍到的范围提示前版缺失",
+      "pass": true,
+      "detail": "[\"此范围装裱前未拍到\",null]"
+    },
+    {
+      "name": "仅装裱前拍到的范围提示后版缺失",
+      "pass": true,
+      "detail": "[null,\"部分范围装裱后未拍到(留空,不用邻段补)\"]"
+    },
+    {
+      "name": "未保存备注留在原处(换位/关闭后仍在)",
+      "pass": true,
+      "detail": "裂缝左上有旧补纸,位置在纸面 (1040,1780) 附近"
+    },
+    {
+      "name": "备注保存后归入该标记",
+      "pass": true,
+      "detail": "裂缝左上有旧补纸,位置在纸面 (1040,1780) 附近"
+    },
+    {
+      "name": "圈选半径换算到纸面坐标",
+      "pass": true,
+      "detail": "r=100.0 期望≈100.0"
+    },
+    {
+      "name": "标记按纸面位置只记一处(重叠区不重复)",
+      "pass": true,
+      "detail": "当前 2 条标记"
+    },
+    {
+      "name": "窗格版本可切换",
+      "pass": true,
+      "detail": "B/B"
+    },
+    {
+      "name": "对照打开时总览仍可操作",
+      "pass": true,
+      "detail": "总览比例 0.0466 → 0.0752"
+    },
+    {
+      "name": "晚到细图被拦截不闪屏",
+      "pass": true,
+      "detail": "拦截 1 张,最终位置 (3400,2200)"
+    },
+    {
+      "name": "补拍照片到达有提示",
+      "pass": true,
+      "detail": "横幅已出现"
+    },
+    {
+      "name": "查看补拍照片不改变核对中的两版",
+      "pass": true,
+      "detail": "视图与版本均保持"
+    }
+  ],
+  "records": [
+    {
+      "url": "/",
+      "cat": "doc",
+      "bytes": 1142,
+      "ts": 5266.2457
+    },
+    {
+      "url": "/app/style.css",
+      "cat": "css",
+      "bytes": 4682,
+      "ts": 5266.392263
+    },
+    {
+      "url": "/app/overview.js",
+      "cat": "js",
+      "bytes": 4751,
+      "ts": 5266.392848
+    },
+    {
+      "url": "/app/chunk-YBS4ANTX.js",
+      "cat": "js",
+      "bytes": 5456,
+      "ts": 5266.579176
+    },
+    {
+      "url": "/data/manifest.json",
+      "cat": "manifest",
+      "bytes": 4249,
+      "ts": 5266.737457
+    },
+    {
+      "url": "/data/tiles/A5/L4/0_0.png",
+      "cat": "tileL3p",
+      "bytes": 16047,
+      "ts": 5266.886349
+    },
+    {
+      "url": "/data/tiles/A1/L4/0_0.png",
+      "cat": "tileL3p",
+      "bytes": 116682,
+      "ts": 5266.886216
+    },
+    {
+      "url": "/data/tiles/A4/L4/0_0.png",
+      "cat": "tileL3p",
+      "bytes": 123468,
+      "ts": 5266.886327
+    },
+    {
+      "url": "/data/tiles/A2/L4/0_0.png",
+      "cat": "tileL3p",
+      "bytes": 144006,
+      "ts": 5266.886284
+    },
+    {
+      "url": "/data/tiles/A3/L4/0_0.png",
+      "cat": "tileL3p",
+      "bytes": 145129,
+      "ts": 5266.886306
+    },
+    {
+      "url": "/app/detail-QCB2W6QD.js",
+      "cat": "js",
+      "bytes": 7737,
+      "ts": 5269.295953
+    },
+    {
+      "url": "/data/tiles/A1/L0/1_3.png",
+      "cat": "tileL02",
+      "bytes": 23553,
+      "ts": 5269.466302
+    },
+    {
+      "url": "/data/tiles/B1/L0/1_3.png",
+      "cat": "tileL02",
+      "bytes": 23666,
+      "ts": 5269.466486
+    },
+    {
+      "url": "/data/tiles/B1/L0/2_3.png",
+      "cat": "tileL02",
+      "bytes": 23589,
+      "ts": 5269.466509
+    },
+    {
+      "url": "/data/tiles/B1/L0/1_2.png",
+      "cat": "tileL02",
+      "bytes": 23501,
+      "ts": 5269.474994
+    },
+    {
+      "url": "/data/tiles/B1/L0/2_2.png",
+      "cat": "tileL02",
+      "bytes": 23764,
+      "ts": 5269.475057
+    },
+    {
+      "url": "/data/tiles/A1/L0/2_3.png",
+      "cat": "tileL02",
+      "bytes": 37196,
+      "ts": 5269.466353
+    },
+    {
+      "url": "/data/tiles/B1/L0/3_9.png",
+      "cat": "tileL02",
+      "bytes": 62789,
+      "ts": 5270.258429
+    },
+    {
+      "url": "/data/tiles/A1/L0/4_10.png",
+      "cat": "tileL02",
+      "bytes": 66051,
+      "ts": 5270.258351
+    },
+    {
+      "url": "/data/tiles/A1/L0/3_10.png",
+      "cat": "tileL02",
+      "bytes": 72936,
+      "ts": 5270.25833
+    },
+    {
+      "url": "/data/tiles/A1/L0/3_9.png",
+      "cat": "tileL02",
+      "bytes": 79900,
+      "ts": 5270.258262
+    },
+    {
+      "url": "/data/tiles/B1/L0/4_9.png",
+      "cat": "tileL02",
+      "bytes": 81621,
+      "ts": 5270.258448
+    },
+    {
+      "url": "/data/tiles/A1/L0/4_9.png",
+      "cat": "tileL02",
+      "bytes": 83982,
+      "ts": 5270.258309
+    },
+    {
+      "url": "/data/tiles/B1/L0/4_10.png",
+      "cat": "tileL02",
+      "bytes": 71684,
+      "ts": 5270.258489
+    },
+    {
+      "url": "/data/tiles/B1/L0/3_10.png",
+      "cat": "tileL02",
+      "bytes": 87402,
+      "ts": 5270.258467
+    },
+    {
+      "url": "/data/tiles/B1/L0/7_3.png",
+      "cat": "tileL02",
+      "bytes": 20193,
+      "ts": 5272.874797
+    },
+    {
+      "url": "/data/tiles/B1/L0/7_4.png",
+      "cat": "tileL02",
+      "bytes": 20869,
+      "ts": 5272.874828
+    },
+    {
+      "url": "/data/tiles/B2/L0/8_7.png",
+      "cat": "tileL02",
+      "bytes": 14906,
+      "ts": 5272.874859
+    },
+    {
+      "url": "/data/tiles/B1/L0/6_3.png",
+      "cat": "tileL02",
+      "bytes": 71306,
+      "ts": 5272.87478
+    },
+    {
+      "url": "/data/tiles/A1/L0/7_4.png",
+      "cat": "tileL02",
+      "bytes": 74553,
+      "ts": 5272.874716
+    },
+    {
+      "url": "/data/tiles/B1/L0/6_4.png",
+      "cat": "tileL02",
+      "bytes": 76584,
+      "ts": 5272.874813
+    },
+    {
+      "url": "/data/tiles/A1/L0/6_4.png",
+      "cat": "tileL02",
+      "bytes": 78328,
+      "ts": 5272.874665
+    },
+    {
+      "url": "/data/tiles/B2/L0/8_8.png",
+      "cat": "tileL02",
+      "bytes": 14052,
+      "ts": 5272.874887
+    },
+    {
+      "url": "/data/tiles/B2/L0/7_7.png",
+      "cat": "tileL02",
+      "bytes": 75341,
+      "ts": 5272.874842
+    },
+    {
+      "url": "/data/tiles/B2/L0/7_8.png",
+      "cat": "tileL02",
+      "bytes": 81334,
+      "ts": 5272.874872
+    },
+    {
+      "url": "/data/tiles/A2/L0/1_9.png",
+      "cat": "tileL02",
+      "bytes": 68853,
+      "ts": 5275.191277
+    },
+    {
+      "url": "/data/tiles/B2/L0/5_3.png",
+      "cat": "tileL02",
+      "bytes": 67848,
+      "ts": 5275.191436
+    },
+    {
+      "url": "/data/tiles/B2/L0/5_2.png",
+      "cat": "tileL02",
+      "bytes": 75322,
+      "ts": 5275.191402
+    },
+    {
+      "url": "/data/tiles/A2/L0/2_9.png",
+      "cat": "tileL02",
+      "bytes": 76762,
+      "ts": 5275.191333
+    },
+    {
+      "url": "/data/tiles/B2/L0/4_2.png",
+      "cat": "tileL02",
+      "bytes": 76623,
+      "ts": 5275.191383
+    },
+    {
+      "url": "/data/tiles/B2/L0/4_3.png",
+      "cat": "tileL02",
+      "bytes": 78470,
+      "ts": 5275.191418
+    },
+    {
+      "url": "/data/tiles/A2/L0/3_2.png",
+      "cat": "tileL02",
+      "bytes": 70776,
+      "ts": 5277.157954
+    },
+    {
+      "url": "/data/tiles/A2/L0/4_2.png",
+      "cat": "tileL02",
+      "bytes": 75080,
+      "ts": 5277.158007
+    },
+    {
+      "url": "/data/tiles/B2/L0/3_9.png",
+      "cat": "tileL02",
+      "bytes": 77502,
+      "ts": 5277.158126
+    },
+    {
+      "url": "/data/tiles/A2/L0/3_3.png",
+      "cat": "tileL02",
+      "bytes": 78818,
+      "ts": 5277.158027
+    },
+    {
+      "url": "/data/tiles/A2/L0/4_3.png",
+      "cat": "tileL02",
+      "bytes": 79266,
+      "ts": 5277.158045
+    },
+    {
+      "url": "/data/tiles/B2/L0/2_9.png",
+      "cat": "tileL02",
+      "bytes": 78474,
+      "ts": 5277.1581
+    },
+    {
+      "url": "/data/tiles/A2/L0/5_10.png",
+      "cat": "tileL02",
+      "bytes": 65713,
+      "ts": 5279.189996
+    },
+    {
+      "url": "/data/tiles/B2/L0/1_1.png",
+      "cat": "tileL02",
+      "bytes": 66450,
+      "ts": 5279.190121
+    },
+    {
+      "url": "/data/tiles/B2/L0/1_2.png",
+      "cat": "tileL02",
+      "bytes": 70276,
+      "ts": 5279.190152
+    },
+    {
+      "url": "/data/tiles/A2/L0/6_10.png",
+      "cat": "tileL02",
+      "bytes": 73392,
+      "ts": 5279.190046
+    },
+    {
+      "url": "/data/tiles/B2/L0/0_2.png",
+      "cat": "tileL02",
+      "bytes": 74388,
+      "ts": 5279.190136
+    },
+    {
+      "url": "/data/tiles/B2/L0/0_1.png",
+      "cat": "tileL02",
+      "bytes": 76817,
+      "ts": 5279.190102
+    },
+    {
+      "url": "/data/tiles/B3/L0/0_10.png",
+      "cat": "tileL02",
+      "bytes": 70874,
+      "ts": 5279.190169
+    },
+    {
+      "url": "/data/tiles/B3/L0/0_11.png",
+      "cat": "tileL02",
+      "bytes": 75521,
+      "ts": 5279.190185
+    },
+    {
+      "url": "/data/tiles/A2/L0/8_4.png",
+      "cat": "tileL02",
+      "bytes": 13262,
+      "ts": 5281.724335
+    },
+    {
+      "url": "/data/tiles/A2/L0/8_5.png",
+      "cat": "tileL02",
+      "bytes": 12741,
+      "ts": 5281.724397
+    },
+    {
+      "url": "/data/tiles/A3/L0/6_7.png",
+      "cat": "tileL02",
+      "bytes": 67289,
+      "ts": 5281.724416
+    },
+    {
+      "url": "/data/tiles/B3/L0/1_5.png",
+      "cat": "tileL02",
+      "bytes": 69051,
+      "ts": 5281.724489
+    },
+    {
+      "url": "/data/tiles/B3/L0/2_5.png",
+      "cat": "tileL02",
+      "bytes": 70852,
+      "ts": 5281.724506
+    },
+    {
+      "url": "/data/tiles/A3/L0/7_7.png",
+      "cat": "tileL02",
+      "bytes": 73747,
+      "ts": 5281.724434
+    },
+    {
+      "url": "/data/tiles/A3/L0/5_3.png",
+      "cat": "tileL02",
+      "bytes": 85656,
+      "ts": 5283.14099
+    },
+    {
+      "url": "/data/tiles/A3/L0/4_3.png",
+      "cat": "tileL02",
+      "bytes": 88279,
+      "ts": 5283.140942
+    },
+    {
+      "url": "/data/tiles/A3/L0/4_4.png",
+      "cat": "tileL02",
+      "bytes": 93481,
+      "ts": 5283.141012
+    },
+    {
+      "url": "/data/tiles/B3/L0/4_8.png",
+      "cat": "tileL02",
+      "bytes": 96969,
+      "ts": 5283.141086
+    },
+    {
+      "url": "/data/tiles/A3/L0/5_4.png",
+      "cat": "tileL02",
+      "bytes": 102182,
+      "ts": 5283.141039
+    },
+    {
+      "url": "/data/tiles/B3/L0/5_8.png",
+      "cat": "tileL02",
+      "bytes": 104893,
+      "ts": 5283.141102
+    },
+    {
+      "url": "/data/tiles/B3/L0/4_9.png",
+      "cat": "tileL02",
+      "bytes": 75976,
+      "ts": 5283.141118
+    },
+    {
+      "url": "/data/tiles/B3/L0/5_9.png",
+      "cat": "tileL02",
+      "bytes": 93126,
+      "ts": 5283.141135
+    },
+    {
+      "url": "/data/tiles/B3/L0/6_4.png",
+      "cat": "tileL02",
+      "bytes": 70829,
+      "ts": 5286.307612
+    },
+    {
+      "url": "/data/tiles/B3/L0/7_3.png",
+      "cat": "tileL02",
+      "bytes": 71030,
+      "ts": 5286.307598
+    },
+    {
+      "url": "/data/tiles/A3/L0/1_8.png",
+      "cat": "tileL02",
+      "bytes": 74436,
+      "ts": 5286.307459
+    },
+    {
+      "url": "/data/tiles/A3/L0/2_8.png",
+      "cat": "tileL02",
+      "bytes": 74862,
+      "ts": 5286.307509
+    },
+    {
+      "url": "/data/tiles/B3/L0/6_3.png",
+      "cat": "tileL02",
+      "bytes": 76325,
+      "ts": 5286.307578
+    },
+    {
+      "url": "/data/tiles/B3/L0/7_4.png",
+      "cat": "tileL02",
+      "bytes": 79736,
+      "ts": 5286.30763
+    },
+    {
+      "url": "/data/tiles/B4/L0/4_2.png",
+      "cat": "tileL02",
+      "bytes": 70167,
+      "ts": 5288.290667
+    },
+    {
+      "url": "/data/tiles/A4/L0/0_8.png",
+      "cat": "tileL02",
+      "bytes": 71503,
+      "ts": 5288.290608
+    },
+    {
+      "url": "/data/tiles/B4/L0/5_2.png",
+      "cat": "tileL02",
+      "bytes": 74077,
+      "ts": 5288.290684
+    },
+    {
+      "url": "/data/tiles/A4/L0/1_8.png",
+      "cat": "tileL02",
+      "bytes": 76270,
+      "ts": 5288.290626
+    },
+    {
+      "url": "/data/tiles/A4/L0/1_7.png",
+      "cat": "tileL02",
+      "bytes": 76842,
+      "ts": 5288.29059
+    },
+    {
+      "url": "/data/tiles/A4/L0/0_7.png",
+      "cat": "tileL02",
+      "bytes": 78639,
+      "ts": 5288.29054
+    },
+    {
+      "url": "/data/tiles/A4/L0/4_3.png",
+      "cat": "tileL02",
+      "bytes": 57551,
+      "ts": 5290.272335
+    },
+    {
+      "url": "/data/tiles/A4/L0/4_2.png",
+      "cat": "tileL02",
+      "bytes": 65984,
+      "ts": 5290.272296
+    },
+    {
+      "url": "/data/tiles/B4/L0/2_7.png",
+      "cat": "tileL02",
+      "bytes": 65663,
+      "ts": 5290.2724
+    },
+    {
+      "url": "/data/tiles/A4/L0/3_3.png",
+      "cat": "tileL02",
+      "bytes": 66438,
+      "ts": 5290.272315
+    },
+    {
+      "url": "/data/tiles/B4/L0/1_7.png",
+      "cat": "tileL02",
+      "bytes": 68263,
+      "ts": 5290.272382
+    },
+    {
+      "url": "/data/tiles/A4/L0/3_2.png",
+      "cat": "tileL02",
+      "bytes": 70300,
+      "ts": 5290.272244
+    },
+    {
+      "url": "/data/tiles/B4/L0/1_8.png",
+      "cat": "tileL02",
+      "bytes": 68516,
+      "ts": 5290.272415
+    },
+    {
+      "url": "/data/tiles/B4/L0/2_8.png",
+      "cat": "tileL02",
+      "bytes": 68495,
+      "ts": 5290.272429
+    },
+    {
+      "url": "/data/tiles/A4/L0/7_6.png",
+      "cat": "tileL02",
+      "bytes": 63159,
+      "ts": 5292.589406
+    },
+    {
+      "url": "/data/tiles/B5/L0/1_6.png",
+      "cat": "tileL02",
+      "bytes": 70678,
+      "ts": 5292.589505
+    },
+    {
+      "url": "/data/tiles/B5/L0/0_6.png",
+      "cat": "tileL02",
+      "bytes": 80973,
+      "ts": 5292.589489
+    },
+    {
+      "url": "/data/tiles/B5/L0/0_7.png",
+      "cat": "tileL02",
+      "bytes": 80921,
+      "ts": 5292.58952
+    },
+    {
+      "url": "/data/tiles/A4/L0/6_6.png",
+      "cat": "tileL02",
+      "bytes": 82272,
+      "ts": 5292.589355
+    },
+    {
+      "url": "/data/tiles/B4/L0/0_4.png",
+      "cat": "tileL02",
+      "bytes": 85290,
+      "ts": 5292.589461
+    },
+    {
+      "url": "/data/tiles/B5/L0/1_7.png",
+      "cat": "tileL02",
+      "bytes": 57003,
+      "ts": 5292.589539
+    },
+    {
+      "url": "/data/tiles/B5/L0/3_0.png",
+      "cat": "tileL02",
+      "bytes": 25028,
+      "ts": 5294.857359
+    },
+    {
+      "url": "/data/tiles/B5/L0/2_0.png",
+      "cat": "tileL02",
+      "bytes": 26200,
+      "ts": 5294.85734
+    },
+    {
+      "url": "/data/tiles/A5/L0/1_0.png",
+      "cat": "tileL02",
+      "bytes": 24413,
+      "ts": 5294.891703
+    },
+    {
+      "url": "/data/tiles/A5/L0/0_0.png",
+      "cat": "tileL02",
+      "bytes": 26406,
+      "ts": 5294.891653
+    },
+    {
+      "url": "/data/tiles/B4/L0/4_12.png",
+      "cat": "tileL02",
+      "bytes": 13026,
+      "ts": 5295.4389
+    },
+    {
+      "url": "/data/tiles/B4/L0/3_12.png",
+      "cat": "tileL02",
+      "bytes": 16174,
+      "ts": 5295.438879
+    },
+    {
+      "url": "/data/tiles/B4/L0/3_11.png",
+      "cat": "tileL02",
+      "bytes": 62528,
+      "ts": 5295.438783
+    },
+    {
+      "url": "/data/tiles/B4/L0/4_11.png",
+      "cat": "tileL02",
+      "bytes": 77298,
+      "ts": 5295.438844
+    },
+    {
+      "url": "/data/tiles/A3/L0/7_6.png",
+      "cat": "tileL02",
+      "bytes": 73380,
+      "ts": 5296.440504
+    },
+    {
+      "url": "/data/tiles/B3/L0/3_6.png",
+      "cat": "tileL02",
+      "bytes": 87643,
+      "ts": 5296.440573
+    },
+    {
+      "url": "/data/tiles/A3/L0/6_6.png",
+      "cat": "tileL02",
+      "bytes": 89875,
+      "ts": 5296.440487
+    },
+    {
+      "url": "/data/tiles/A3/L0/7_5.png",
+      "cat": "tileL02",
+      "bytes": 90506,
+      "ts": 5296.440467
+    },
+    {
+      "url": "/data/tiles/A3/L0/6_5.png",
+      "cat": "tileL02",
+      "bytes": 105406,
+      "ts": 5296.440415
+    },
+    {
+      "url": "/data/tiles/B3/L0/2_6.png",
+      "cat": "tileL02",
+      "bytes": 111320,
+      "ts": 5296.440556
+    },
+    {
+      "url": "/data/extra/d3-photo.png",
+      "cat": "extra",
+      "bytes": 98162,
+      "ts": 5302.339294
+    }
+  ]
+}
