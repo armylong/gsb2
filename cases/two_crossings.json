@@ -1,0 +1,26 @@
+{
+  "length": 2.4,
+  "mesh_size": 0.002,
+  "bc": { "left": "simple", "right": "simple" },
+  "sections": [
+    { "a": 0.0, "b": 0.8, "EI": 30000.0 },
+    { "a": 0.8, "b": 1.6, "EI": 12000.0 },
+    { "a": 1.6, "b": 2.4, "EI": 45000.0 }
+  ],
+  "point_loads": [
+    { "x": 0.35, "P": -260.0 },
+    { "x": 2.05, "P": -200.0 }
+  ],
+  "dist_loads": [
+    { "a": 0.85, "b": 1.55, "q0": -80.0, "q1": -80.0 }
+  ],
+  "supports": [
+    { "type": "strip", "a": 0.30, "b": 0.85, "h": -0.00220, "kind": "elastic", "k": 30000000.0 },
+    { "type": "strip", "a": 1.55, "b": 2.10, "h": -0.00220, "kind": "elastic", "k": 30000000.0 }
+  ],
+  "probes": [
+    { "name": "left_lobe", "x": 0.40 },
+    { "name": "mid_span", "x": 1.20 },
+    { "name": "right_span", "x": 1.95 }
+  ]
+}

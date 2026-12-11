@@ -1,0 +1,24 @@
+{
+  "length": 2.4,
+  "mesh_size": 0.002,
+  "bc": { "left": "simple", "right": "simple" },
+  "sections": [
+    { "a": 0.0, "b": 0.8, "EI": 30000.0 },
+    { "a": 0.8, "b": 1.6, "EI": 12000.0 },
+    { "a": 1.6, "b": 2.4, "EI": 45000.0 }
+  ],
+  "point_loads": [
+    { "x": 0.35, "P": -260.0 },
+    { "x": 2.05, "P": -200.0 }
+  ],
+  "dist_loads": [
+    { "a": 0.85, "b": 1.55, "q0": -80.0, "q1": -80.0 }
+  ],
+  "supports": [
+    { "type": "point", "x": 0.75, "h": -0.00260, "kind": "elastic", "k": 1500000.0 }
+  ],
+  "probes": [
+    { "name": "lift_station", "x": 0.75 },
+    { "name": "mid", "x": 1.2 }
+  ]
+}

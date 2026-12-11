@@ -1,0 +1,8 @@
+{
+  "length": 2.0,
+  "mesh_size": 0.002,
+  "bc": { "left": "clamped", "right": "clamped" },
+  "sections": [ { "a": 0.0, "b": 2.0, "EI": 500000.0 } ],
+  "point_loads": [ { "x": 0.6, "P": -1000.0 } ],
+  "probes": [ { "name": "mid", "x": 1.0 } ]
+}
