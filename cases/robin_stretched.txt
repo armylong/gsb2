@@ -1,0 +1,20 @@
+# 非均匀网格 + Robin 对流边界 + 脉冲通量的综合算例
+title "stretched mesh, Robin and pulse flux"
+
+# 三层，中间薄层；各层使用几何伸缩非均匀网格
+layer 0.0499  50.0  3.5e6  20  1.25  0.0
+layer 0.0001  0.02  1500.0 6   1.0   0.0
+layer 0.0500  0.04  1.0e6  20  0.8   0.0
+
+# 左壁对流：环境温度正弦波动，换热系数 12 W/m2K
+bc left robin 12.0 sine 310.0 8.0 300.0
+# 右壁绝热
+bc right insulated
+
+dt 1.0
+t_end 500.0
+theta 1.0
+T_init 293.15
+
+out_snapshot results/robin_snapshot.csv
+out_energy   results/robin_energy.csv

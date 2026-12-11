@@ -1,0 +1,17 @@
+# 脉冲热流 + 绝热面：核对累计进入热量 = 内部能量增量
+# 左壁 100 W/m2 脉冲，t ∈ [20,80)s；右壁绝热
+title "pulse flux energy balance"
+
+layer 0.1 0.04 1.0e6 60
+
+# bc left flux pulse <幅值> <开始> <结束>
+bc left flux pulse 100.0 20.0 80.0
+bc right insulated
+
+dt 1.0
+t_end 300.0
+theta 1.0
+T_init 293.15
+
+out_snapshot results/pulse_snapshot.csv
+out_energy   results/pulse_energy.csv

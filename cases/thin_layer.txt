@@ -1,0 +1,26 @@
+# ============================================================
+# 固定本地输入：三层保温板，中间隔热薄层
+# 总厚度 0.100 m；中间层 0.0001 m = 全厚的 1/1000
+# 导热系数跨度：金属面板 50 W/mK -> 隔热层 0.02 W/mK (2500:1)
+# 边界随时间变化：左壁阶跃温度、右壁正弦温度
+# ============================================================
+title "thin interlayer 1/1000, time-varying boundaries"
+
+# layer  thickness   k      rho_c    n_cells  stretch  qv
+layer    0.0499      50.0   3.5e6    16       1.0      0.0
+layer    0.0001      0.02   1500.0   4        1.0      0.0
+layer    0.0500      0.04   1.0e6    16       1.0      0.0
+
+# 左壁：t<100s 为 313.15K，之后阶跃到 323.15K
+bc left dirichlet step 313.15 323.15 100.0
+# 右壁：以 293.15K 为均值、±5K、周期 200s 的正弦
+bc right dirichlet sine 293.15 5.0 200.0
+
+dt 2.0
+t_end 600.0
+theta 1.0
+T_init 293.15
+
+snapshots 5
+out_snapshot results/thin_snapshot.csv
+out_energy   results/thin_energy.csv
