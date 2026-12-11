@@ -1,0 +1,516 @@
+{
+  "meta": {
+    "ranAt": "2026-12-11T00:54:43.439Z",
+    "browser": "159.0.8154.59",
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "server": "scripts/serve.mjs 零依赖静态服务器（无压缩，环回）",
+    "build": {
+      "indexHtmlBytes": 917,
+      "assets": [
+        {
+          "file": "assets/index-CaQukIqn.css",
+          "bytes": 19054,
+          "gzipBytes": 4946
+        },
+        {
+          "file": "assets/index-_9ABtzl8.js",
+          "bytes": 36623,
+          "gzipBytes": 12446
+        }
+      ]
+    },
+    "fixture": {
+      "imageWidth": 2600,
+      "imageHeight": 1800,
+      "tableCount": 8,
+      "tableBytesOnDisk": 634602,
+      "archives": [
+        {
+          "id": "manual-cnc-milling",
+          "code": "GSB-M-50212-A",
+          "pages": 16,
+          "tables": 4,
+          "tablePageIndexes": [
+            4,
+            7,
+            10,
+            12
+          ],
+          "tableBytes": 281392
+        },
+        {
+          "id": "manual-spectrum-analyzer",
+          "code": "GSB-M-50212-B",
+          "pages": 16,
+          "tables": 4,
+          "tablePageIndexes": [
+            4,
+            7,
+            9,
+            11
+          ],
+          "tableBytes": 353210
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "textOnly": {
+      "gotoWallMs": 1093,
+      "timing": {
+        "firstInputPresentationMs": 30.3,
+        "firstTextMarkMs": 58.7,
+        "firstTableImageMarkMs": null,
+        "firstPaintMs": 64,
+        "firstContentfulPaintMs": 64,
+        "navigation": {
+          "responseStart": 3.7,
+          "domContentLoaded": 14.3,
+          "loadEvent": 28,
+          "documentTransfer": 1217
+        },
+        "firstClickHandlerMs": 0.6,
+        "clickScaleBefore": 0.772,
+        "clickScaleAfter": 0.926
+      },
+      "resources": {
+        "document": {
+          "count": 1,
+          "transferBytes": 1217,
+          "items": [
+            {
+              "url": "/ (index.html 导航文档)",
+              "transfer": 1217,
+              "duration": null
+            }
+          ]
+        },
+        "js": {
+          "count": 1,
+          "transferBytes": 36923,
+          "items": [
+            {
+              "url": "/assets/index-_9ABtzl8.js",
+              "transfer": 36923,
+              "duration": 4.7
+            }
+          ]
+        },
+        "css": {
+          "count": 1,
+          "transferBytes": 19354,
+          "items": [
+            {
+              "url": "/assets/index-CaQukIqn.css",
+              "transfer": 19354,
+              "duration": 4.1
+            }
+          ]
+        },
+        "archiveJson": {
+          "count": 3,
+          "transferBytes": 33318,
+          "items": [
+            {
+              "url": "/archives/index.json",
+              "transfer": 951,
+              "duration": 1.2
+            },
+            {
+              "url": "/archives/manual-spectrum-analyzer/manifest.json",
+              "transfer": 14925,
+              "duration": 1.7
+            },
+            {
+              "url": "/archives/manual-cnc-milling/manifest.json",
+              "transfer": 17442,
+              "duration": 1.9
+            }
+          ]
+        },
+        "tablePng": {
+          "count": 0,
+          "transferBytes": 0,
+          "items": []
+        },
+        "other": {
+          "count": 0,
+          "transferBytes": 0,
+          "items": []
+        },
+        "total": {
+          "count": 6,
+          "transferBytes": 90812
+        }
+      },
+      "network": {
+        "totalRequests": 6,
+        "tablePngRequests": 0,
+        "tablePngBytes": 0
+      }
+    },
+    "fullWorkload": {
+      "workloadWallMs": 1095,
+      "perTable": [
+        {
+          "slot": "left",
+          "pageIndex": 4,
+          "tableId": "cnc-t1",
+          "code": "表 A-1",
+          "presentWallMs": 142
+        },
+        {
+          "slot": "left",
+          "pageIndex": 7,
+          "tableId": "cnc-t2",
+          "code": "表 A-2",
+          "presentWallMs": 128
+        },
+        {
+          "slot": "left",
+          "pageIndex": 10,
+          "tableId": "cnc-t3",
+          "code": "表 A-3",
+          "presentWallMs": 130
+        },
+        {
+          "slot": "left",
+          "pageIndex": 12,
+          "tableId": "cnc-t4",
+          "code": "表 A-4",
+          "presentWallMs": 132
+        },
+        {
+          "slot": "right",
+          "pageIndex": 4,
+          "tableId": "sa-t1",
+          "code": "表 B-1",
+          "presentWallMs": 129
+        },
+        {
+          "slot": "right",
+          "pageIndex": 7,
+          "tableId": "sa-t2",
+          "code": "表 B-2",
+          "presentWallMs": 128
+        },
+        {
+          "slot": "right",
+          "pageIndex": 9,
+          "tableId": "sa-t3",
+          "code": "表 B-3",
+          "presentWallMs": 132
+        },
+        {
+          "slot": "right",
+          "pageIndex": 11,
+          "tableId": "sa-t4",
+          "code": "表 B-4",
+          "presentWallMs": 129
+        }
+      ],
+      "timing": {
+        "firstInputPresentationMs": 38,
+        "firstTextMarkMs": 51.3,
+        "firstTableImageMarkMs": 69.6,
+        "firstContentfulPaintMs": 36
+      },
+      "resources": {
+        "document": {
+          "count": 1,
+          "transferBytes": 1217,
+          "items": [
+            {
+              "url": "/ (index.html 导航文档)",
+              "transfer": 1217,
+              "duration": null
+            }
+          ]
+        },
+        "js": {
+          "count": 1,
+          "transferBytes": 36923,
+          "items": [
+            {
+              "url": "/assets/index-_9ABtzl8.js",
+              "transfer": 36923,
+              "duration": 3.7
+            }
+          ]
+        },
+        "css": {
+          "count": 1,
+          "transferBytes": 19354,
+          "items": [
+            {
+              "url": "/assets/index-CaQukIqn.css",
+              "transfer": 19354,
+              "duration": 4
+            }
+          ]
+        },
+        "archiveJson": {
+          "count": 3,
+          "transferBytes": 33318,
+          "items": [
+            {
+              "url": "/archives/index.json",
+              "transfer": 951,
+              "duration": 0.9
+            },
+            {
+              "url": "/archives/manual-cnc-milling/manifest.json",
+              "transfer": 17442,
+              "duration": 1.1
+            },
+            {
+              "url": "/archives/manual-spectrum-analyzer/manifest.json",
+              "transfer": 14925,
+              "duration": 1
+            }
+          ]
+        },
+        "tablePng": {
+          "count": 8,
+          "transferBytes": 637002,
+          "items": [
+            {
+              "url": "/archives/manual-cnc-milling/tables/cnc-t1.png",
+              "transfer": 70372,
+              "duration": 1
+            },
+            {
+              "url": "/archives/manual-cnc-milling/tables/cnc-t2.png",
+              "transfer": 58060,
+              "duration": 0.9
+            },
+            {
+              "url": "/archives/manual-cnc-milling/tables/cnc-t3.png",
+              "transfer": 86841,
+              "duration": 0.9
+            },
+            {
+              "url": "/archives/manual-cnc-milling/tables/cnc-t4.png",
+              "transfer": 67319,
+              "duration": 0.9
+            },
+            {
+              "url": "/archives/manual-spectrum-analyzer/tables/sa-t1.png",
+              "transfer": 80068,
+              "duration": 1
+            },
+            {
+              "url": "/archives/manual-spectrum-analyzer/tables/sa-t2.png",
+              "transfer": 104682,
+              "duration": 1.1
+            },
+            {
+              "url": "/archives/manual-spectrum-analyzer/tables/sa-t3.png",
+              "transfer": 103165,
+              "duration": 1.2
+            },
+            {
+              "url": "/archives/manual-spectrum-analyzer/tables/sa-t4.png",
+              "transfer": 66495,
+              "duration": 0.8
+            }
+          ]
+        },
+        "other": {
+          "count": 0,
+          "transferBytes": 0,
+          "items": []
+        },
+        "total": {
+          "count": 14,
+          "transferBytes": 727814
+        }
+      },
+      "network": {
+        "totalRequests": 22,
+        "tablePngRequests": 8,
+        "tablePngStatuses": [
+          {
+            "file": "cnc-t1.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "cnc-t2.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "cnc-t3.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "cnc-t4.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "sa-t1.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "sa-t2.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "sa-t3.png",
+            "status": 200,
+            "failure": null
+          },
+          {
+            "file": "sa-t4.png",
+            "status": 200,
+            "failure": null
+          }
+        ]
+      },
+      "afterClose": {
+        "observeMs": 3000,
+        "activeLoads": 0,
+        "pendingRetries": 0,
+        "requestsInWindow": 0,
+        "ledgerEntriesStartedAfterClose": 0,
+        "paneDomCount": 0
+      },
+      "reopen": {
+        "tableRequestsBefore": 8,
+        "tableRequestsAfter": 8,
+        "newTableRequests": 0,
+        "restoredPages": [
+          {
+            "slot": "left",
+            "pageIndex": 12
+          },
+          {
+            "slot": "right",
+            "pageIndex": 11
+          }
+        ]
+      },
+      "finalActivity": {
+        "activeLoads": 0,
+        "pendingRetries": 0
+      }
+    },
+    "closeWhileDownloading": {
+      "inFlightTableRequests": 2,
+      "abortedRequests": 2,
+      "abortDetails": [
+        {
+          "file": "cnc-t1.png",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "file": "sa-t1.png",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "tableRequestsStartedAfterClose": 0,
+      "activityAfterClose": {
+        "activeLoads": 0,
+        "pendingRetries": 0
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "A1 纯正文路径高精度表请求数为 0",
+      "pass": true,
+      "detail": "0 个 /tables/*.png 请求"
+    },
+    {
+      "name": "A2 Resource Timing 中无 tablePng 类别",
+      "pass": true,
+      "detail": "0 条"
+    },
+    {
+      "name": "A3 首个输入呈现时间已采集且 < 2000ms",
+      "pass": true,
+      "detail": "30.3 ms"
+    },
+    {
+      "name": "A4 首文标记已采集",
+      "pass": true,
+      "detail": "58.7 ms"
+    },
+    {
+      "name": "A5 真实点击缩放处理器同步生效",
+      "pass": true,
+      "detail": "0.772 → 0.926"
+    },
+    {
+      "name": "B1 8 张高精度表全部各请求一次且 200",
+      "pass": true,
+      "detail": "8 requests"
+    },
+    {
+      "name": "B2 依次浏览全部 8 个表页且图片解码为 2600×1800",
+      "pass": true,
+      "detail": "left#5 表 A-1:142ms, left#8 表 A-2:128ms, left#11 表 A-3:130ms, left#13 表 A-4:132ms, right#5 表 B-1:129ms, right#8 表 B-2:128ms, right#10 表 B-3:132ms, right#12 表 B-4:129ms"
+    },
+    {
+      "name": "B3 表资源传输总量与固定夹具磁盘规模同量级（>0.5MB）",
+      "pass": true,
+      "detail": "wire=622.1 KB disk=619.7 KB"
+    },
+    {
+      "name": "B4 首表呈现时间已采集",
+      "pass": true,
+      "detail": "69.6 ms"
+    },
+    {
+      "name": "B5 关闭两栏后 3s 内无任何新网络请求",
+      "pass": true,
+      "detail": "0 requests"
+    },
+    {
+      "name": "B6 关闭后台账活动归零",
+      "pass": true,
+      "detail": "{\"a\":0,\"r\":0}"
+    },
+    {
+      "name": "B7 关闭后无新台账条目、窗格 DOM 已卸载",
+      "pass": true,
+      "detail": "ledger+0, panes=0"
+    },
+    {
+      "name": "B8 重开两栏恢复最后表页且零新表请求（Blob 缓存）",
+      "pass": true,
+      "detail": "8 → 8"
+    },
+    {
+      "name": "B9 再次关闭后活动彻底归零",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 两份档案的在途表请求均被中止",
+      "pass": true,
+      "detail": "2/2 aborted: [{\"file\":\"cnc-t1.png\",\"failure\":\"net::ERR_ABORTED\"},{\"file\":\"sa-t1.png\",\"failure\":\"net::ERR_ABORTED\"}]"
+    },
+    {
+      "name": "C2 关闭后没有继续发起表请求",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 关闭后活动与重试队列归零",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "allPassed": true
+}

@@ -1,0 +1,238 @@
+{
+  "total": 46,
+  "passed": 46,
+  "failed": 0,
+  "results": [
+    {
+      "name": "V1.1 纯正文路径不发起任何高精度表请求",
+      "pass": true,
+      "detail": "table requests=0"
+    },
+    {
+      "name": "V1.2 索引与两份清单/正文已加载",
+      "pass": true,
+      "detail": "3 archive json requests"
+    },
+    {
+      "name": "V1.3 左栏连续放大后比例增大",
+      "pass": true,
+      "detail": "0.772 → 1.334"
+    },
+    {
+      "name": "V1.4 左栏缩放不改变右栏比例",
+      "pass": true,
+      "detail": "right 0.772 → 0.772"
+    },
+    {
+      "name": "V1.5 右栏独立放大",
+      "pass": true,
+      "detail": "0.772 → 0.926"
+    },
+    {
+      "name": "V1.6 右栏缩放不回改左栏比例（原 bug 回归）",
+      "pass": true,
+      "detail": "left 1.334 → 1.334"
+    },
+    {
+      "name": "V1.7 左栏选中表页",
+      "pass": true,
+      "detail": "page=4"
+    },
+    {
+      "name": "V1.8 右栏页码不受左栏翻页影响",
+      "pass": true,
+      "detail": "page=2"
+    },
+    {
+      "name": "V1.9 表图为固定 2600×1800",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V1.10 正常加载后重试横幅与错误框保持隐藏",
+      "pass": true,
+      "detail": "bannerHidden=true, errorHidden=true"
+    },
+    {
+      "name": "V2.0 滚动位置已被记录为归一化比例",
+      "pass": true,
+      "detail": "{\"x\":0.3225806451612903,\"y\":0.6552262090483619}"
+    },
+    {
+      "name": "V2 视口 1280×720 后页码/比例/纵向位置恢复",
+      "pass": true,
+      "detail": "page 4, scale 1.112→1.112, ry 0.655→0.655"
+    },
+    {
+      "name": "V2 视口 1024×768 后页码/比例/纵向位置恢复",
+      "pass": true,
+      "detail": "page 4, scale 1.112→1.112, ry 0.655→0.656"
+    },
+    {
+      "name": "V2 视口 1440×900 后页码/比例/纵向位置恢复",
+      "pass": true,
+      "detail": "page 4, scale 1.112→1.112, ry 0.655→0.655"
+    },
+    {
+      "name": "V3.1 单份直达只渲染一个窗格",
+      "pass": true,
+      "detail": "panes=1"
+    },
+    {
+      "name": "V3.2 单份页恢复离开前页码与比例",
+      "pass": true,
+      "detail": "page 7/7, scale 0.926/0.926"
+    },
+    {
+      "name": "V3.3 历史返回后左栏回到原页码/比例",
+      "pass": true,
+      "detail": "page 7, scale 0.926"
+    },
+    {
+      "name": "V3.4 历史返回后左栏滚动位置恢复",
+      "pass": true,
+      "detail": "ry 0.703 → 0.703"
+    },
+    {
+      "name": "V3.5 右栏档案仍在且保持自身初始页",
+      "pass": true,
+      "detail": "manual-spectrum-analyzer page=0"
+    },
+    {
+      "name": "V4.1 关闭左栏后 A 的在途表请求被取消",
+      "pass": true,
+      "detail": "[{\"s\":null,\"f\":\"net::ERR_ABORTED\"}]"
+    },
+    {
+      "name": "V4.2 关闭后没有新的 A 表请求",
+      "pass": true,
+      "detail": "0 new A requests"
+    },
+    {
+      "name": "V4.3 右栏慢/并发下载不受左栏关闭影响",
+      "pass": true,
+      "detail": "ready"
+    },
+    {
+      "name": "V4.4 活动台账无 A 的悬挂加载",
+      "pass": true,
+      "detail": "active=0, retry=0"
+    },
+    {
+      "name": "V4.5 重开 A 恢复到原表页并加载成功",
+      "pass": true,
+      "detail": "page=4"
+    },
+    {
+      "name": "V4.6 两栏关闭后无活动下载/重试定时器",
+      "pass": true,
+      "detail": "{\"a\":0,\"r\":0}"
+    },
+    {
+      "name": "V5.1 B 前两次临时失败后进入自动重试提示",
+      "pass": true,
+      "detail": "retry banner visible"
+    },
+    {
+      "name": "V5.2 B 共发起 3 次请求（2 次失败 + 1 次成功）",
+      "pass": true,
+      "detail": "requests=3"
+    },
+    {
+      "name": "V5.3 台账记录 B 最终成功且重试 2 次",
+      "pass": true,
+      "detail": "{\"o\":\"ok\",\"r\":2,\"a\":3}"
+    },
+    {
+      "name": "V5.4 A 在 B 重试期间正常就绪、状态互不干扰",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V5.5 B 重开后恢复表页且命中缓存、零新表请求",
+      "pass": true,
+      "detail": "3 → 3"
+    },
+    {
+      "name": "V5.6 A 重开同样零新请求",
+      "pass": true,
+      "detail": "1 → 1"
+    },
+    {
+      "name": "V6.1 四次尝试耗尽后显示错误态与重试按钮",
+      "pass": true,
+      "detail": "服务器临时出错（HTTP 503）"
+    },
+    {
+      "name": "V6.2 另一栏保持可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V6.3 路由恢复后手动重试成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V7.1 #/doc/<id> 直达单份档案",
+      "pass": true,
+      "detail": "title=RT-120 便携式频谱分析仪检定规程"
+    },
+    {
+      "name": "V7.2 单份模式无关闭按钮与“单份直达”链接",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V7.3 顶栏可回到并排审查",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V7.4 未知档案给出可返回的错误面板",
+      "pass": true,
+      "detail": "档案库中不存在编号为「archive-not-exist」的档案"
+    },
+    {
+      "name": "V7.5 错误面板可返回默认并排",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "V8.1 表格图加载完成前后累计 CLS < 0.1",
+      "pass": true,
+      "detail": "CLS=0.0013"
+    },
+    {
+      "name": "V8.2 页面无横向溢出",
+      "pass": true,
+      "detail": "scrollWidth=1440 innerWidth=1440"
+    },
+    {
+      "name": "V9 运行时表页索引与夹具证据一致（left/manual-cnc-milling）",
+      "pass": true,
+      "detail": "runtime=[4,7,10,12] evidence=[4,7,10,12]"
+    },
+    {
+      "name": "V9 运行时表页索引与夹具证据一致（right/manual-spectrum-analyzer）",
+      "pass": true,
+      "detail": "runtime=[4,7,9,11] evidence=[4,7,9,11]"
+    },
+    {
+      "name": "V9.1 两份档案共 8 张表顺序加载成功",
+      "pass": true,
+      "detail": "loaded=8"
+    },
+    {
+      "name": "V9.2 8 个表资源各请求一次且全部 200",
+      "pass": true,
+      "detail": "cnc-t1.png:200, cnc-t2.png:200, cnc-t3.png:200, cnc-t4.png:200, sa-t1.png:200, sa-t2.png:200, sa-t3.png:200, sa-t4.png:200"
+    },
+    {
+      "name": "V9.3 两栏最终停在各自最后一张表页（索引不对称但各自正确）",
+      "pass": true,
+      "detail": "left=12(expect 12) right=11(expect 11)"
+    }
+  ],
+  "ranAt": "2026-12-11T00:52:27.633Z"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "archive-preview-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "离线档案预览台：双档案并排、独立比例/位置/分页、高精度表按需加载与可取消下载",
+  "scripts": {
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4317",
+    "serve:dist": "node scripts/serve.mjs dist 4317",
+    "verify": "npm run build && node scripts/verify.mjs",
+    "bench": "npm run build && node scripts/benchmark.mjs",
+    "start": "npm run build && node scripts/serve.mjs dist 4317"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.58.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

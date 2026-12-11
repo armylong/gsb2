@@ -1,0 +1,26 @@
+{
+  "archives": [
+    {
+      "id": "manual-cnc-milling",
+      "title": "PX-400 数控立式铣床操作与维护手册",
+      "code": "GSB-M-50212-A",
+      "manifest": "archives/manual-cnc-milling/manifest.json"
+    },
+    {
+      "id": "manual-spectrum-analyzer",
+      "title": "RT-120 便携式频谱分析仪检定规程",
+      "code": "GSB-M-50212-B",
+      "manifest": "archives/manual-spectrum-analyzer/manifest.json"
+    }
+  ],
+  "defaults": {
+    "left": "manual-cnc-milling",
+    "right": "manual-spectrum-analyzer"
+  },
+  "fixture": {
+    "imageWidth": 2600,
+    "imageHeight": 1800,
+    "tablesPerArchive": 4,
+    "archives": 2
+  }
+}
