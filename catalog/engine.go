@@ -44,9 +44,13 @@ type Options struct {
 
 // Commit milestones handed to CrashHook.
 const (
-	StagePages     = "pages-written"
-	StagePagesync  = "pages-synced"
-	StageSuper     = "super-written"
+	// StagePagesync fires after new pages reached the file but before the
+	// superblock that publishes them.
+	StagePagesync = "pages-synced"
+	// StageSuper fires after the new superblock bytes were written but before
+	// the in-memory view switched.
+	StageSuper = "super-written"
+	// StagePublished fires after the commit became visible and durable.
 	StagePublished = "published"
 )
 
