@@ -118,6 +118,13 @@ func (s *Store) GetSignOff(id string) (*SignOffRecord, error) {
 	if err := s.checkOpen(); err != nil {
 		return nil, err
 	}
+	// Gate the ledger file read against Close, which closes and nils the WAL
+	// handles under the same gate write lock.
+	s.gate.RLock()
+	defer s.gate.RUnlock()
+	if s.closed.Load() {
+		return nil, ErrClosed
+	}
 	s.regMu.RLock()
 	meta, ok := s.signoffMeta[id]
 	s.regMu.RUnlock()
@@ -184,24 +191,21 @@ func (s *Store) VerifySignOff(ctx context.Context, id string) (*SignOffVerificat
 	return v, nil
 }
 
-// HashEvidence returns the stable SHA-256 digest of a signed page's resolved
-// evidence.
+// HashEvidence returns the stable SHA-256 digest of the resolved snapshot
+// page: each key's effective status/reason/focus and its per-field winning
+// references. The embedded TouchChain is point-in-time audit evidence stored
+// verbatim in the durable receipt, but it is deliberately excluded from the
+// reproducible digest: compaction may reclaim chain cells that no registered
+// snapshot anchor needs, while the anchor-visible winning cells are always
+// retained. VerifySignOff therefore stays stable across compaction/reopen.
 func HashEvidence(ev []KeyEvidence) string {
 	h := sha256.New()
-	writeHash := func(format string, args ...any) {
-		fmt.Fprintf(h, format, args...)
-	}
 	for _, e := range ev {
-		writeHash("%s|%d|%s|%s|%.17g|%d|%s|%s|%d|%s|%s|%d|%s|%s\n",
+		fmt.Fprintf(h, "%s|%d|%s|%d|%.17g|%s|%d|%s|%s|%d|%s|%s\n",
 			e.Key.Canonical(), e.Status, e.VoidReason,
-			e.Focus.State, e.Focus.Score,
+			e.Focus.State, e.Focus.Score, e.Focus.Note,
 			e.StatusWinner.Seq, e.StatusWinner.Group, e.StatusWinner.RequestID,
-			e.FocusWinner.Seq, e.FocusWinner.Group, e.FocusWinner.RequestID,
-			len(e.TouchChain))
-		for _, t := range e.TouchChain {
-			writeHash("  t=%d op=%s g=%s r=%s st=%d fs=%d score=%.17g\n",
-				t.Seq, t.Op, t.Group, t.RequestID, t.Status, t.Focus.State, t.Focus.Score)
-		}
+			e.FocusWinner.Seq, e.FocusWinner.Group, e.FocusWinner.RequestID)
 	}
 	return hex.EncodeToString(h.Sum(nil))
 }

@@ -118,7 +118,7 @@ python3 -I scripts/verify_scenario.py # 32 项端到端/崩溃断言
 | --- | --- |
 | `go test ./...`（含 200 万帧） | PASS，见 `docs/results/go-test.txt` |
 | `go test -race`（全部正确性/并发/崩溃/模型测试） | PASS，见 `docs/results/go-test-race.txt` |
-| 200 万帧 / 3 写方 / 12 翻页方，1000 条页 p95 | **≈3.9–4.2ms**（预算 80ms），见 `docs/results/scale-2m.txt`、`bench-2m.txt` |
+| 200 万帧 / 3 写方 / 12 翻页方，1000 条页 p95 | **≈3.8–5.7ms**（预算 80ms），见 `docs/results/scale-2m.txt`、`bench-2m.txt` |
 | 稳态 Go 堆（GC 后，40–48MiB 缓存） | **≈51–61MiB**（预算 128MiB） |
 | 200 万帧固定快照全量键集遍历 | 838ms，恰好 2,000,000 帧、有序无重复 |
 | 端到端故事 + 撕裂尾 + 二次恢复 + 里程碑硬退出 | 32/32 PASS，见 `docs/results/verify-scenario.txt` |

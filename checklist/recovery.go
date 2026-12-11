@@ -50,6 +50,21 @@ func (s *Store) recover() error {
 		return fmt.Errorf("ledger recovery: %w", err)
 	}
 
+	// No process-local handle survives a restart: every registered version is
+	// addressable by id/cursor but starts closed+recovered until the caller
+	// restores a handle. This also prevents a version that was Active in the
+	// dead process from pinning the retention limit forever. Invalid versions
+	// (eviction/recovery-gap) stay invalid.
+	s.regMu.Lock()
+	for _, id := range s.versionOrder {
+		v := s.versions[id]
+		if v != nil && v.State != VersionInvalid {
+			v.State = VersionClosed
+			v.Recovered = true
+		}
+	}
+	s.regMu.Unlock()
+
 	// Segments referenced by the manifest, or discovered if the manifest is
 	// missing/corrupt.
 	segs, adopted, err := s.loadSegments(man, manOK, &rep)

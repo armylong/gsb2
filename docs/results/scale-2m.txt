@@ -1,9 +1,9 @@
 === RUN   TestScaleTwoMillionParallelPaging
-    scale_test.go:59: populated 2000000 frames in 27.853s (seq=40)
-    scale_test.go:66: pre-read compact: before=13 after=4 kept=2000000 dropped=0 reclaimed=-0.0MB
-    scale_test.go:203: PAGE LATENCY samples=720 wall=129ms p50=1.140417ms p95=3.903875ms p99=5.361667ms max=9.0975ms
-    scale_test.go:216: MEMORY HeapAlloc=51.5MB (before warm GC=2.1MB) Sys=144.6MB cache=40.0MB extraDelta=+49.4MB writersOK=93
-    scale_test.go:254: FULL WALK 2000000 frames in 838ms (2386195 pages/s)
---- PASS: TestScaleTwoMillionParallelPaging (37.33s)
+    scale_test.go:62: populated 2000000 frames in 2.297s (seq=40)
+    scale_test.go:69: pre-read compact: before=13 after=4 kept=2000000 dropped=0 reclaimed=-0.0MB
+    scale_test.go:206: PAGE LATENCY samples=720 wall=186ms p50=1.7705ms p95=5.704875ms p99=8.477542ms max=12.266625ms
+    scale_test.go:219: MEMORY HeapAlloc=51.6MB (before warm GC=2.0MB) Sys=156.9MB cache=40.0MB extraDelta=+49.5MB writersOK=102
+    scale_test.go:257: FULL WALK 2000000 frames in 910ms (2198431 pages/s)
+--- PASS: TestScaleTwoMillionParallelPaging (4.51s)
 PASS
-ok  	astrocheck/checklist	37.480s
+ok  	astrocheck/checklist	4.621s

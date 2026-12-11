@@ -29,11 +29,13 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 
 	vid := q.VersionID
 	var afterKey, scopePrefix string
+	var cp cursorPayload
 	if q.Cursor != "" {
-		cp, err := decodeCursor(q.Cursor)
+		decoded, err := decodeCursor(q.Cursor)
 		if err != nil {
 			return nil, err
 		}
+		cp = decoded
 		if vid != "" && vid != cp.V {
 			return nil, fmt.Errorf("%w: cursor belongs to %q but query names %q", ErrBadCursor, cp.V, vid)
 		}
@@ -49,6 +51,13 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 		return nil, err
 	}
 	anchor := info.AnchorSeq
+	if q.Cursor != "" {
+		// The token is bound to the version anchor; anchors are immutable, so a
+		// mismatch means the token was tampered with or minted by another store.
+		if cp.S != 0 && cp.S != anchor {
+			return nil, fmt.Errorf("%w: cursor anchor %d does not match version %s anchor %d", ErrBadCursor, cp.S, vid, anchor)
+		}
+	}
 
 	lower := ""
 	upper := ""
@@ -58,17 +67,27 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 			return nil, err
 		}
 		prefix := q.Scope.prefix()
-		if scopePrefix != "" && scopePrefix != prefix {
-			return nil, fmt.Errorf("%w: cursor scope does not match query scope", ErrBadCursor)
+		if q.Cursor != "" {
+			// A continuation token carries the scope it was minted under. It
+			// must match the requested scope exactly; an unscoped token cannot
+			// be narrowed into a scope (its boundary may sort outside it).
+			if scopePrefix == "" {
+				return nil, fmt.Errorf("%w: cursor is not bound to scope %q", ErrBadCursor, prefix)
+			}
+			if scopePrefix != prefix {
+				return nil, fmt.Errorf("%w: cursor scope does not match query scope", ErrBadCursor)
+			}
 		}
 		scopePrefix = prefix
 		lower = prefix
 		upper = q.Scope.upper()
 	case scopePrefix != "":
+		// Resuming a scoped cursor without re-passing the scope adopts the
+		// scope embedded in the token (the cross-process pause/resume path).
 		lower = scopePrefix
 		upper = scopePrefix + "\xff"
 	}
-	if q.Start != nil {
+	if q.Start != nil && q.Cursor == "" {
 		if err := q.Start.Validate(); err != nil {
 			return nil, err
 		}
@@ -77,9 +96,10 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 		}
 	}
 	if afterKey != "" {
-		// Keyset continuation: start at the previous page's last key and let
+		// Keyset continuation: seek at the previous page's last key and let
 		// scanOptions.skipKey drop that boundary itself. This is what makes
 		// resume miss-free and duplicate-free even though seeks are inclusive.
+		// The cursor's scope upper bound still excludes any out-of-scope key.
 		lower = afterKey
 	}
 	limit := q.Limit
@@ -90,7 +110,7 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 		limit = MaxPageLimit
 	}
 
-	rows, err := s.runScan(info, scanOptions{
+	rows, hasMore, err := s.runScan(info, scanOptions{
 		anchorSeq:    anchor,
 		lower:        lower,
 		upper:        upper,
@@ -107,6 +127,7 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 		VersionID: vid,
 		AnchorSeq: anchor,
 		Items:     make([]FrameView, 0, len(rows)),
+		HasMore:   hasMore,
 	}
 	for _, r := range rows {
 		page.Items = append(page.Items, cellToView(r.winner))
@@ -114,8 +135,7 @@ func (s *Store) PageContext(ctx context.Context, q PageQuery) (*Page, error) {
 			page.Evidence = append(page.Evidence, evidenceFromRow(r, anchor))
 		}
 	}
-	if len(rows) == limit {
-		page.HasMore = true
+	if hasMore {
 		last := page.Items[len(page.Items)-1].Key.Canonical()
 		page.NextCursor = encodeCursor(cursorPayload{
 			V:  vid,
@@ -138,7 +158,7 @@ func (s *Store) Get(versionID string, key FrameKey) (*FrameView, error) {
 		return nil, err
 	}
 	canon := key.Canonical()
-	rows, err := s.runScan(info, scanOptions{
+	rows, _, err := s.runScan(info, scanOptions{
 		anchorSeq:   info.AnchorSeq,
 		lower:       canon,
 		limit:       1,
@@ -156,24 +176,25 @@ func (s *Store) Get(versionID string, key FrameKey) (*FrameView, error) {
 
 // runScan builds the source set under the view read lock and runs the merge.
 // The view RLock is held for the whole scan so compaction cannot unlink the
-// segment files or swap the memtable the iterators read.
-func (s *Store) runScan(info *VersionInfo, o scanOptions) ([]scannedRow, error) {
+// segment files or swap the memtable the iterators read. The second return is
+// the precise has-more signal from the limit+1 probe.
+func (s *Store) runScan(info *VersionInfo, o scanOptions) ([]scannedRow, bool, error) {
 	if err := s.checkOpen(); err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	s.gate.RLock()
 	defer s.gate.RUnlock()
 	if s.closed.Load() {
-		return nil, ErrClosed
+		return nil, false, ErrClosed
 	}
 	s.viewMu.RLock()
 	defer s.viewMu.RUnlock()
 	if s.closed.Load() {
-		return nil, ErrClosed
+		return nil, false, ErrClosed
 	}
 	srcs := s.buildSourcesLocked()
-	rows, _, err := scanRows(srcs, o)
-	return rows, err
+	rows, exhausted, err := scanRows(srcs, o)
+	return rows, !exhausted, err
 }
 
 func (s *Store) versionInfoForRead(id string) (*VersionInfo, error) {

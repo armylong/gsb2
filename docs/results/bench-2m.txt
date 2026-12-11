@@ -1,10 +1,10 @@
-astrobench report — 2026-12-12T03:53:41+08:00
-dir=/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/astrobench-3449370973 frames=2000000 writers=3 readers=12 pages/reader=60 limit=1000 cache=48MiB fsync=false
-populate: 2.003s (998299 frames/s)
+astrobench report — 2026-12-12T04:37:44+08:00
+dir=/var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/astrobench-2485735595 frames=2000000 writers=3 readers=12 pages/reader=60 limit=1000 cache=48MiB fsync=false
+populate: 2.344s (853223 frames/s)
 compact: segments 13 -> 4, kept=2000000 dropped=0 reclaimed=-0.0MB
-measurement wall: 126ms for 720 pages (720 samples)
-page latency: p50=1.292ms p95=4.24ms p99=5.877ms max=9.972ms  (budget p95<80ms: true)
-writers: ok=103 errors=0
-memory: HeapAlloc=61.5MiB Sys=171.6MiB cache=48.0MiB (budget heap<128MiB: true)
-full fixed-version walk: 2000000 frames in 841ms
+measurement wall: 122ms for 720 pages (720 samples)
+page latency: p50=1.25ms p95=3.892ms p99=6.186ms max=9.136ms  (budget p95<80ms: true)
+writers: ok=93 errors=0
+memory: HeapAlloc=61.5MiB Sys=171.7MiB cache=48.0MiB (budget heap<128MiB: true)
+full fixed-version walk: 2000000 frames in 1.06s
 VERDICT: PASS

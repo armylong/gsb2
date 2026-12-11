@@ -245,6 +245,8 @@ func (s *Store) RecoveryReport() RecoveryReport {
 
 // Stats returns a point-in-time operational summary.
 func (s *Store) Stats() Stats {
+	s.gate.RLock()
+	defer s.gate.RUnlock()
 	s.regMu.RLock()
 	var av, cv, iv int
 	for _, v := range s.versions {

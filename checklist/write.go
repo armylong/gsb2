@@ -209,20 +209,24 @@ func (s *Store) rangeCurrentRows(r FrameRange) ([]scannedRow, error) {
 	hi := FrameKey{Station: r.Station, Date: r.Date, Frame: hiFrame}.Canonical()
 	headSeq := s.lastDataSeq.Load()
 	info := &VersionInfo{AnchorSeq: headSeq}
-	return s.runScan(info, scanOptions{
+	rows, _, err := s.runScan(info, scanOptions{
 		anchorSeq:   headSeq,
 		lower:       lo,
 		upper:       hi,
 		limit:       1 << 30,
 		includeVoid: true,
 	})
+	if err != nil {
+		return nil, err
+	}
+	return rows, nil
 }
 
 // currentCell fetches the winner cell for one canonical key at the head.
 func (s *Store) currentCell(canonical string) (Cell, bool, error) {
 	headSeq := s.lastDataSeq.Load()
 	info := &VersionInfo{AnchorSeq: headSeq}
-	rows, err := s.runScan(info, scanOptions{
+	rows, _, err := s.runScan(info, scanOptions{
 		anchorSeq:   headSeq,
 		lower:       canonical,
 		limit:       1,
