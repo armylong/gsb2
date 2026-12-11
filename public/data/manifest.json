@@ -1,0 +1,2846 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T03:00:00.000Z",
+  "sampleRate": 16000,
+  "bytesPerSample": 2,
+  "channels": 1,
+  "chunkSeconds": 2,
+  "workOrders": [
+    {
+      "id": "WO-2026-1138",
+      "title": "立式钢琴键盘复核（88 键批次抽听）",
+      "instrument": "立式钢琴 UP-121 / 编号 PX-2207",
+      "technician": "虚构·周聆",
+      "createdAt": "2026-12-12T03:00:00.000Z",
+      "durationSec": 1200,
+      "chunkSeconds": 2,
+      "versions": {
+        "pre": {
+          "label": "校准前",
+          "file": "data/audio/WO-2026-1138-pre.wav",
+          "fileSize": 37872044,
+          "sha256": "73b4095c1d537cc6c7ab4609ab6a2e54375de2a9c58fde331161d131fd865e9c",
+          "preRollSec": 12,
+          "durationSec": 1200,
+          "gaps": [
+            {
+              "startSec": 723,
+              "endSec": 727.5
+            }
+          ],
+          "segments": [
+            {
+              "jobStart": 12,
+              "jobEnd": 723,
+              "fileStart": 0,
+              "fileEnd": 711
+            },
+            {
+              "jobStart": 727.5,
+              "jobEnd": 1200,
+              "fileStart": 711,
+              "fileEnd": 1183.5
+            }
+          ]
+        },
+        "post": {
+          "label": "校准后",
+          "file": "data/audio/WO-2026-1138-post.wav",
+          "fileSize": 38144044,
+          "sha256": "f0cfd2741ae7ea8fb227c0e3158b013d20ec78fdd5b0ffb1877c7ec20f129cb5",
+          "preRollSec": 8,
+          "durationSec": 1200,
+          "gaps": [],
+          "segments": [
+            {
+              "jobStart": 8,
+              "jobEnd": 1200,
+              "fileStart": 0,
+              "fileEnd": 1192
+            }
+          ]
+        }
+      },
+      "strikes": [
+        {
+          "id": 1,
+          "jobTimeSec": 19.142125,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 2,
+          "jobTimeSec": 27.6623125,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 63,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 3,
+          "jobTimeSec": 37.25075,
+          "midi": 59,
+          "keyLabel": "B3",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 4,
+          "jobTimeSec": 44.236875,
+          "midi": 75,
+          "keyLabel": "D#5",
+          "velocity": 76,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 5,
+          "jobTimeSec": 51.3519375,
+          "midi": 69,
+          "keyLabel": "A4",
+          "velocity": 65,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 6,
+          "jobTimeSec": 59.8796875,
+          "midi": 76,
+          "keyLabel": "E5",
+          "velocity": 74,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 7,
+          "jobTimeSec": 68.3260625,
+          "midi": 67,
+          "keyLabel": "G4",
+          "velocity": 75,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 8,
+          "jobTimeSec": 75.3591875,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 94,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 9,
+          "jobTimeSec": 84.3965,
+          "midi": 82,
+          "keyLabel": "A#5",
+          "velocity": 74,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 10,
+          "jobTimeSec": 92.1934375,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 94,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 11,
+          "jobTimeSec": 100.883375,
+          "midi": 68,
+          "keyLabel": "G#4",
+          "velocity": 92,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 12,
+          "jobTimeSec": 109.38075,
+          "midi": 73,
+          "keyLabel": "C#5",
+          "velocity": 74,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 13,
+          "jobTimeSec": 116.792625,
+          "midi": 81,
+          "keyLabel": "A5",
+          "velocity": 69,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 14,
+          "jobTimeSec": 124.3635,
+          "midi": 69,
+          "keyLabel": "A4",
+          "velocity": 88,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 15,
+          "jobTimeSec": 132.5725,
+          "midi": 61,
+          "keyLabel": "C#4",
+          "velocity": 90,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 16,
+          "jobTimeSec": 140.898125,
+          "midi": 59,
+          "keyLabel": "B3",
+          "velocity": 76,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 17,
+          "jobTimeSec": 149.6254375,
+          "midi": 73,
+          "keyLabel": "C#5",
+          "velocity": 65,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 18,
+          "jobTimeSec": 156.155875,
+          "midi": 50,
+          "keyLabel": "D3",
+          "velocity": 80,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 19,
+          "jobTimeSec": 165.560375,
+          "midi": 81,
+          "keyLabel": "A5",
+          "velocity": 63,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 20,
+          "jobTimeSec": 172.4065,
+          "midi": 70,
+          "keyLabel": "A#4",
+          "velocity": 93,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 21,
+          "jobTimeSec": 181.5075,
+          "midi": 72,
+          "keyLabel": "C5",
+          "velocity": 91,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 22,
+          "jobTimeSec": 190.2805625,
+          "midi": 65,
+          "keyLabel": "F4",
+          "velocity": 92,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 23,
+          "jobTimeSec": 196.3413125,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 69,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 24,
+          "jobTimeSec": 204.7968125,
+          "midi": 64,
+          "keyLabel": "E4",
+          "velocity": 78,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 25,
+          "jobTimeSec": 213.8340625,
+          "midi": 50,
+          "keyLabel": "D3",
+          "velocity": 78,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 26,
+          "jobTimeSec": 221.3833125,
+          "midi": 78,
+          "keyLabel": "F#5",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 27,
+          "jobTimeSec": 228.8701875,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 28,
+          "jobTimeSec": 237.971,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 66,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 29,
+          "jobTimeSec": 246.076875,
+          "midi": 46,
+          "keyLabel": "A#2",
+          "velocity": 79,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 30,
+          "jobTimeSec": 253.1035,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 66,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 31,
+          "jobTimeSec": 261.7313125,
+          "midi": 75,
+          "keyLabel": "D#5",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 32,
+          "jobTimeSec": 270.2271875,
+          "midi": 61,
+          "keyLabel": "C#4",
+          "velocity": 82,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 33,
+          "jobTimeSec": 278.7045625,
+          "midi": 71,
+          "keyLabel": "B4",
+          "velocity": 81,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 34,
+          "jobTimeSec": 286.296625,
+          "midi": 75,
+          "keyLabel": "D#5",
+          "velocity": 65,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 35,
+          "jobTimeSec": 293.785375,
+          "midi": 71,
+          "keyLabel": "B4",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 36,
+          "jobTimeSec": 301.3549375,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 79,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 37,
+          "jobTimeSec": 308.9895,
+          "midi": 62,
+          "keyLabel": "D4",
+          "velocity": 84,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 38,
+          "jobTimeSec": 317.972875,
+          "midi": 64,
+          "keyLabel": "E4",
+          "velocity": 95,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 39,
+          "jobTimeSec": 325.5309375,
+          "midi": 70,
+          "keyLabel": "A#4",
+          "velocity": 82,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 40,
+          "jobTimeSec": 333.3796875,
+          "midi": 57,
+          "keyLabel": "A3",
+          "velocity": 84,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 41,
+          "jobTimeSec": 341.357,
+          "midi": 84,
+          "keyLabel": "C6",
+          "velocity": 89,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 42,
+          "jobTimeSec": 349.5450625,
+          "midi": 78,
+          "keyLabel": "F#5",
+          "velocity": 93,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 43,
+          "jobTimeSec": 357.5145625,
+          "midi": 57,
+          "keyLabel": "A3",
+          "velocity": 62,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 44,
+          "jobTimeSec": 365.2188125,
+          "midi": 63,
+          "keyLabel": "D#4",
+          "velocity": 93,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 45,
+          "jobTimeSec": 374.6496875,
+          "midi": 67,
+          "keyLabel": "G4",
+          "velocity": 95,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 46,
+          "jobTimeSec": 383.6800625,
+          "midi": 69,
+          "keyLabel": "A4",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 47,
+          "jobTimeSec": 391.7164375,
+          "midi": 57,
+          "keyLabel": "A3",
+          "velocity": 95,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 48,
+          "jobTimeSec": 399.4089375,
+          "midi": 69,
+          "keyLabel": "A4",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 49,
+          "jobTimeSec": 407.6805,
+          "midi": 68,
+          "keyLabel": "G#4",
+          "velocity": 88,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 50,
+          "jobTimeSec": 414.7460625,
+          "midi": 61,
+          "keyLabel": "C#4",
+          "velocity": 82,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 51,
+          "jobTimeSec": 422.1860625,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 89,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 52,
+          "jobTimeSec": 430.770875,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 53,
+          "jobTimeSec": 439.473125,
+          "midi": 75,
+          "keyLabel": "D#5",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 54,
+          "jobTimeSec": 445.9933125,
+          "midi": 82,
+          "keyLabel": "A#5",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 55,
+          "jobTimeSec": 453.8974375,
+          "midi": 79,
+          "keyLabel": "G5",
+          "velocity": 69,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 56,
+          "jobTimeSec": 463.98775,
+          "midi": 79,
+          "keyLabel": "G5",
+          "velocity": 89,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 57,
+          "jobTimeSec": 470.5445625,
+          "midi": 51,
+          "keyLabel": "D#3",
+          "velocity": 94,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 58,
+          "jobTimeSec": 479.6921875,
+          "midi": 48,
+          "keyLabel": "C3",
+          "velocity": 65,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 59,
+          "jobTimeSec": 486.896,
+          "midi": 73,
+          "keyLabel": "C#5",
+          "velocity": 87,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 60,
+          "jobTimeSec": 494.4410625,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 61,
+          "jobTimeSec": 503.5731875,
+          "midi": 56,
+          "keyLabel": "G#3",
+          "velocity": 64,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 62,
+          "jobTimeSec": 510.9358125,
+          "midi": 82,
+          "keyLabel": "A#5",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 63,
+          "jobTimeSec": 519.7933125,
+          "midi": 54,
+          "keyLabel": "F#3",
+          "velocity": 81,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 64,
+          "jobTimeSec": 526.901125,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 95,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 65,
+          "jobTimeSec": 536.3200625,
+          "midi": 83,
+          "keyLabel": "B5",
+          "velocity": 85,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 66,
+          "jobTimeSec": 543.199875,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 67,
+          "jobTimeSec": 552.2233125,
+          "midi": 69,
+          "keyLabel": "A4",
+          "velocity": 70,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 68,
+          "jobTimeSec": 560.3321875,
+          "midi": 50,
+          "keyLabel": "D3",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 69,
+          "jobTimeSec": 568.523875,
+          "midi": 62,
+          "keyLabel": "D4",
+          "velocity": 80,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 70,
+          "jobTimeSec": 574.957375,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 95,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 71,
+          "jobTimeSec": 583.7190625,
+          "midi": 56,
+          "keyLabel": "G#3",
+          "velocity": 91,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 72,
+          "jobTimeSec": 591.39025,
+          "midi": 70,
+          "keyLabel": "A#4",
+          "velocity": 91,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 73,
+          "jobTimeSec": 601.1918125,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 82,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 74,
+          "jobTimeSec": 608.2189375,
+          "midi": 76,
+          "keyLabel": "E5",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 75,
+          "jobTimeSec": 615.15925,
+          "midi": 74,
+          "keyLabel": "D5",
+          "velocity": 62,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 76,
+          "jobTimeSec": 624.465375,
+          "midi": 61,
+          "keyLabel": "C#4",
+          "velocity": 71,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 77,
+          "jobTimeSec": 631.595,
+          "midi": 75,
+          "keyLabel": "D#5",
+          "velocity": 81,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 78,
+          "jobTimeSec": 639.581125,
+          "midi": 67,
+          "keyLabel": "G4",
+          "velocity": 68,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 79,
+          "jobTimeSec": 649.0815,
+          "midi": 79,
+          "keyLabel": "G5",
+          "velocity": 94,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 80,
+          "jobTimeSec": 655.734125,
+          "midi": 81,
+          "keyLabel": "A5",
+          "velocity": 80,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 81,
+          "jobTimeSec": 664.29525,
+          "midi": 79,
+          "keyLabel": "G5",
+          "velocity": 67,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 82,
+          "jobTimeSec": 671.5429375,
+          "midi": 49,
+          "keyLabel": "C#3",
+          "velocity": 85,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 83,
+          "jobTimeSec": 679.6676875,
+          "midi": 75,
+          "keyLabel": "D#5",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 84,
+          "jobTimeSec": 688.79325,
+          "midi": 84,
+          "keyLabel": "C6",
+          "velocity": 96,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 85,
+          "jobTimeSec": 696.3335625,
+          "midi": 48,
+          "keyLabel": "C3",
+          "velocity": 71,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 86,
+          "jobTimeSec": 704.9623125,
+          "midi": 82,
+          "keyLabel": "A#5",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 87,
+          "jobTimeSec": 712.8073125,
+          "midi": 63,
+          "keyLabel": "D#4",
+          "velocity": 90,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 88,
+          "jobTimeSec": 719.9580625,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 76,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 89,
+          "jobTimeSec": 723.9,
+          "midi": 64,
+          "keyLabel": "E4",
+          "velocity": 78,
+          "suspect": false,
+          "note": "落在校准前缺录窗内的敲键",
+          "versions": {
+            "pre": {
+              "available": false
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 90,
+          "jobTimeSec": 726.7,
+          "midi": 65,
+          "keyLabel": "F4",
+          "velocity": 78,
+          "suspect": false,
+          "note": "落在校准前缺录窗内的敲键",
+          "versions": {
+            "pre": {
+              "available": false
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 91,
+          "jobTimeSec": 728.309625,
+          "midi": 79,
+          "keyLabel": "G5",
+          "velocity": 94,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 92,
+          "jobTimeSec": 737.221125,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 90,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 93,
+          "jobTimeSec": 745.2091875,
+          "midi": 79,
+          "keyLabel": "G5",
+          "velocity": 66,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 94,
+          "jobTimeSec": 752.0758125,
+          "midi": 54,
+          "keyLabel": "F#3",
+          "velocity": 87,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 95,
+          "jobTimeSec": 760.1655625,
+          "midi": 61,
+          "keyLabel": "C#4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 96,
+          "jobTimeSec": 769.67525,
+          "midi": 50,
+          "keyLabel": "D3",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 97,
+          "jobTimeSec": 778.2146875,
+          "midi": 62,
+          "keyLabel": "D4",
+          "velocity": 63,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 98,
+          "jobTimeSec": 785.45275,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 99,
+          "jobTimeSec": 794.1315625,
+          "midi": 74,
+          "keyLabel": "D5",
+          "velocity": 71,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 100,
+          "jobTimeSec": 800.4305625,
+          "midi": 49,
+          "keyLabel": "C#3",
+          "velocity": 84,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 101,
+          "jobTimeSec": 810.10075,
+          "midi": 67,
+          "keyLabel": "G4",
+          "velocity": 88,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 102,
+          "jobTimeSec": 816.8635625,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 87,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 103,
+          "jobTimeSec": 824.5981875,
+          "midi": 70,
+          "keyLabel": "A#4",
+          "velocity": 74,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 104,
+          "jobTimeSec": 832.625,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 75,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 105,
+          "jobTimeSec": 841.6116875,
+          "midi": 66,
+          "keyLabel": "F#4",
+          "velocity": 91,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 106,
+          "jobTimeSec": 849.0843125,
+          "midi": 51,
+          "keyLabel": "D#3",
+          "velocity": 91,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 107,
+          "jobTimeSec": 857.77275,
+          "midi": 76,
+          "keyLabel": "E5",
+          "velocity": 88,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 108,
+          "jobTimeSec": 865.1743125,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 109,
+          "jobTimeSec": 874.1924375,
+          "midi": 63,
+          "keyLabel": "D#4",
+          "velocity": 75,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 110,
+          "jobTimeSec": 881.1426875,
+          "midi": 77,
+          "keyLabel": "F5",
+          "velocity": 79,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 111,
+          "jobTimeSec": 888.935125,
+          "midi": 54,
+          "keyLabel": "F#3",
+          "velocity": 90,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 112,
+          "jobTimeSec": 899.2480625,
+          "midi": 69,
+          "keyLabel": "A4",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 113,
+          "jobTimeSec": 907.2825,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 67,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 114,
+          "jobTimeSec": 913.2021875,
+          "midi": 50,
+          "keyLabel": "D3",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 115,
+          "jobTimeSec": 922.283375,
+          "midi": 74,
+          "keyLabel": "D5",
+          "velocity": 67,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 116,
+          "jobTimeSec": 929.8606875,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 75,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 117,
+          "jobTimeSec": 939.08775,
+          "midi": 78,
+          "keyLabel": "F#5",
+          "velocity": 87,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 118,
+          "jobTimeSec": 946.4820625,
+          "midi": 72,
+          "keyLabel": "C5",
+          "velocity": 80,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 119,
+          "jobTimeSec": 955.319875,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 120,
+          "jobTimeSec": 962.9868125,
+          "midi": 64,
+          "keyLabel": "E4",
+          "velocity": 84,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 121,
+          "jobTimeSec": 971.239625,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 78,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 122,
+          "jobTimeSec": 979.766375,
+          "midi": 77,
+          "keyLabel": "F5",
+          "velocity": 85,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 123,
+          "jobTimeSec": 985.6488125,
+          "midi": 56,
+          "keyLabel": "G#3",
+          "velocity": 95,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 124,
+          "jobTimeSec": 994.409,
+          "midi": 78,
+          "keyLabel": "F#5",
+          "velocity": 69,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 125,
+          "jobTimeSec": 1003.5580625,
+          "midi": 49,
+          "keyLabel": "C#3",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 126,
+          "jobTimeSec": 1011.8754375,
+          "midi": 83,
+          "keyLabel": "B5",
+          "velocity": 87,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 127,
+          "jobTimeSec": 1019.0930625,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 90,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 128,
+          "jobTimeSec": 1027.9680625,
+          "midi": 76,
+          "keyLabel": "E5",
+          "velocity": 67,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 129,
+          "jobTimeSec": 1034.9340625,
+          "midi": 74,
+          "keyLabel": "D5",
+          "velocity": 68,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 130,
+          "jobTimeSec": 1042.7335,
+          "midi": 49,
+          "keyLabel": "C#3",
+          "velocity": 90,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 131,
+          "jobTimeSec": 1051.957125,
+          "midi": 74,
+          "keyLabel": "D5",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 132,
+          "jobTimeSec": 1059.3754375,
+          "midi": 70,
+          "keyLabel": "A#4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 133,
+          "jobTimeSec": 1066.908875,
+          "midi": 64,
+          "keyLabel": "E4",
+          "velocity": 74,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 134,
+          "jobTimeSec": 1074.298875,
+          "midi": 71,
+          "keyLabel": "B4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 135,
+          "jobTimeSec": 1082.5148125,
+          "midi": 62,
+          "keyLabel": "D4",
+          "velocity": 90,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 136,
+          "jobTimeSec": 1091.2664375,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 88,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 137,
+          "jobTimeSec": 1100.1270625,
+          "midi": 82,
+          "keyLabel": "A#5",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 138,
+          "jobTimeSec": 1108.566625,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 83,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 139,
+          "jobTimeSec": 1115.6960625,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 140,
+          "jobTimeSec": 1122.7919375,
+          "midi": 72,
+          "keyLabel": "C5",
+          "velocity": 91,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 141,
+          "jobTimeSec": 1131.9934375,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 87,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 142,
+          "jobTimeSec": 1138.527,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 66,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 143,
+          "jobTimeSec": 1148.3193125,
+          "midi": 62,
+          "keyLabel": "D4",
+          "velocity": 75,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 144,
+          "jobTimeSec": 1154.725125,
+          "midi": 72,
+          "keyLabel": "C5",
+          "velocity": 96,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 145,
+          "jobTimeSec": 1165.0665,
+          "midi": 56,
+          "keyLabel": "G#3",
+          "velocity": 70,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 146,
+          "jobTimeSec": 1172.77925,
+          "midi": 74,
+          "keyLabel": "D5",
+          "velocity": 67,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "WO-2026-1142",
+      "title": "电钢琴单键连击复核",
+      "instrument": "电钢琴 DP-88 / 编号 DP-7741",
+      "technician": "虚构·林越",
+      "createdAt": "2026-12-12T03:00:00.000Z",
+      "durationSec": 96,
+      "chunkSeconds": 2,
+      "versions": {
+        "pre": {
+          "label": "校准前",
+          "file": "data/audio/WO-2026-1142-pre.wav",
+          "fileSize": 2928044,
+          "sha256": "4b228d5d9ed8559614d96a7d8b1505e4bd131b2294daeb03a6261f9234b96a92",
+          "preRollSec": 1.5,
+          "durationSec": 96,
+          "gaps": [
+            {
+              "startSec": 40,
+              "endSec": 43
+            }
+          ],
+          "segments": [
+            {
+              "jobStart": 1.5,
+              "jobEnd": 40,
+              "fileStart": 0,
+              "fileEnd": 38.5
+            },
+            {
+              "jobStart": 43,
+              "jobEnd": 96,
+              "fileStart": 38.5,
+              "fileEnd": 91.5
+            }
+          ]
+        },
+        "post": {
+          "label": "校准后",
+          "file": "data/audio/WO-2026-1142-post.wav",
+          "fileSize": 2976044,
+          "sha256": "bd05764f383cab1deab79887325aaeebf496457d4d9b716e218007b0f5fba490",
+          "preRollSec": 3,
+          "durationSec": 96,
+          "gaps": [],
+          "segments": [
+            {
+              "jobStart": 3,
+              "jobEnd": 96,
+              "fileStart": 0,
+              "fileEnd": 93
+            }
+          ]
+        }
+      },
+      "strikes": [
+        {
+          "id": 1,
+          "jobTimeSec": 20.7484375,
+          "midi": 73,
+          "keyLabel": "C#5",
+          "velocity": 94,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 2,
+          "jobTimeSec": 24.107625,
+          "midi": 58,
+          "keyLabel": "A#3",
+          "velocity": 79,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 3,
+          "jobTimeSec": 29.0451875,
+          "midi": 64,
+          "keyLabel": "E4",
+          "velocity": 79,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 4,
+          "jobTimeSec": 35.0975625,
+          "midi": 80,
+          "keyLabel": "G#5",
+          "velocity": 73,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 5,
+          "jobTimeSec": 38.817875,
+          "midi": 63,
+          "keyLabel": "D#4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 6,
+          "jobTimeSec": 40.9,
+          "midi": 61,
+          "keyLabel": "C#4",
+          "velocity": 78,
+          "suspect": false,
+          "note": "落在校准前缺录窗内的敲键",
+          "versions": {
+            "pre": {
+              "available": false
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 7,
+          "jobTimeSec": 42.2,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 78,
+          "suspect": false,
+          "note": "落在校准前缺录窗内的敲键",
+          "versions": {
+            "pre": {
+              "available": false
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 8,
+          "jobTimeSec": 43.4673125,
+          "midi": 57,
+          "keyLabel": "A3",
+          "velocity": 86,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 9,
+          "jobTimeSec": 48.6949375,
+          "midi": 73,
+          "keyLabel": "C#5",
+          "velocity": 79,
+          "suspect": true,
+          "note": "复核备注：高频疑似杂音/蜂鸣，需要两版对照",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 10,
+          "jobTimeSec": 51.93225,
+          "midi": 68,
+          "keyLabel": "G#4",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 11,
+          "jobTimeSec": 57.3910625,
+          "midi": 60,
+          "keyLabel": "C4",
+          "velocity": 72,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 12,
+          "jobTimeSec": 62.26325,
+          "midi": 50,
+          "keyLabel": "D3",
+          "velocity": 71,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 13,
+          "jobTimeSec": 67.286625,
+          "midi": 63,
+          "keyLabel": "D#4",
+          "velocity": 68,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        },
+        {
+          "id": 14,
+          "jobTimeSec": 70.8651875,
+          "midi": 53,
+          "keyLabel": "F3",
+          "velocity": 77,
+          "suspect": false,
+          "note": "",
+          "versions": {
+            "pre": {
+              "available": true
+            },
+            "post": {
+              "available": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

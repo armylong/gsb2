@@ -1,0 +1,2794 @@
+{
+  "generatedAt": "2026-12-11T17:58:59.170Z",
+  "method": "pure-node-recompute",
+  "budget": {
+    "scenario": "冷开工单 + 10 个分散位置（前/中/后）× 两版各 2s",
+    "network": {
+      "downlinkBitsPerSec": 2000000,
+      "rttMs": 120
+    },
+    "coldOpenManifestBytes": 29040,
+    "auditionCount": 20,
+    "audioBytes": 1280000,
+    "totalBytes": 1309040,
+    "totalMiB": 1.2484,
+    "limitBytes": 6291456,
+    "limitMiB": 6,
+    "pass": true,
+    "headroomBytes": 4982416,
+    "perAudition": [
+      {
+        "jobTimeSec": 59.88,
+        "version": "pre",
+        "chunkIndex": 23,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 59.88,
+        "version": "post",
+        "chunkIndex": 25,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 181.507,
+        "version": "pre",
+        "chunkIndex": 84,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 181.507,
+        "version": "post",
+        "chunkIndex": 86,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 301.355,
+        "version": "pre",
+        "chunkIndex": 144,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 301.355,
+        "version": "post",
+        "chunkIndex": 146,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 422.186,
+        "version": "pre",
+        "chunkIndex": 205,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 422.186,
+        "version": "post",
+        "chunkIndex": 207,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 543.2,
+        "version": "pre",
+        "chunkIndex": 265,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 543.2,
+        "version": "post",
+        "chunkIndex": 267,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 655.734,
+        "version": "pre",
+        "chunkIndex": 321,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 655.734,
+        "version": "post",
+        "chunkIndex": 323,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 778.215,
+        "version": "pre",
+        "chunkIndex": 380,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 778.215,
+        "version": "post",
+        "chunkIndex": 385,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 899.248,
+        "version": "pre",
+        "chunkIndex": 441,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 899.248,
+        "version": "post",
+        "chunkIndex": 445,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 1019.093,
+        "version": "pre",
+        "chunkIndex": 501,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 1019.093,
+        "version": "post",
+        "chunkIndex": 505,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 1138.527,
+        "version": "pre",
+        "chunkIndex": 561,
+        "bytes": 64000
+      },
+      {
+        "jobTimeSec": 1138.527,
+        "version": "post",
+        "chunkIndex": 565,
+        "bytes": 64000
+      }
+    ],
+    "positions": [
+      59.8796875,
+      181.5075,
+      301.3549375,
+      422.1860625,
+      543.199875,
+      655.734125,
+      778.2146875,
+      899.2480625,
+      1019.0930625,
+      1138.527
+    ]
+  },
+  "timing": {
+    "limitMs": 80,
+    "pass": true,
+    "details": [
+      {
+        "version": "pre",
+        "strikeId": 1,
+        "jobTimeSec": 19.142125,
+        "expectedFileSec": 7.14213,
+        "detectedOnsetFileSec": 7.12519,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 2,
+        "jobTimeSec": 27.6623125,
+        "expectedFileSec": 15.66231,
+        "detectedOnsetFileSec": 15.64569,
+        "deltaMs": -16.62,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 3,
+        "jobTimeSec": 37.25075,
+        "expectedFileSec": 25.25075,
+        "detectedOnsetFileSec": 25.23381,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 4,
+        "jobTimeSec": 44.236875,
+        "expectedFileSec": 32.23687,
+        "detectedOnsetFileSec": 32.21981,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 5,
+        "jobTimeSec": 51.3519375,
+        "expectedFileSec": 39.35194,
+        "detectedOnsetFileSec": 39.33475,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 6,
+        "jobTimeSec": 59.8796875,
+        "expectedFileSec": 47.87969,
+        "detectedOnsetFileSec": 47.8625,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 7,
+        "jobTimeSec": 68.3260625,
+        "expectedFileSec": 56.32606,
+        "detectedOnsetFileSec": 56.30862,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 8,
+        "jobTimeSec": 75.3591875,
+        "expectedFileSec": 63.35919,
+        "detectedOnsetFileSec": 63.34287,
+        "deltaMs": -16.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 9,
+        "jobTimeSec": 84.3965,
+        "expectedFileSec": 72.3965,
+        "detectedOnsetFileSec": 72.3795,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 10,
+        "jobTimeSec": 92.1934375,
+        "expectedFileSec": 80.19344,
+        "detectedOnsetFileSec": 80.17631,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 11,
+        "jobTimeSec": 100.883375,
+        "expectedFileSec": 88.88338,
+        "detectedOnsetFileSec": 88.86569,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 12,
+        "jobTimeSec": 109.38075,
+        "expectedFileSec": 97.38075,
+        "detectedOnsetFileSec": 97.36387,
+        "deltaMs": -16.88,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 13,
+        "jobTimeSec": 116.792625,
+        "expectedFileSec": 104.79263,
+        "detectedOnsetFileSec": 104.77581,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 14,
+        "jobTimeSec": 124.3635,
+        "expectedFileSec": 112.3635,
+        "detectedOnsetFileSec": 112.34575,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 15,
+        "jobTimeSec": 132.5725,
+        "expectedFileSec": 120.5725,
+        "detectedOnsetFileSec": 120.55531,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 16,
+        "jobTimeSec": 140.898125,
+        "expectedFileSec": 128.89812,
+        "detectedOnsetFileSec": 128.88125,
+        "deltaMs": -16.87,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 17,
+        "jobTimeSec": 149.6254375,
+        "expectedFileSec": 137.62544,
+        "detectedOnsetFileSec": 137.60869,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 18,
+        "jobTimeSec": 156.155875,
+        "expectedFileSec": 144.15588,
+        "detectedOnsetFileSec": 144.14031,
+        "deltaMs": -15.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 19,
+        "jobTimeSec": 165.560375,
+        "expectedFileSec": 153.56037,
+        "detectedOnsetFileSec": 153.54362,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 20,
+        "jobTimeSec": 172.4065,
+        "expectedFileSec": 160.4065,
+        "detectedOnsetFileSec": 160.38869,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 21,
+        "jobTimeSec": 181.5075,
+        "expectedFileSec": 169.5075,
+        "detectedOnsetFileSec": 169.48969,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 22,
+        "jobTimeSec": 190.2805625,
+        "expectedFileSec": 178.28056,
+        "detectedOnsetFileSec": 178.26294,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 23,
+        "jobTimeSec": 196.3413125,
+        "expectedFileSec": 184.34131,
+        "detectedOnsetFileSec": 184.3245,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 24,
+        "jobTimeSec": 204.7968125,
+        "expectedFileSec": 192.79681,
+        "detectedOnsetFileSec": 192.77937,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 25,
+        "jobTimeSec": 213.8340625,
+        "expectedFileSec": 201.83406,
+        "detectedOnsetFileSec": 201.81856,
+        "deltaMs": -15.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 26,
+        "jobTimeSec": 221.3833125,
+        "expectedFileSec": 209.38331,
+        "detectedOnsetFileSec": 209.36606,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 27,
+        "jobTimeSec": 228.8701875,
+        "expectedFileSec": 216.87019,
+        "detectedOnsetFileSec": 216.85419,
+        "deltaMs": -16,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 28,
+        "jobTimeSec": 237.971,
+        "expectedFileSec": 225.971,
+        "detectedOnsetFileSec": 225.95513,
+        "deltaMs": -15.87,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 29,
+        "jobTimeSec": 246.076875,
+        "expectedFileSec": 234.07688,
+        "detectedOnsetFileSec": 234.06213,
+        "deltaMs": -14.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 30,
+        "jobTimeSec": 253.1035,
+        "expectedFileSec": 241.1035,
+        "detectedOnsetFileSec": 241.08687,
+        "deltaMs": -16.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 31,
+        "jobTimeSec": 261.7313125,
+        "expectedFileSec": 249.73131,
+        "detectedOnsetFileSec": 249.71425,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 32,
+        "jobTimeSec": 270.2271875,
+        "expectedFileSec": 258.22719,
+        "detectedOnsetFileSec": 258.21006,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 33,
+        "jobTimeSec": 278.7045625,
+        "expectedFileSec": 266.70456,
+        "detectedOnsetFileSec": 266.68694,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 34,
+        "jobTimeSec": 286.296625,
+        "expectedFileSec": 274.29663,
+        "detectedOnsetFileSec": 274.27963,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 35,
+        "jobTimeSec": 293.785375,
+        "expectedFileSec": 281.78537,
+        "detectedOnsetFileSec": 281.76862,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 36,
+        "jobTimeSec": 301.3549375,
+        "expectedFileSec": 289.35494,
+        "detectedOnsetFileSec": 289.33812,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 37,
+        "jobTimeSec": 308.9895,
+        "expectedFileSec": 296.9895,
+        "detectedOnsetFileSec": 296.97219,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 38,
+        "jobTimeSec": 317.972875,
+        "expectedFileSec": 305.97287,
+        "detectedOnsetFileSec": 305.95531,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 39,
+        "jobTimeSec": 325.5309375,
+        "expectedFileSec": 313.53094,
+        "detectedOnsetFileSec": 313.51325,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 40,
+        "jobTimeSec": 333.3796875,
+        "expectedFileSec": 321.37969,
+        "detectedOnsetFileSec": 321.36294,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 41,
+        "jobTimeSec": 341.357,
+        "expectedFileSec": 329.357,
+        "detectedOnsetFileSec": 329.33963,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 42,
+        "jobTimeSec": 349.5450625,
+        "expectedFileSec": 337.54506,
+        "detectedOnsetFileSec": 337.52756,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 43,
+        "jobTimeSec": 357.5145625,
+        "expectedFileSec": 345.51456,
+        "detectedOnsetFileSec": 345.49813,
+        "deltaMs": -16.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 44,
+        "jobTimeSec": 365.2188125,
+        "expectedFileSec": 353.21881,
+        "detectedOnsetFileSec": 353.20137,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 45,
+        "jobTimeSec": 374.6496875,
+        "expectedFileSec": 362.64969,
+        "detectedOnsetFileSec": 362.63187,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 46,
+        "jobTimeSec": 383.6800625,
+        "expectedFileSec": 371.68006,
+        "detectedOnsetFileSec": 371.66237,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 47,
+        "jobTimeSec": 391.7164375,
+        "expectedFileSec": 379.71644,
+        "detectedOnsetFileSec": 379.69956,
+        "deltaMs": -16.87,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 48,
+        "jobTimeSec": 399.4089375,
+        "expectedFileSec": 387.40894,
+        "detectedOnsetFileSec": 387.39144,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 49,
+        "jobTimeSec": 407.6805,
+        "expectedFileSec": 395.6805,
+        "detectedOnsetFileSec": 395.66287,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 50,
+        "jobTimeSec": 414.7460625,
+        "expectedFileSec": 402.74606,
+        "detectedOnsetFileSec": 402.72888,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 51,
+        "jobTimeSec": 422.1860625,
+        "expectedFileSec": 410.18606,
+        "detectedOnsetFileSec": 410.1685,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 52,
+        "jobTimeSec": 430.770875,
+        "expectedFileSec": 418.77087,
+        "detectedOnsetFileSec": 418.75325,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 53,
+        "jobTimeSec": 439.473125,
+        "expectedFileSec": 427.47312,
+        "detectedOnsetFileSec": 427.45594,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 54,
+        "jobTimeSec": 445.9933125,
+        "expectedFileSec": 433.99331,
+        "detectedOnsetFileSec": 433.97575,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 55,
+        "jobTimeSec": 453.8974375,
+        "expectedFileSec": 441.89744,
+        "detectedOnsetFileSec": 441.88019,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 56,
+        "jobTimeSec": 463.98775,
+        "expectedFileSec": 451.98775,
+        "detectedOnsetFileSec": 451.97025,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 57,
+        "jobTimeSec": 470.5445625,
+        "expectedFileSec": 458.54456,
+        "detectedOnsetFileSec": 458.52862,
+        "deltaMs": -15.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 58,
+        "jobTimeSec": 479.6921875,
+        "expectedFileSec": 467.69219,
+        "detectedOnsetFileSec": 467.67725,
+        "deltaMs": -14.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 59,
+        "jobTimeSec": 486.896,
+        "expectedFileSec": 474.896,
+        "detectedOnsetFileSec": 474.87887,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 60,
+        "jobTimeSec": 494.4410625,
+        "expectedFileSec": 482.44106,
+        "detectedOnsetFileSec": 482.42344,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 61,
+        "jobTimeSec": 503.5731875,
+        "expectedFileSec": 491.57319,
+        "detectedOnsetFileSec": 491.55687,
+        "deltaMs": -16.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 62,
+        "jobTimeSec": 510.9358125,
+        "expectedFileSec": 498.93581,
+        "detectedOnsetFileSec": 498.91875,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 63,
+        "jobTimeSec": 519.7933125,
+        "expectedFileSec": 507.79331,
+        "detectedOnsetFileSec": 507.777,
+        "deltaMs": -16.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 64,
+        "jobTimeSec": 526.901125,
+        "expectedFileSec": 514.90112,
+        "detectedOnsetFileSec": 514.88394,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 65,
+        "jobTimeSec": 536.3200625,
+        "expectedFileSec": 524.32006,
+        "detectedOnsetFileSec": 524.30287,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 66,
+        "jobTimeSec": 543.199875,
+        "expectedFileSec": 531.19988,
+        "detectedOnsetFileSec": 531.1825,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 67,
+        "jobTimeSec": 552.2233125,
+        "expectedFileSec": 540.22331,
+        "detectedOnsetFileSec": 540.20587,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 68,
+        "jobTimeSec": 560.3321875,
+        "expectedFileSec": 548.33219,
+        "detectedOnsetFileSec": 548.31681,
+        "deltaMs": -15.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 69,
+        "jobTimeSec": 568.523875,
+        "expectedFileSec": 556.52387,
+        "detectedOnsetFileSec": 556.50662,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 70,
+        "jobTimeSec": 574.957375,
+        "expectedFileSec": 562.95737,
+        "detectedOnsetFileSec": 562.94038,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 71,
+        "jobTimeSec": 583.7190625,
+        "expectedFileSec": 571.71906,
+        "detectedOnsetFileSec": 571.70237,
+        "deltaMs": -16.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 72,
+        "jobTimeSec": 591.39025,
+        "expectedFileSec": 579.39025,
+        "detectedOnsetFileSec": 579.37244,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 73,
+        "jobTimeSec": 601.1918125,
+        "expectedFileSec": 589.19181,
+        "detectedOnsetFileSec": 589.175,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 74,
+        "jobTimeSec": 608.2189375,
+        "expectedFileSec": 596.21894,
+        "detectedOnsetFileSec": 596.20175,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 75,
+        "jobTimeSec": 615.15925,
+        "expectedFileSec": 603.15925,
+        "detectedOnsetFileSec": 603.14244,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 76,
+        "jobTimeSec": 624.465375,
+        "expectedFileSec": 612.46537,
+        "detectedOnsetFileSec": 612.44831,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 77,
+        "jobTimeSec": 631.595,
+        "expectedFileSec": 619.595,
+        "detectedOnsetFileSec": 619.57787,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 78,
+        "jobTimeSec": 639.581125,
+        "expectedFileSec": 627.58113,
+        "detectedOnsetFileSec": 627.56375,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 79,
+        "jobTimeSec": 649.0815,
+        "expectedFileSec": 637.0815,
+        "detectedOnsetFileSec": 637.06388,
+        "deltaMs": -17.62,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 80,
+        "jobTimeSec": 655.734125,
+        "expectedFileSec": 643.73412,
+        "detectedOnsetFileSec": 643.71663,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 81,
+        "jobTimeSec": 664.29525,
+        "expectedFileSec": 652.29525,
+        "detectedOnsetFileSec": 652.27806,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 82,
+        "jobTimeSec": 671.5429375,
+        "expectedFileSec": 659.54294,
+        "detectedOnsetFileSec": 659.5275,
+        "deltaMs": -15.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 83,
+        "jobTimeSec": 679.6676875,
+        "expectedFileSec": 667.66769,
+        "detectedOnsetFileSec": 667.65056,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 84,
+        "jobTimeSec": 688.79325,
+        "expectedFileSec": 676.79325,
+        "detectedOnsetFileSec": 676.77581,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 85,
+        "jobTimeSec": 696.3335625,
+        "expectedFileSec": 684.33356,
+        "detectedOnsetFileSec": 684.31862,
+        "deltaMs": -14.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 86,
+        "jobTimeSec": 704.9623125,
+        "expectedFileSec": 692.96231,
+        "detectedOnsetFileSec": 692.94512,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 87,
+        "jobTimeSec": 712.8073125,
+        "expectedFileSec": 700.80731,
+        "detectedOnsetFileSec": 700.78988,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 88,
+        "jobTimeSec": 719.9580625,
+        "expectedFileSec": 707.95806,
+        "detectedOnsetFileSec": 707.94106,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 91,
+        "jobTimeSec": 728.309625,
+        "expectedFileSec": 711.80962,
+        "detectedOnsetFileSec": 711.792,
+        "deltaMs": -17.62,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 92,
+        "jobTimeSec": 737.221125,
+        "expectedFileSec": 720.72113,
+        "detectedOnsetFileSec": 720.70344,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 93,
+        "jobTimeSec": 745.2091875,
+        "expectedFileSec": 728.70919,
+        "detectedOnsetFileSec": 728.69206,
+        "deltaMs": -17.12,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 94,
+        "jobTimeSec": 752.0758125,
+        "expectedFileSec": 735.57581,
+        "detectedOnsetFileSec": 735.55938,
+        "deltaMs": -16.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 95,
+        "jobTimeSec": 760.1655625,
+        "expectedFileSec": 743.66556,
+        "detectedOnsetFileSec": 743.64844,
+        "deltaMs": -17.12,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 96,
+        "jobTimeSec": 769.67525,
+        "expectedFileSec": 753.17525,
+        "detectedOnsetFileSec": 753.15963,
+        "deltaMs": -15.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 97,
+        "jobTimeSec": 778.2146875,
+        "expectedFileSec": 761.71469,
+        "detectedOnsetFileSec": 761.69763,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 98,
+        "jobTimeSec": 785.45275,
+        "expectedFileSec": 768.95275,
+        "detectedOnsetFileSec": 768.93538,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 99,
+        "jobTimeSec": 794.1315625,
+        "expectedFileSec": 777.63156,
+        "detectedOnsetFileSec": 777.61463,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 100,
+        "jobTimeSec": 800.4305625,
+        "expectedFileSec": 783.93056,
+        "detectedOnsetFileSec": 783.91512,
+        "deltaMs": -15.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 101,
+        "jobTimeSec": 810.10075,
+        "expectedFileSec": 793.60075,
+        "detectedOnsetFileSec": 793.58319,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 102,
+        "jobTimeSec": 816.8635625,
+        "expectedFileSec": 800.36356,
+        "detectedOnsetFileSec": 800.34587,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 103,
+        "jobTimeSec": 824.5981875,
+        "expectedFileSec": 808.09819,
+        "detectedOnsetFileSec": 808.08069,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 104,
+        "jobTimeSec": 832.625,
+        "expectedFileSec": 816.125,
+        "detectedOnsetFileSec": 816.10894,
+        "deltaMs": -16.06,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 105,
+        "jobTimeSec": 841.6116875,
+        "expectedFileSec": 825.11169,
+        "detectedOnsetFileSec": 825.094,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 106,
+        "jobTimeSec": 849.0843125,
+        "expectedFileSec": 832.58431,
+        "detectedOnsetFileSec": 832.56837,
+        "deltaMs": -15.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 107,
+        "jobTimeSec": 857.77275,
+        "expectedFileSec": 841.27275,
+        "detectedOnsetFileSec": 841.2555,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 108,
+        "jobTimeSec": 865.1743125,
+        "expectedFileSec": 848.67431,
+        "detectedOnsetFileSec": 848.65675,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 109,
+        "jobTimeSec": 874.1924375,
+        "expectedFileSec": 857.69244,
+        "detectedOnsetFileSec": 857.67512,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 110,
+        "jobTimeSec": 881.1426875,
+        "expectedFileSec": 864.64269,
+        "detectedOnsetFileSec": 864.62537,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 111,
+        "jobTimeSec": 888.935125,
+        "expectedFileSec": 872.43512,
+        "detectedOnsetFileSec": 872.41869,
+        "deltaMs": -16.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 112,
+        "jobTimeSec": 899.2480625,
+        "expectedFileSec": 882.74806,
+        "detectedOnsetFileSec": 882.73037,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 113,
+        "jobTimeSec": 907.2825,
+        "expectedFileSec": 890.7825,
+        "detectedOnsetFileSec": 890.76575,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 114,
+        "jobTimeSec": 913.2021875,
+        "expectedFileSec": 896.70219,
+        "detectedOnsetFileSec": 896.68656,
+        "deltaMs": -15.63,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 115,
+        "jobTimeSec": 922.283375,
+        "expectedFileSec": 905.78337,
+        "detectedOnsetFileSec": 905.7665,
+        "deltaMs": -16.88,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 116,
+        "jobTimeSec": 929.8606875,
+        "expectedFileSec": 913.36069,
+        "detectedOnsetFileSec": 913.34325,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 117,
+        "jobTimeSec": 939.08775,
+        "expectedFileSec": 922.58775,
+        "detectedOnsetFileSec": 922.57025,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 118,
+        "jobTimeSec": 946.4820625,
+        "expectedFileSec": 929.98206,
+        "detectedOnsetFileSec": 929.96512,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 119,
+        "jobTimeSec": 955.319875,
+        "expectedFileSec": 938.81988,
+        "detectedOnsetFileSec": 938.80263,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 120,
+        "jobTimeSec": 962.9868125,
+        "expectedFileSec": 946.48681,
+        "detectedOnsetFileSec": 946.46931,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 121,
+        "jobTimeSec": 971.239625,
+        "expectedFileSec": 954.73963,
+        "detectedOnsetFileSec": 954.72262,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 122,
+        "jobTimeSec": 979.766375,
+        "expectedFileSec": 963.26638,
+        "detectedOnsetFileSec": 963.249,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 123,
+        "jobTimeSec": 985.6488125,
+        "expectedFileSec": 969.14881,
+        "detectedOnsetFileSec": 969.13206,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 124,
+        "jobTimeSec": 994.409,
+        "expectedFileSec": 977.909,
+        "detectedOnsetFileSec": 977.89175,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 125,
+        "jobTimeSec": 1003.5580625,
+        "expectedFileSec": 987.05806,
+        "detectedOnsetFileSec": 987.04269,
+        "deltaMs": -15.37,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 126,
+        "jobTimeSec": 1011.8754375,
+        "expectedFileSec": 995.37544,
+        "detectedOnsetFileSec": 995.35819,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 127,
+        "jobTimeSec": 1019.0930625,
+        "expectedFileSec": 1002.59306,
+        "detectedOnsetFileSec": 1002.5755,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 128,
+        "jobTimeSec": 1027.9680625,
+        "expectedFileSec": 1011.46806,
+        "detectedOnsetFileSec": 1011.45106,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 129,
+        "jobTimeSec": 1034.9340625,
+        "expectedFileSec": 1018.43406,
+        "detectedOnsetFileSec": 1018.41719,
+        "deltaMs": -16.88,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 130,
+        "jobTimeSec": 1042.7335,
+        "expectedFileSec": 1026.2335,
+        "detectedOnsetFileSec": 1026.21794,
+        "deltaMs": -15.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 131,
+        "jobTimeSec": 1051.957125,
+        "expectedFileSec": 1035.45712,
+        "detectedOnsetFileSec": 1035.44019,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 132,
+        "jobTimeSec": 1059.3754375,
+        "expectedFileSec": 1042.87544,
+        "detectedOnsetFileSec": 1042.85787,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 133,
+        "jobTimeSec": 1066.908875,
+        "expectedFileSec": 1050.40888,
+        "detectedOnsetFileSec": 1050.3915,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 134,
+        "jobTimeSec": 1074.298875,
+        "expectedFileSec": 1057.79887,
+        "detectedOnsetFileSec": 1057.78138,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 135,
+        "jobTimeSec": 1082.5148125,
+        "expectedFileSec": 1066.01481,
+        "detectedOnsetFileSec": 1065.9975,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 136,
+        "jobTimeSec": 1091.2664375,
+        "expectedFileSec": 1074.76644,
+        "detectedOnsetFileSec": 1074.74931,
+        "deltaMs": -17.12,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 137,
+        "jobTimeSec": 1100.1270625,
+        "expectedFileSec": 1083.62706,
+        "detectedOnsetFileSec": 1083.61006,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 138,
+        "jobTimeSec": 1108.566625,
+        "expectedFileSec": 1092.06662,
+        "detectedOnsetFileSec": 1092.04975,
+        "deltaMs": -16.88,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 139,
+        "jobTimeSec": 1115.6960625,
+        "expectedFileSec": 1099.19606,
+        "detectedOnsetFileSec": 1099.17937,
+        "deltaMs": -16.69,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 140,
+        "jobTimeSec": 1122.7919375,
+        "expectedFileSec": 1106.29194,
+        "detectedOnsetFileSec": 1106.27412,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 141,
+        "jobTimeSec": 1131.9934375,
+        "expectedFileSec": 1115.49344,
+        "detectedOnsetFileSec": 1115.47725,
+        "deltaMs": -16.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 142,
+        "jobTimeSec": 1138.527,
+        "expectedFileSec": 1122.027,
+        "detectedOnsetFileSec": 1122.01119,
+        "deltaMs": -15.81,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 143,
+        "jobTimeSec": 1148.3193125,
+        "expectedFileSec": 1131.81931,
+        "detectedOnsetFileSec": 1131.80212,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 144,
+        "jobTimeSec": 1154.725125,
+        "expectedFileSec": 1138.22512,
+        "detectedOnsetFileSec": 1138.20719,
+        "deltaMs": -17.94,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 145,
+        "jobTimeSec": 1165.0665,
+        "expectedFileSec": 1148.5665,
+        "detectedOnsetFileSec": 1148.54994,
+        "deltaMs": -16.56,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "strikeId": 146,
+        "jobTimeSec": 1172.77925,
+        "expectedFileSec": 1156.27925,
+        "detectedOnsetFileSec": 1156.26238,
+        "deltaMs": -16.88,
+        "pass": true
+      },
+      {
+        "version": "pre",
+        "summary": {
+          "checked": 144,
+          "maxAbsDeltaMs": 17.94
+        }
+      },
+      {
+        "version": "post",
+        "strikeId": 1,
+        "jobTimeSec": 19.142125,
+        "expectedFileSec": 11.14213,
+        "detectedOnsetFileSec": 11.125,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 2,
+        "jobTimeSec": 27.6623125,
+        "expectedFileSec": 19.66231,
+        "detectedOnsetFileSec": 19.64556,
+        "deltaMs": -16.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 3,
+        "jobTimeSec": 37.25075,
+        "expectedFileSec": 29.25075,
+        "detectedOnsetFileSec": 29.23369,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 4,
+        "jobTimeSec": 44.236875,
+        "expectedFileSec": 36.23687,
+        "detectedOnsetFileSec": 36.21969,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 5,
+        "jobTimeSec": 51.3519375,
+        "expectedFileSec": 43.35194,
+        "detectedOnsetFileSec": 43.33438,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 6,
+        "jobTimeSec": 59.8796875,
+        "expectedFileSec": 51.87969,
+        "detectedOnsetFileSec": 51.86244,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 7,
+        "jobTimeSec": 68.3260625,
+        "expectedFileSec": 60.32606,
+        "detectedOnsetFileSec": 60.30856,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 8,
+        "jobTimeSec": 75.3591875,
+        "expectedFileSec": 67.35919,
+        "detectedOnsetFileSec": 67.34275,
+        "deltaMs": -16.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 9,
+        "jobTimeSec": 84.3965,
+        "expectedFileSec": 76.3965,
+        "detectedOnsetFileSec": 76.37894,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 10,
+        "jobTimeSec": 92.1934375,
+        "expectedFileSec": 84.19344,
+        "detectedOnsetFileSec": 84.17619,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 11,
+        "jobTimeSec": 100.883375,
+        "expectedFileSec": 92.88338,
+        "detectedOnsetFileSec": 92.86544,
+        "deltaMs": -17.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 12,
+        "jobTimeSec": 109.38075,
+        "expectedFileSec": 101.38075,
+        "detectedOnsetFileSec": 101.36369,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 13,
+        "jobTimeSec": 116.792625,
+        "expectedFileSec": 108.79263,
+        "detectedOnsetFileSec": 108.77519,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 14,
+        "jobTimeSec": 124.3635,
+        "expectedFileSec": 116.3635,
+        "detectedOnsetFileSec": 116.34569,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 15,
+        "jobTimeSec": 132.5725,
+        "expectedFileSec": 124.5725,
+        "detectedOnsetFileSec": 124.55519,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 16,
+        "jobTimeSec": 140.898125,
+        "expectedFileSec": 132.89812,
+        "detectedOnsetFileSec": 132.88112,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 17,
+        "jobTimeSec": 149.6254375,
+        "expectedFileSec": 141.62544,
+        "detectedOnsetFileSec": 141.60856,
+        "deltaMs": -16.87,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 18,
+        "jobTimeSec": 156.155875,
+        "expectedFileSec": 148.15588,
+        "detectedOnsetFileSec": 148.14013,
+        "deltaMs": -15.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 19,
+        "jobTimeSec": 165.560375,
+        "expectedFileSec": 157.56037,
+        "detectedOnsetFileSec": 157.54344,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 20,
+        "jobTimeSec": 172.4065,
+        "expectedFileSec": 164.4065,
+        "detectedOnsetFileSec": 164.38862,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 21,
+        "jobTimeSec": 181.5075,
+        "expectedFileSec": 173.5075,
+        "detectedOnsetFileSec": 173.4895,
+        "deltaMs": -18,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 22,
+        "jobTimeSec": 190.2805625,
+        "expectedFileSec": 182.28056,
+        "detectedOnsetFileSec": 182.26281,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 23,
+        "jobTimeSec": 196.3413125,
+        "expectedFileSec": 188.34131,
+        "detectedOnsetFileSec": 188.32381,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 24,
+        "jobTimeSec": 204.7968125,
+        "expectedFileSec": 196.79681,
+        "detectedOnsetFileSec": 196.77925,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 25,
+        "jobTimeSec": 213.8340625,
+        "expectedFileSec": 205.83406,
+        "detectedOnsetFileSec": 205.81838,
+        "deltaMs": -15.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 26,
+        "jobTimeSec": 221.3833125,
+        "expectedFileSec": 213.38331,
+        "detectedOnsetFileSec": 213.36587,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 27,
+        "jobTimeSec": 228.8701875,
+        "expectedFileSec": 220.87019,
+        "detectedOnsetFileSec": 220.85406,
+        "deltaMs": -16.12,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 28,
+        "jobTimeSec": 237.971,
+        "expectedFileSec": 229.971,
+        "detectedOnsetFileSec": 229.955,
+        "deltaMs": -16,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 29,
+        "jobTimeSec": 246.076875,
+        "expectedFileSec": 238.07688,
+        "detectedOnsetFileSec": 238.06169,
+        "deltaMs": -15.19,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 30,
+        "jobTimeSec": 253.1035,
+        "expectedFileSec": 245.1035,
+        "detectedOnsetFileSec": 245.08669,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 31,
+        "jobTimeSec": 261.7313125,
+        "expectedFileSec": 253.73131,
+        "detectedOnsetFileSec": 253.71419,
+        "deltaMs": -17.12,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 32,
+        "jobTimeSec": 270.2271875,
+        "expectedFileSec": 262.22719,
+        "detectedOnsetFileSec": 262.20994,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 33,
+        "jobTimeSec": 278.7045625,
+        "expectedFileSec": 270.70456,
+        "detectedOnsetFileSec": 270.68669,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 34,
+        "jobTimeSec": 286.296625,
+        "expectedFileSec": 278.29663,
+        "detectedOnsetFileSec": 278.27956,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 35,
+        "jobTimeSec": 293.785375,
+        "expectedFileSec": 285.78537,
+        "detectedOnsetFileSec": 285.76763,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 36,
+        "jobTimeSec": 301.3549375,
+        "expectedFileSec": 293.35494,
+        "detectedOnsetFileSec": 293.338,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 37,
+        "jobTimeSec": 308.9895,
+        "expectedFileSec": 300.9895,
+        "detectedOnsetFileSec": 300.97213,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 38,
+        "jobTimeSec": 317.972875,
+        "expectedFileSec": 309.97287,
+        "detectedOnsetFileSec": 309.95525,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 39,
+        "jobTimeSec": 325.5309375,
+        "expectedFileSec": 317.53094,
+        "detectedOnsetFileSec": 317.51313,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 40,
+        "jobTimeSec": 333.3796875,
+        "expectedFileSec": 325.37969,
+        "detectedOnsetFileSec": 325.36281,
+        "deltaMs": -16.87,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 41,
+        "jobTimeSec": 341.357,
+        "expectedFileSec": 333.357,
+        "detectedOnsetFileSec": 333.33913,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 42,
+        "jobTimeSec": 349.5450625,
+        "expectedFileSec": 341.54506,
+        "detectedOnsetFileSec": 341.5275,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 43,
+        "jobTimeSec": 357.5145625,
+        "expectedFileSec": 349.51456,
+        "detectedOnsetFileSec": 349.49794,
+        "deltaMs": -16.63,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 44,
+        "jobTimeSec": 365.2188125,
+        "expectedFileSec": 357.21881,
+        "detectedOnsetFileSec": 357.20125,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 45,
+        "jobTimeSec": 374.6496875,
+        "expectedFileSec": 366.64969,
+        "detectedOnsetFileSec": 366.63181,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 46,
+        "jobTimeSec": 383.6800625,
+        "expectedFileSec": 375.68006,
+        "detectedOnsetFileSec": 375.66231,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 47,
+        "jobTimeSec": 391.7164375,
+        "expectedFileSec": 383.71644,
+        "detectedOnsetFileSec": 383.6995,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 48,
+        "jobTimeSec": 399.4089375,
+        "expectedFileSec": 391.40894,
+        "detectedOnsetFileSec": 391.39125,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 49,
+        "jobTimeSec": 407.6805,
+        "expectedFileSec": 399.6805,
+        "detectedOnsetFileSec": 399.66262,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 50,
+        "jobTimeSec": 414.7460625,
+        "expectedFileSec": 406.74606,
+        "detectedOnsetFileSec": 406.72875,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 51,
+        "jobTimeSec": 422.1860625,
+        "expectedFileSec": 414.18606,
+        "detectedOnsetFileSec": 414.16831,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 52,
+        "jobTimeSec": 430.770875,
+        "expectedFileSec": 422.77087,
+        "detectedOnsetFileSec": 422.75313,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 53,
+        "jobTimeSec": 439.473125,
+        "expectedFileSec": 431.47312,
+        "detectedOnsetFileSec": 431.45581,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 54,
+        "jobTimeSec": 445.9933125,
+        "expectedFileSec": 437.99331,
+        "detectedOnsetFileSec": 437.9755,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 55,
+        "jobTimeSec": 453.8974375,
+        "expectedFileSec": 445.89744,
+        "detectedOnsetFileSec": 445.88006,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 56,
+        "jobTimeSec": 463.98775,
+        "expectedFileSec": 455.98775,
+        "detectedOnsetFileSec": 455.97006,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 57,
+        "jobTimeSec": 470.5445625,
+        "expectedFileSec": 462.54456,
+        "detectedOnsetFileSec": 462.52837,
+        "deltaMs": -16.19,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 58,
+        "jobTimeSec": 479.6921875,
+        "expectedFileSec": 471.69219,
+        "detectedOnsetFileSec": 471.67712,
+        "deltaMs": -15.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 59,
+        "jobTimeSec": 486.896,
+        "expectedFileSec": 478.896,
+        "detectedOnsetFileSec": 478.878,
+        "deltaMs": -18,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 60,
+        "jobTimeSec": 494.4410625,
+        "expectedFileSec": 486.44106,
+        "detectedOnsetFileSec": 486.42331,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 61,
+        "jobTimeSec": 503.5731875,
+        "expectedFileSec": 495.57319,
+        "detectedOnsetFileSec": 495.55669,
+        "deltaMs": -16.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 62,
+        "jobTimeSec": 510.9358125,
+        "expectedFileSec": 502.93581,
+        "detectedOnsetFileSec": 502.91812,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 63,
+        "jobTimeSec": 519.7933125,
+        "expectedFileSec": 511.79331,
+        "detectedOnsetFileSec": 511.77694,
+        "deltaMs": -16.37,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 64,
+        "jobTimeSec": 526.901125,
+        "expectedFileSec": 518.90112,
+        "detectedOnsetFileSec": 518.88387,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 65,
+        "jobTimeSec": 536.3200625,
+        "expectedFileSec": 528.32006,
+        "detectedOnsetFileSec": 528.30225,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 66,
+        "jobTimeSec": 543.199875,
+        "expectedFileSec": 535.19988,
+        "detectedOnsetFileSec": 535.18219,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 67,
+        "jobTimeSec": 552.2233125,
+        "expectedFileSec": 544.22331,
+        "detectedOnsetFileSec": 544.20569,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 68,
+        "jobTimeSec": 560.3321875,
+        "expectedFileSec": 552.33219,
+        "detectedOnsetFileSec": 552.31663,
+        "deltaMs": -15.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 69,
+        "jobTimeSec": 568.523875,
+        "expectedFileSec": 560.52387,
+        "detectedOnsetFileSec": 560.5065,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 70,
+        "jobTimeSec": 574.957375,
+        "expectedFileSec": 566.95737,
+        "detectedOnsetFileSec": 566.94031,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 71,
+        "jobTimeSec": 583.7190625,
+        "expectedFileSec": 575.71906,
+        "detectedOnsetFileSec": 575.70225,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 72,
+        "jobTimeSec": 591.39025,
+        "expectedFileSec": 583.39025,
+        "detectedOnsetFileSec": 583.37238,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 73,
+        "jobTimeSec": 601.1918125,
+        "expectedFileSec": 593.19181,
+        "detectedOnsetFileSec": 593.17488,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 74,
+        "jobTimeSec": 608.2189375,
+        "expectedFileSec": 600.21894,
+        "detectedOnsetFileSec": 600.20169,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 75,
+        "jobTimeSec": 615.15925,
+        "expectedFileSec": 607.15925,
+        "detectedOnsetFileSec": 607.14231,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 76,
+        "jobTimeSec": 624.465375,
+        "expectedFileSec": 616.46537,
+        "detectedOnsetFileSec": 616.44819,
+        "deltaMs": -17.19,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 77,
+        "jobTimeSec": 631.595,
+        "expectedFileSec": 623.595,
+        "detectedOnsetFileSec": 623.57775,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 78,
+        "jobTimeSec": 639.581125,
+        "expectedFileSec": 631.58113,
+        "detectedOnsetFileSec": 631.56369,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 79,
+        "jobTimeSec": 649.0815,
+        "expectedFileSec": 641.0815,
+        "detectedOnsetFileSec": 641.06381,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 80,
+        "jobTimeSec": 655.734125,
+        "expectedFileSec": 647.73412,
+        "detectedOnsetFileSec": 647.71644,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 81,
+        "jobTimeSec": 664.29525,
+        "expectedFileSec": 656.29525,
+        "detectedOnsetFileSec": 656.27787,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 82,
+        "jobTimeSec": 671.5429375,
+        "expectedFileSec": 663.54294,
+        "detectedOnsetFileSec": 663.52725,
+        "deltaMs": -15.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 83,
+        "jobTimeSec": 679.6676875,
+        "expectedFileSec": 671.66769,
+        "detectedOnsetFileSec": 671.65038,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 84,
+        "jobTimeSec": 688.79325,
+        "expectedFileSec": 680.79325,
+        "detectedOnsetFileSec": 680.77525,
+        "deltaMs": -18,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 85,
+        "jobTimeSec": 696.3335625,
+        "expectedFileSec": 688.33356,
+        "detectedOnsetFileSec": 688.31837,
+        "deltaMs": -15.19,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 86,
+        "jobTimeSec": 704.9623125,
+        "expectedFileSec": 696.96231,
+        "detectedOnsetFileSec": 696.94456,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 87,
+        "jobTimeSec": 712.8073125,
+        "expectedFileSec": 704.80731,
+        "detectedOnsetFileSec": 704.78981,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 88,
+        "jobTimeSec": 719.9580625,
+        "expectedFileSec": 711.95806,
+        "detectedOnsetFileSec": 711.94094,
+        "deltaMs": -17.12,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 89,
+        "jobTimeSec": 723.9,
+        "expectedFileSec": 715.9,
+        "detectedOnsetFileSec": 715.88244,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 90,
+        "jobTimeSec": 726.7,
+        "expectedFileSec": 718.7,
+        "detectedOnsetFileSec": 718.68237,
+        "deltaMs": -17.63,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 91,
+        "jobTimeSec": 728.309625,
+        "expectedFileSec": 720.30962,
+        "detectedOnsetFileSec": 720.29188,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 92,
+        "jobTimeSec": 737.221125,
+        "expectedFileSec": 729.22113,
+        "detectedOnsetFileSec": 729.20331,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 93,
+        "jobTimeSec": 745.2091875,
+        "expectedFileSec": 737.20919,
+        "detectedOnsetFileSec": 737.19181,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 94,
+        "jobTimeSec": 752.0758125,
+        "expectedFileSec": 744.07581,
+        "detectedOnsetFileSec": 744.05931,
+        "deltaMs": -16.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 95,
+        "jobTimeSec": 760.1655625,
+        "expectedFileSec": 752.16556,
+        "detectedOnsetFileSec": 752.14831,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 96,
+        "jobTimeSec": 769.67525,
+        "expectedFileSec": 761.67525,
+        "detectedOnsetFileSec": 761.65944,
+        "deltaMs": -15.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 97,
+        "jobTimeSec": 778.2146875,
+        "expectedFileSec": 770.21469,
+        "detectedOnsetFileSec": 770.19744,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 98,
+        "jobTimeSec": 785.45275,
+        "expectedFileSec": 777.45275,
+        "detectedOnsetFileSec": 777.43506,
+        "deltaMs": -17.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 99,
+        "jobTimeSec": 794.1315625,
+        "expectedFileSec": 786.13156,
+        "detectedOnsetFileSec": 786.1145,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 100,
+        "jobTimeSec": 800.4305625,
+        "expectedFileSec": 792.43056,
+        "detectedOnsetFileSec": 792.41494,
+        "deltaMs": -15.63,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 101,
+        "jobTimeSec": 810.10075,
+        "expectedFileSec": 802.10075,
+        "detectedOnsetFileSec": 802.08287,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 102,
+        "jobTimeSec": 816.8635625,
+        "expectedFileSec": 808.86356,
+        "detectedOnsetFileSec": 808.84581,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 103,
+        "jobTimeSec": 824.5981875,
+        "expectedFileSec": 816.59819,
+        "detectedOnsetFileSec": 816.58044,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 104,
+        "jobTimeSec": 832.625,
+        "expectedFileSec": 824.625,
+        "detectedOnsetFileSec": 824.60881,
+        "deltaMs": -16.19,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 105,
+        "jobTimeSec": 841.6116875,
+        "expectedFileSec": 833.61169,
+        "detectedOnsetFileSec": 833.59388,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 106,
+        "jobTimeSec": 849.0843125,
+        "expectedFileSec": 841.08431,
+        "detectedOnsetFileSec": 841.06819,
+        "deltaMs": -16.12,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 107,
+        "jobTimeSec": 857.77275,
+        "expectedFileSec": 849.77275,
+        "detectedOnsetFileSec": 849.75537,
+        "deltaMs": -17.38,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 108,
+        "jobTimeSec": 865.1743125,
+        "expectedFileSec": 857.17431,
+        "detectedOnsetFileSec": 857.15656,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 109,
+        "jobTimeSec": 874.1924375,
+        "expectedFileSec": 866.19244,
+        "detectedOnsetFileSec": 866.175,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 110,
+        "jobTimeSec": 881.1426875,
+        "expectedFileSec": 873.14269,
+        "detectedOnsetFileSec": 873.12525,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 111,
+        "jobTimeSec": 888.935125,
+        "expectedFileSec": 880.93512,
+        "detectedOnsetFileSec": 880.91856,
+        "deltaMs": -16.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 112,
+        "jobTimeSec": 899.2480625,
+        "expectedFileSec": 891.24806,
+        "detectedOnsetFileSec": 891.23031,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 113,
+        "jobTimeSec": 907.2825,
+        "expectedFileSec": 899.2825,
+        "detectedOnsetFileSec": 899.26506,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 114,
+        "jobTimeSec": 913.2021875,
+        "expectedFileSec": 905.20219,
+        "detectedOnsetFileSec": 905.18631,
+        "deltaMs": -15.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 115,
+        "jobTimeSec": 922.283375,
+        "expectedFileSec": 914.28337,
+        "detectedOnsetFileSec": 914.26638,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 116,
+        "jobTimeSec": 929.8606875,
+        "expectedFileSec": 921.86069,
+        "detectedOnsetFileSec": 921.84312,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 117,
+        "jobTimeSec": 939.08775,
+        "expectedFileSec": 931.08775,
+        "detectedOnsetFileSec": 931.07019,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 118,
+        "jobTimeSec": 946.4820625,
+        "expectedFileSec": 938.48206,
+        "detectedOnsetFileSec": 938.46419,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 119,
+        "jobTimeSec": 955.319875,
+        "expectedFileSec": 947.31988,
+        "detectedOnsetFileSec": 947.30237,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 120,
+        "jobTimeSec": 962.9868125,
+        "expectedFileSec": 954.98681,
+        "detectedOnsetFileSec": 954.96925,
+        "deltaMs": -17.56,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 121,
+        "jobTimeSec": 971.239625,
+        "expectedFileSec": 963.23963,
+        "detectedOnsetFileSec": 963.2225,
+        "deltaMs": -17.13,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 122,
+        "jobTimeSec": 979.766375,
+        "expectedFileSec": 971.76638,
+        "detectedOnsetFileSec": 971.74894,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 123,
+        "jobTimeSec": 985.6488125,
+        "expectedFileSec": 977.64881,
+        "detectedOnsetFileSec": 977.632,
+        "deltaMs": -16.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 124,
+        "jobTimeSec": 994.409,
+        "expectedFileSec": 986.409,
+        "detectedOnsetFileSec": 986.39169,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 125,
+        "jobTimeSec": 1003.5580625,
+        "expectedFileSec": 995.55806,
+        "detectedOnsetFileSec": 995.54244,
+        "deltaMs": -15.63,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 126,
+        "jobTimeSec": 1011.8754375,
+        "expectedFileSec": 1003.87544,
+        "detectedOnsetFileSec": 1003.85756,
+        "deltaMs": -17.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 127,
+        "jobTimeSec": 1019.0930625,
+        "expectedFileSec": 1011.09306,
+        "detectedOnsetFileSec": 1011.07531,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 128,
+        "jobTimeSec": 1027.9680625,
+        "expectedFileSec": 1019.96806,
+        "detectedOnsetFileSec": 1019.95081,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 129,
+        "jobTimeSec": 1034.9340625,
+        "expectedFileSec": 1026.93406,
+        "detectedOnsetFileSec": 1026.91706,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 130,
+        "jobTimeSec": 1042.7335,
+        "expectedFileSec": 1034.7335,
+        "detectedOnsetFileSec": 1034.71769,
+        "deltaMs": -15.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 131,
+        "jobTimeSec": 1051.957125,
+        "expectedFileSec": 1043.95712,
+        "detectedOnsetFileSec": 1043.94006,
+        "deltaMs": -17.06,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 132,
+        "jobTimeSec": 1059.3754375,
+        "expectedFileSec": 1051.37544,
+        "detectedOnsetFileSec": 1051.35769,
+        "deltaMs": -17.75,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 133,
+        "jobTimeSec": 1066.908875,
+        "expectedFileSec": 1058.90888,
+        "detectedOnsetFileSec": 1058.89137,
+        "deltaMs": -17.5,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 134,
+        "jobTimeSec": 1074.298875,
+        "expectedFileSec": 1066.29887,
+        "detectedOnsetFileSec": 1066.28106,
+        "deltaMs": -17.81,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 135,
+        "jobTimeSec": 1082.5148125,
+        "expectedFileSec": 1074.51481,
+        "detectedOnsetFileSec": 1074.49737,
+        "deltaMs": -17.44,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 136,
+        "jobTimeSec": 1091.2664375,
+        "expectedFileSec": 1083.26644,
+        "detectedOnsetFileSec": 1083.24919,
+        "deltaMs": -17.25,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 137,
+        "jobTimeSec": 1100.1270625,
+        "expectedFileSec": 1092.12706,
+        "detectedOnsetFileSec": 1092.10975,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 138,
+        "jobTimeSec": 1108.566625,
+        "expectedFileSec": 1100.56662,
+        "detectedOnsetFileSec": 1100.54969,
+        "deltaMs": -16.94,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 139,
+        "jobTimeSec": 1115.6960625,
+        "expectedFileSec": 1107.69606,
+        "detectedOnsetFileSec": 1107.67919,
+        "deltaMs": -16.88,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 140,
+        "jobTimeSec": 1122.7919375,
+        "expectedFileSec": 1114.79194,
+        "detectedOnsetFileSec": 1114.77394,
+        "deltaMs": -18,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 141,
+        "jobTimeSec": 1131.9934375,
+        "expectedFileSec": 1123.99344,
+        "detectedOnsetFileSec": 1123.97712,
+        "deltaMs": -16.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 142,
+        "jobTimeSec": 1138.527,
+        "expectedFileSec": 1130.527,
+        "detectedOnsetFileSec": 1130.511,
+        "deltaMs": -16,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 143,
+        "jobTimeSec": 1148.3193125,
+        "expectedFileSec": 1140.31931,
+        "detectedOnsetFileSec": 1140.302,
+        "deltaMs": -17.31,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 144,
+        "jobTimeSec": 1154.725125,
+        "expectedFileSec": 1146.72512,
+        "detectedOnsetFileSec": 1146.70712,
+        "deltaMs": -18,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 145,
+        "jobTimeSec": 1165.0665,
+        "expectedFileSec": 1157.0665,
+        "detectedOnsetFileSec": 1157.04981,
+        "deltaMs": -16.69,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "strikeId": 146,
+        "jobTimeSec": 1172.77925,
+        "expectedFileSec": 1164.77925,
+        "detectedOnsetFileSec": 1164.76225,
+        "deltaMs": -17,
+        "pass": true
+      },
+      {
+        "version": "post",
+        "summary": {
+          "checked": 146,
+          "maxAbsDeltaMs": 18
+        }
+      }
+    ]
+  },
+  "corpus": {
+    "workOrder": "WO-2026-1138",
+    "preFileSize": 37872044,
+    "postFileSize": 38144044,
+    "totalBytes": 76016088,
+    "totalMiB": 72.495,
+    "limitMiB": 64,
+    "eachAtLeast20Min": true,
+    "pass": true
+  }
+}

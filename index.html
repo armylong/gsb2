@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>听音复核台 · 乐器维修组</title>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <h1>听音复核台</h1>
+        <div class="sub">同一工单时间轴 · 校准前后两版对照（合成演示数据）</div>
+        <div class="net-pill" id="netPill"><span class="dot"></span>在线</div>
+        <div id="woList"></div>
+        <div class="kbd-help">
+          <strong>键盘操作</strong>
+          <ul style="padding-left: 16px; margin: 8px 0 0">
+            <li><kbd>Space</kbd> 播放 / 暂停</li>
+            <li><kbd>←</kbd>/<kbd>→</kbd> 退/进 2 秒，<kbd>Shift</kbd> 组合为 10 秒</li>
+            <li><kbd>↑</kbd>/<kbd>↓</kbd> 上/下一个敲键</li>
+            <li><kbd>1</kbd>/<kbd>2</kbd> 切校准前/后版本（保留时刻）</li>
+            <li><kbd>M</kbd> 标记当前敲键，<kbd>R</kbd> 断线恢复后续播</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="wo-head">
+          <h2 id="woTitle">加载中…</h2>
+          <div id="woMeta"></div>
+        </div>
+
+        <section class="panel" aria-label="版本与状态">
+          <div class="version-row">
+            <div class="version-switch" role="group" aria-label="录音版本">
+              <button id="ver-pre" type="button">校准前</button>
+              <button id="ver-post" type="button">校准后</button>
+            </div>
+            <div class="version-hints" id="versionHints"></div>
+          </div>
+          <div class="status-line">
+            <span class="badge ready" id="statusBadge">就绪</span>
+            <span class="msg" id="statusMsg"></span>
+            <button id="btnRetry" type="button" style="margin-left: auto">联网后续播（R）</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="走带与时间轴">
+          <div class="transport">
+            <button id="btnPlay" class="primary" type="button">播放</button>
+            <button id="btnStop" type="button">停止</button>
+            <button id="btnBack" type="button">−2s</button>
+            <button id="btnFwd" type="button">+2s</button>
+            <span class="clock"><span id="clockNow">00:00.0</span> <span class="dim">/ <span id="clockTotal">00:00.0</span>（工单时刻）</span></span>
+          </div>
+          <div class="timeline-wrap">
+            <div class="timeline" id="timeline" role="slider" aria-label="工单时间轴"
+                 aria-valuemin="0" aria-valuemax="1200" aria-valuenow="0" tabindex="0"></div>
+            <div class="axis" id="axis"></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="敲键记录">
+          <div class="table-head">
+            <h3>敲键记录</h3>
+            <span style="color: var(--muted); font-size: 12px">
+              圆点/行可点击试听；紫色斜纹为当前版本缺录区，灰点为该版缺录敲键（声音不会前移）
+            </span>
+          </div>
+          <div class="table-scroll">
+            <table class="strike-table">
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>音高</th>
+                  <th>工单时刻</th>
+                  <th>力度</th>
+                  <th>提示</th>
+                  <th>两版可听性</th>
+                  <th>复核标记</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody id="strikeRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

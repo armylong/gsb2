@@ -1,0 +1,321 @@
+{
+  "generatedAt": "2026-12-11T17:59:47.417Z",
+  "method": "playwright-chromium",
+  "network": {
+    "downlinkBitsPerSec": 2000000,
+    "rttMs": 120
+  },
+  "passed": true,
+  "checks": [
+    {
+      "name": "冷开工单不下载录音",
+      "pass": true,
+      "detail": {
+        "requests": 4,
+        "rangeRequests": 0,
+        "bytes": 105907
+      }
+    },
+    {
+      "name": "10 位置 × 两版各 2s 传输 <= 6 MiB",
+      "pass": true,
+      "detail": {
+        "bytes": 3520000,
+        "mib": 3.3569,
+        "requests": 55,
+        "rangeRequests": 55,
+        "limitBytes": 6291456
+      }
+    },
+    {
+      "name": "两版敲键发声时刻与标注偏差 <= 80ms",
+      "pass": true,
+      "detail": {
+        "checked": 20,
+        "worst": 0,
+        "bad": []
+      }
+    },
+    {
+      "name": "连续播放 10s 无 >100ms 静音空洞（切片不被整体跳过）",
+      "pass": true,
+      "detail": {
+        "intervalCount": 123,
+        "covered": 9.999878000000308,
+        "maxHoleSec": 9.999999974752427e-7,
+        "span": 10
+      }
+    },
+    {
+      "name": "慢网连点仅最后一次位置/版本发声",
+      "pass": true,
+      "detail": {
+        "version": "post",
+        "jobTime": 956.6795121882086,
+        "expectedVersion": "post",
+        "expectedNear": 955.319875,
+        "session": 43
+      }
+    },
+    {
+      "name": "缺录键播放自动跳过缺录区且标记为 gap",
+      "pass": true,
+      "detail": {
+        "gapStrikeId": 89,
+        "gapWindow": {
+          "startSec": 723,
+          "endSec": 727.5
+        },
+        "state": "playing",
+        "positionKind": "audible",
+        "jobTimeSec": 727.907619047619,
+        "skippedBeyondGapEnd": true
+      }
+    },
+    {
+      "name": "断线后已缓存分片可播、未缓存明确 blocked 且保留时刻",
+      "pass": true,
+      "detail": {
+        "cachedChunks": 39,
+        "playingBefore": "playing",
+        "cachedOfflineState": "playing",
+        "farChunk": 578,
+        "farChunkReady": false,
+        "blockedState": "blocked",
+        "blockedKind": "audible",
+        "keptJobTime": true
+      }
+    },
+    {
+      "name": "恢复连接后按原工单时刻续播",
+      "pass": true,
+      "detail": {
+        "jobTimeSec": 1172.77925
+      }
+    },
+    {
+      "name": "播放途中取片失败稳定停在 blocked（不被覆盖为 playing）",
+      "pass": true,
+      "detail": {
+        "playingState": "playing",
+        "blocked1": "blocked",
+        "blocked2": "blocked",
+        "canRetry": true
+      }
+    },
+    {
+      "name": "blocked 恢复后成功续播",
+      "pass": true,
+      "detail": {
+        "jobTimeSec": 1165.0665
+      }
+    },
+    {
+      "name": "刷新后版本/敲键/标记持久化",
+      "pass": true,
+      "detail": {
+        "before": {
+          "version": "post",
+          "strike": 11,
+          "mark": true
+        },
+        "after": {
+          "version": "post",
+          "strike": 11,
+          "mark": true
+        }
+      }
+    },
+    {
+      "name": "重开工单状态按工单隔离且可还原",
+      "pass": true,
+      "detail": {
+        "smallSnapshot": {
+          "wo": "WO-2026-1142",
+          "version": "pre"
+        },
+        "back": {
+          "wo": "WO-2026-1138",
+          "version": "post",
+          "strike": 11
+        }
+      }
+    },
+    {
+      "name": "窄屏（375px）时间轴与表格可用",
+      "pass": true,
+      "detail": {
+        "timelineWidth": 317,
+        "rows": 146,
+        "overflowX": true
+      }
+    },
+    {
+      "name": "键盘 → 可移动工单时刻",
+      "pass": true,
+      "detail": {
+        "t0": 0,
+        "t1": 2
+      }
+    },
+    {
+      "name": "试听期间无未处理的请求失败（竞态 abort 属预期）",
+      "pass": true,
+      "detail": {
+        "realFailures": [],
+        "abortedRaceRequests": 8
+      }
+    }
+  ],
+  "budget": {
+    "bytes": 3520000,
+    "requests": 55,
+    "rangeRequests": 55,
+    "startedAt": "2026-12-11T17:58:59.380Z",
+    "offline": false,
+    "bandwidthBitsPerSec": 2000000,
+    "latencySec": 0.12
+  },
+  "timing": [
+    {
+      "ver": "pre",
+      "strikeId": 1,
+      "jobTimeSec": 19.142125,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 15,
+      "jobTimeSec": 132.5725,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 29,
+      "jobTimeSec": 246.076875,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 43,
+      "jobTimeSec": 357.5145625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 57,
+      "jobTimeSec": 470.5445625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 71,
+      "jobTimeSec": 583.7190625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 85,
+      "jobTimeSec": 696.3335625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 101,
+      "jobTimeSec": 810.10075,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 115,
+      "jobTimeSec": 922.283375,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "pre",
+      "strikeId": 129,
+      "jobTimeSec": 1034.9340625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 1,
+      "jobTimeSec": 19.142125,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 15,
+      "jobTimeSec": 132.5725,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 29,
+      "jobTimeSec": 246.076875,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 43,
+      "jobTimeSec": 357.5145625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 57,
+      "jobTimeSec": 470.5445625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 71,
+      "jobTimeSec": 583.7190625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 85,
+      "jobTimeSec": 696.3335625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 101,
+      "jobTimeSec": 810.10075,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 115,
+      "jobTimeSec": 922.283375,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    },
+    {
+      "ver": "post",
+      "strikeId": 129,
+      "jobTimeSec": 1034.9340625,
+      "firstSoundOffsetMs": 0,
+      "pass": true
+    }
+  ]
+}

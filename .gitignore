@@ -19,6 +19,8 @@ data.json
 *.sqlite
 *.sqlite3
 tmp/
+# 验证截图/结果由 verify 脚本生成，保留入库作为凭据；仅忽略临时脚本
+scripts/*-tmp.mjs
 
 # ---- 依赖与构建产物 ----
 node_modules/
