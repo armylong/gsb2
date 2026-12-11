@@ -1,0 +1,16 @@
+{
+  "window_id": "W-SHIFT-DEMO",
+  "snapshot_seq": 8,
+  "from_ms": 0,
+  "to_ms": 9223372036854775807,
+  "generated_at_ms": 1796952543868,
+  "content_hash": "584abca690f7fbc0",
+  "entry_count": 3,
+  "pass_count": 2,
+  "fail_count": 1,
+  "entries": [
+    {"signoff_no":"SO-SHAFT-001","part_id":"SHAFT-2026-001","version_id":"MV-SHAFT-01-V1","fingerprint":"66a7188bd750d821","source":"STATION-TEMP-03","group_id":"G1","commit_seq":2,"conclusion":"PASS","dimension_count":3},
+    {"signoff_no":"SO-SHAFT-002","part_id":"SHAFT-2026-001","version_id":"MV-SHAFT-01-V2","fingerprint":"3b675ab6e0aeeddc","source":"STATION-TEMP-07","group_id":"G2","commit_seq":3,"conclusion":"FAIL","dimension_count":3},
+    {"signoff_no":"SO-SHAFT-003","part_id":"SHAFT-2026-001","version_id":"MV-SHAFT-01-V3","fingerprint":"790d5145ec54feec","source":"STATION-TEMP-03","group_id":"G1","commit_seq":4,"conclusion":"PASS","dimension_count":3}
+  ]
+}

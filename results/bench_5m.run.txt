@@ -1,0 +1,22 @@
+lathe_bench: readings=5000000 versions=200000 dims/version=25 parts=10000 versions/part=20
+{
+  "task": "lathebatch-5m-readings",
+  "machine": "Darwin arm64",
+  "cpu_count": 10,
+  "readings": 5000000,
+  "versions": 200000,
+  "dims_per_version": 25,
+  "parts": 10000,
+  "load": {"generate_s": 0.089, "ingest_s": 5.002, "signoff_s": 33.613, "window_s": 0.298, "compact_s": 3.210},
+  "before_close": {"versions": 200000, "signoffs": 200000, "reports": 0, "windows": 1, "segments": 1, "segment_bytes": 89562957, "wal_bytes": 0},
+  "reopen": {"open_ms": 329.62, "first_report_build_ms": 0.42, "reopen_to_first_correct_report_ms": 330.04, "budget_ms": 10000, "budget_pass": true, "first_report_correct": true, "detail": "",
+    "verify_s": 1.777, "verify_ok": true},
+  "continue_signoff": {"single_count": 200, "ok": 200, "total_s": 0.752, "first_ms": 2.206, "p50_ms": 3.964, "p99_ms": 6.111, "max_ms": 8.313,
+    "batch_count": 2000, "batch_txn_s": 0.322},
+  "after": {"signoffs": 202200, "segments": 1, "segment_bytes": 89890289},
+  "rss_peak_mb": 1687,
+  "result": "PASS"
+}
+
+METRIC reopen_to_first_correct_report_ms=330.04 budget<=10000 pass=yes
+RESULT: PASS

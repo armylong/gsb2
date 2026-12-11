@@ -1,0 +1,32 @@
+  [OK] SO-SHAFT-001 结论 PASS（V1 尺寸合格）
+  [OK] SO-SHAFT-001 报告保留 V1 来源与尺寸 24.995（不被后续 V2/V3 污染）
+  [OK] SO-SHAFT-002 报告绑定 V2：超差 25.050 / FAIL / 来源 STATION-TEMP-07
+  [OK] SO-SHAFT-003 报告绑定 V3：修正值 25.008 / PASS
+  [OK] 零件最近一次签收是 SO-SHAFT-003 且其尺寸与签收同批
+  [OK] 窗口报告含 3 条签收（2 合格 1 不合格）且条目自包含
+  [OK] 全库完整性核对通过（3 签收）
+
+--- SO-SHAFT-001 报告 JSON ---
+{
+  "report_id": "R:SO-SHAFT-001",
+  "signoff_no": "SO-SHAFT-001",
+  "part_id": "SHAFT-2026-001",
+  "version_id": "MV-SHAFT-01-V1",
+  "fingerprint": "66a7188bd750d821",
+  "source": "STATION-TEMP-03",
+  "group_id": "G1",
+  "signer": "inspector-zhang",
+  "signed_at_ms": 1733500060000,
+  "commit_seq": 2,
+  "conclusion": "PASS",
+  "verified": true,
+  "dimensions": [
+    {"name":"outer_diameter","value_mm":24.995,"nominal_mm":25,"tol_upper":0.02,"tol_lower":-0.01,"within_tolerance":true},
+    {"name":"overall_length","value_mm":120.01,"nominal_mm":120,"tol_upper":0.05,"tol_lower":-0.05,"within_tolerance":true},
+    {"name":"inner_bore","value_mm":12.004,"nominal_mm":12,"tol_upper":0.015,"tol_lower":0,"within_tolerance":true}
+  ]
+}
+
+--- 统计 ---
+{"last_seq":8,"version_count":3,"signoff_count":3,"report_count":3,"window_count":1,"segment_count":1,"wal_bytes":0,"segment_bytes":2038,"mem_records":0,"live_snapshots":0}
+DEMO PASS: 尺寸与签收批次绑定不变量全部成立，重复签收号幂等。

@@ -1,0 +1,19 @@
+{
+  "report_id": "R:SO-SHAFT-001",
+  "signoff_no": "SO-SHAFT-001",
+  "part_id": "SHAFT-2026-001",
+  "version_id": "MV-SHAFT-01-V1",
+  "fingerprint": "66a7188bd750d821",
+  "source": "STATION-TEMP-03",
+  "group_id": "G1",
+  "signer": "inspector-zhang",
+  "signed_at_ms": 1733500060000,
+  "commit_seq": 2,
+  "conclusion": "PASS",
+  "verified": true,
+  "dimensions": [
+    {"name":"outer_diameter","value_mm":24.995,"nominal_mm":25,"tol_upper":0.02,"tol_lower":-0.01,"within_tolerance":true},
+    {"name":"overall_length","value_mm":120.01,"nominal_mm":120,"tol_upper":0.05,"tol_lower":-0.05,"within_tolerance":true},
+    {"name":"inner_bore","value_mm":12.004,"nominal_mm":12,"tol_upper":0.015,"tol_lower":0,"within_tolerance":true}
+  ]
+}
