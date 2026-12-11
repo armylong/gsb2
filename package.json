@@ -1,0 +1,33 @@
+{
+  "name": "kiln-trial-log-stream",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chunking-invariant streaming parser for offline kiln trial records",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "kiln-trial": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/bench",
+    "README.md",
+    "FORMAT.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "bench": "npm run build && node --expose-gc --max-old-space-size=128 dist/bench/memory.js --mb 128 --budget 24",
+    "bench:file": "npm run build && node --expose-gc --max-old-space-size=128 dist/bench/memory.js --mb 128 --budget 24 --file"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
