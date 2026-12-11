@@ -1,0 +1,123 @@
+{
+  "infeasible_record": {
+    "schema": "draw-audit/audit-report-v1",
+    "case_id": "infeasible-record",
+    "title": "边界夹具：实测记录违反资格/边距约束（排不出来的记录）",
+    "examiner": "考官乙",
+    "subject": "语文",
+    "observed_count": 1,
+    "status": "infeasible_record",
+    "status_message": "实测记录存在 3 处与事先容量/科目约束冲突，该记录在这批约束下排不出来；下列分布是同一约束空间中该考官该科人数的理论分布，可供对照。",
+    "feasibility": {
+      "balanced": true,
+      "total_people": 7,
+      "total_capacity": 7,
+      "max_flow": 7,
+      "feasible": true,
+      "reason": "存在满足全部容量与科目约束的分配"
+    },
+    "record_constraint_issues": [
+      {
+        "code": "subject_not_allowed",
+        "examiner": "考官乙",
+        "subject": "语文",
+        "value": 1,
+        "message": "考官 考官乙 按事先安排不能接科目 语文，实测却有 1 人"
+      },
+      {
+        "code": "col_sum_mismatch",
+        "subject": "语文",
+        "expected": 4,
+        "actual": 5,
+        "message": "科目 语文 实测分配合计 5 与到场人数 4 不一致"
+      },
+      {
+        "code": "col_sum_mismatch",
+        "subject": "数学",
+        "expected": 3,
+        "actual": 2,
+        "message": "科目 数学 实测分配合计 2 与到场人数 3 不一致"
+      }
+    ],
+    "memory": {
+      "peak_rss_bytes": 44187648,
+      "peak_rss_mib": 42.14
+    },
+    "precision_digits": 60,
+    "distribution": {
+      "examiner": "考官乙",
+      "subject": "语文",
+      "support": [
+        0
+      ],
+      "distribution": [
+        {
+          "k": 0,
+          "assignment_count": 1,
+          "probability_exact": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "probability_decimal": "1",
+          "log10_probability": "0"
+        }
+      ],
+      "total_legal_assignments": 1,
+      "normalization_sum_exact": "1",
+      "normalization_residual_exact": "0",
+      "processing_order": [
+        "考官甲",
+        "考官乙"
+      ],
+      "peak_dp_states": 1,
+      "dp_seconds": 3e-06
+    },
+    "tail": {
+      "threshold_k_ge": 1,
+      "tail_assignment_count": 0,
+      "tail_probability_exact": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "tail_probability_decimal": "0",
+      "tail_probability_log10": "-Infinity",
+      "point_probability_exact": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "point_probability_decimal": "0",
+      "observation_in_support": false
+    },
+    "normalization_check": {
+      "sum_of_probabilities_exact": "1",
+      "residual_exact": "0",
+      "distribution_total": 1,
+      "independent_full_dp_total": 1,
+      "totals_match": true
+    }
+  },
+  "infeasible_constraints": {
+    "schema": "draw-audit/audit-report-v1",
+    "case_id": "infeasible-constraints",
+    "title": "边界夹具：约束本身无解（科目无人能接）",
+    "examiner": "考官甲",
+    "subject": "语文",
+    "observed_count": 4,
+    "status": "infeasible_instance",
+    "status_message": "最大流仅 4/6：资格/容量约束互相冲突，这批约束下排不出任何完整分配",
+    "feasibility": {
+      "balanced": true,
+      "total_people": 6,
+      "total_capacity": 6,
+      "max_flow": 4,
+      "feasible": false,
+      "reason": "最大流仅 4/6：资格/容量约束互相冲突，这批约束下排不出任何完整分配"
+    },
+    "record_constraint_issues": [],
+    "memory": {
+      "peak_rss_bytes": 44187648,
+      "peak_rss_mib": 42.14
+    },
+    "precision_digits": 60
+  }
+}

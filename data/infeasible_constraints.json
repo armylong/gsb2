@@ -1,0 +1,63 @@
+{
+  "schema": "draw-audit/case-v1",
+  "case_id": "infeasible-constraints",
+  "title": "边界夹具：约束本身无解（科目无人能接）",
+  "story": "数学到场 2 人，但两位考官都只被允许接语文；最大流无法达到 6。",
+  "subjects": [
+    {
+      "name": "语文",
+      "attendance": 4
+    },
+    {
+      "name": "数学",
+      "attendance": 2
+    }
+  ],
+  "examinees": [
+    {
+      "id": "语文01",
+      "subject": "语文"
+    },
+    {
+      "id": "语文02",
+      "subject": "语文"
+    },
+    {
+      "id": "语文03",
+      "subject": "语文"
+    },
+    {
+      "id": "语文04",
+      "subject": "语文"
+    },
+    {
+      "id": "数学01",
+      "subject": "数学"
+    },
+    {
+      "id": "数学02",
+      "subject": "数学"
+    }
+  ],
+  "examiners": [
+    {
+      "name": "考官甲",
+      "capacity": 4,
+      "allowed_subjects": [
+        "语文"
+      ]
+    },
+    {
+      "name": "考官乙",
+      "capacity": 2,
+      "allowed_subjects": [
+        "语文"
+      ]
+    }
+  ],
+  "query": {
+    "examiner": "考官甲",
+    "subject": "语文",
+    "observed_count": 4
+  }
+}

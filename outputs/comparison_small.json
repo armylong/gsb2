@@ -1,0 +1,130 @@
+{
+  "schema": "draw-audit/compare-report-v1",
+  "case_id": "small-12",
+  "precision_digits": 60,
+  "rows": [
+    {
+      "label": "考官丁|英语|>=3",
+      "examiner": "考官丁",
+      "subject": "英语",
+      "observed_count": 3,
+      "in_support": true,
+      "support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tail_assignment_count": 400,
+      "tail_exact": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "tail_decimal": "0.05",
+      "tail_log10": "-1.30102999566398119521373889472449302676818988146210854131043",
+      "point_exact": {
+        "numerator": 1,
+        "denominator": 20
+      }
+    },
+    {
+      "label": "考官丁|英语|>=2",
+      "examiner": "考官丁",
+      "subject": "英语",
+      "observed_count": 2,
+      "in_support": true,
+      "support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tail_assignment_count": 4000,
+      "tail_exact": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "tail_decimal": "0.5",
+      "tail_log10": "-0.301029995663981195213738894724493026768189881462108541310427",
+      "point_exact": {
+        "numerator": 9,
+        "denominator": 20
+      }
+    },
+    {
+      "label": "考官丁|英语|>=1",
+      "examiner": "考官丁",
+      "subject": "英语",
+      "observed_count": 1,
+      "in_support": true,
+      "support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tail_assignment_count": 7600,
+      "tail_exact": {
+        "numerator": 19,
+        "denominator": 20
+      },
+      "tail_decimal": "0.95",
+      "tail_log10": "-0.02227639471115223367740541896756370881706054406761094240361",
+      "point_exact": {
+        "numerator": 9,
+        "denominator": 20
+      }
+    },
+    {
+      "label": "考官乙|语文|>=3",
+      "examiner": "考官乙",
+      "subject": "语文",
+      "observed_count": 3,
+      "in_support": true,
+      "support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tail_assignment_count": 400,
+      "tail_exact": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "tail_decimal": "0.05",
+      "tail_log10": "-1.30102999566398119521373889472449302676818988146210854131043",
+      "point_exact": {
+        "numerator": 1,
+        "denominator": 20
+      }
+    }
+  ],
+  "ranking_tail_ascending": [
+    "考官丁|英语|>=3",
+    "考官乙|语文|>=3",
+    "考官丁|英语|>=2",
+    "考官丁|英语|>=1"
+  ],
+  "pairwise_exact": [
+    {
+      "smaller": "考官丁|英语|>=3",
+      "larger": "考官乙|语文|>=3",
+      "relation": "=",
+      "cross_check": "1*20 vs 1*20"
+    },
+    {
+      "smaller": "考官乙|语文|>=3",
+      "larger": "考官丁|英语|>=2",
+      "relation": "<",
+      "cross_check": "1*2 vs 1*20"
+    },
+    {
+      "smaller": "考官丁|英语|>=2",
+      "larger": "考官丁|英语|>=1",
+      "relation": "<",
+      "cross_check": "1*20 vs 19*2"
+    }
+  ],
+  "note": "排序与比较全部基于精确整数计数/Fraction；极小值不以浮点 0 表示。"
+}

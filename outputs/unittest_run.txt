@@ -1,0 +1,34 @@
+test_audit_cli_writes_report (tests.test_audit.CliSmokeTests.test_audit_cli_writes_report) ... ok
+test_compare_cli (tests.test_audit.CliSmokeTests.test_compare_cli) ... ok
+test_constraints_themselves_unsolvable (tests.test_audit.InfeasibilityClassificationTests.test_constraints_themselves_unsolvable) ... ok
+test_record_conflict_is_distinct_from_rare (tests.test_audit.InfeasibilityClassificationTests.test_record_conflict_is_distinct_from_rare)
+要求 1：实测记录与约束冲突 -> infeasible_record，而不是“小概率”。 ... ok
+test_unknown_name_is_format_error (tests.test_audit.InfeasibilityClassificationTests.test_unknown_name_is_format_error) ... ok
+test_examiner_column_permutation_and_subject_rename_are_invariant (tests.test_audit.InvarianceTests.test_examiner_column_permutation_and_subject_rename_are_invariant)
+要求 3：重排考官列 + 重排并改名科目，换回对应原名后分布逐 k 相等。 ... ok
+test_input_order_strategy_matches_auto (tests.test_audit.InvarianceTests.test_input_order_strategy_matches_auto)
+同一案例按文件列顺序（目标仍置后）与启发式顺序结果相同。 ... ok
+test_swap_same_capacity_examiners_by_file_roundtrip (tests.test_audit.InvarianceTests.test_swap_same_capacity_examiners_by_file_roundtrip)
+要求 3：交换三个同容量(3)考官中的两列，经临时文件加载后结果一致。 ... ok
+test_instance_is_feasible_and_balanced (tests.test_audit.LargeGroupTests.test_instance_is_feasible_and_balanced) ... ok
+test_large_distribution_sums_to_one (tests.test_audit.LargeGroupTests.test_large_distribution_sums_to_one) ... ok
+test_large_rare_tail_golden_exact_value (tests.test_audit.LargeGroupTests.test_large_rare_tail_golden_exact_value)
+大组主结论的黄金精确值（算法回归护栏）。 ... ok
+test_large_runs_within_192mib_extra_memory (tests.test_audit.LargeGroupTests.test_large_runs_within_192mib_extra_memory) ... ok
+test_precise_comparison_and_nested_tails (tests.test_audit.LargeGroupTests.test_precise_comparison_and_nested_tails)
+要求 4：同条件不同观测精确比较；阈值越大尾概率越小（精确）。 ... ok
+test_extremely_small_fraction_does_not_become_zero (tests.test_audit.PrecisionFloorTests.test_extremely_small_fraction_does_not_become_zero)
+即使概率小到 float 下溢（< 1e-308），精确工具仍保留非零结果。 ... ok
+test_distribution_normalizes_exactly (tests.test_audit.SmallEnumerationOracleTests.test_distribution_normalizes_exactly) ... ok
+test_enumeration_count_is_exact (tests.test_audit.SmallEnumerationOracleTests.test_enumeration_count_is_exact) ... ok
+test_every_cell_matches_distinguished_enumeration (tests.test_audit.SmallEnumerationOracleTests.test_every_cell_matches_distinguished_enumeration)
+要求 3：所有 12 个考官×科目单元格，DP 分布与逐考生枚举完全相等。 ... ok
+test_observed_count_read_from_target_cell_not_query (tests.test_audit.SmallEnumerationOracleTests.test_observed_count_read_from_target_cell_not_query)
+显式指定其它单元格且不给 m 时，应读实测矩阵该格（乙/数学=0）， ... ok
+test_primary_observed_tail_exact (tests.test_audit.SmallEnumerationOracleTests.test_primary_observed_tail_exact)
+实测：考官丁把全部 3 名英语考生接到手，P(k>=3)=400/8000=1/20。 ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.876s
+
+OK

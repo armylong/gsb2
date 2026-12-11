@@ -1,0 +1,152 @@
+{
+  "schema": "draw-audit/case-v1",
+  "case_id": "small-12",
+  "title": "小规模全量核对案例：12 名考生 / 3 科 / 4 考官",
+  "story": "英语仅 3 人到场；考官丁只能接数学、英语，实测其 3 个名额全部为英语，即全场英语考生都集中到丁。本案例可逐考生枚举全部合法分配对照，并验证列顺序/类别名置换后结果完全一致。",
+  "subjects": [
+    {
+      "name": "语文",
+      "attendance": 6
+    },
+    {
+      "name": "数学",
+      "attendance": 3
+    },
+    {
+      "name": "英语",
+      "attendance": 3
+    }
+  ],
+  "examinees": [
+    {
+      "id": "语文01",
+      "subject": "语文"
+    },
+    {
+      "id": "语文02",
+      "subject": "语文"
+    },
+    {
+      "id": "语文03",
+      "subject": "语文"
+    },
+    {
+      "id": "语文04",
+      "subject": "语文"
+    },
+    {
+      "id": "语文05",
+      "subject": "语文"
+    },
+    {
+      "id": "语文06",
+      "subject": "语文"
+    },
+    {
+      "id": "数学01",
+      "subject": "数学"
+    },
+    {
+      "id": "数学02",
+      "subject": "数学"
+    },
+    {
+      "id": "数学03",
+      "subject": "数学"
+    },
+    {
+      "id": "英语01",
+      "subject": "英语"
+    },
+    {
+      "id": "英语02",
+      "subject": "英语"
+    },
+    {
+      "id": "英语03",
+      "subject": "英语"
+    }
+  ],
+  "examiners": [
+    {
+      "name": "考官甲",
+      "capacity": 3,
+      "allowed_subjects": [
+        "语文"
+      ],
+      "observed": {
+        "语文": 3,
+        "数学": 0,
+        "英语": 0
+      }
+    },
+    {
+      "name": "考官乙",
+      "capacity": 3,
+      "allowed_subjects": [
+        "语文",
+        "数学",
+        "英语"
+      ],
+      "observed": {
+        "语文": 3,
+        "数学": 0,
+        "英语": 0
+      }
+    },
+    {
+      "name": "考官丙",
+      "capacity": 3,
+      "allowed_subjects": [
+        "语文",
+        "数学",
+        "英语"
+      ],
+      "observed": {
+        "语文": 0,
+        "数学": 3,
+        "英语": 0
+      }
+    },
+    {
+      "name": "考官丁",
+      "capacity": 3,
+      "allowed_subjects": [
+        "数学",
+        "英语"
+      ],
+      "observed": {
+        "语文": 0,
+        "数学": 0,
+        "英语": 3
+      }
+    }
+  ],
+  "query": {
+    "examiner": "考官丁",
+    "subject": "英语",
+    "observed_count": 3
+  },
+  "comparison_queries": [
+    [
+      "考官丁",
+      "英语",
+      3
+    ],
+    [
+      "考官丁",
+      "英语",
+      2
+    ],
+    [
+      "考官丁",
+      "英语",
+      1
+    ],
+    [
+      "考官乙",
+      "语文",
+      3
+    ]
+  ]
+}

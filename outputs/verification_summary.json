@@ -1,0 +1,73 @@
+{
+  "tool": "draw-audit",
+  "version": "1.0.0",
+  "elapsed_seconds_total": 13.147,
+  "peak_rss_mib_at_end": 44.41,
+  "memory_limit_mib": 192,
+  "small_case": {
+    "case_id": "small-12",
+    "people": 12,
+    "legal_assignments": 8000,
+    "enumeration_crosscheck_all_cells_match": true,
+    "primary_query": {
+      "threshold_k_ge": 3,
+      "tail_assignment_count": 400,
+      "tail_probability_exact": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "tail_probability_decimal": "0.05",
+      "tail_probability_log10": "-1.30102999566398119521373889472449302676818988146210854131043",
+      "point_probability_exact": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "point_probability_decimal": "0.05",
+      "observation_in_support": true
+    },
+    "normalization": {
+      "sum_of_probabilities_exact": "1",
+      "residual_exact": "0",
+      "distribution_total": 8000,
+      "independent_full_dp_total": 8000,
+      "totals_match": true
+    },
+    "invariance_all_equal": true
+  },
+  "large_case": {
+    "case_id": "large-480",
+    "people": 480,
+    "examiners": 12,
+    "primary_query": {
+      "threshold_k_ge": 22,
+      "tail_assignment_count": 140417855226152927043551645477750589329560958328852914547653742508066472019640047127156153062197223168491491476790709059738044343907707071100432694957652250176618537347851992047146450228486730077494143190831173116090543919931349829661087336095943842145149820391604594067632146281897394176000000,
+      "tail_probability_exact": {
+        "numerator": 6340704668475954178751881456,
+        "denominator": 81639725000797168252348605000790643
+      },
+      "tail_probability_decimal": "0.0000000776669038071115573794331022008189603147317365018510818339971",
+      "tail_probability_log10": "-7.1097640076597882195749800535643989782182963265941983982535",
+      "point_probability_exact": {
+        "numerator": 5954683686633841810542742500,
+        "denominator": 81639725000797168252348605000790643
+      },
+      "point_probability_decimal": "0.0000000729385564022379731069248493987217519540270812409597272313619",
+      "observation_in_support": true
+    },
+    "normalization": {
+      "sum_of_probabilities_exact": "1",
+      "residual_exact": "0",
+      "distribution_total": 1807949697272412564388464481823245246803952018417452688893591891883686924490347765425532700027063101420054877555771490976516971222100936416047131225267448619894202448352175263468609123086410871306418744289192434815560537906616189921524017677184626524856430141765610492287633699514669300924284928000000,
+      "independent_full_dp_total": 1807949697272412564388464481823245246803952018417452688893591891883686924490347765425532700027063101420054877555771490976516971222100936416047131225267448619894202448352175263468609123086410871306418744289192434815560537906616189921524017677184626524856430141765610492287633699514669300924284928000000,
+      "totals_match": true
+    },
+    "dp_peak_states": 55986,
+    "dp_seconds": 0.903098,
+    "invariance_all_equal": true
+  },
+  "infeasible_fixtures": {
+    "infeasible_record": "infeasible_record",
+    "infeasible_constraints": "infeasible_instance"
+  },
+  "all_checks_passed": true
+}

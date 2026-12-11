@@ -1,0 +1,110 @@
+{
+  "schema": "draw-audit/audit-report-v1",
+  "case_id": "small-12",
+  "title": "小规模全量核对案例：12 名考生 / 3 科 / 4 考官",
+  "examiner": "考官丁",
+  "subject": "英语",
+  "observed_count": 3,
+  "status": "feasible",
+  "status_message": "记录可排出；P(X_{考官丁,英语} >= 3) = 1/20 ≈ 0.05。",
+  "feasibility": {
+    "balanced": true,
+    "total_people": 12,
+    "total_capacity": 12,
+    "max_flow": 12,
+    "feasible": true,
+    "reason": "存在满足全部容量与科目约束的分配"
+  },
+  "record_constraint_issues": [],
+  "memory": {
+    "peak_rss_bytes": 18415616,
+    "peak_rss_mib": 17.56
+  },
+  "precision_digits": 60,
+  "distribution": {
+    "examiner": "考官丁",
+    "subject": "英语",
+    "support": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distribution": [
+      {
+        "k": 0,
+        "assignment_count": 400,
+        "probability_exact": {
+          "numerator": 1,
+          "denominator": 20
+        },
+        "probability_decimal": "0.05",
+        "log10_probability": "-1.30102999566398119521373889472449302676818988146210854131043"
+      },
+      {
+        "k": 1,
+        "assignment_count": 3600,
+        "probability_exact": {
+          "numerator": 9,
+          "denominator": 20
+        },
+        "probability_decimal": "0.45",
+        "log10_probability": "-0.346787486224656320623683088214262408367932153080716811650699"
+      },
+      {
+        "k": 2,
+        "assignment_count": 3600,
+        "probability_exact": {
+          "numerator": 9,
+          "denominator": 20
+        },
+        "probability_decimal": "0.45",
+        "log10_probability": "-0.346787486224656320623683088214262408367932153080716811650699"
+      },
+      {
+        "k": 3,
+        "assignment_count": 400,
+        "probability_exact": {
+          "numerator": 1,
+          "denominator": 20
+        },
+        "probability_decimal": "0.05",
+        "log10_probability": "-1.30102999566398119521373889472449302676818988146210854131043"
+      }
+    ],
+    "total_legal_assignments": 8000,
+    "normalization_sum_exact": "1",
+    "normalization_residual_exact": "0",
+    "processing_order": [
+      "考官甲",
+      "考官丙",
+      "考官乙",
+      "考官丁"
+    ],
+    "peak_dp_states": 10,
+    "dp_seconds": 7e-05
+  },
+  "tail": {
+    "threshold_k_ge": 3,
+    "tail_assignment_count": 400,
+    "tail_probability_exact": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "tail_probability_decimal": "0.05",
+    "tail_probability_log10": "-1.30102999566398119521373889472449302676818988146210854131043",
+    "point_probability_exact": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "point_probability_decimal": "0.05",
+    "observation_in_support": true
+  },
+  "normalization_check": {
+    "sum_of_probabilities_exact": "1",
+    "residual_exact": "0",
+    "distribution_total": 8000,
+    "independent_full_dp_total": 8000,
+    "totals_match": true
+  }
+}
