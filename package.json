@@ -1,0 +1,24 @@
+{
+  "name": "lineage-inspector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地校准记录谱系检视台：摘要列表 + 按需懒加载的关系图画布（TypeScript + Vite + Canvas）",
+  "scripts": {
+    "gen-data": "node scripts/generate-dataset.mjs",
+    "prebuild": "node scripts/generate-dataset.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "perf": "npm run build && node scripts/measure-perf.mjs",
+    "perf:only": "node scripts/measure-perf.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.7"
+  }
+}

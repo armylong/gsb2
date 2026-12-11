@@ -1,0 +1,791 @@
+{
+  "generatedAt": "2026-12-11T00:58:06.074Z",
+  "environment": {
+    "browserVersion": "159.0.8154.59",
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "node": "v22.23.5",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "dataset": {
+    "records": 12000,
+    "edges": 34231,
+    "traps": {
+      "sameNameDisplayName": "标准铂电阻温度计 SPRT-25 校准记录",
+      "sameNameIds": [
+        "CAL-000011",
+        "CAL-000012",
+        "CAL-000013",
+        "CAL-000014",
+        "CAL-000015",
+        "CAL-000016",
+        "CAL-000017",
+        "CAL-000018",
+        "CAL-000019",
+        "CAL-000020"
+      ],
+      "sameNamePickA": "CAL-000013",
+      "sameNamePickB": "CAL-000018",
+      "nearIdPairs": [
+        [
+          "CAL-000123",
+          "CAL-001230"
+        ],
+        [
+          "CAL-000427",
+          "CAL-004270"
+        ]
+      ],
+      "focus": "CAL-000013",
+      "batchHubOfFocus": "CAL-000001"
+    }
+  },
+  "cold": {
+    "navigationWallMs": 594,
+    "ttiMs": 84,
+    "firstPaintMs": 40,
+    "firstContentfulPaintMs": 40,
+    "resourceCount": 6,
+    "resources": [
+      {
+        "url": "/",
+        "type": "Document",
+        "status": 200,
+        "cdpBytes": 5165,
+        "contentLength": 0,
+        "failed": false
+      },
+      {
+        "url": "/assets/index-DnhE90ts.js",
+        "type": "Script",
+        "status": 200,
+        "cdpBytes": 10966,
+        "contentLength": 0,
+        "failed": false
+      },
+      {
+        "url": "/assets/app-core-C6vBprIR.js",
+        "type": "Script",
+        "status": 200,
+        "cdpBytes": 23254,
+        "contentLength": 0,
+        "failed": false
+      },
+      {
+        "url": "/assets/index-D5wm3PZq.css",
+        "type": "Stylesheet",
+        "status": 200,
+        "cdpBytes": 12256,
+        "contentLength": 0,
+        "failed": false
+      },
+      {
+        "url": "/data/records.json",
+        "type": "Fetch",
+        "status": 200,
+        "cdpBytes": 5381863,
+        "contentLength": 0,
+        "failed": false
+      },
+      {
+        "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23898781' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E",
+        "type": "Image",
+        "status": 200,
+        "cdpBytes": 0,
+        "contentLength": 0,
+        "failed": false
+      }
+    ],
+    "summaryBytes": 5433504,
+    "graphRequests": [],
+    "workers": [],
+    "idSearch": {
+      "query": "CAL-000013",
+      "matched": 1
+    },
+    "idle": {
+      "label": "cold-baseline",
+      "windowMs": 3000,
+      "taskDurationDeltaMs": 6.69,
+      "jsHeapDeltaBytes": 260336,
+      "jsHeapUsedBytes": 16329860,
+      "longTaskCount": 0,
+      "longTaskDurationMs": 0
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "openWallMs": 428,
+      "readyStats": {
+        "focusId": "CAL-000013",
+        "nodes": 7,
+        "edges": 10,
+        "computeMs": 2.600000001490116,
+        "layoutMs": 2.600000001490116,
+        "truncated": false,
+        "openToReadyMs": 55.5
+      },
+      "countersAfterOpen": {
+        "workersCreated": 1,
+        "workersTerminated": 0,
+        "rafScheduled": 2,
+        "rafExecuted": 2,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 1,
+        "graphOpens": 1,
+        "graphCloses": 0
+      },
+      "firstBadgeExpanded": true,
+      "workersAfterClose": 0,
+      "countersAfterClose": {
+        "workersCreated": 1,
+        "workersTerminated": 1,
+        "rafScheduled": 5,
+        "rafExecuted": 4,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 2,
+        "graphOpens": 1,
+        "graphCloses": 1
+      },
+      "idleAfterClose": {
+        "label": "round-1-post-close",
+        "windowMs": 3000,
+        "taskDurationDeltaMs": 0.82,
+        "jsHeapDeltaBytes": 4704,
+        "jsHeapUsedBytes": 17700964,
+        "longTaskCount": 0,
+        "longTaskDurationMs": 0
+      }
+    },
+    {
+      "round": 2,
+      "openWallMs": 434,
+      "readyStats": {
+        "focusId": "CAL-000013",
+        "nodes": 61,
+        "edges": 107,
+        "computeMs": 5.799999997019768,
+        "layoutMs": 5.399999998509884,
+        "truncated": false,
+        "openToReadyMs": 57.80000000447035
+      },
+      "countersAfterOpen": {
+        "workersCreated": 2,
+        "workersTerminated": 1,
+        "rafScheduled": 7,
+        "rafExecuted": 6,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 3,
+        "graphOpens": 2,
+        "graphCloses": 1
+      },
+      "filterWhileGraphOpen": {
+        "query": "SPRT",
+        "matched": 1000,
+        "graphFocusNode": "CAL-000013"
+      },
+      "workersAfterClose": 0,
+      "countersAfterClose": {
+        "workersCreated": 2,
+        "workersTerminated": 2,
+        "rafScheduled": 8,
+        "rafExecuted": 6,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 3,
+        "graphOpens": 2,
+        "graphCloses": 2
+      },
+      "idleAfterClose": {
+        "label": "round-2-post-close",
+        "windowMs": 3000,
+        "taskDurationDeltaMs": 1.11,
+        "jsHeapDeltaBytes": 5016,
+        "jsHeapUsedBytes": 17695548,
+        "longTaskCount": 0,
+        "longTaskDurationMs": 0
+      }
+    },
+    {
+      "round": 3,
+      "openWallMs": 439,
+      "readyStats": {
+        "focusId": "CAL-000013",
+        "nodes": 61,
+        "edges": 107,
+        "computeMs": 5.899999998509884,
+        "layoutMs": 5.600000001490116,
+        "truncated": false,
+        "openToReadyMs": 56.5
+      },
+      "countersAfterOpen": {
+        "workersCreated": 3,
+        "workersTerminated": 2,
+        "rafScheduled": 10,
+        "rafExecuted": 8,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 4,
+        "graphOpens": 3,
+        "graphCloses": 2
+      },
+      "expandCollapseOk": true,
+      "workersAfterClose": 0,
+      "countersAfterClose": {
+        "workersCreated": 3,
+        "workersTerminated": 3,
+        "rafScheduled": 15,
+        "rafExecuted": 12,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 6,
+        "graphOpens": 3,
+        "graphCloses": 3
+      },
+      "idleAfterClose": {
+        "label": "round-3-post-close",
+        "windowMs": 3000,
+        "taskDurationDeltaMs": 0.98,
+        "jsHeapDeltaBytes": 4964,
+        "jsHeapUsedBytes": 27006552,
+        "longTaskCount": 0,
+        "longTaskDurationMs": 0
+      }
+    },
+    {
+      "round": 4,
+      "openWallMs": 437,
+      "readyStats": {
+        "focusId": "CAL-000013",
+        "nodes": 61,
+        "edges": 107,
+        "computeMs": 5.5,
+        "layoutMs": 5.200000002980232,
+        "truncated": false,
+        "openToReadyMs": 61.600000001490116
+      },
+      "countersAfterOpen": {
+        "workersCreated": 4,
+        "workersTerminated": 3,
+        "rafScheduled": 17,
+        "rafExecuted": 14,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 0,
+        "graphBuilds": 7,
+        "graphOpens": 4,
+        "graphCloses": 3
+      },
+      "rapidFocus": {
+        "requestedLast": "CAL-004991",
+        "finalFocus": "CAL-004991",
+        "staleReplies": 4
+      },
+      "workersAfterClose": 0,
+      "countersAfterClose": {
+        "workersCreated": 4,
+        "workersTerminated": 4,
+        "rafScheduled": 19,
+        "rafExecuted": 15,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 4,
+        "graphBuilds": 12,
+        "graphOpens": 4,
+        "graphCloses": 4
+      },
+      "idleAfterClose": {
+        "label": "round-4-post-close",
+        "windowMs": 3000,
+        "taskDurationDeltaMs": 0.92,
+        "jsHeapDeltaBytes": 5548,
+        "jsHeapUsedBytes": 21245280,
+        "longTaskCount": 0,
+        "longTaskDurationMs": 0
+      }
+    },
+    {
+      "round": 5,
+      "openWallMs": 429,
+      "readyStats": {
+        "focusId": "CAL-000013",
+        "nodes": 7,
+        "edges": 10,
+        "computeMs": 3.3000000044703484,
+        "layoutMs": 3.100000001490116,
+        "truncated": false,
+        "openToReadyMs": 58
+      },
+      "countersAfterOpen": {
+        "workersCreated": 5,
+        "workersTerminated": 4,
+        "rafScheduled": 21,
+        "rafExecuted": 17,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 4,
+        "graphBuilds": 13,
+        "graphOpens": 5,
+        "graphCloses": 4
+      },
+      "workersAfterClose": 0,
+      "countersAfterClose": {
+        "workersCreated": 5,
+        "workersTerminated": 5,
+        "rafScheduled": 23,
+        "rafExecuted": 19,
+        "staleFilterRuns": 0,
+        "staleGraphReplies": 4,
+        "graphBuilds": 13,
+        "graphOpens": 5,
+        "graphCloses": 5
+      },
+      "idleAfterClose": {
+        "label": "round-5-post-close",
+        "windowMs": 3000,
+        "taskDurationDeltaMs": 1.17,
+        "jsHeapDeltaBytes": 5528,
+        "jsHeapUsedBytes": 28335648,
+        "longTaskCount": 0,
+        "longTaskDurationMs": 0
+      }
+    }
+  ],
+  "graphResourcesFirstOpen": [
+    {
+      "url": "/assets/graph-qqzp7YQZ.js",
+      "kind": "graph-chunk",
+      "cdpBytes": 24109,
+      "contentLength": 0,
+      "timingEncodedBody": 23894,
+      "diskBytes": 23894
+    },
+    {
+      "url": "/assets/graph-DZPzApnJ.css",
+      "kind": "graph-css",
+      "cdpBytes": 7436,
+      "contentLength": 0,
+      "timingEncodedBody": 7228,
+      "diskBytes": 7228
+    },
+    {
+      "url": "/data/relations.json",
+      "kind": "relations-data",
+      "cdpBytes": 4256955,
+      "contentLength": 0,
+      "timingEncodedBody": 4256737,
+      "diskBytes": 4256737
+    },
+    {
+      "url": "/assets/graph-worker-Bni1dFNo.js",
+      "kind": "worker",
+      "cdpBytes": 0,
+      "timingEncodedBody": 3751,
+      "diskBytes": 3751
+    }
+  ],
+  "identity": [
+    {
+      "label": "sameNameA",
+      "id": "CAL-000013",
+      "atSummary": {
+        "hash": "#/r/CAL-000013",
+        "routeMode": "summary",
+        "selectedId": "CAL-000013",
+        "query": "",
+        "status": "all",
+        "batch": "all",
+        "graphOpen": false,
+        "graphFocusId": null,
+        "graphStatus": "closed",
+        "graphExpanded": [],
+        "graphHiddenTypes": [],
+        "detailId": "CAL-000013",
+        "selectedRowId": "CAL-000013",
+        "graphFocusNode": null,
+        "detailText": "CAL-000013",
+        "sameNameChips": [
+          "CAL-000011",
+          "CAL-000012",
+          "CAL-000013",
+          "CAL-000014",
+          "CAL-000015",
+          "CAL-000016",
+          "CAL-000017",
+          "CAL-000018",
+          "CAL-000019",
+          "CAL-000020"
+        ]
+      },
+      "atGraph": {
+        "selectedId": "CAL-000013",
+        "graphFocusNode": "CAL-000013"
+      },
+      "afterReturn": {
+        "hash": "#/r/CAL-000013",
+        "routeMode": "summary",
+        "selectedId": "CAL-000013",
+        "query": "",
+        "status": "all",
+        "batch": "all",
+        "graphOpen": false,
+        "graphFocusId": "CAL-000013",
+        "graphStatus": "closed",
+        "graphExpanded": [],
+        "graphHiddenTypes": [],
+        "detailId": "CAL-000013",
+        "selectedRowId": "CAL-000013",
+        "graphFocusNode": null,
+        "detailText": "CAL-000013",
+        "sameNameChips": [
+          "CAL-000011",
+          "CAL-000012",
+          "CAL-000013",
+          "CAL-000014",
+          "CAL-000015",
+          "CAL-000016",
+          "CAL-000017",
+          "CAL-000018",
+          "CAL-000019",
+          "CAL-000020"
+        ]
+      },
+      "reenter": {
+        "selectedId": "CAL-000013",
+        "graphFocusNode": "CAL-000013"
+      },
+      "afterReenterReturn": {
+        "hash": "#/r/CAL-000013",
+        "routeMode": "summary",
+        "selectedId": "CAL-000013",
+        "query": "",
+        "status": "all",
+        "batch": "all",
+        "graphOpen": false,
+        "graphFocusId": "CAL-000013",
+        "graphStatus": "closed",
+        "graphExpanded": [],
+        "graphHiddenTypes": [],
+        "detailId": "CAL-000013",
+        "selectedRowId": "CAL-000013",
+        "graphFocusNode": null,
+        "detailText": "CAL-000013",
+        "sameNameChips": [
+          "CAL-000011",
+          "CAL-000012",
+          "CAL-000013",
+          "CAL-000014",
+          "CAL-000015",
+          "CAL-000016",
+          "CAL-000017",
+          "CAL-000018",
+          "CAL-000019",
+          "CAL-000020"
+        ]
+      }
+    },
+    {
+      "label": "sameNameB",
+      "id": "CAL-000018",
+      "atSummary": {
+        "hash": "#/r/CAL-000018",
+        "routeMode": "summary",
+        "selectedId": "CAL-000018",
+        "query": "",
+        "status": "all",
+        "batch": "all",
+        "graphOpen": false,
+        "graphFocusId": "CAL-000013",
+        "graphStatus": "closed",
+        "graphExpanded": [],
+        "graphHiddenTypes": [],
+        "detailId": "CAL-000018",
+        "selectedRowId": "CAL-000018",
+        "graphFocusNode": null,
+        "detailText": "CAL-000018",
+        "sameNameChips": [
+          "CAL-000011",
+          "CAL-000012",
+          "CAL-000013",
+          "CAL-000014",
+          "CAL-000015",
+          "CAL-000016",
+          "CAL-000017",
+          "CAL-000018",
+          "CAL-000019",
+          "CAL-000020"
+        ]
+      },
+      "atGraph": {
+        "selectedId": "CAL-000018",
+        "graphFocusNode": "CAL-000018"
+      },
+      "afterReturn": {
+        "hash": "#/r/CAL-000018",
+        "routeMode": "summary",
+        "selectedId": "CAL-000018",
+        "query": "",
+        "status": "all",
+        "batch": "all",
+        "graphOpen": false,
+        "graphFocusId": "CAL-000018",
+        "graphStatus": "closed",
+        "graphExpanded": [],
+        "graphHiddenTypes": [],
+        "detailId": "CAL-000018",
+        "selectedRowId": "CAL-000018",
+        "graphFocusNode": null,
+        "detailText": "CAL-000018",
+        "sameNameChips": [
+          "CAL-000011",
+          "CAL-000012",
+          "CAL-000013",
+          "CAL-000014",
+          "CAL-000015",
+          "CAL-000016",
+          "CAL-000017",
+          "CAL-000018",
+          "CAL-000019",
+          "CAL-000020"
+        ]
+      },
+      "reenter": {
+        "selectedId": "CAL-000018",
+        "graphFocusNode": "CAL-000018"
+      },
+      "afterReenterReturn": {
+        "hash": "#/r/CAL-000018",
+        "routeMode": "summary",
+        "selectedId": "CAL-000018",
+        "query": "",
+        "status": "all",
+        "batch": "all",
+        "graphOpen": false,
+        "graphFocusId": "CAL-000018",
+        "graphStatus": "closed",
+        "graphExpanded": [],
+        "graphHiddenTypes": [],
+        "detailId": "CAL-000018",
+        "selectedRowId": "CAL-000018",
+        "graphFocusNode": null,
+        "detailText": "CAL-000018",
+        "sameNameChips": [
+          "CAL-000011",
+          "CAL-000012",
+          "CAL-000013",
+          "CAL-000014",
+          "CAL-000015",
+          "CAL-000016",
+          "CAL-000017",
+          "CAL-000018",
+          "CAL-000019",
+          "CAL-000020"
+        ]
+      }
+    }
+  ],
+  "races": {
+    "filterEngine": {
+      "queries": [
+        "压力",
+        "温度",
+        "质量",
+        "长度",
+        "pH",
+        "流量",
+        "扭矩",
+        "三坐标"
+      ],
+      "fulfilled": [
+        {
+          "query": "三坐标",
+          "gen": 9,
+          "matched": 1000
+        }
+      ],
+      "staleRejections": 7,
+      "currentGen": 9,
+      "staleAborts": 7,
+      "lastQuery": "三坐标",
+      "lastExpectedMatched": 1000
+    },
+    "uiFilter": {
+      "lastQuery": "示波器",
+      "diagnostics": {
+        "selectedId": "CAL-000018",
+        "matched": 1000,
+        "scanMs": 0.8999999985098839,
+        "wallMs": 1.0999999940395355,
+        "pipelineGen": 17,
+        "pipelineStaleAborts": 14,
+        "renderedRowCount": 21
+      },
+      "expectedLastMatched": 1000,
+      "domRowCount": 21,
+      "emptyVisible": false
+    },
+    "graphFocus": {
+      "requestedLast": "CAL-004991",
+      "finalFocus": "CAL-004991",
+      "staleGraphReplies": 4,
+      "visibleNodes": 7
+    }
+  },
+  "checks": [
+    {
+      "id": "cold-no-graph-request",
+      "name": "冷开摘要不请求任何关系图资源（graph chunk/worker/relations）",
+      "pass": true,
+      "detail": "graph 请求数=0"
+    },
+    {
+      "id": "cold-no-worker",
+      "name": "冷开摘要不创建 Worker",
+      "pass": true,
+      "detail": "workers=0"
+    },
+    {
+      "id": "cold-tti",
+      "name": "摘要首次可操作时刻 < 2000ms（固定 12000 节点）",
+      "pass": true,
+      "detail": "TTI=84ms FCP=40ms"
+    },
+    {
+      "id": "cold-dataset",
+      "name": "冷开数据节点数 ≥ 10000",
+      "pass": true,
+      "detail": "count=12000"
+    },
+    {
+      "id": "cold-id-search",
+      "name": "稳定标识可直达搜索且唯一命中",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "summary-input-while-graph",
+      "name": "图形展开后摘要筛选输入仍可持续使用且不影响图形焦点",
+      "pass": true,
+      "detail": "matched=1000 expected=1000 focus=CAL-000013"
+    },
+    {
+      "id": "graph-stale-focus",
+      "name": "快速切换焦点时迟到回复不覆盖当前视图",
+      "pass": true,
+      "detail": "last=CAL-004991 final=CAL-004991 stale=4"
+    },
+    {
+      "id": "rounds-worker-reclaimed",
+      "name": "5 轮开关后 Worker 全部终止、无残留",
+      "pass": true,
+      "detail": "created=5 terminated=5 live=0"
+    },
+    {
+      "id": "overhead-fallback",
+      "name": "多轮开关后空闲后台开销回落到冷开水平（≤冷开3倍且≤100ms，无长任务）",
+      "pass": true,
+      "detail": "cold=6.69ms final=1.17ms ratio=0.17 longTasks=0"
+    },
+    {
+      "id": "graph-bytes-recorded",
+      "name": "首次展开记录到图形资源字节且关系数据为最大项",
+      "pass": true,
+      "detail": "resources=4 diskTotal=4191.0KiB"
+    },
+    {
+      "id": "identity-sameNameA",
+      "name": "同名/近似标识 CAL-000013：摘要→图形→返回→再进入 选中始终一致",
+      "pass": true,
+      "detail": "summary=CAL-000013 graph=CAL-000013 return=CAL-000013 reenter=CAL-000013"
+    },
+    {
+      "id": "identity-sameNameB",
+      "name": "同名/近似标识 CAL-000018：摘要→图形→返回→再进入 选中始终一致",
+      "pass": true,
+      "detail": "summary=CAL-000018 graph=CAL-000018 return=CAL-000018 reenter=CAL-000018"
+    },
+    {
+      "id": "same-name-distinct",
+      "name": "两个完全同名记录 A/B 分别直达且互不串选",
+      "pass": true,
+      "detail": "CAL-000013 vs CAL-000018（同名：标准铂电阻温度计 SPRT-25 校准记录）"
+    },
+    {
+      "id": "near-id-distinct",
+      "name": "近似标识 CAL-000123 / CAL-001230 直达为不同记录",
+      "pass": true,
+      "detail": "CAL-000123 -> CAL-001230"
+    },
+    {
+      "id": "state-persistence",
+      "name": "刷新后恢复筛选与选中（有效状态），选中仍是同名 B",
+      "pass": true,
+      "detail": "query=\"标准铂电阻温度计 SPRT-25 校准记录\" selected=CAL-000018"
+    },
+    {
+      "id": "invalid-hash-summary",
+      "name": "非法摘要标识被忽略并提示，不产生伪选中",
+      "pass": true,
+      "detail": "selected=null toast=\"链接中的稳定标识不存在：NOPE-999，已忽略该直达参数\""
+    },
+    {
+      "id": "invalid-hash-graph",
+      "name": "非法图形标识回退摘要且不挂载图形",
+      "pass": true,
+      "detail": "graphOpen=false mounted=false toast=\"图形链接缺少有效的稳定标识，已返回摘要\""
+    },
+    {
+      "id": "race-filter-engine",
+      "name": "筛选管线 8 路重叠：7 路旧运行作废、仅最后一路提交",
+      "pass": true,
+      "detail": "stale=7 fulfilled=1 gen=9"
+    },
+    {
+      "id": "race-ui-filter",
+      "name": "UI 快速替换 8 次筛选后视图与最后条件一致",
+      "pass": true,
+      "detail": "matched=1000 expected=1000 rows=21"
+    },
+    {
+      "id": "race-graph-focus",
+      "name": "图形快速切换焦点后最终视图 = 最后请求（旧回复被代次丢弃）",
+      "pass": true,
+      "detail": "{\"requestedLast\":\"CAL-004991\",\"finalFocus\":\"CAL-004991\",\"staleGraphReplies\":4,\"visibleNodes\":7}"
+    },
+    {
+      "id": "no-page-errors",
+      "name": "整个实测过程无未捕获页面错误",
+      "pass": true,
+      "detail": "no errors"
+    }
+  ],
+  "graphResourcesTotalCdpBytes": 4288500,
+  "graphResourcesTotalDiskBytes": 4291610,
+  "finalCounters": {
+    "workersCreated": 5,
+    "workersTerminated": 5,
+    "rafScheduled": 23,
+    "rafExecuted": 19,
+    "staleFilterRuns": 0,
+    "staleGraphReplies": 4,
+    "graphBuilds": 13,
+    "graphOpens": 5,
+    "graphCloses": 5
+  },
+  "overheadFallback": {
+    "coldIdleTaskMs": 6.69,
+    "finalIdleTaskMs": 1.17,
+    "ratio": 0.17,
+    "coldLongTasks": 0,
+    "finalLongTasks": 0
+  },
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "allPass": true
+  }
+}
