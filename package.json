@@ -1,0 +1,20 @@
+{
+  "name": "stage-layout-parser",
+  "version": "0.1.0",
+  "description": "Streaming parser for stage lighting layout manifests",
+  "main": "src/index.js",
+  "bin": {
+    "slm": "bin/slm.js"
+  },
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:memory": "SLM_BENCH=1 node --expose-gc --max-semi-space-size=2 --test test/memory.test.js",
+    "generate": "node bench/generate.js",
+    "bench": "node --expose-gc --max-semi-space-size=2 bench/bench.js",
+    "verify": "node bench/verify.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
