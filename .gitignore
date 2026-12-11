@@ -42,3 +42,5 @@ coverage/
 .idea/
 .vscode/
 *.swp
+# alignfast 编译产物 (由 build.py 生成，可用 python build.py --install 重建)
+alignfast/_lib/
