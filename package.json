@@ -1,0 +1,22 @@
+{
+  "name": "weigh-slip-importer",
+  "version": "1.0.0",
+  "description": "Streaming, split-invariant importer for weigh-slip text files",
+  "main": "src/importer.js",
+  "bin": {
+    "wslip-import": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "acceptance": "node --expose-gc acceptance/run-acceptance.js",
+    "bench:gen": "node bench/generate-large.js",
+    "bench:memory": "node --expose-gc bench/memory-run.js",
+    "fuzz": "node tools/fuzz-split.js",
+    "acceptance:full": "node --expose-gc acceptance/run-acceptance.js --full"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
