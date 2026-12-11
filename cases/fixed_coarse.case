@@ -1,0 +1,43 @@
+# FIXED benchmark input, COARSE granularity.
+# Signature sample: top half is highly permeable (k=1e-12 m^2), bottom half
+# is nearly blocked (k=1e-18 m^2, contrast 1e6). The material interface is the
+# horizontal line y = 0.25 m, which coincides with a grid face (ny=20,
+# dy=0.025). Inlet p=200000 Pa on xmin, outlet p=199000 Pa on xmax,
+# top/bottom no-flow. Water-vapor-like mu and density.
+#
+# Exact parallel-layer rates (independent of resolution):
+#   Q_easy    = (k_e/mu) * (0.25*t) * dp/Lx = 2.50e-5 m^3/s
+#   Q_barrier = (k_b/mu) * (0.25*t) * dp/Lx = 2.50e-11 m^3/s
+#   Q_total   = 2.5000025e-5 m^3/s;  interface flux = 0 exactly.
+title = "FIXED coarse: half easy / half blocked parallel layers"
+origin_x = 0.0
+origin_y = 0.0
+angle_deg = 0.0
+length_x = 1.0
+length_y = 0.5
+nx = 40
+ny = 20
+thickness = 1.0
+viscosity = 1.0e-5
+density = 0.6
+
+bc_xmin = pressure 200000.0
+bc_xmax = pressure 199000.0
+bc_ymin = wall
+bc_ymax = wall
+
+[material:easy]
+permeability = 1.0e-12
+
+[material:barrier]
+permeability = 1.0e-18
+
+default_material = easy
+
+[region:barrier_half]
+material = barrier
+type = box
+x0 = -10.0
+y0 = -10.0
+x1 = 10.0
+y1 = 0.25

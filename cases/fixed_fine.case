@@ -1,0 +1,35 @@
+# FIXED benchmark input, FINE granularity (4x cells of fixed_coarse).
+# Same physical sample and boundary conditions; nx=160, ny=80 keeps square
+# cells of 6.25 mm. Interface y=0.25 is still a grid face (j=40).
+title = "FIXED fine: half easy / half blocked parallel layers"
+origin_x = 0.0
+origin_y = 0.0
+angle_deg = 0.0
+length_x = 1.0
+length_y = 0.5
+nx = 160
+ny = 80
+thickness = 1.0
+viscosity = 1.0e-5
+density = 0.6
+
+bc_xmin = pressure 200000.0
+bc_xmax = pressure 199000.0
+bc_ymin = wall
+bc_ymax = wall
+
+[material:easy]
+permeability = 1.0e-12
+
+[material:barrier]
+permeability = 1.0e-18
+
+default_material = easy
+
+[region:barrier_half]
+material = barrier
+type = box
+x0 = -10.0
+y0 = -10.0
+x1 = 10.0
+y1 = 0.25

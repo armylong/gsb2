@@ -1,0 +1,517 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "group": "REF-A constant",
+      "name": "24x12 pressure vs analytic",
+      "ok": true,
+      "detail": "max err=2.331e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-A constant",
+      "name": "24x12 Q vs analytic",
+      "ok": true,
+      "detail": "Q rel err=4.441e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-A constant",
+      "name": "48x24 pressure vs analytic",
+      "ok": true,
+      "detail": "max err=7.327e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-A constant",
+      "name": "48x24 Q vs analytic",
+      "ok": true,
+      "detail": "Q rel err=1.443e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-A constant",
+      "name": "96x48 pressure vs analytic",
+      "ok": true,
+      "detail": "max err=1.208e-13",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-A constant",
+      "name": "96x48 Q vs analytic",
+      "ok": true,
+      "detail": "Q rel err=1.695e-13",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "24x12 pressure vs piecewise analytic",
+      "ok": true,
+      "detail": "max err=9.992e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "24x12 Q vs analytic",
+      "ok": true,
+      "detail": "Q rel err=1.110e-14",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "24x12 interface flux == outlet",
+      "ok": true,
+      "detail": "|Qif-Qout|/Qout=7.737e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "48x24 pressure vs piecewise analytic",
+      "ok": true,
+      "detail": "max err=3.830e-14",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "48x24 Q vs analytic",
+      "ok": true,
+      "detail": "Q rel err=1.828e-14",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "48x24 interface flux == outlet",
+      "ok": true,
+      "detail": "|Qif-Qout|/Qout=1.357e-14",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "96x48 pressure vs piecewise analytic",
+      "ok": true,
+      "detail": "max err=1.268e-13",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "96x48 Q vs analytic",
+      "ok": true,
+      "detail": "Q rel err=1.442e-13",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "REF-B layers",
+      "name": "96x48 interface flux == outlet",
+      "ok": true,
+      "detail": "|Qif-Qout|/Qout=1.942e-13",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse net mass imbalance <= 1e-4",
+      "ok": true,
+      "detail": "imb/Qin=2.445e-11",
+      "value": 2.444737928916293e-11,
+      "gate": 0.0001
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse pressure within BC range",
+      "ok": true,
+      "detail": "viol_rel=0.000e+00 p=[199012,199987]",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse zone [easy] inlet flow vs layered formula",
+      "ok": true,
+      "detail": "Q_zone=2.500000e-05 vs exact 2.500000e-05, rel=1.188e-11",
+      "value": 1.1884753164243101e-11,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse zone [easy] budget closure",
+      "ok": true,
+      "detail": "closure/Qin=2.445e-11",
+      "value": 2.4447213375195552e-11,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse zone [barrier] inlet flow vs layered formula",
+      "ok": true,
+      "detail": "Q_zone=2.500000e-11 vs exact 2.500000e-11, rel=1.072e-11",
+      "value": 1.0720648479599483e-11,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse zone [barrier] budget closure",
+      "ok": true,
+      "detail": "closure/Qin=3.283e-17",
+      "value": 3.28291409522915e-17,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse spurious transverse interface leakage",
+      "ok": true,
+      "detail": "|Q_interface|/Qout=3.260e-18 (exact layout: 0)",
+      "value": 3.2596224919469148e-18,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine net mass imbalance <= 1e-4",
+      "ok": true,
+      "detail": "imb/Qin=1.845e-09",
+      "value": 1.844949482644312e-09,
+      "gate": 0.0001
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine pressure within BC range",
+      "ok": true,
+      "detail": "viol_rel=0.000e+00 p=[199003,199997]",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine zone [easy] inlet flow vs layered formula",
+      "ok": true,
+      "detail": "Q_zone=2.500000e-05 vs exact 2.500000e-05, rel=9.235e-10",
+      "value": 9.234710977683904e-10,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine zone [easy] budget closure",
+      "ok": true,
+      "detail": "closure/Qin=1.845e-09",
+      "value": 1.844948781566302e-09,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine zone [barrier] inlet flow vs layered formula",
+      "ok": true,
+      "detail": "Q_zone=2.500000e-11 vs exact 2.500000e-11, rel=1.026e-09",
+      "value": 1.0263825061620558e-09,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine zone [barrier] budget closure",
+      "ok": true,
+      "detail": "closure/Qin=1.400e-15",
+      "value": 1.4002426816598893e-15,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine spurious transverse interface leakage",
+      "ok": true,
+      "detail": "|Q_interface|/Qout=5.979e-16 (exact layout: 0)",
+      "value": 5.979078976377431e-16,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 37deg: Q_out rel diff <= 1%",
+      "ok": true,
+      "detail": "Q_rel_diff=0.000e+00 (gate 0.01)",
+      "value": 0.0,
+      "gate": 0.01
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 37deg: pressure field invariant",
+      "ok": true,
+      "detail": "max|dp|/span=0.000e+00",
+      "value": 0.0,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 37deg: coords map back",
+      "ok": true,
+      "detail": "max round-trip coord error=3.511e-16 m",
+      "value": 3.510833468576701e-16,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 45deg: Q_out rel diff <= 1%",
+      "ok": true,
+      "detail": "Q_rel_diff=0.000e+00 (gate 0.01)",
+      "value": 0.0,
+      "gate": 0.01
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 45deg: pressure field invariant",
+      "ok": true,
+      "detail": "max|dp|/span=0.000e+00",
+      "value": 0.0,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 45deg: coords map back",
+      "ok": true,
+      "detail": "max round-trip coord error=2.371e-16 m",
+      "value": 2.3714374201337736e-16,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 90deg: Q_out rel diff <= 1%",
+      "ok": true,
+      "detail": "Q_rel_diff=0.000e+00 (gate 0.01)",
+      "value": 0.0,
+      "gate": 0.01
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 90deg: pressure field invariant",
+      "ok": true,
+      "detail": "max|dp|/span=0.000e+00",
+      "value": 0.0,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_coarse rotate 90deg: coords map back",
+      "ok": true,
+      "detail": "max round-trip coord error=1.665e-16 m",
+      "value": 1.6653345369377348e-16,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine rotate 37deg: Q_out rel diff <= 1%",
+      "ok": true,
+      "detail": "Q_rel_diff=0.000e+00 (gate 0.01)",
+      "value": 0.0,
+      "gate": 0.01
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine rotate 37deg: pressure field invariant",
+      "ok": true,
+      "detail": "max|dp|/span=0.000e+00",
+      "value": 0.0,
+      "gate": null
+    },
+    {
+      "group": "FIXED inputs (req 5)",
+      "name": "fixed_fine rotate 37deg: coords map back",
+      "ok": true,
+      "detail": "max round-trip coord error=4.003e-16 m",
+      "value": 4.002966042486721e-16,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect balance <= 1e-4",
+      "ok": true,
+      "detail": "imb/Qin=1.495e-09",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect pressure bounds",
+      "ok": true,
+      "detail": "viol_rel=0.000e+00",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect zone [easy] inlet flow vs layered formula",
+      "ok": true,
+      "detail": "Q_zone=2.500000e-05 vs exact 2.500000e-05, rel=9.499e-10",
+      "value": 9.499390477788516e-10,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect zone [easy] budget closure",
+      "ok": true,
+      "detail": "closure/Qin=1.495e-09",
+      "value": 1.4947709554670642e-09,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect zone [barrier] inlet flow vs layered formula",
+      "ok": true,
+      "detail": "Q_zone=2.500000e-11 vs exact 2.500000e-11, rel=9.988e-10",
+      "value": 9.988335143548421e-10,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect zone [barrier] budget closure",
+      "ok": true,
+      "detail": "closure/Qin=1.980e-15",
+      "value": 1.980105922386455e-15,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect interface leakage negligible",
+      "ok": true,
+      "detail": "|Qif|/Qout=3.107e-16",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect rotate 23deg: Q_out rel diff <= 1%",
+      "ok": true,
+      "detail": "Q_rel_diff=0.000e+00 (gate 0.01)",
+      "value": 0.0,
+      "gate": 0.01
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect rotate 23deg: pressure field invariant",
+      "ok": true,
+      "detail": "max|dp|/span=0.000e+00",
+      "value": 0.0,
+      "gate": null
+    },
+    {
+      "group": "aspect+contrast stress",
+      "name": "aspect rotate 23deg: coords map back",
+      "ok": true,
+      "detail": "max round-trip coord error=3.984e-16 m",
+      "value": 3.983825604612489e-16,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l0 C++ vs independent Python pressure",
+      "ok": true,
+      "detail": "max|dp|=4.774e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l0 C++ vs independent Python Q",
+      "ok": true,
+      "detail": "Q rel diff=3.214e-13 (Python CG iters=179, res=8.2e-14)",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l1 C++ vs independent Python pressure",
+      "ok": true,
+      "detail": "max|dp|=2.442e-14",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l1 C++ vs independent Python Q",
+      "ok": true,
+      "detail": "Q rel diff=1.981e-12 (Python CG iters=358, res=8.7e-14)",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l0 bounds",
+      "ok": true,
+      "detail": "viol_rel=0.000e+00",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l0 all crossing flux equals outlet",
+      "ok": true,
+      "detail": "||Qif|-Qout|/Qout=7.125e-15",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l1 bounds",
+      "ok": true,
+      "detail": "viol_rel=0.000e+00",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l1 all crossing flux equals outlet",
+      "ok": true,
+      "detail": "||Qif|-Qout|/Qout=9.266e-14",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l2 bounds",
+      "ok": true,
+      "detail": "viol_rel=0.000e+00",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted l2 all crossing flux equals outlet",
+      "ok": true,
+      "detail": "||Qif|-Qout|/Qout=8.930e-13",
+      "value": null,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted rotate 13deg: Q_out rel diff <= 1%",
+      "ok": true,
+      "detail": "Q_rel_diff=0.000e+00 (gate 0.01)",
+      "value": 0.0,
+      "gate": 0.01
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted rotate 13deg: pressure field invariant",
+      "ok": true,
+      "detail": "max|dp|/span=0.000e+00",
+      "value": 0.0,
+      "gate": null
+    },
+    {
+      "group": "tilted convergence + independent reference",
+      "name": "tilted rotate 13deg: coords map back",
+      "ok": true,
+      "detail": "max round-trip coord error=6.662e-16 m",
+      "value": 6.661699538672011e-16,
+      "gate": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Reference case A: homogeneous constant permeability.
+# Exact solution (unit mu, unit thickness):
+#   p(x) = p_in + (p_out - p_in) * x / Lx = 1 - x/2
+#   Q_out = k/mu * Ly * thickness / Lx * (p_in - p_out) = 0.5 m^3/s
+title = "REF-A constant coefficient, exact 1D solution"
+origin_x = 0.0
+origin_y = 0.0
+angle_deg = 0.0
+length_x = 2.0
+length_y = 1.0
+nx = 24
+ny = 12
+thickness = 1.0
+viscosity = 1.0
+density = 1.0
+
+bc_xmin = pressure 1.0
+bc_xmax = pressure 0.0
+bc_ymin = wall
+bc_ymax = wall
+
+[material:rock]
+permeability = 1.0
+
+default_material = rock

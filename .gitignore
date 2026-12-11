@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- vaporflow 运行期产物（由 run_checks.sh / vaporflow 重新生成） ----
+results/
+build-cmake/
+scripts/__pycache__/

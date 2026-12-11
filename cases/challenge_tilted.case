@@ -1,0 +1,40 @@
+# CHALLENGE: tilted material interface cutting the grid at ~20 deg.
+# A straight interface through the sample center (1, 0.5); the low-permeability
+# half contains the whole inlet side, the high-permeability half the whole
+# outlet side, so flow is genuinely 2D and crosses the oblique interface.
+# Contrast 1000 (keeps the pure-Python independent reference fast); the same
+# geometry with contrast 1e6 is covered by fixed_* and challenge_aspect.
+# Used for the refinement / independent-reference convergence study.
+title = "CHALLENGE tilted interface, 2D cross-flow, contrast 1000"
+origin_x = 0.0
+origin_y = 0.0
+angle_deg = 0.0
+length_x = 2.0
+length_y = 1.0
+nx = 40
+ny = 20
+thickness = 1.0
+viscosity = 1.0
+density = 1.0
+
+bc_xmin = pressure 1.0
+bc_xmax = pressure 0.0
+bc_ymin = wall
+bc_ymax = wall
+
+[material:high]
+permeability = 1.0
+
+[material:low]
+permeability = 1.0e-3
+
+default_material = high
+
+# Low side: -n.(x-C) >= 0 with n=(cos20,-sin20), C=(1,0.5).
+# a=-0.9396926208, b=+0.3420201433, c=+0.7686825491
+[region:low_half]
+material = low
+type = halfplane
+a = -0.9396926208
+b = 0.3420201433
+c = 0.7686825491

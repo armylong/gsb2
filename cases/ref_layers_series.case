@@ -1,0 +1,40 @@
+# Reference case B: two discontinuous layers IN SERIES along the flow.
+# Interface at x = 1.0 (aligned with a grid face at every refinement used).
+# k_left = 100 (easy), k_right = 1 (barrier), mu = 1, dp = 1.
+# Exact Darcy velocity and total flow (Ly = thickness = 1):
+#   q = dp / (L1/k1 + L2/k2) = 1 / (1/100 + 1/1) = 100/101
+#   Q_out = q * Ly * thickness = 100/101 ~ 0.9900990099
+#   p_interface = p_in - q*L1/k1 = 100/101 ~ 0.9900990099
+# The integrated flux through the material interface must equal Q_out.
+title = "REF-B layer discontinuity in series, exact piecewise-linear solution"
+origin_x = 0.0
+origin_y = 0.0
+angle_deg = 0.0
+length_x = 2.0
+length_y = 1.0
+nx = 24
+ny = 12
+thickness = 1.0
+viscosity = 1.0
+density = 1.0
+
+bc_xmin = pressure 1.0
+bc_xmax = pressure 0.0
+bc_ymin = wall
+bc_ymax = wall
+
+[material:easy]
+permeability = 100.0
+
+[material:barrier]
+permeability = 1.0
+
+default_material = easy
+
+[region:right_barrier]
+material = barrier
+type = box
+x0 = 1.0
+y0 = -10.0
+x1 = 10.0
+y1 = 10.0
