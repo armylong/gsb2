@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>乐团签到 · 排座图加载阻塞实验</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>云雀厅 · 入场签到</h1>
+      <p class="venue-note" id="venue-note">正在读取场地信息…</p>
+    </header>
+
+    <main class="columns">
+      <section class="checkin" aria-labelledby="checkin-title">
+        <h2 id="checkin-title">按座位号签到</h2>
+        <p class="hint">
+          示例：<code>S12-08-21</code>，也可省略前缀写作 <code>12-08-21</code>（默认正厅）。
+        </p>
+        <form id="checkin-form" autocomplete="off">
+          <label class="sr-only" for="seat-input">座位号</label>
+          <input
+            id="seat-input"
+            name="seat"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="S12-08-21"
+            autofocus
+          />
+          <div class="form-actions">
+            <button type="submit" id="checkin-btn">签到</button>
+            <button type="button" id="undo-btn">撤销</button>
+          </div>
+        </form>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+        <div class="records-head">
+          <h2>签到记录</h2>
+          <span class="count" id="checked-count">已签到 0 人</span>
+        </div>
+        <ol class="records" id="records"></ol>
+        <p class="empty-records" id="empty-records">还没有记录。</p>
+      </section>
+
+      <section class="map-side" aria-labelledby="map-title">
+        <div class="map-head">
+          <h2 id="map-title">排座图</h2>
+          <div class="map-tools">
+            <button type="button" id="open-map" class="primary">打开排座图</button>
+            <button type="button" id="close-map" hidden>收起</button>
+          </div>
+        </div>
+        <p class="map-note" id="map-note">
+          排座图的代码与座位数据只会在点击“打开排座图”后才请求；签到输入不依赖它。
+        </p>
+
+        <div class="map-panel" id="map-panel" hidden>
+          <div class="map-toolbar">
+            <button type="button" id="zoom-in" title="放大">＋</button>
+            <button type="button" id="zoom-out" title="缩小">－</button>
+            <button type="button" id="zoom-reset" title="复位">复位</button>
+            <span class="map-status" id="map-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="map-root" id="map-root" aria-label="可缩放排座图"></div>
+          <div class="map-tip" id="map-tip" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

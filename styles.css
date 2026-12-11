@@ -1,0 +1,367 @@
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --ink: #1d2333;
+  --muted: #5b6376;
+  --line: #d8dce7;
+  --accent: #3f6fd8;
+  --ok: #2e9e5b;
+  --warn: #b4692a;
+  --err: #bb3a3a;
+  --seat: #dfe8fb;
+  --seat-line: #c3d0ea;
+  --seat-checked: #2e9e5b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.topbar {
+  padding: 18px 24px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.topbar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.venue-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.6fr);
+  gap: 20px;
+  padding: 20px 24px 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkin,
+.map-side {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.checkin h2,
+.map-side h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hint code {
+  background: #eef1f8;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+
+#checkin-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+#seat-input {
+  flex: 1 1 210px;
+  min-width: 0;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcff;
+  color: var(--ink);
+}
+
+#seat-input:focus {
+  outline: 2px solid rgba(63, 111, 216, 0.35);
+  border-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.form-status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-status.ok {
+  color: var(--ok);
+}
+
+.form-status.err {
+  color: var(--err);
+}
+
+.records-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.records-head h2 {
+  margin: 0;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.records {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 46vh;
+  overflow: auto;
+}
+
+.records li {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 4px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.records li .seq {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.records li .code {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.records li .meta {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.records li.undo .code {
+  color: var(--warn);
+}
+
+.records li.failed .code {
+  color: var(--err);
+  font-weight: 400;
+}
+
+.empty-records {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.map-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.map-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.map-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fbfcff;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.map-toolbar button {
+  padding: 6px 12px;
+  min-width: 40px;
+  line-height: 1;
+}
+
+.map-status {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-root {
+  position: relative;
+  height: 68vh;
+  min-height: 380px;
+  background: #fbfcff;
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+  /* Keep the huge seat SVG from participating in document-wide style
+     recalculation (e.g. when the check-in input changes): its layout/style/
+     paint are self-contained. Without this, each keystroke while the map
+     fills forces style work over 64k seat nodes. */
+  contain: layout style paint;
+}
+
+.map-root.dragging {
+  cursor: grabbing;
+}
+
+.map-root svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.seat polygon,
+.seat rect {
+  fill: var(--seat);
+  stroke: var(--seat-line);
+  stroke-width: 0.35;
+}
+
+.seat text {
+  fill: #4a5568;
+  pointer-events: none;
+}
+
+.seat.checked rect {
+  fill: var(--seat-checked);
+  stroke: #1f7a44;
+}
+
+.seat.checked text {
+  fill: #eafff0;
+}
+
+.seat.hover rect {
+  fill: #ffe3a3;
+  stroke: #a67514;
+}
+
+.section-outline {
+  fill: none;
+  stroke: rgba(99, 112, 140, 0.35);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 4;
+}
+
+.map-placeholder,
+.map-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+.map-tip {
+  position: absolute;
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(29, 35, 51, 0.92);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}

@@ -20,6 +20,11 @@ data.json
 *.sqlite3
 tmp/
 
+# ---- 本场景运行期产物 ----
+# 基准结果与临时 Chrome 配置目录；结果可由 `./bench/run.sh` 重新生成。
+bench/results/
+bench/.chrome-profile/
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/

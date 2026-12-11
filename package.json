@@ -1,0 +1,16 @@
+{
+  "name": "seat-checkin-map-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local lab for measuring check-in input latency while a large interactive seating chart loads",
+  "scripts": {
+    "start": "node server.mjs",
+    "fixture": "node tools/generate-fixture.mjs",
+    "bench": "node bench/measure.mjs",
+    "bench:headed": "node bench/measure.mjs --headed"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

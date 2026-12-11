@@ -1,0 +1,59 @@
+{
+  "name": "虚构环形剧场 · 云雀厅",
+  "viewBox": [
+    5137,
+    2243
+  ],
+  "seatSize": {
+    "w": 2.4,
+    "h": 3.1
+  },
+  "totalSeats": 64188,
+  "tiers": [
+    {
+      "index": 0,
+      "key": "stalls",
+      "name": "正厅",
+      "prefix": "S",
+      "sections": 24,
+      "rows": 32,
+      "seatsPerRow": 33,
+      "color": "#3f6fd8",
+      "seatColor": "#dfe8fb",
+      "radius0": 1150,
+      "rowGap": 20,
+      "arcStartDeg": 38,
+      "arcEndDeg": 142
+    },
+    {
+      "index": 1,
+      "key": "circle",
+      "name": "楼座",
+      "prefix": "C",
+      "sections": 21,
+      "rows": 26,
+      "seatsPerRow": 35,
+      "color": "#8a5cd8",
+      "seatColor": "#eee6fb",
+      "radius0": 1900,
+      "rowGap": 20,
+      "arcStartDeg": 33,
+      "arcEndDeg": 147
+    },
+    {
+      "index": 2,
+      "key": "balcony",
+      "name": "顶层",
+      "prefix": "B",
+      "sections": 23,
+      "rows": 22,
+      "seatsPerRow": 39,
+      "color": "#c47a2c",
+      "seatColor": "#fbefdf",
+      "radius0": 2500,
+      "rowGap": 18,
+      "arcStartDeg": 28,
+      "arcEndDeg": 152
+    }
+  ]
+}
