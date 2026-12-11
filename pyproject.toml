@@ -1,0 +1,10 @@
+[project]
+name = "fanlife"
+version = "0.1.0"
+description = "Left-truncated, right-censored competing-risks life table for fan batches"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[tool.pytest.ini_options]
+markers = ["memory: large-input checks (run with -m memory)"]
+addopts = "-m 'not memory'"

@@ -1,0 +1,112 @@
+{
+  "conventions": {
+    "time": "discrete ticks; tick t denotes the interval [t, t+1) in time_unit",
+    "at_risk": "y(t) = #{unit : entry <= t <= exit}; entries at t are present, exits at t leave after t",
+    "ties": "all records sharing one tick are aggregated before estimation; same-tick entry, failure, censoring and transfer follow this single rule regardless of row order",
+    "estimator": "left-truncated Kaplan-Meier (all causes) and Aalen-Johansen cause-specific cumulative incidence",
+    "censoring": "end of follow-up is right censoring; transfers are right censoring unless transfer_as_event=True",
+    "identity": "S(t) + sum_k CIF_k(t) = 1 wherever y(t) > 0",
+    "unknown_policy": "times outside the observed support are null with an explicit status, never 0",
+    "axis": "times are mapped to ticks by a fixed increasing affine map, so a unit change or a global date shift only relabels the axis"
+  },
+  "time_unit": "days",
+  "n_units": 80,
+  "causes": [
+    "bearing",
+    "motor",
+    "transfer"
+  ],
+  "transfer_as_event": true,
+  "common_support": [
+    [
+      280.0,
+      817.0
+    ]
+  ],
+  "batches": [
+    {
+      "name": "old",
+      "n_units": 40,
+      "failures": {
+        "bearing": 7,
+        "motor": 4,
+        "transfer": 0
+      },
+      "censored": 29,
+      "transferred": 0,
+      "follow_up": {
+        "entry": [
+          0.0,
+          0.0
+        ],
+        "exit": [
+          125.0,
+          1199.0
+        ]
+      },
+      "support": [
+        [
+          0.0,
+          1199.0
+        ]
+      ],
+      "at_times": [
+        {
+          "time": 730.0,
+          "status": "identified",
+          "at_risk": 21,
+          "survival": 0.7780102040816328,
+          "cif": {
+            "bearing": 0.11505102040816327,
+            "motor": 0.10693877551020409,
+            "transfer": 0.0
+          },
+          "probability_total": 1.0000000000000002,
+          "comparable": true
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "n_units": 40,
+      "failures": {
+        "bearing": 15,
+        "motor": 13,
+        "transfer": 9
+      },
+      "censored": 3,
+      "transferred": 0,
+      "follow_up": {
+        "entry": [
+          280.0,
+          330.0
+        ],
+        "exit": [
+          356.0,
+          817.0
+        ]
+      },
+      "support": [
+        [
+          280.0,
+          817.0
+        ]
+      ],
+      "at_times": [
+        {
+          "time": 730.0,
+          "status": "identified",
+          "at_risk": 8,
+          "survival": 0.22814814814814818,
+          "cif": {
+            "bearing": 0.3385185185185185,
+            "motor": 0.25462962962962965,
+            "transfer": 0.17870370370370373
+          },
+          "probability_total": 1.0,
+          "comparable": true
+        }
+      ]
+    }
+  ]
+}
