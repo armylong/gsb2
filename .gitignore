@@ -21,6 +21,14 @@ data.json
 tmp/
 
 # ---- 依赖与构建产物 ----
+*.o
+*.a
+*.dSYM/
+linebook
+tools/lbmk
+tests/lb_test
+tests/lb_contract
+tests/lb_memory
 node_modules/
 __pycache__/
 *.pyc
