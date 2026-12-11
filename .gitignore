@@ -37,6 +37,11 @@ coverage/
 .coverage
 .pytest_cache/
 
+# ---- toolscan C++ 原生库（tools/build_native.py 生成；首次 import 缺库时自动构建）----
+toolscan/native/*.dylib
+toolscan/native/*.so
+toolscan/native/*.dSYM/
+
 # ---- 系统与IDE ----
 .DS_Store
 .idea/
