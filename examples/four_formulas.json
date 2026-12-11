@@ -1,0 +1,45 @@
+{
+  "period": {"slots": 2000, "slot_seconds": 3600},
+  "formulas": [
+    {
+      "name": "A",
+      "intensity_unit": "W/m2",
+      "threshold_unit": "MJ/m2",
+      "intensity": [
+        {"value": 100.0, "weight": 0.97},
+        {"value": 700.0, "weight": 0.03}
+      ],
+      "thresholds": [855.0, 858.0, 861.0, 864.0, 867.0, 870.0, 873.0, 876.0, 879.0, 882.0]
+    },
+    {
+      "name": "B",
+      "intensity_unit": "W/m2",
+      "threshold_unit": "MJ/m2",
+      "intensity": [
+        {"value": 100.0, "weight": 0.97},
+        {"value": 700.0, "weight": 0.03}
+      ],
+      "thresholds": [872.0, 875.0, 878.0, 881.0, 884.0, 887.0, 890.0, 893.0, 896.0, 899.0]
+    },
+    {
+      "name": "C",
+      "intensity_unit": "W/m2",
+      "threshold_unit": "MJ/m2",
+      "intensity": [
+        {"value": 100.0, "weight": 0.97},
+        {"value": 700.0, "weight": 0.03}
+      ],
+      "thresholds": [889.0, 892.0, 895.0, 898.0, 901.0, 904.0, 907.0, 910.0, 913.0, 916.0]
+    },
+    {
+      "name": "D",
+      "intensity_unit": "W/m2",
+      "threshold_unit": "MJ/m2",
+      "intensity": [
+        {"value": 100.0, "weight": 0.97},
+        {"value": 700.0, "weight": 0.03}
+      ],
+      "thresholds": [906.0, 909.0, 912.0, 915.0, 918.0, 921.0, 924.0, 927.0, 930.0, 933.0]
+    }
+  ]
+}
