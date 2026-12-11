@@ -1,0 +1,31 @@
+{
+  "name": "inspection-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "设备巡检本地工作台：站点清单、当前读数、值班记录与按需加载的历史趋势",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "serve": "tsx server/index.ts",
+    "test": "npm run build && playwright test",
+    "perf": "npm run build && node scripts/perf.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/express": "^4.17.23",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vite": "^8.4.2"
+  }
+}
