@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "elapsed_seconds": 0.4641,
+  "wall_seconds": 0.4648,
+  "time_limit_seconds": 12.0,
+  "time_pass": true,
+  "peak_rss_mib": 124.5,
+  "memory_limit_mib": 256.0,
+  "memory_pass": true,
+  "marks": 7200,
+  "correctness_pass": true,
+  "mismatch_count": 0,
+  "mismatches_first_20": [],
+  "coverage": {
+    "total": 7200,
+    "tags": {
+      "clean": 4993,
+      "lost": 464,
+      "duplicate": 861,
+      "occluded": 522,
+      "edge_left": 96,
+      "edge_right": 96,
+      "edge_top": 84,
+      "edge_bottom": 84
+    },
+    "expected_statuses": {
+      "unique": 5875,
+      "no_valid": 464,
+      "ambiguous": 861
+    },
+    "marks_with_reduced_visible": 882,
+    "ambiguous_count": 861,
+    "no_valid_count": 464,
+    "ambiguous_examples": [
+      [
+        "R1",
+        0,
+        13,
+        [
+          [
+            -7,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        14,
+        [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        15,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        33,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        37,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        39,
+        [
+          [
+            -4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        45,
+        [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        60,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ]
+    ],
+    "no_valid_examples": [
+      [
+        "R1",
+        0,
+        3
+      ],
+      [
+        "R1",
+        0,
+        7
+      ],
+      [
+        "R1",
+        0,
+        47
+      ],
+      [
+        "R1",
+        0,
+        49
+      ],
+      [
+        "R1",
+        0,
+        53
+      ],
+      [
+        "R1",
+        0,
+        101
+      ],
+      [
+        "R1",
+        0,
+        107
+      ],
+      [
+        "R1",
+        0,
+        118
+      ]
+    ]
+  },
+  "threads": "default",
+  "outputs": {
+    "jsonl": "/Users/zhangzelong/works/gsb2/tasks/49447/repo/reports/scale/scale_report.jsonl",
+    "candidates_csv": "/Users/zhangzelong/works/gsb2/tasks/49447/repo/reports/scale/scale_candidates.csv",
+    "marks_csv": "/Users/zhangzelong/works/gsb2/tasks/49447/repo/reports/scale/scale_marks.csv",
+    "summary": "/Users/zhangzelong/works/gsb2/tasks/49447/repo/reports/scale/scale_summary.json"
+  }
+}

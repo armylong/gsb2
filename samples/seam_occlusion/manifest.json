@@ -1,0 +1,107 @@
+{
+  "dataset": "sample",
+  "case": "seam_occlusion",
+  "title": "接缝与漏拍遮罩：失效像素不算浅色；全遮时单独报无有效位置",
+  "proof_w": 64,
+  "proof_h": 64,
+  "rolls": [
+    {
+      "roll_id": "S-SEAM",
+      "threshold": 128,
+      "width": 320,
+      "height": 220,
+      "orientation": "ltr",
+      "failure_records": [
+        {
+          "type": "rect_failure",
+          "x0": 112,
+          "y0": 28,
+          "x1": 124,
+          "y1": 96
+        },
+        {
+          "type": "rect_failure",
+          "x0": 174,
+          "y0": 70,
+          "x1": 250,
+          "y1": 82
+        },
+        {
+          "type": "rect_failure",
+          "x0": 48,
+          "y0": 142,
+          "x1": 136,
+          "y1": 222
+        }
+      ],
+      "plates": [
+        {
+          "plate": 0,
+          "image": "plate0_image.u8",
+          "invalid": "plate0_invalid.u8",
+          "proofs": "proofs_plate0.u8",
+          "marks": [
+            {
+              "mark_id": 1,
+              "x": 60,
+              "y": 30,
+              "radius": 8,
+              "tag": "seam_partial",
+              "note": "竖向接缝遮掉约 12/64 列，剩余像素全对上",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2483,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 0,
+                    "dy": 0,
+                    "valid": 2028,
+                    "matches": 2028,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 2,
+              "x": 180,
+              "y": 30,
+              "radius": 8,
+              "tag": "missed_strip_partial",
+              "note": "横向漏拍条带遮掉约 12/64 行",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2467,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 0,
+                    "dy": 0,
+                    "valid": 1994,
+                    "matches": 1994,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 3,
+              "x": 60,
+              "y": 150,
+              "radius": 2,
+              "tag": "fully_occluded",
+              "note": "整窗失效，任何候选有效像素都不足 3/4",
+              "expected": {
+                "status": "no_valid",
+                "total_checked": 2462,
+                "valid_candidate_count": 0,
+                "best": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

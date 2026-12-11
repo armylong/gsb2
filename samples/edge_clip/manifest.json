@@ -1,0 +1,93 @@
+{
+  "dataset": "sample",
+  "case": "edge_clip",
+  "title": "贴边截断：图边外像素既不核对也不当浅色",
+  "proof_w": 64,
+  "proof_h": 64,
+  "rolls": [
+    {
+      "roll_id": "S-EDGE",
+      "threshold": 128,
+      "width": 256,
+      "height": 160,
+      "orientation": "ltr",
+      "failure_records": [],
+      "plates": [
+        {
+          "plate": 0,
+          "image": "plate0_image.u8",
+          "invalid": "plate0_invalid.u8",
+          "proofs": "proofs_plate0.u8",
+          "marks": [
+            {
+              "mark_id": 1,
+              "x": 0,
+              "y": 30,
+              "radius": 8,
+              "tag": "edge_left_clip",
+              "note": "左边 6 列超出图边，越界像素不计有效",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2445,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": -6,
+                    "dy": 0,
+                    "valid": 2222,
+                    "matches": 2222,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 2,
+              "x": 60,
+              "y": 0,
+              "radius": 8,
+              "tag": "edge_top_clip",
+              "note": "上边 5 行超出图边",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2498,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 0,
+                    "dy": -5,
+                    "valid": 2311,
+                    "matches": 2311,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 3,
+              "x": 192,
+              "y": 80,
+              "radius": 8,
+              "tag": "edge_right_clip",
+              "note": "右边 5 列超出图边",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2476,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 6,
+                    "dy": 0,
+                    "valid": 2228,
+                    "matches": 2228,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

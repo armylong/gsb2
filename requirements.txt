@@ -1,0 +1,4 @@
+# Python 侧只依赖 numpy（用于数组与独立参考/数据生成）；
+# C++ 核心通过 ctypes 调用编译产物，不需要 pybind11/cmake。
+# 实测环境：Python 3.12 + numpy 2.5（numpy>=1.24 即可）。
+numpy>=1.24

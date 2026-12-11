@@ -1,0 +1,100 @@
+{
+  "dataset": "sample",
+  "case": "flip_roll/canonical",
+  "title": "翻卷核对：纸面正向读入",
+  "proof_w": 64,
+  "proof_h": 64,
+  "rolls": [
+    {
+      "roll_id": "S-FLIP",
+      "threshold": 128,
+      "width": 360,
+      "height": 220,
+      "orientation": "ltr",
+      "failure_records": [],
+      "plates": [
+        {
+          "plate": 0,
+          "image": "plate0_image.u8",
+          "invalid": "plate0_invalid.u8",
+          "proofs": "proofs_plate0.u8",
+          "marks": [
+            {
+              "mark_id": 1,
+              "x": 70,
+              "y": 40,
+              "radius": 8,
+              "tag": "flip_clean",
+              "note": "镜像后偏移应变为 (-3,+2)",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2449,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 3,
+                    "dy": -2,
+                    "valid": 2449,
+                    "matches": 2449,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 2,
+              "x": 170,
+              "y": 70,
+              "radius": 8,
+              "tag": "flip_ghost",
+              "note": "镜像后并列对应为 (0,0)/(-8,0)",
+              "expected": {
+                "status": "ambiguous",
+                "total_checked": 2048,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 0,
+                    "dy": 0,
+                    "valid": 2048,
+                    "matches": 2048,
+                    "ratio": 1.0
+                  },
+                  {
+                    "dx": 8,
+                    "dy": 0,
+                    "valid": 2048,
+                    "matches": 2048,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 3,
+              "x": 70,
+              "y": 150,
+              "radius": 8,
+              "tag": "flip_seam",
+              "note": "镜像后统计不变、偏移取反",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2486,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 0,
+                    "dy": 0,
+                    "valid": 2025,
+                    "matches": 2025,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

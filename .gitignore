@@ -42,3 +42,13 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本项目：大规模合成样片（tools/make_scale.py 确定性生成，约 226MB）----
+data/scale/
+
+# ---- 本项目：核验/基准运行日志（JSON/CSV 报告保留）----
+reports/*.log
+reports/bench_time_*.txt
+
+# ----  sanitizer 临时产物 ----
+build/*_asan

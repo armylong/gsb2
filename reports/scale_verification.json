@@ -1,0 +1,194 @@
+{
+  "ok": true,
+  "full_marks": 7200,
+  "full_mismatches": 0,
+  "subset_marks_checked_against_numpy": 96,
+  "subset_rtl_marks": 24,
+  "subset_mismatches": 0,
+  "coverage": {
+    "total": 7200,
+    "tags": {
+      "clean": 4993,
+      "lost": 464,
+      "duplicate": 861,
+      "occluded": 522,
+      "edge_left": 96,
+      "edge_right": 96,
+      "edge_top": 84,
+      "edge_bottom": 84
+    },
+    "expected_statuses": {
+      "unique": 5875,
+      "no_valid": 464,
+      "ambiguous": 861
+    },
+    "marks_with_reduced_visible": 882,
+    "ambiguous_count": 861,
+    "no_valid_count": 464,
+    "ambiguous_examples": [
+      [
+        "R1",
+        0,
+        13,
+        [
+          [
+            -7,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        14,
+        [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        15,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        33,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        37,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        39,
+        [
+          [
+            -4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        45,
+        [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      ],
+      [
+        "R1",
+        0,
+        60,
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ]
+    ],
+    "no_valid_examples": [
+      [
+        "R1",
+        0,
+        3
+      ],
+      [
+        "R1",
+        0,
+        7
+      ],
+      [
+        "R1",
+        0,
+        47
+      ],
+      [
+        "R1",
+        0,
+        49
+      ],
+      [
+        "R1",
+        0,
+        53
+      ],
+      [
+        "R1",
+        0,
+        101
+      ],
+      [
+        "R1",
+        0,
+        107
+      ],
+      [
+        "R1",
+        0,
+        118
+      ]
+    ]
+  },
+  "problems_first_30": []
+}

@@ -1,0 +1,78 @@
+{
+  "dataset": "sample",
+  "case": "ghost_side_by_side",
+  "title": "重影并列：搜索范围内两个同样好的重复印记",
+  "proof_w": 64,
+  "proof_h": 64,
+  "rolls": [
+    {
+      "roll_id": "S-GHOST",
+      "threshold": 128,
+      "width": 320,
+      "height": 160,
+      "orientation": "ltr",
+      "failure_records": [],
+      "plates": [
+        {
+          "plate": 0,
+          "image": "plate0_image.u8",
+          "invalid": "plate0_invalid.u8",
+          "proofs": "proofs_plate0.u8",
+          "marks": [
+            {
+              "mark_id": 1,
+              "x": 96,
+              "y": 48,
+              "radius": 8,
+              "tag": "ghost_duplicate",
+              "note": "两份相同条带印记平移 8px 并列；期望两个最佳位置 (0,0)/(8,0)",
+              "expected": {
+                "status": "ambiguous",
+                "total_checked": 2048,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 0,
+                    "dy": 0,
+                    "valid": 2048,
+                    "matches": 2048,
+                    "ratio": 1.0
+                  },
+                  {
+                    "dx": 8,
+                    "dy": 0,
+                    "valid": 2048,
+                    "matches": 2048,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "mark_id": 2,
+              "x": 210,
+              "y": 48,
+              "radius": 8,
+              "tag": "clean_control",
+              "note": "无重复的干净对照，期望唯一 (2,-3)",
+              "expected": {
+                "status": "unique",
+                "total_checked": 2447,
+                "valid_candidate_count": 289,
+                "best": [
+                  {
+                    "dx": 2,
+                    "dy": -3,
+                    "valid": 2447,
+                    "matches": 2447,
+                    "ratio": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

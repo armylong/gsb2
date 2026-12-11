@@ -1,0 +1,32 @@
+{
+  "dataset": "samples",
+  "description": "套准核对小样：重影并列/贴边截断/接缝遮挡/翻卷",
+  "cases": [
+    {
+      "dir": "ghost_side_by_side",
+      "manifest": "ghost_side_by_side/manifest.json",
+      "scenario": "重影并列，两个并列最佳候选"
+    },
+    {
+      "dir": "edge_clip",
+      "manifest": "edge_clip/manifest.json",
+      "scenario": "左/上/右贴边截断，越界像素不算有效"
+    },
+    {
+      "dir": "seam_occlusion",
+      "manifest": "seam_occlusion/manifest.json",
+      "scenario": "接缝/漏拍局部遮挡 + 整遮无有效位置"
+    },
+    {
+      "dir": "flip_roll/canonical",
+      "manifest": "flip_roll/canonical/manifest.json",
+      "scenario": "翻卷正向读入"
+    },
+    {
+      "dir": "flip_roll/mirrored",
+      "manifest": "flip_roll/mirrored/manifest.json",
+      "scenario": "翻卷反向读入，候选镜像后与正向完全对应"
+    }
+  ],
+  "verify": "python3 tools/verify_samples.py"
+}

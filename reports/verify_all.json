@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "name": "samples",
+      "script": "verify_samples.py",
+      "ok": true,
+      "seconds": 0.18,
+      "returncode": 0
+    },
+    {
+      "name": "scale",
+      "script": "verify_scale.py",
+      "ok": true,
+      "seconds": 1.58,
+      "returncode": 0
+    },
+    {
+      "name": "order",
+      "script": "verify_order.py",
+      "ok": true,
+      "seconds": 7.92,
+      "returncode": 0
+    },
+    {
+      "name": "benchmark",
+      "script": "run_benchmark.py",
+      "ok": true,
+      "seconds": 0.62,
+      "returncode": 0
+    }
+  ]
+}
