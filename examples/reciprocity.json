@@ -1,0 +1,27 @@
+{
+  "name": "maxwell_betti_swap_equal_regions",
+  "geometry": { "width": 1.0, "height": 1.0 },
+  "mesh": { "nx": 48, "ny": 48 },
+  "materials": {
+    "steel_like": { "E": 2.1e11, "nu": 0.3, "h": 0.01 }
+  },
+  "boundary": [
+    { "edge": "bottom", "u0": 0.0, "u1": 1.0, "type": "simple" },
+    { "edge": "top",    "u0": 0.0, "u1": 1.0, "type": "simple" },
+    { "edge": "left",   "u0": 0.0, "u1": 1.0, "type": "simple" },
+    { "edge": "right",  "u0": 0.0, "u1": 1.0, "type": "simple" }
+  ],
+  "reciprocity": {
+    "total_force": 1000.0,
+    "tolerance": 0.001,
+    "output_json": "reciprocity.json",
+    "region_a": {
+      "shape": "rectangle",
+      "x0": 0.10, "y0": 0.30, "x1": 0.45, "y1": 0.70
+    },
+    "region_b": {
+      "shape": "rectangle",
+      "x0": 0.55, "y0": 0.30, "x1": 0.90, "y1": 0.70
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "free_free_unbalanced_point_load",
+  "geometry": { "width": 1.0, "height": 1.0 },
+  "mesh": { "nx": 32, "ny": 32 },
+  "materials": {
+    "isotropic": { "E": 2.1e11, "nu": 0.3, "h": 0.01 }
+  },
+  "boundary": [],
+  "loads": [
+    { "id": "single_point", "type": "point", "x": 0.5, "y": 0.5, "force": 100.0 }
+  ],
+  "output": {
+    "directory": "output/free_free_unbalanced",
+    "grid": { "nx": 33, "ny": 33 },
+    "summary_json": "summary.json",
+    "interface_check": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "free_free_self_equilibrated_couple_field",
+  "geometry": { "width": 1.0, "height": 1.0 },
+  "mesh": { "nx": 64, "ny": 64 },
+  "materials": {
+    "isotropic": { "E": 2.1e11, "nu": 0.3, "h": 0.01 }
+  },
+  "boundary": [],
+  "loads": [
+    {
+      "id": "self_equilibrated_cosine",
+      "type": "cosine_x",
+      "amplitude": 1000.0,
+      "waves": 2.0
+    }
+  ],
+  "output": {
+    "directory": "output/free_free_balanced",
+    "grid": { "nx": 129, "ny": 129 },
+    "deflection_csv": "deflection.csv",
+    "reactions_csv": "reactions.csv",
+    "summary_json": "summary.json",
+    "interface_check": false,
+    "write_slopes": true
+  }
+}

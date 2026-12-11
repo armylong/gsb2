@@ -28,6 +28,7 @@ __pycache__/
 venv/
 dist/
 build/
+build-*/
 target/
 bin/
 *.exe
@@ -42,3 +43,9 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本项目求解产物 ----
+output/
+plate_output/
+examples/results/
+*.csv.tmp

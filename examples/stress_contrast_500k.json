@@ -1,0 +1,59 @@
+{
+  "name": "stress_contrast_1000_500k_output",
+  "geometry": { "width": 2.0, "height": 1.0, "origin": [0.0, 0.0] },
+  "mesh": { "nx": 160, "ny": 80 },
+  "materials": {
+    "soft": {
+      "E": 1.0e9,
+      "nu": 0.30,
+      "h": 0.010,
+      "angle_deg": 0.0
+    },
+    "stiff": {
+      "E": 1.0e12,
+      "nu": 0.30,
+      "h": 0.010,
+      "angle_deg": 0.0
+    }
+  },
+  "seam": {
+    "points": [[0.80, 0.0], [1.20, 1.0]],
+    "material_left": "soft",
+    "material_right": "stiff"
+  },
+  "boundary": [
+    { "edge": "left",   "u0": 0.00, "u1": 1.00, "type": "clamped" },
+    { "edge": "bottom", "u0": 0.00, "u1": 0.65, "type": "simple" },
+    { "edge": "bottom", "u0": 0.65, "u1": 1.00, "type": "free" },
+    { "edge": "right",  "u0": 0.00, "u1": 0.70, "type": "clamped" },
+    { "edge": "right",  "u0": 0.70, "u1": 1.00, "type": "free" },
+    { "edge": "top",    "u0": 0.00, "u1": 0.10, "type": "free" },
+    { "edge": "top",    "u0": 0.10, "u1": 0.90, "type": "simple" },
+    { "edge": "top",    "u0": 0.90, "u1": 1.00, "type": "free" }
+  ],
+  "loads": [
+    {
+      "id": "soft_side_patch",
+      "type": "uniform",
+      "pressure": 20000.0,
+      "region": { "shape": "rectangle", "x0": 0.20, "y0": 0.20, "x1": 0.55, "y1": 0.45 }
+    },
+    {
+      "id": "stiff_side_patch",
+      "type": "uniform",
+      "pressure": 20000.0,
+      "region": { "shape": "rectangle", "x0": 1.45, "y0": 0.55, "x1": 1.80, "y1": 0.80 }
+    }
+  ],
+  "output": {
+    "directory": "output/stress_500k",
+    "grid": { "nx": 1000, "ny": 500 },
+    "deflection_csv": "deflection_500k.csv",
+    "reactions_csv": "reactions.csv",
+    "interface_probes_csv": "interface_probes.csv",
+    "summary_json": "summary.json",
+    "write_slopes": true,
+    "interface_check": true,
+    "interface_samples": 201
+  }
+}

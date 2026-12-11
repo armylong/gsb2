@@ -1,0 +1,36 @@
+{
+  "name": "navier_simply_supported_sinusoidal",
+  "geometry": { "width": 1.0, "height": 1.0, "origin": [0.0, 0.0] },
+  "mesh": { "nx": 32, "ny": 32 },
+  "materials": {
+    "isotropic": {
+      "E": 1.0,
+      "nu": 0.3,
+      "h": 0.01
+    }
+  },
+  "boundary": [
+    { "edge": "bottom", "u0": 0.0, "u1": 1.0, "type": "simple" },
+    { "edge": "top",    "u0": 0.0, "u1": 1.0, "type": "simple" },
+    { "edge": "left",   "u0": 0.0, "u1": 1.0, "type": "simple" },
+    { "edge": "right",  "u0": 0.0, "u1": 1.0, "type": "simple" }
+  ],
+  "loads": [
+    {
+      "id": "smooth_one_peak",
+      "type": "sinusoidal",
+      "amplitude": 1.0,
+      "wave_x": 1.0,
+      "wave_y": 1.0
+    }
+  ],
+  "output": {
+    "directory": "/tmp/plate-check/navier",
+    "grid": { "nx": 65, "ny": 65 },
+    "deflection_csv": "deflection.csv",
+    "reactions_csv": "reactions.csv",
+    "summary_json": "summary.json",
+    "interface_check": false,
+    "write_slopes": true
+  }
+}
