@@ -1,0 +1,29 @@
+=== RUN   TestBigPackageMemoryBudget
+    big_mem_test.go:128: RSS gen 81M cells                peak=  4.83 MiB exit=0
+    big_mem_test.go:132: big package size = 77.4 MiB
+    big_mem_test.go:135: RSS list 81M                     peak=  5.20 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.62 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.70 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.73 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.83 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.91 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.91 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.95 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.95 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.83 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.62 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.77 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.80 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.91 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.91 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  5.95 MiB exit=0
+    big_mem_test.go:174: RSS extract region               peak=  6.02 MiB exit=0
+    big_mem_test.go:194: RSS verify+rewrite 81M           peak=  9.47 MiB exit=0
+    big_mem_test.go:232: RSS export final 81M -> /dev/null peak= 10.34 MiB exit=0
+    big_mem_test.go:236: RSS batch scan dir               peak=  5.45 MiB exit=0
+    big_mem_test.go:254: library process self RSS before repeated extracts = 46.36 MiB
+    big_mem_test.go:271: library process self peak RSS after 10 repeated extracts = 47.33 MiB
+    big_mem_test.go:278: PASS: 81,000,000-cell package; all measured child peaks <= 80 MiB
+--- PASS: TestBigPackageMemoryBudget (14.44s)
+PASS
+ok  	mosaic/internal/mosaic	14.559s

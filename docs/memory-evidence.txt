@@ -1,0 +1,66 @@
+# /usr/bin/time -l 独立测量 (Darwin, peak memory footprint 单位为字节)
+# 时间: 2026-12-12T00:35:10Z
+
+## verify --rewrite (完整读写校对)
+        2.16 real         1.95 user         0.17 sys
+             9617408  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 778  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  86  signals received
+                 935  voluntary context switches
+                 884  involuntary context switches
+         41922524373  instructions retired
+          7260984066  cycles elapsed
+             7700960  peak memory footprint
+exit=0
+
+## extract 小区域 (第2幅中心 512x256 raw)
+已取第 2 幅区域 [5000,2050)+512x256，写出 256 行 / 524288 字节（raw）
+        0.22 real         0.21 user         0.01 sys
+             6356992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 579  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   8  signals received
+                   2  voluntary context switches
+                 170  involuntary context switches
+          4868417978  instructions retired
+           755125259  cycles elapsed
+             4473288  peak memory footprint
+exit=0 region_bytes=524288
+
+## export final -> /dev/null
+        2.13 real         2.11 user         0.03 sys
+            10633216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 839  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                 211  signals received
+                  11  voluntary context switches
+                1247  involuntary context switches
+         42044326156  instructions retired
+          7287934915  cycles elapsed
+             8667616  peak memory footprint
+exit=0
