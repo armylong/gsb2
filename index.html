@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>河床断面双视图核对台</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">河床断面双视图核对台 <span class="dim">（模拟测线 · 100 万测点）</span></div>
+      <div class="controls">
+        <label>测线
+          <select id="lineSelect"></select>
+        </label>
+        <label>航次
+          <select id="voyageSelect"></select>
+        </label>
+        <button id="pinBtn" type="button">固化为复核链接</button>
+        <button id="unpinBtn" type="button" hidden>返回实时最新</button>
+        <button id="rawBtn" type="button">下载原始深度（演示）</button>
+        <button id="echoBtn" type="button">下载原始回波（演示）</button>
+      </div>
+    </header>
+
+    <div id="modeBanner" class="banner" hidden>
+      <strong>固定复核视图</strong>
+      <span id="pinMeta"></span>
+      <span class="dim">此后到达的改正单不会覆盖本视图；实时视图仍在后台接收。</span>
+    </div>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>平面图 <span class="dim">点击当前测线选点 · 滚轮缩放 · 拖拽平移</span></h2>
+        <canvas id="mapCanvas"></canvas>
+        <div id="mapHint" class="hint"></div>
+      </section>
+
+      <section class="panel">
+        <h2>断面图 <span class="dim" id="sectionMeta"></span></h2>
+        <canvas id="sectionCanvas"></canvas>
+        <div class="legend">
+          <span><i class="sw v1"></i>改正 v1</span>
+          <span><i class="sw v2"></i>改正 v2</span>
+          <span><i class="sw v3"></i>改正 v3</span>
+          <span><i class="sw miss"></i>缺测段</span>
+          <span><i class="sw cross"></i>测线交点</span>
+        </div>
+      </section>
+
+      <section class="panel readings">
+        <h2>读数栏</h2>
+        <table id="readingsTable">
+          <tbody></tbody>
+        </table>
+        <h3>同点另一航次对照</h3>
+        <table id="compareTable">
+          <tbody></tbody>
+        </table>
+        <div id="transferBox" class="transfer"></div>
+      </section>
+
+      <section class="panel audit">
+        <h2>同步审计 <span class="dim">页面内实测，非界面回显</span></h2>
+        <div id="auditStats" class="audit-stats"></div>
+        <div class="audit-actions">
+          <button id="exportAudit" type="button">导出审计 JSON</button>
+          <button id="copyLink" type="button">复制当前链接</button>
+        </div>
+        <div class="audit-table-wrap">
+          <table id="auditTable">
+            <thead>
+              <tr>
+                <th>#</th><th>延迟ms</th><th>来源</th><th>模式</th><th>点号</th>
+                <th>版本</th><th>生效深度</th><th>冷取</th><th>丢弃</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

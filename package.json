@@ -1,0 +1,26 @@
+{
+  "name": "riverbed-crosssection-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地运行的河床断面测量双视图核对工具（模拟测线，100 万测点）",
+  "scripts": {
+    "gen": "node scripts/generate-data.mjs",
+    "gen:if-missing": "node scripts/generate-data.mjs --if-missing",
+    "predev": "node scripts/generate-data.mjs --if-missing",
+    "dev": "vite",
+    "prebuild": "node scripts/generate-data.mjs --if-missing",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "pretest": "node scripts/generate-data.mjs --if-missing",
+    "test": "playwright test",
+    "test:perf": "playwright test tests/perf.spec.ts --reporter=line",
+    "test:func": "playwright test tests/functional.spec.ts --reporter=line"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^26.6.12",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.0"
+  }
+}
