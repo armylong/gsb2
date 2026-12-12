@@ -1,0 +1,142 @@
+{
+  "generated_utc": "2026-12-12T01:11:15Z",
+  "platform": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "python": "3.12.14"
+  },
+  "binaries": {
+    "solver": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/build/membrane-solver",
+    "reference": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/build/membrane-ref"
+  },
+  "metrics": {
+    "selftest_seconds": 0.08,
+    "navier_worst_norm_error_pct": 0.0712,
+    "reciprocity_rel_diff": 6.126389481774684e-16,
+    "phase_error": 4.0763058793837806e-16,
+    "two_peak_gate": {
+      "n_points": 576,
+      "worst_norm_error": 0.0028917121747990488,
+      "worst_key": [
+        58.6,
+        "load_left",
+        "o2"
+      ],
+      "gate": 0.005,
+      "passed": true
+    },
+    "two_peak_prod_seconds": 9.0,
+    "two_peak_fine_seconds": 92.6,
+    "two_peak_amplitudes": {
+      "peak1": 0.004970616725613981,
+      "valley": 0.002465232712823864,
+      "peak2": 0.00496433403980594
+    },
+    "phase_reversal_deg": 146.46683207510438,
+    "cross_window_phase_at_valley_deg": 113.96378108349882,
+    "mirror_symmetry_rel": 6.814975796736294e-13,
+    "fd_cross_check": {
+      "worst_norm_error_pct": 5.4203,
+      "n_points": 576
+    },
+    "six_batch": {
+      "rows": 96000,
+      "pair_rows": 600,
+      "elapsed_sec": 3.7,
+      "peak_rss_mib_self": 46.5,
+      "peak_rss_mib_external": 45.9,
+      "n_dof": 12834
+    }
+  },
+  "hard_checks": [
+    {
+      "name": "c++ selftest (Navier/reciprocity/phase/singular isolation)",
+      "ok": true,
+      "detail": "=== selftest: 22/22 checks passed in 0.07 s ===; rc=0"
+    },
+    {
+      "name": "uniform window vs Navier series <= 0.5%",
+      "ok": true,
+      "detail": "worst=0.0712% at (47.0, 'center') (threshold 0.5%)"
+    },
+    {
+      "name": "reciprocity H(p,q) == H(q,p) on uniform window",
+      "ok": true,
+      "detail": "relative complex difference=6.126e-16"
+    },
+    {
+      "name": "global force phase +37 deg rotates response exactly",
+      "ok": true,
+      "detail": "complex ratio error=4.076e-16, measured shift=37.000000 deg"
+    },
+    {
+      "name": "force amplitude scaling is linear",
+      "ok": true,
+      "detail": "relative error=0.000e+00"
+    },
+    {
+      "name": "two-peak probes vs fine grid <= 0.5% (field-max scale)",
+      "ok": true,
+      "detail": "worst=0.2892% at [58.6, 'load_left', 'o2'] over 576 values"
+    },
+    {
+      "name": "two nearby peaks (57.3/62.7 Hz) with valley (60.0 Hz)",
+      "ok": true,
+      "detail": "|W(s1)| peak1=4.9706e-03 valley=2.4652e-03 peak2=4.9643e-03 (peak/valley 2.02/2.01)"
+    },
+    {
+      "name": "edge sensor phase reverses between the two peaks (>90 deg)",
+      "ok": true,
+      "detail": "ce2 phase 83.5deg -> -130.0deg (shortest delta 146.5deg)"
+    },
+    {
+      "name": "opposite-phase readings across adjacent windows at valley",
+      "ok": true,
+      "detail": "s1-vs-s2 phase separation=114.0 deg"
+    },
+    {
+      "name": "two load directions are mirror-equivalent (independent loading)",
+      "ok": true,
+      "detail": "worst mirrored complex rel difference=6.815e-13"
+    },
+    {
+      "name": "six-window batch counts 60x2x800 = 96000 rows + 600 pair rows",
+      "ok": true,
+      "detail": "summary freqs=60 ok=60 failed=0 rows=96000 pairs=600"
+    },
+    {
+      "name": "six-window batch peak RSS <= 512 MiB",
+      "ok": true,
+      "detail": "self-reported=46.5 MiB, /usr/bin/time=45.9 MiB, elapsed=3.7s, nDof=12834"
+    },
+    {
+      "name": "unsolvable frequencies marked, batch completes (exit 0)",
+      "ok": true,
+      "detail": "rc=0, statuses=['factorization_failed', 'factorization_failed', 'factorization_failed']"
+    },
+    {
+      "name": "--strict returns exit code 3 when frequencies failed",
+      "ok": true,
+      "detail": "rc=3"
+    },
+    {
+      "name": "one bad frequency is isolated; later frequencies still solved",
+      "ok": true,
+      "detail": "statuses=['ok', 'exception', 'ok'], rows=2"
+    },
+    {
+      "name": "eigen subcommand lists modes (extra sweep-analysis tool)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "soft_checks": [
+    {
+      "name": "independent FD reference cross-check (multi-material)",
+      "ok": true,
+      "detail": "worst normalized vs FD h=0.0025 = 5.42% (informational gate 6%)"
+    }
+  ],
+  "all_hard_checks_passed": true
+}

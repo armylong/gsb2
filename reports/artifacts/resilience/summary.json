@@ -1,0 +1,59 @@
+{
+  "schema": "membrane-batch/summary-v1",
+  "name": "resilience-zero-material",
+  "config": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/examples/resilience_demo.json",
+  "convention": "w(x,y,t)=Re{W(x,y) exp(-i*omega*t)}; T_eff=T*(1-i*eta), A=K-i*eta*K-omega^2*M-i*omega*C",
+  "elapsed_sec": 0.0019675000000000001,
+  "peak_rss_raw": 2392064,
+  "rss_units": "bytes",
+  "peak_rss_mib": 2.28125,
+  "n_frequencies": 3,
+  "n_ok": 0,
+  "n_failed": 3,
+  "n_cases_max": 1,
+  "n_probes": 1,
+  "n_pairs": 0,
+  "result_rows": 0,
+  "pair_rows": 0,
+  "mesh": {
+    "n_dof": 35,
+    "n_active_cells": 48,
+    "n_used_nodes": 63,
+    "n_clamped_nodes": 28,
+    "h_min": 0.049999999999999989,
+    "h_max": 0.050000000000000044
+  },
+  "frequencies": [
+    {
+      "index": 0,
+      "f_hz": 50,
+      "status": "factorization_failed",
+      "message": "Eigen SparseLU factorization reported a numerical issue (matrix singular or too ill-conditioned)",
+      "relative_residual": 0,
+      "result_rows": 0,
+      "max_dof_amp": 0
+    },
+    {
+      "index": 1,
+      "f_hz": 100,
+      "status": "factorization_failed",
+      "message": "Eigen SparseLU factorization reported a numerical issue (matrix singular or too ill-conditioned)",
+      "relative_residual": 0,
+      "result_rows": 0,
+      "max_dof_amp": 0
+    },
+    {
+      "index": 2,
+      "f_hz": 150,
+      "status": "factorization_failed",
+      "message": "Eigen SparseLU factorization reported a numerical issue (matrix singular or too ill-conditioned)",
+      "relative_residual": 0,
+      "result_rows": 0,
+      "max_dof_amp": 0
+    }
+  ],
+  "files": [
+    "results.csv",
+    "field_max.csv"
+  ]
+}

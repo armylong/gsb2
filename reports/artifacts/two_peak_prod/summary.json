@@ -1,0 +1,129 @@
+{
+  "schema": "membrane-batch/summary-v1",
+  "name": "two-window-coupled-doublet",
+  "config": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/examples/two_peak.json",
+  "convention": "w(x,y,t)=Re{W(x,y) exp(-i*omega*t)}; T_eff=T*(1-i*eta), A=K-i*eta*K-omega^2*M-i*omega*C",
+  "elapsed_sec": 8.9933142499999992,
+  "peak_rss_raw": 413712384,
+  "rss_units": "bytes",
+  "peak_rss_mib": 394.546875,
+  "n_frequencies": 12,
+  "n_ok": 12,
+  "n_failed": 0,
+  "n_cases_max": 2,
+  "n_probes": 24,
+  "n_pairs": 4,
+  "result_rows": 576,
+  "pair_rows": 96,
+  "mesh": {
+    "n_dof": 91366,
+    "n_active_cells": 92100,
+    "n_used_nodes": 92836,
+    "n_clamped_nodes": 1470,
+    "h_min": 0.0019999999999998908,
+    "h_max": 0.0020000000000000573
+  },
+  "frequencies": [
+    {
+      "index": 0,
+      "f_hz": 45,
+      "status": "ok",
+      "relative_residual": 9.7974372176673007e-13,
+      "result_rows": 48,
+      "max_dof_amp": 0.0015785859082708047
+    },
+    {
+      "index": 1,
+      "f_hz": 52,
+      "status": "ok",
+      "relative_residual": 1.8000364236851918e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0023541622656460038
+    },
+    {
+      "index": 2,
+      "f_hz": 57.299999999999997,
+      "status": "ok",
+      "relative_residual": 6.1303327685334136e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0050087839559430098
+    },
+    {
+      "index": 3,
+      "f_hz": 58.600000000000001,
+      "status": "ok",
+      "relative_residual": 5.3507087050243403e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0039371318247345879
+    },
+    {
+      "index": 4,
+      "f_hz": 59.600000000000001,
+      "status": "ok",
+      "relative_residual": 4.3247585697620846e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0036881315630977103
+    },
+    {
+      "index": 5,
+      "f_hz": 60,
+      "status": "ok",
+      "relative_residual": 4.4188803323539976e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0036770196517410705
+    },
+    {
+      "index": 6,
+      "f_hz": 60.799999999999997,
+      "status": "ok",
+      "relative_residual": 4.3641293879749684e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0038759366024387746
+    },
+    {
+      "index": 7,
+      "f_hz": 62.700000000000003,
+      "status": "ok",
+      "relative_residual": 6.127831222816429e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0051026217145938588
+    },
+    {
+      "index": 8,
+      "f_hz": 64,
+      "status": "ok",
+      "relative_residual": 4.2843855510254886e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0038435385361349395
+    },
+    {
+      "index": 9,
+      "f_hz": 66,
+      "status": "ok",
+      "relative_residual": 2.4538611316887865e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0021060078380437941
+    },
+    {
+      "index": 10,
+      "f_hz": 72,
+      "status": "ok",
+      "relative_residual": 1.2008658588639755e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0010391024171993626
+    },
+    {
+      "index": 11,
+      "f_hz": 80,
+      "status": "ok",
+      "relative_residual": 1.0811576882240499e-12,
+      "result_rows": 48,
+      "max_dof_amp": 0.0013577749664504012
+    }
+  ],
+  "files": [
+    "results.csv",
+    "field_max.csv",
+    "pair_motion.csv"
+  ]
+}

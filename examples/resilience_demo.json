@@ -1,0 +1,52 @@
+{
+  "schema": "membrane-solver/v1",
+  "name": "resilience-zero-material",
+  "description": "Degenerate zero-tension/zero-mass patch makes the complex matrix singular; each frequency is marked in summary.json and later frequencies still run.",
+  "patches": [
+    {
+      "id": "degenerate",
+      "rect": [
+        0.0,
+        0.0,
+        0.4,
+        0.3
+      ],
+      "tension": 0.0,
+      "mass": 0.0,
+      "loss_factor": 0.0
+    }
+  ],
+  "boundary": {
+    "default": "outer_clamped"
+  },
+  "mesh": {
+    "target_size": 0.05
+  },
+  "sweep": {
+    "frequencies_hz": [
+      50.0,
+      100.0,
+      150.0
+    ],
+    "load_cases": [
+      {
+        "id": "A",
+        "loads": [
+          {
+            "kind": "point",
+            "x": 0.2,
+            "y": 0.15,
+            "amplitude": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "probe_points": [
+    {
+      "id": "c",
+      "x": 0.2,
+      "y": 0.15
+    }
+  ]
+}

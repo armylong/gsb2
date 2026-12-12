@@ -1,0 +1,80 @@
+{
+  "schema": "membrane-solver/v1",
+  "name": "resilience-mixed",
+  "patches": [
+    {
+      "id": "W",
+      "rect": [
+        0.0,
+        0.0,
+        0.4,
+        0.3
+      ],
+      "tension": 1000.0,
+      "mass": 0.8,
+      "loss_factor": 0.02
+    }
+  ],
+  "boundary": {
+    "default": "outer_clamped"
+  },
+  "mesh": {
+    "target_size": 0.05
+  },
+  "sweep": {
+    "entries": [
+      {
+        "f_hz": 50.0,
+        "load_cases": [
+          {
+            "id": "A",
+            "loads": [
+              {
+                "kind": "point",
+                "x": 0.2,
+                "y": 0.15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "f_hz": 100.0,
+        "load_cases": [
+          {
+            "id": "A",
+            "loads": [
+              {
+                "kind": "point",
+                "x": 0.9,
+                "y": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "f_hz": 150.0,
+        "load_cases": [
+          {
+            "id": "A",
+            "loads": [
+              {
+                "kind": "point",
+                "x": 0.2,
+                "y": 0.15
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "probe_points": [
+    {
+      "id": "c",
+      "x": 0.2,
+      "y": 0.15
+    }
+  ]
+}

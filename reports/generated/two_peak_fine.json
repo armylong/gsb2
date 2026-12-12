@@ -1,0 +1,275 @@
+{
+  "schema": "membrane-solver/v1",
+  "name": "two_peak_fine_reference",
+  "description": "Two symmetric clamped windows coupled by one wide connector tab; two close response peaks (~57.3 and ~62.7 Hz) with a valley near 60 Hz; two mirrored load directions. tests/validate.py compares against a finer grid reference (<=0.5%) and checks phase reversal at edge sensors.",
+  "patches": [
+    {
+      "id": "W1",
+      "rect": [
+        0.0,
+        0.0,
+        0.5,
+        0.36
+      ],
+      "tension": 1000.0,
+      "mass": 0.8,
+      "loss_factor": 0.045
+    },
+    {
+      "id": "W2",
+      "rect": [
+        0.53,
+        0.0,
+        1.03,
+        0.36
+      ],
+      "tension": 1000.0,
+      "mass": 0.8,
+      "loss_factor": 0.045
+    },
+    {
+      "id": "tabC",
+      "rect": [
+        0.34,
+        0.04,
+        0.6900000000000001,
+        0.32
+      ],
+      "tension": 1500.0,
+      "mass": 0.8,
+      "loss_factor": 0.06
+    }
+  ],
+  "boundary": {
+    "default": "outer_clamped"
+  },
+  "mesh": {
+    "target_size": 0.001
+  },
+  "sweep": {
+    "frequencies_hz": [
+      45.0,
+      52.0,
+      57.3,
+      58.6,
+      59.6,
+      60.0,
+      60.8,
+      62.7,
+      64.0,
+      66.0,
+      72.0,
+      80.0
+    ],
+    "load_cases": [
+      {
+        "id": "load_left",
+        "loads": [
+          {
+            "kind": "rect",
+            "rect": [
+              0.225,
+              0.155,
+              0.275,
+              0.205
+            ],
+            "pressure": 1000.0,
+            "phase_deg": 0.0
+          }
+        ]
+      },
+      {
+        "id": "load_right",
+        "loads": [
+          {
+            "kind": "rect",
+            "rect": [
+              0.755,
+              0.155,
+              0.805,
+              0.205
+            ],
+            "pressure": 1000.0,
+            "phase_deg": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "probe_points": [
+    {
+      "id": "s1",
+      "x": 0.26,
+      "y": 0.19
+    },
+    {
+      "id": "s2",
+      "x": 0.77,
+      "y": 0.19
+    },
+    {
+      "id": "a1",
+      "x": 0.2,
+      "y": 0.12
+    },
+    {
+      "id": "b1",
+      "x": 0.83,
+      "y": 0.12
+    },
+    {
+      "id": "a2",
+      "x": 0.32,
+      "y": 0.25
+    },
+    {
+      "id": "b2",
+      "x": 0.71,
+      "y": 0.25
+    },
+    {
+      "id": "a3",
+      "x": 0.13,
+      "y": 0.27
+    },
+    {
+      "id": "b3",
+      "x": 0.9,
+      "y": 0.27
+    },
+    {
+      "id": "a4",
+      "x": 0.37,
+      "y": 0.1
+    },
+    {
+      "id": "b4",
+      "x": 0.66,
+      "y": 0.1
+    },
+    {
+      "id": "ce1",
+      "x": 0.45,
+      "y": 0.18
+    },
+    {
+      "id": "ce2",
+      "x": 0.58,
+      "y": 0.18
+    },
+    {
+      "id": "ce1u",
+      "x": 0.45,
+      "y": 0.1
+    },
+    {
+      "id": "ce2u",
+      "x": 0.58,
+      "y": 0.1
+    },
+    {
+      "id": "ce1d",
+      "x": 0.45,
+      "y": 0.26
+    },
+    {
+      "id": "ce2d",
+      "x": 0.58,
+      "y": 0.26
+    },
+    {
+      "id": "cz1",
+      "x": 0.012,
+      "y": 0.012
+    },
+    {
+      "id": "cz2",
+      "x": 1.018,
+      "y": 0.348
+    },
+    {
+      "id": "yp",
+      "x": 0.25,
+      "y": 0.08
+    },
+    {
+      "id": "yn",
+      "x": 0.25,
+      "y": 0.28
+    },
+    {
+      "id": "o1",
+      "x": 0.2637,
+      "y": 0.1731
+    },
+    {
+      "id": "o2",
+      "x": 0.7663,
+      "y": 0.1731
+    },
+    {
+      "id": "o3",
+      "x": 0.4583,
+      "y": 0.1819
+    },
+    {
+      "id": "o4",
+      "x": 0.5717,
+      "y": 0.1819
+    }
+  ],
+  "pair_readings": [
+    {
+      "id": "rel_connector",
+      "points": [
+        [
+          0.45,
+          0.18
+        ],
+        [
+          0.58,
+          0.18
+        ]
+      ]
+    },
+    {
+      "id": "rel_upper_tab",
+      "points": [
+        [
+          0.45,
+          0.1
+        ],
+        [
+          0.58,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "rel_near_centers",
+      "points": [
+        [
+          0.26,
+          0.19
+        ],
+        [
+          0.77,
+          0.19
+        ]
+      ]
+    },
+    {
+      "id": "rel_outer_edges",
+      "points": [
+        [
+          0.03,
+          0.18
+        ],
+        [
+          1.0,
+          0.18
+        ]
+      ]
+    }
+  ]
+}

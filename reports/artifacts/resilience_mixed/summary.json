@@ -1,0 +1,57 @@
+{
+  "schema": "membrane-batch/summary-v1",
+  "name": "resilience-mixed",
+  "config": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/reports/generated/resilience_mixed.json",
+  "convention": "w(x,y,t)=Re{W(x,y) exp(-i*omega*t)}; T_eff=T*(1-i*eta), A=K-i*eta*K-omega^2*M-i*omega*C",
+  "elapsed_sec": 0.00075475,
+  "peak_rss_raw": 2473984,
+  "rss_units": "bytes",
+  "peak_rss_mib": 2.359375,
+  "n_frequencies": 3,
+  "n_ok": 2,
+  "n_failed": 1,
+  "n_cases_max": 1,
+  "n_probes": 1,
+  "n_pairs": 0,
+  "result_rows": 2,
+  "pair_rows": 0,
+  "mesh": {
+    "n_dof": 35,
+    "n_active_cells": 48,
+    "n_used_nodes": 63,
+    "n_clamped_nodes": 28,
+    "h_min": 0.049999999999999989,
+    "h_max": 0.050000000000000044
+  },
+  "frequencies": [
+    {
+      "index": 0,
+      "f_hz": 50,
+      "status": "ok",
+      "relative_residual": 6.5169566995866794e-16,
+      "result_rows": 1,
+      "max_dof_amp": 0.00073420390652151931
+    },
+    {
+      "index": 1,
+      "f_hz": 100,
+      "status": "exception",
+      "message": "exception: point load ('A') at (0.900000,0.900000) is outside the membrane",
+      "relative_residual": 0,
+      "result_rows": 0,
+      "max_dof_amp": 0
+    },
+    {
+      "index": 2,
+      "f_hz": 150,
+      "status": "ok",
+      "relative_residual": 2.1165105135924774e-15,
+      "result_rows": 1,
+      "max_dof_amp": 0.0018925148446302109
+    }
+  ],
+  "files": [
+    "results.csv",
+    "field_max.csv"
+  ]
+}

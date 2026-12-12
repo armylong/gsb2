@@ -1,0 +1,40 @@
+{
+  "schema": "membrane-batch/summary-v1",
+  "name": "rec_b",
+  "config": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/reports/generated/invariants/rec_b.json",
+  "convention": "w(x,y,t)=Re{W(x,y) exp(-i*omega*t)}; T_eff=T*(1-i*eta), A=K-i*eta*K-omega^2*M-i*omega*C",
+  "elapsed_sec": 0.010044166,
+  "peak_rss_raw": 10223616,
+  "rss_units": "bytes",
+  "peak_rss_mib": 9.75,
+  "n_frequencies": 1,
+  "n_ok": 1,
+  "n_failed": 0,
+  "n_cases_max": 1,
+  "n_probes": 2,
+  "n_pairs": 0,
+  "result_rows": 2,
+  "pair_rows": 0,
+  "mesh": {
+    "n_dof": 2301,
+    "n_active_cells": 2400,
+    "n_used_nodes": 2501,
+    "n_clamped_nodes": 200,
+    "h_min": 0.0099999999999998979,
+    "h_max": 0.01000000000000012
+  },
+  "frequencies": [
+    {
+      "index": 0,
+      "f_hz": 47,
+      "status": "ok",
+      "relative_residual": 7.7322657225481971e-15,
+      "result_rows": 2,
+      "max_dof_amp": 0.00079653864756147326
+    }
+  ],
+  "files": [
+    "results.csv",
+    "field_max.csv"
+  ]
+}

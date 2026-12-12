@@ -1,0 +1,80 @@
+{
+  "schema": "membrane-batch/summary-v1",
+  "name": "navier-uniform-window",
+  "config": "/Users/zhangzelong/works/gsb2/tasks/71334/repo/examples/navier_uniform.json",
+  "convention": "w(x,y,t)=Re{W(x,y) exp(-i*omega*t)}; T_eff=T*(1-i*eta), A=K-i*eta*K-omega^2*M-i*omega*C",
+  "elapsed_sec": 0.126576459,
+  "peak_rss_raw": 25886720,
+  "rss_units": "bytes",
+  "peak_rss_mib": 24.6875,
+  "n_frequencies": 6,
+  "n_ok": 6,
+  "n_failed": 0,
+  "n_cases_max": 1,
+  "n_probes": 5,
+  "n_pairs": 0,
+  "result_rows": 30,
+  "pair_rows": 0,
+  "mesh": {
+    "n_dof": 6534,
+    "n_active_cells": 6700,
+    "n_used_nodes": 6868,
+    "n_clamped_nodes": 334,
+    "h_min": 0.0059701492537312939,
+    "h_max": 0.0060000000000001164
+  },
+  "frequencies": [
+    {
+      "index": 0,
+      "f_hz": 20,
+      "status": "ok",
+      "relative_residual": 2.7335605054066764e-13,
+      "result_rows": 5,
+      "max_dof_amp": 0.0023345791183906218
+    },
+    {
+      "index": 1,
+      "f_hz": 30,
+      "status": "ok",
+      "relative_residual": 3.7322106396027302e-13,
+      "result_rows": 5,
+      "max_dof_amp": 0.0036736011933326501
+    },
+    {
+      "index": 2,
+      "f_hz": 38,
+      "status": "ok",
+      "relative_residual": 9.2738305456278155e-13,
+      "result_rows": 5,
+      "max_dof_amp": 0.0089343088019076672
+    },
+    {
+      "index": 3,
+      "f_hz": 47,
+      "status": "ok",
+      "relative_residual": 1.0184374956914274e-12,
+      "result_rows": 5,
+      "max_dof_amp": 0.010596976587691124
+    },
+    {
+      "index": 4,
+      "f_hz": 52,
+      "status": "ok",
+      "relative_residual": 4.2907400408573024e-13,
+      "result_rows": 5,
+      "max_dof_amp": 0.0047380676808584932
+    },
+    {
+      "index": 5,
+      "f_hz": 66,
+      "status": "ok",
+      "relative_residual": 1.7360491781264801e-13,
+      "result_rows": 5,
+      "max_dof_amp": 0.0021625891694560247
+    }
+  ],
+  "files": [
+    "results.csv",
+    "field_max.csv"
+  ]
+}

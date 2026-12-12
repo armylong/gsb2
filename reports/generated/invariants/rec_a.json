@@ -1,0 +1,57 @@
+{
+  "schema": "membrane-solver/v1",
+  "name": "rec_a",
+  "patches": [
+    {
+      "id": "W",
+      "rect": [
+        0.0,
+        0.0,
+        0.6,
+        0.4
+      ],
+      "tension": 900.0,
+      "mass": 1.1,
+      "loss_factor": 0.03
+    }
+  ],
+  "boundary": {
+    "default": "outer_clamped"
+  },
+  "mesh": {
+    "target_size": 0.01
+  },
+  "sweep": {
+    "entries": [
+      {
+        "f_hz": 47.0,
+        "load_cases": [
+          {
+            "id": "A",
+            "loads": [
+              {
+                "kind": "point",
+                "x": 0.13,
+                "y": 0.09,
+                "amplitude": 1.0,
+                "phase_deg": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "probe_points": [
+    {
+      "id": "q",
+      "x": 0.47,
+      "y": 0.31
+    },
+    {
+      "id": "p",
+      "x": 0.13,
+      "y": 0.09
+    }
+  ]
+}
