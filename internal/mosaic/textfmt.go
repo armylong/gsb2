@@ -7,6 +7,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // Text dialect keywords. The reader tolerates the sparse spellings used by
@@ -48,12 +49,22 @@ func ImportText(r io.Reader, w io.Writer) (*ImportReport, error) {
 	var ordinal int
 	var curW int
 	var rowScratch []uint32
-	closeFrame := func() error {
+	// Patches are buffered per image and emitted only after all row blocks,
+	// because the binary frame layout mandates rows first. This also
+	// canonicalizes text files whose patch lines are interleaved with rows.
+	var imgPatches []Patch
+	finishFrame := func() error {
 		if fw != nil {
+			for _, p := range imgPatches {
+				if err := fw.WritePatch(p); err != nil {
+					return err
+				}
+			}
 			if err := fw.EndFrame(); err != nil {
 				return err
 			}
 			fw = nil
+			imgPatches = nil
 		}
 		return nil
 	}
@@ -69,6 +80,13 @@ func ImportText(r io.Reader, w io.Writer) (*ImportReport, error) {
 		if line == "" {
 			continue
 		}
+		// Bound tokenization before strings.Fields allocates a slice: a
+		// legitimate line has at most MaxDimension row tokens (plus a few
+		// header/patch tokens).
+		if countFields(line) > int(MaxDimension)+64 {
+			return rep, frameError(ordinal, CodeLimit, SegTextRowPrefix+strconv.Itoa(lineNo), -1,
+				"文本单行字段数超过允许上限，拒绝解析", nil)
+		}
 		tokens := strings.Fields(line)
 		kw := strings.ToLower(tokens[0])
 
@@ -77,13 +95,14 @@ func ImportText(r io.Reader, w io.Writer) (*ImportReport, error) {
 			if perr != nil {
 				return rep, perr
 			}
-			if err := closeFrame(); err != nil {
+			if err := finishFrame(); err != nil {
 				return rep, err
 			}
 			ordinal++
 			rep.Images = ordinal
 			curW = int(h.Width)
 			rowScratch = rowScratch[:0]
+			imgPatches = imgPatches[:0]
 			fw, err = pw.BeginFrame(h)
 			if err != nil {
 				return rep, err
@@ -100,9 +119,11 @@ func ImportText(r io.Reader, w io.Writer) (*ImportReport, error) {
 			if perr != nil {
 				return rep, perr
 			}
-			if err := fw.WritePatch(p); err != nil {
-				return rep, err
+			if len(imgPatches) >= MaxPatchRecords {
+				return rep, frameError(ordinal, CodeLimit, SegTextPatchPrefix+strconv.Itoa(lineNo), -1,
+					"单幅换色记录数超过允许上限", nil)
 			}
+			imgPatches = append(imgPatches, p)
 			rep.Patches++
 			continue
 		}
@@ -141,7 +162,7 @@ func ImportText(r io.Reader, w io.Writer) (*ImportReport, error) {
 		}
 		return rep, pkgError(CodeIO, SegPackageHeader, -1, "读取文本时失败", err)
 	}
-	if err := closeFrame(); err != nil {
+	if err := finishFrame(); err != nil {
 		return rep, err
 	}
 	if ordinal == 0 {
@@ -149,6 +170,22 @@ func ImportText(r io.Reader, w io.Writer) (*ImportReport, error) {
 			"文本中没有任何图案头（@image 宽 高）", nil)
 	}
 	return rep, nil
+}
+
+// countFields counts whitespace-separated fields without allocating a slice,
+// used to bound strings.Fields on hostile long lines.
+func countFields(s string) int {
+	n := 0
+	inField := false
+	for _, r := range s {
+		if unicode.IsSpace(r) {
+			inField = false
+		} else if !inField {
+			inField = true
+			n++
+		}
+	}
+	return n
 }
 
 func parseTextHeader(tokens []string, ordinal, lineNo int) (FrameHeader, *Error) {
@@ -368,7 +405,7 @@ func ExportPath(path string, out io.Writer, mode string) (*ScanReport, error) {
 					return e
 				},
 			}
-			if _, _, perr := ParseSection(sec, hnd); perr != nil {
+			if _, _, perr := ParseSection(sec, fi.Ordinal, hnd); perr != nil {
 				return rep, perr
 			}
 		} else {

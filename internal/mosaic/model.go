@@ -22,13 +22,19 @@ func ReadPackage(r io.Reader) (*Package, error) {
 	}
 	pkg := &Package{Version: version}
 	for {
-		pf, skipErr := sc.nextFrame()
-		if skipErr != nil {
-			return pkg, skipErr
+		lr := sc.locateNext(true)
+		if lr.fatal != nil {
+			return pkg, lr.fatal
 		}
-		if pf == nil {
+		if len(lr.broken) > 0 {
+			// The materializing API is intended for intact packages; report
+			// the first damaged slot rather than silently renumbering.
+			return pkg, lr.broken[0].Err
+		}
+		if lr.stop || lr.pf == nil {
 			break
 		}
+		pf := lr.pf
 		im := &Image{Width: pf.hdr.Width, Height: pf.hdr.Height}
 		total := uint64(im.Width) * uint64(im.Height)
 		if total > MaxMaterializedCells {

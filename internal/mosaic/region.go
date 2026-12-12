@@ -124,7 +124,7 @@ func ExtractPath(path string, ordinal int, reg Region, fmtOut OutputFormat, out 
 			return nil
 		},
 	}
-	if _, _, perr := ParseSection(sec, hnd); perr != nil {
+	if _, _, perr := ParseSection(sec, idx.Ordinal, hnd); perr != nil {
 		return res, perr
 	}
 	if err := bw.Flush(); err != nil {

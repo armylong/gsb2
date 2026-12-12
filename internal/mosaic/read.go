@@ -402,11 +402,13 @@ func (s *scanner) readExact4() ([4]byte, error) {
 	return b, err
 }
 
-// resyncHeader scans the stream for the next valid frame header. Seed holds
-// up to 4 bytes already consumed while looking for the marker (nil when the
-// scan starts at a fresh position). It returns the pending frame and the
-// offset of the marker. On clean EOF it returns nil, 0, false.
-func (s *scanner) resyncHeader(seed []byte) (*pendingFrame, int64, bool) {
+// resyncHeader scans the stream forward for the next frame with a valid
+// header. Seed holds bytes already consumed while looking for the marker
+// (nil when the scan starts at a fresh position). On success it accounts the
+// candidate as the next ordinal (s.seq++); callers are responsible for
+// already accounting any damaged slot that preceded the scan. It returns
+// nil at EOF or when no trustworthy header is found.
+func (s *scanner) resyncHeader(seed []byte) *pendingFrame {
 	var window [4]byte
 	have := 0
 	feed := func(b byte) {
@@ -424,7 +426,7 @@ func (s *scanner) resyncHeader(seed []byte) (*pendingFrame, int64, bool) {
 	for {
 		b, err := s.br.ReadByte()
 		if err != nil {
-			return nil, 0, false // EOF or read error: no further frame
+			return nil // EOF or read error: no further frame
 		}
 		feed(b)
 		if have < 4 || string(window[:]) != FrameMagic {
@@ -443,49 +445,21 @@ func (s *scanner) resyncHeader(seed []byte) (*pendingFrame, int64, bool) {
 		copy(hb[4:], rest[:])
 		h, herr := validateFrameHeader(hb[:], s.seq+1)
 		if herr != nil {
-			// Plausible marker but invalid header: it is binary noise or a
-			// damaged header; keep looking for the real next frame.
+			// Plausible marker but invalid header: binary noise or a damaged
+			// header; keep looking for the real next frame.
 			have = 0
 			continue
 		}
 		s.seq++
 		fr := newFrameReader(s.br, s.seq, candStart, hb[:])
-		return &pendingFrame{ordinal: s.seq, offset: candStart, hdr: h, fr: fr}, candStart, true
+		return &pendingFrame{ordinal: s.seq, offset: candStart, hdr: h, fr: fr}
 	}
 }
 
-// nextFrame returns the next frame to parse. A non-nil skipErr describes a
-// damaged frame attempt at a known offset that should be recorded (for
-// example a valid marker with a bad header CRC).
-func (s *scanner) nextFrame() (pf *pendingFrame, skipErr *Error) {
-	start := s.pos()
-	mg, err := s.readExact4()
-	if err == io.EOF {
-		return nil, nil // clean end of package
-	}
-	if err == io.ErrUnexpectedEOF {
-		// 1..3 trailing bytes after the last complete frame.
-		s.seq++
-		return nil, frameError(s.seq, CodeTruncated, SegImageHeader, start,
-			"包尾残留不足 4 字节的帧标记，最后一幅不完整", err)
-	}
-	if err != nil {
-		return nil, pkgError(CodeIO, SegPackageHeader, start, "读取包时失败", err)
-	}
-
-	if string(mg[:]) != FrameMagic {
-		// We are not at a frame boundary (previous frame died mid-body):
-		// scan forward for the next trustworthy header.
-		pf, _, ok := s.resyncHeader(mg[:])
-		if !ok {
-			return nil, nil
-		}
-		return pf, nil
-	}
-
-	// Happy path: marker found at a boundary; read and validate header.
-	s.seq++
-	ord := s.seq
+// readHeader consumes and validates the 52 bytes following an already read
+// 4-byte magic. The returned pendingFrame is non-nil even when *Error is
+// non-nil so the caller can inspect the reader position.
+func (s *scanner) readHeader(ord int, start int64, mg [4]byte) (*pendingFrame, *Error) {
 	fr := newFrameReader(s.br, ord, start, mg[:])
 	var rest [FrameHeaderSize - 4]byte
 	if e := fr.readFull(rest[:], SegImageHeader); e != nil {
@@ -500,6 +474,83 @@ func (s *scanner) nextFrame() (pf *pendingFrame, skipErr *Error) {
 		return &pendingFrame{ordinal: ord, offset: start, fr: fr}, herr
 	}
 	return &pendingFrame{ordinal: ord, offset: start, hdr: h, fr: fr}, nil
+}
+
+// locateResult is one step of the package walk: pf is the next header-valid
+// frame to parse (nil at end), broken contains damaged slots accounted while
+// locating it (for example a corrupted boundary marker or bad header CRC),
+// fatal is a package-level I/O error, and stop means the walk must end
+// (a truncated tail was recorded in broken).
+type locateResult struct {
+	pf     *pendingFrame
+	broken []*FrameIndex
+	fatal  *Error
+	stop   bool
+}
+
+// locateNext finds the next frame. When boundary is true the stream is at a
+// known frame boundary (package start or right after a clean frame trailer),
+// so the first four bytes are treated as the next slot's marker: a non-magic
+// value means that slot's sync is damaged and is recorded as a broken image
+// before resynchronization. When boundary is false the previous frame died
+// mid-body and the stream is scanned for the next marker without inventing a
+// new slot.
+func (s *scanner) locateNext(boundary bool) locateResult {
+	start := s.pos()
+	if !boundary {
+		pf := s.resyncHeader(nil)
+		if pf == nil {
+			return locateResult{stop: true}
+		}
+		return locateResult{pf: pf}
+	}
+
+	mg, err := s.readExact4()
+	if err == io.EOF {
+		return locateResult{stop: true} // clean end of package
+	}
+	if err == io.ErrUnexpectedEOF {
+		// 1..3 trailing bytes where a frame marker should be.
+		s.seq++
+		e := frameError(s.seq, CodeTruncated, SegImageHeader, start,
+			"包尾残留不足 4 字节的帧标记，最后一幅不完整", err)
+		return locateResult{stop: true, broken: []*FrameIndex{{Ordinal: s.seq, Offset: start, Err: e}}}
+	}
+	if err != nil {
+		return locateResult{fatal: pkgError(CodeIO, SegPackageHeader, start, "读取包时失败", err)}
+	}
+
+	if string(mg[:]) != FrameMagic {
+		// The expected next slot has a damaged/missing sync marker. Account
+		// it as one broken image at its true ordinal, then resync to the
+		// following trustworthy frame (which takes the next ordinal).
+		s.seq++
+		slot := s.seq
+		e := frameError(slot, CodeBadMagic, SegImageHeader, start,
+			"图像帧同步魔数 MSIG 损坏或缺失，该幅表头无法定位", nil)
+		brk := []*FrameIndex{{Ordinal: slot, Offset: start, Err: e}}
+		pf := s.resyncHeader(mg[:])
+		if pf == nil {
+			return locateResult{stop: true, broken: brk}
+		}
+		return locateResult{pf: pf, broken: brk}
+	}
+
+	// Marker intact at a boundary: count the slot and validate its header.
+	s.seq++
+	ord := s.seq
+	pf, herr := s.readHeader(ord, start, mg)
+	if herr != nil {
+		bi := &FrameIndex{Ordinal: ord, Offset: start, Err: herr}
+		// Header bytes are consumed; recover to the next valid frame so the
+		// walk can continue with the later legal images.
+		next := s.resyncHeader(nil)
+		if next == nil {
+			return locateResult{stop: true, broken: []*FrameIndex{bi}}
+		}
+		return locateResult{pf: next, broken: []*FrameIndex{bi}}
+	}
+	return locateResult{pf: pf}
 }
 
 // ScanOptions controls ScanPath.
@@ -528,36 +579,12 @@ func ScanPath(path string, opts ScanOptions) (*ScanReport, []Patch, error) {
 	rep.Version = version
 
 	var kept []Patch
-	for {
-		pf, skipErr := sc.nextFrame()
-		if skipErr != nil && pf != nil {
-			// Header-level failure for this ordinal.
-			idx := &FrameIndex{Ordinal: skipErr.Image, Offset: skipErr.Offset, Err: skipErr}
-			if skipErr.Offset < 0 && pf != nil {
-				idx.Offset = pf.offset
-			}
-			rep.Frames = append(rep.Frames, idx)
-			if skipErr.Code == CodeIO && skipErr.Image == 0 {
-				return rep, kept, skipErr
-			}
-			// The header bytes were consumed; next iteration scans for the
-			// following frame.
-			continue
-		}
-		if skipErr != nil {
-			// Trailing/IO error with no pending frame.
-			rep.Frames = append(rep.Frames, &FrameIndex{
-				Ordinal: skipErr.Image, Offset: skipErr.Offset, Err: skipErr,
-			})
-			if skipErr.Code == CodeIO {
-				return rep, kept, skipErr
-			}
-			break
-		}
-		if pf == nil {
-			break
-		}
+	// boundary is true while the stream is positioned at a frame boundary
+	// (package start or immediately after a clean frame trailer). After a
+	// body parse error the stream is mid-frame and recovery must only scan.
+	boundary := true
 
+	process := func(pf *pendingFrame) {
 		idx := &FrameIndex{
 			Ordinal:    pf.ordinal,
 			Offset:     pf.offset,
@@ -565,7 +592,6 @@ func ScanPath(path string, opts ScanOptions) (*ScanReport, []Patch, error) {
 			RowStart:   pf.fr.absOff(), // header fully consumed => first row length
 			PatchStart: -1,
 		}
-
 		var framePatches []Patch
 		hnd := FrameHandlers{
 			OnWarning:           func(w Warning) { rep.Warnings = append(rep.Warnings, w) },
@@ -587,21 +613,47 @@ func ScanPath(path string, opts ScanOptions) (*ScanReport, []Patch, error) {
 		if opts.KeepPatchesForOrdinal == pf.ordinal && ferr == nil {
 			kept = framePatches
 		}
+		// A clean trailer means the next byte is a frame boundary; a parse
+		// failure leaves the stream somewhere inside the damaged frame.
+		boundary = ferr == nil
+	}
+
+	for {
+		lr := sc.locateNext(boundary)
+		for _, bi := range lr.broken {
+			rep.Frames = append(rep.Frames, bi)
+		}
+		if lr.fatal != nil {
+			return rep, kept, lr.fatal
+		}
+		if lr.stop || lr.pf == nil {
+			break
+		}
+		process(lr.pf)
 	}
 	return rep, kept, nil
 }
 
-// ParseSection parses one frame from a reader positioned at its sync
-// marker (typically an io.SectionReader over a known frame span).
-func ParseSection(r io.Reader, hnd FrameHandlers) (FrameHeader, bodyStats, *Error) {
+// ParseSection parses one frame of ordinal positioned at its sync marker
+// (typically an io.SectionReader over a known frame span).
+func ParseSection(r io.Reader, ordinal int, hnd FrameHandlers) (FrameHeader, bodyStats, *Error) {
 	sc := newScanner(r)
-	pf, skipErr := sc.nextFrame()
-	if skipErr != nil {
-		return FrameHeader{}, bodyStats{}, skipErr
-	}
-	if pf == nil {
-		return FrameHeader{}, bodyStats{}, frameError(0, CodeTruncated, SegImageHeader, -1,
+	start := sc.pos()
+	mg, err := sc.readExact4()
+	if err == io.EOF {
+		return FrameHeader{}, bodyStats{}, frameError(ordinal, CodeTruncated, SegImageHeader, start,
 			"区段中找不到图像帧", nil)
+	}
+	if err != nil {
+		return FrameHeader{}, bodyStats{}, pkgError(CodeIO, SegPackageHeader, start, "读取区段失败", err)
+	}
+	if string(mg[:]) != FrameMagic {
+		return FrameHeader{}, bodyStats{}, frameError(ordinal, CodeBadMagic, SegImageHeader, start,
+			"区段起点不是图像帧同步魔数 MSIG", nil)
+	}
+	pf, he := sc.readHeader(ordinal, start, mg)
+	if he != nil {
+		return FrameHeader{}, bodyStats{}, he
 	}
 	st, ferr := parseFrameBody(pf.fr, pf.hdr, hnd)
 	return pf.hdr, st, ferr

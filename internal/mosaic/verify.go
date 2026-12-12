@@ -94,7 +94,7 @@ func collectPatchesPass(f *os.File, fi *FrameIndex, rep *ScanReport, size int64)
 		},
 		OnWarning: func(w Warning) { warns = append(warns, w) },
 	}
-	hdr, _, perr := ParseSection(sec, hnd)
+	hdr, _, perr := ParseSection(sec, fi.Ordinal, hnd)
 	if perr != nil {
 		return nil, nil, warns, perr
 	}
@@ -166,7 +166,7 @@ func processGoodFrame(f *os.File, fi *FrameIndex, rep *ScanReport, size int64,
 			return nil
 		},
 	}
-	if _, _, perr := ParseSection(sec, hnd); perr != nil {
+	if _, _, perr := ParseSection(sec, fi.Ordinal, hnd); perr != nil {
 		return "", warns, perr
 	}
 	if fw != nil {

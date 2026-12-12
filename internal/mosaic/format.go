@@ -212,25 +212,29 @@ type Region struct {
 	H  int64
 }
 
-// Normalize validates and defaults the region for an image of w x h.
+// Normalize validates and defaults the region for an image of w x h. All
+// extent arithmetic is overflow-safe for int64 flag values.
 func (r Region) Normalize(w, h uint32) (Region, error) {
 	if r.X0 < 0 || r.Y0 < 0 || r.W < 0 || r.H < 0 {
 		return r, fmt.Errorf("区域坐标不能为负")
 	}
-	if r.W == 0 {
-		r.W = int64(w) - r.X0
-	}
-	if r.H == 0 {
-		r.H = int64(h) - r.Y0
-	}
-	if r.X0 >= int64(w) || r.Y0 >= int64(h) {
+	W, H := int64(w), int64(h)
+	if r.X0 >= W || r.Y0 >= H {
 		return r, fmt.Errorf("区域起点 (%d,%d) 在图面 %dx%d 之外", r.X0, r.Y0, w, h)
 	}
-	if r.X0+r.W > int64(w) || r.Y0+r.H > int64(h) {
-		return r, fmt.Errorf("区域 [%d,%d)+%dx%d 超出图面 %dx%d", r.X0, r.Y0, r.W, r.H, w, h)
+	if r.W == 0 {
+		r.W = W - r.X0
 	}
-	if r.W == 0 || r.H == 0 {
+	if r.H == 0 {
+		r.H = H - r.Y0
+	}
+	if r.W <= 0 || r.H <= 0 {
 		return r, fmt.Errorf("区域宽高必须为正")
+	}
+	// Compare against the remaining span instead of computing X0+W, which
+	// could overflow int64 for adversarial CLI values.
+	if r.W > W-r.X0 || r.H > H-r.Y0 {
+		return r, fmt.Errorf("区域 [%d,%d)+%dx%d 超出图面 %dx%d", r.X0, r.Y0, r.W, r.H, w, h)
 	}
 	return r, nil
 }

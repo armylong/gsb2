@@ -28,7 +28,32 @@ import (
 )
 
 func main() {
+	// Defense in depth: malformed inputs must produce a diagnostic and a
+	// non-zero exit, never a raw Go panic trace.
+	defer func() {
+		if r := recover(); r != nil {
+			fmt.Fprintf(os.Stderr, "mosaic: 遇到未预期的输入问题，已中止: %v\n", r)
+			os.Exit(2)
+		}
+	}()
 	os.Exit(run(os.Args[1:]))
+}
+
+// samePath reports whether two paths refer to the same file (absolute path
+// comparison plus os.SameFile for existing files), preventing an output
+// path from truncating the input package.
+func samePath(a, b string) bool {
+	ca, ea := filepath.Abs(filepath.Clean(a))
+	cb, eb := filepath.Abs(filepath.Clean(b))
+	if ea == nil && eb == nil && ca == cb {
+		return true
+	}
+	if fa, errA := os.Stat(a); errA == nil {
+		if fb, errB := os.Stat(b); errB == nil && os.SameFile(fa, fb) {
+			return true
+		}
+	}
+	return false
 }
 
 func run(args []string) int {
@@ -106,11 +131,11 @@ func reportError(err error) int {
 }
 
 // parseFlags parses a subcommand flag set. It returns -1 on success and the
-// process exit code to use when parsing failed (including -h).
+// process exit code to use when parsing failed (including -h/--help, whose
+// usage is printed once by the FlagSet's Usage handler).
 func parseFlags(fs *flag.FlagSet, args []string) int {
 	if err := fs.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
-			usage(os.Stdout)
 			return 0
 		}
 		return 1
@@ -225,6 +250,10 @@ func cmdExtract(args []string) int {
 		fmt.Fprintln(os.Stderr, "extract: 需要 -f 包文件 和 -i 幅序号")
 		return 1
 	}
+	if *outPath != "" && samePath(*file, *outPath) {
+		fmt.Fprintln(os.Stderr, "extract: -o 输出不能与 -f 输入包是同一路径，否则会覆盖原包")
+		return 1
+	}
 	var out io.Writer = os.Stdout
 	var f *os.File
 	if *outPath != "" {
@@ -286,6 +315,10 @@ func cmdVerify(args []string) int {
 		fmt.Fprintln(os.Stderr, "verify: 缺少 -f 包文件")
 		return 1
 	}
+	if *rewrite != "" && samePath(*file, *rewrite) {
+		fmt.Fprintln(os.Stderr, "verify: --rewrite 不能与 -f 输入包是同一路径")
+		return 1
+	}
 	vr, err := mosaic.VerifyPath(*file, *rewrite)
 	if err != nil {
 		return reportError(err)
@@ -316,6 +349,10 @@ func cmdImport(args []string) int {
 	}
 	if *in == "" || *out == "" {
 		fmt.Fprintln(os.Stderr, "import: 需要 -i 旧文本 和 -o 新包")
+		return 1
+	}
+	if samePath(*in, *out) {
+		fmt.Fprintln(os.Stderr, "import: -o 输出不能与 -i 输入文本是同一路径")
 		return 1
 	}
 	rf, err := os.Open(*in)
@@ -352,6 +389,10 @@ func cmdExport(args []string) int {
 	}
 	if *file == "" {
 		fmt.Fprintln(os.Stderr, "export: 缺少 -f 包文件")
+		return 1
+	}
+	if *outPath != "" && samePath(*file, *outPath) {
+		fmt.Fprintln(os.Stderr, "export: -o 输出不能与 -f 输入包是同一路径，否则会覆盖原包")
 		return 1
 	}
 	var out io.Writer = os.Stdout
