@@ -1,0 +1,245 @@
+{
+  "pause_after_groups": 2,
+  "prefix_rids": [
+    71337001,
+    71337002,
+    71337003,
+    71337004,
+    71337005,
+    71337006,
+    71337007,
+    71337008,
+    71337009,
+    71337010
+  ],
+  "suffix_rids": [
+    71337011,
+    71337012,
+    71337013,
+    71337014,
+    71337015,
+    71337016,
+    71337017,
+    71337018,
+    71337019,
+    71337020,
+    71337021,
+    71337022,
+    71337023,
+    71337024
+  ],
+  "checkpoint_file": "checkpoint_example.npz",
+  "checkpoint_sha256": "53d3263ace3b1c603f40ec70a979a52835e24d4c3934573a0b123494e955e2de",
+  "pause_weights_max_abs_vs_cycle_start_W0": 0.0,
+  "pause_grad_max_abs_vs_reference_prefix": 4.440892098500626e-16,
+  "pause_point_count": 16,
+  "reference_prefix_point_count": 16,
+  "pause_progress_seen_order_matches_prefix": true,
+  "resume_ingest": {
+    "received": 16,
+    "accepted": 14,
+    "duplicate_skipped": 2,
+    "whole_roller_resend_duplicate_skipped": 1,
+    "cumulative_duplicate_skipped": 3,
+    "unique_accepted": 24,
+    "all_rids_covered": true
+  },
+  "resume_param_max_abs_vs_reference_full": 5.551115123125783e-17,
+  "resume_param_max_abs_vs_uninterrupted_batch": 5.551115123125783e-17,
+  "resume_output_max_abs_vs_reference_end": 1.1102230246251565e-16,
+  "resume_output_table": [
+    {
+      "rid": 71337001,
+      "length": 0,
+      "supervised_points": 0,
+      "pred_reference": 0.04115634664543226,
+      "pred_batch": 0.04115634664543225,
+      "abs_diff": 6.938893903907228e-18
+    },
+    {
+      "rid": 71337002,
+      "length": 1,
+      "supervised_points": 1,
+      "pred_reference": 0.2941171222531654,
+      "pred_batch": 0.2941171222531654,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337003,
+      "length": 3,
+      "supervised_points": 1,
+      "pred_reference": -0.02280977685846311,
+      "pred_batch": -0.022809776858463117,
+      "abs_diff": 6.938893903907228e-18
+    },
+    {
+      "rid": 71337004,
+      "length": 7,
+      "supervised_points": 3,
+      "pred_reference": -0.20033496497963238,
+      "pred_batch": -0.20033496497963232,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "rid": 71337005,
+      "length": 12,
+      "supervised_points": 2,
+      "pred_reference": -0.28617245235650773,
+      "pred_batch": -0.28617245235650773,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337006,
+      "length": 5,
+      "supervised_points": 1,
+      "pred_reference": -0.22957772203075422,
+      "pred_batch": -0.2295777220307542,
+      "abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "rid": 71337007,
+      "length": 0,
+      "supervised_points": 0,
+      "pred_reference": 0.04115634664543226,
+      "pred_batch": 0.04115634664543225,
+      "abs_diff": 6.938893903907228e-18
+    },
+    {
+      "rid": 71337008,
+      "length": 9,
+      "supervised_points": 2,
+      "pred_reference": -0.363620045965732,
+      "pred_batch": -0.3636200459657321,
+      "abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "rid": 71337009,
+      "length": 2,
+      "supervised_points": 1,
+      "pred_reference": -0.09938653975780369,
+      "pred_batch": -0.0993865397578037,
+      "abs_diff": 1.3877787807814457e-17
+    },
+    {
+      "rid": 71337010,
+      "length": 16,
+      "supervised_points": 5,
+      "pred_reference": -0.37784982235293985,
+      "pred_batch": -0.3778498223529398,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "rid": 71337011,
+      "length": 4,
+      "supervised_points": 3,
+      "pred_reference": -0.3243252886813144,
+      "pred_batch": -0.3243252886813144,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337012,
+      "length": 8,
+      "supervised_points": 3,
+      "pred_reference": -0.09562925710242971,
+      "pred_batch": -0.09562925710242973,
+      "abs_diff": 1.3877787807814457e-17
+    },
+    {
+      "rid": 71337013,
+      "length": 1,
+      "supervised_points": 1,
+      "pred_reference": 0.10993458671467982,
+      "pred_batch": 0.10993458671467982,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337014,
+      "length": 11,
+      "supervised_points": 4,
+      "pred_reference": -0.038124216274739206,
+      "pred_batch": -0.038124216274739185,
+      "abs_diff": 2.0816681711721685e-17
+    },
+    {
+      "rid": 71337015,
+      "length": 6,
+      "supervised_points": 3,
+      "pred_reference": -0.12704594855343743,
+      "pred_batch": -0.12704594855343743,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337016,
+      "length": 0,
+      "supervised_points": 0,
+      "pred_reference": 0.04115634664543226,
+      "pred_batch": 0.04115634664543225,
+      "abs_diff": 6.938893903907228e-18
+    },
+    {
+      "rid": 71337017,
+      "length": 14,
+      "supervised_points": 6,
+      "pred_reference": 0.28833781051255253,
+      "pred_batch": 0.2883378105125526,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "rid": 71337018,
+      "length": 2,
+      "supervised_points": 1,
+      "pred_reference": 0.01318327253585191,
+      "pred_batch": 0.013183272535851907,
+      "abs_diff": 3.469446951953614e-18
+    },
+    {
+      "rid": 71337019,
+      "length": 10,
+      "supervised_points": 4,
+      "pred_reference": 0.20349582551242823,
+      "pred_batch": 0.20349582551242817,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "rid": 71337020,
+      "length": 13,
+      "supervised_points": 3,
+      "pred_reference": -0.3224544882227542,
+      "pred_batch": -0.3224544882227542,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337021,
+      "length": 512,
+      "supervised_points": 152,
+      "pred_reference": 0.1965269089421297,
+      "pred_batch": 0.19652690894212965,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "rid": 71337022,
+      "length": 512,
+      "supervised_points": 147,
+      "pred_reference": -0.27460147657685635,
+      "pred_batch": -0.27460147657685635,
+      "abs_diff": 0.0
+    },
+    {
+      "rid": 71337023,
+      "length": 33,
+      "supervised_points": 10,
+      "pred_reference": -0.4374008024869884,
+      "pred_batch": -0.4374008024869885,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "rid": 71337024,
+      "length": 64,
+      "supervised_points": 18,
+      "pred_reference": -0.016601679274464966,
+      "pred_batch": -0.016601679274464973,
+      "abs_diff": 6.938893903907228e-18
+    }
+  ],
+  "pass": true
+}

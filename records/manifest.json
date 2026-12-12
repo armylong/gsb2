@@ -1,0 +1,81 @@
+{
+  "task": "71337 纸带烘干线轴序列批训练/批推断数值对齐",
+  "generated_utc": "2026-12-12T00:33:24Z",
+  "finished_utc": "2026-12-12T00:35:31Z",
+  "elapsed_sec": 126.2,
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.5.5",
+  "determinism": "float64; np.random.default_rng 固定种子; 建议 OMP/OPENBLAS/MKL_NUM_THREADS=1",
+  "alignment_tol": 1e-06,
+  "files": [
+    "01_inference_alignment.json",
+    "02_grouping_update.json",
+    "03_pause_resume.json",
+    "04_reference_scenarios.json",
+    "05_scale_50k_memory.json",
+    "07_training_curve.json",
+    "SUMMARY.md",
+    "checkpoint_example.npz",
+    "manifest.json",
+    "records_output.txt",
+    "reference_artifacts.npz",
+    "test_output.txt"
+  ],
+  "checks": [
+    {
+      "check": "01 批推断: 单根/混批/乱序/占位不变 vs 逐根参考",
+      "pass": true,
+      "tol": 1e-06,
+      "mixed_err": 5.551115123125783e-17,
+      "pad_worst": 0.0,
+      "naive_filler_drift": 0.17818298681390102
+    },
+    {
+      "check": "02 同周期任意分组/乱序到达更新一致; 全空批与空段不改变更新",
+      "pass": true,
+      "tol": 1e-06,
+      "pairwise_worst": 5.551115123125783e-17,
+      "empty_param_diff": 0.0,
+      "empty_mix_worst": 2.7755575615628914e-17
+    },
+    {
+      "check": "03a 参考-单步更新参数与输出对齐",
+      "pass": true,
+      "tol": 1e-06,
+      "param_err": 2.0816681711721685e-17,
+      "out_err": 5.551115123125783e-17
+    },
+    {
+      "check": "03b 参考-完整一轮参数与输出对齐",
+      "pass": true,
+      "tol": 1e-06,
+      "param_err": 2.7755575615628914e-17,
+      "out_err": 1.1102230246251565e-16
+    },
+    {
+      "check": "03c 中断恢复+重送去重 参数/输出对齐",
+      "pass": true,
+      "tol": 1e-06,
+      "pause_grad_err": 4.440892098500626e-16,
+      "resume_param_err": 5.551115123125783e-17,
+      "resume_out_err": 1.1102230246251565e-16,
+      "dup_skipped": 3
+    },
+    {
+      "check": "07 多周期模拟训练损失下降 (小模型可学)",
+      "pass": true,
+      "tol": 1e-06,
+      "loss_first": 0.2746830991966316,
+      "loss_last": 0.09748151510780914
+    },
+    {
+      "check": "05 一轮5万根: 分组对齐 + 额外峰值<=160MiB + 长轴/空段齐备",
+      "pass": true,
+      "tol": 1e-06,
+      "peak_mib": 27.407,
+      "align_param": 5.551115123125783e-17
+    }
+  ],
+  "all_pass": true
+}

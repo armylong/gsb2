@@ -1,0 +1,28 @@
+[PASS] 01 A1 掩码GRU手工反向与中心有限差分一致  -- 核对 113 个参数坐标, max|grad-analytic - grad-fd| = 1.282e-10
+[PASS] 02 B1 单根推断 vs 逐根参考  -- max abs err = 0.000e+00
+[PASS] 03 B2 混批推断(按原编号) vs 逐根参考  -- max abs err = 5.551e-17
+[PASS] 04 B3 乱序+小块分块推断与整批一致  -- max abs err = 5.551e-17
+[PASS] 05 B4 padding 占位填任意数输出不变  -- 三种占位值 max abs diff = 0.000e+00
+[PASS] 06 B5 空段推断输出为确定的 bo 且编号齐全  -- 空段 rids=[71337007, 71337016, 71337001], bo=0.000000
+[PASS] 07 B6 输出按原编号一一对应  -- 输出 24 条 / 输入 24 根
+[PASS] 08 C1 分组[逐根(size=1, 按rid序)] 更新对齐逐根参考  -- param max err=6.939e-18, grad max err=2.842e-14, S=371
+[PASS] 09 C1 分组[size=2] 更新对齐逐根参考  -- param max err=2.776e-17, grad max err=5.684e-14, S=371
+[PASS] 10 C1 分组[size=3] 更新对齐逐根参考  -- param max err=1.388e-17, grad max err=3.553e-14, S=371
+[PASS] 11 C1 分组[size=5] 更新对齐逐根参考  -- param max err=5.551e-17, grad max err=4.263e-14, S=371
+[PASS] 12 C1 分组[整批一块(到达序)] 更新对齐逐根参考  -- param max err=2.776e-17, grad max err=4.263e-14, S=371
+[PASS] 13 C1 分组[乱序size=4] 更新对齐逐根参考  -- param max err=1.388e-17, grad max err=2.842e-14, S=371
+[PASS] 14 C2 不同分组/到达顺序的周期参数两两一致  -- 跨方案最大 param diff = 5.551e-17
+[PASS] 15 C3 一批全空输入不改变权重且与参考一致  -- point_count=0, param diff vs W0=0.000e+00, ledger_sup=0
+[PASS] 16 C4 空段任意位置混入/自动分块均不改变有效更新  -- vs 纯有效参考 max param err = 2.776e-17
+[PASS] 17 D1 暂停时在线权重=周期起始权重(此前权重可核对)  -- max diff ckpt.params vs W0 = 0.000e+00; params_start vs W0 = 0.000e+00
+[PASS] 18 D2 暂停点累计梯度/监督点数/进度=参考前缀  -- grad max err=4.441e-16, S ckpt=16 ref=16, progress=10/24, order_match=True, groups=2
+[PASS] 19 D2b 检查点已计入轴数=前缀 10  -- seen=10
+[PASS] 20 D3 检查点落盘并由新训练器无损恢复  -- npz 往返 grad max diff=0.000e+00; 新实例 grad diff=0.000e+00
+[PASS] 21 D4 恢复后重送同一根轴只计一次  -- 本批拦截重复=2, 整根重送拦截=1, 累计 dup=3, 唯一轴=24/24
+[PASS] 22 D5 中断恢复周期参数 == 逐根完整轮参考  -- resume vs reference full param max err=5.551e-17, S=371
+[PASS] 23 D6 中断恢复结果 == 未中断批训练完整轮  -- max param diff=5.551e-17
+[PASS] 24 D7 恢复后输出 vs 参考/未中断批推断 <=1e-6  -- vs 参考输出 max err=2.220e-16; vs 未中断批输出 max err=1.665e-16
+[PASS] 25 D8 去重后累计梯度 == 完整轮参考梯度 (重送未重复计)  -- grad max err=4.263e-14
+[PASS] 26 E1 同种子数据/初始化/训练两次运行指纹一致  -- init sha=138aef249e04... final sha=ce01dd5492a1...
+
+合计 26 通过 / 0 失败 (门限 |max err| <= 1e-06)
