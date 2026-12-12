@@ -1,0 +1,57 @@
+{
+  "format": "moldcool-case/1",
+  "name": "verify_robin",
+  "description": "Independent gate group R: homogeneous disk with a constant convection (Robin) outer condition, compared against the fine radial FV reference to validate the cooling-condition path and its heat accounting.",
+  "coordinate_unit": "mm",
+  "initial_temperature": 200.0,
+  "materials": [
+    {"id": "steel", "k": 40.0, "rho": 7800.0, "cp": 480.0}
+  ],
+  "geometry": {
+    "edges": [
+      {"id": "outer_circle", "type": "arc", "center": [0, 0], "axes": [100, 100],
+       "angle_start": 0, "angle_end": 360, "angle_unit": "deg"}
+    ],
+    "loops": [
+      {"id": "outer", "role": "outer", "edges": [{"edge": "outer_circle"}]}
+    ]
+  },
+  "outer_loop": "outer",
+  "holes": [],
+  "bc_groups": [
+    {"id": "outer_wall", "edges": ["outer_circle"],
+     "condition": {"baseline": {"type": "convection", "h": 900.0, "ambient": 30.0}}}
+  ],
+  "pieces": [
+    {"id": "body", "material": "steel", "seed": [0, 0], "role": "background"}
+  ],
+  "probes": [
+    {"id": "r000", "group": "gate_R", "position": [0, 0]},
+    {"id": "r025_x", "group": "gate_R", "position": [25, 0]},
+    {"id": "r050_x", "group": "gate_R", "position": [50, 0]},
+    {"id": "r075_x", "group": "gate_R", "position": [75, 0]},
+    {"id": "r095_x", "group": "gate_R", "position": [95, 0]},
+    {"id": "r050_y", "group": "gate_R_angle", "position": [0, 50]},
+    {"id": "wall_east", "group": "gate_R_wall", "on_edge": "outer_circle", "u": 0.0},
+    {"id": "wall_north", "group": "gate_R_wall", "on_edge": "outer_circle", "u": 0.25}
+  ],
+  "output": {
+    "times": [0, 60, 120, 240, 480, 720, 960, 1200]
+  },
+  "mesh": {
+    "max_edge": 1.2,
+    "sag": 0.02,
+    "dt_max": 0.2,
+    "theta": 0.5,
+    "cg_tol": 1e-11,
+    "cg_max_iter": 4000
+  },
+  "polar_reference": {
+    "R": 0.1,
+    "interface_r": 0.0,
+    "material": "steel",
+    "N": 2400,
+    "dt_max": 0.025,
+    "theta": 0.5
+  }
+}

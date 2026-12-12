@@ -1,0 +1,77 @@
+{
+  "format": "moldcool-case/1",
+  "name": "verify_hole_edge",
+  "description": "Gate group H2: an arc-shaped low-conductivity insert is flush against a 120-degree arc of an offset circular hole. Hole-edge probes return finite temperatures; a probe at the hole centre is reported void instead of being treated as insulating material.",
+  "coordinate_unit": "mm",
+  "initial_temperature": 180.0,
+  "materials": [
+    {"id": "steel", "k": 45.0, "rho": 7800.0, "cp": 480.0},
+    {"id": "lowk", "k": 4.0, "rho": 7600.0, "cp": 500.0}
+  ],
+  "geometry": {
+    "edges": [
+      {"id": "outer_circle", "type": "arc", "center": [0, 0], "axes": [100, 100],
+       "angle_start": 0, "angle_end": 360, "angle_unit": "deg"},
+      {"id": "hole_e0", "type": "arc", "center": [30, 0], "axes": [20, 20],
+       "angle_start": 0, "angle_end": 120, "angle_unit": "deg"},
+      {"id": "hole_e1", "type": "arc", "center": [30, 0], "axes": [20, 20],
+       "angle_start": 120, "angle_end": 240, "angle_unit": "deg"},
+      {"id": "hole_e2", "type": "arc", "center": [30, 0], "axes": [20, 20],
+       "angle_start": 240, "angle_end": 360, "angle_unit": "deg"},
+      {"id": "ins_outer", "type": "arc", "center": [30, 0], "axes": [34, 34],
+       "angle_start": 120, "angle_end": 240, "angle_unit": "deg"},
+      {"id": "ins_side_a", "type": "line",
+       "a": [20.0, 17.32050807568877], "b": [13.0, 29.44486372867091]},
+      {"id": "ins_side_b", "type": "line",
+       "a": [20.0, -17.32050807568877], "b": [13.0, -29.44486372867091]}
+    ],
+    "loops": [
+      {"id": "outer", "role": "outer", "edges": [{"edge": "outer_circle"}]},
+      {"id": "hole1", "role": "hole",
+       "edges": [{"edge": "hole_e0"}, {"edge": "hole_e1"}, {"edge": "hole_e2"}]},
+      {"id": "insert_adj_hole", "role": "material_piece",
+       "edges": [
+         {"edge": "hole_e1", "reverse": true},
+         {"edge": "ins_side_a"},
+         {"edge": "ins_outer", "reverse": true},
+         {"edge": "ins_side_b", "reverse": true}
+       ]}
+    ]
+  },
+  "outer_loop": "outer",
+  "holes": [
+    {"loop": "hole1", "seed": [30, 0]}
+  ],
+  "bc_groups": [
+    {"id": "outer_wall", "edges": ["outer_circle"],
+     "condition": {"baseline": {"type": "fixed_temperature", "temperature": 70.0}}},
+    {"id": "hole_wall", "edges": ["hole_e0", "hole_e1", "hole_e2"],
+     "condition": {"baseline": {"type": "convection", "h": 500.0, "ambient": 25.0}}}
+  ],
+  "pieces": [
+    {"id": "insert_adj_hole_piece", "material": "lowk", "seed": [3, 0], "role": "insert"},
+    {"id": "steel_bg", "material": "steel", "seed": [-60, 0], "role": "background"}
+  ],
+  "probes": [
+    {"id": "hole_center", "group": "H2_void", "position": [30, 0]},
+    {"id": "hole_shared_mid", "group": "H2_hole_edge", "on_edge": "hole_e1", "u": 0.5},
+    {"id": "hole_e0_mid", "group": "H2_hole_edge", "on_edge": "hole_e0", "u": 0.5},
+    {"id": "hole_e2_mid", "group": "H2_hole_edge", "on_edge": "hole_e2", "u": 0.5},
+    {"id": "insert_mid", "group": "H2_insert", "position": [3, 0]},
+    {"id": "insert_outer_mid", "group": "H2_insert", "on_edge": "ins_outer", "u": 0.5},
+    {"id": "shared_arc_point", "group": "H2_hole_edge", "position": [10, 0]},
+    {"id": "steel_far", "group": "H2_steel", "position": [-60, 0]},
+    {"id": "outer_wall_mid", "group": "H2_wall", "on_edge": "outer_circle", "u": 0.125}
+  ],
+  "output": {
+    "times": [0, 60, 180, 300, 600]
+  },
+  "mesh": {
+    "max_edge": 1.2,
+    "sag": 0.02,
+    "dt_max": 0.2,
+    "theta": 0.5,
+    "cg_tol": 1e-11,
+    "cg_max_iter": 4000
+  }
+}

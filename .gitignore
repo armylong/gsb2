@@ -20,6 +20,10 @@ data.json
 *.sqlite3
 tmp/
 
+# moldcool 本地运行产物(结果 JSON、日志、计时), 由 scripts/verify.sh 重新生成
+/runs/
+/build-asan/
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/

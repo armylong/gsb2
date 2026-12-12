@@ -1,0 +1,304 @@
+{
+  "temperature_tol_C": 0.08,
+  "heat_tol": 0.01,
+  "memory_limit_mib": 512,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "checks": [
+    {
+      "name": "A_analytic_series vs exact Bessel series <=0.08C",
+      "passed": true,
+      "detail": "max|dT|=0.0649 at (60, 'r050_x', 171.70809643988056, 171.64315961591723)"
+    },
+    {
+      "name": "A_analytic_series prod vs fine radial ref <=0.08C",
+      "passed": true,
+      "detail": "max|dT|=0.0649 at r050_x"
+    },
+    {
+      "name": "A_analytic_series heat vs fine radial ref <=1% (t>=120s)",
+      "passed": true,
+      "detail": "max rel dQcum=0.820%"
+    },
+    {
+      "name": "H_homogeneous_switch temperature<=0.08C (designated stable rows)",
+      "passed": true,
+      "detail": "max|dT|=0.0649 C at t=60 r050_x (p=171.7081 r=171.6432); immediate switch rows worst=0.6008 @r095_x"
+    },
+    {
+      "name": "H_homogeneous_switch cumulative heat<=1% (t>=120 s)",
+      "passed": true,
+      "detail": "max rel dQcum=0.820% worst=(120, 9348798.403842801, 9426100.545560077)"
+    },
+    {
+      "name": "H switch-bracket records exist (299 s / 301 s)",
+      "passed": true,
+      "detail": "Q(299)=9562 -> Q(301)=136500 W/m; T(r95)=81.94 -> 75.35 C across the 80->55 C step"
+    },
+    {
+      "name": "M_two_material_switch temperature<=0.08C (designated stable rows)",
+      "passed": true,
+      "detail": "max|dT|=0.0579 C at t=60 m_outer_near_if_n (p=157.9625 r=157.9046); immediate switch rows worst=0.7312 @m_near_wall"
+    },
+    {
+      "name": "M_two_material_switch cumulative heat<=1% (t>=120 s)",
+      "passed": true,
+      "detail": "max rel dQcum=0.763% worst=(120, 7275769.499413057, 7331721.205613108)"
+    },
+    {
+      "name": "M switch-bracket records exist (249 s / 251 s)",
+      "passed": true,
+      "detail": "Q(249)=8011 -> Q(251)=170550 W/m across the 90->60 C step"
+    },
+    {
+      "name": "M interface temperature continuous (two arc points)",
+      "passed": true,
+      "detail": "T(interface east/north @t=1500)=60.1700 / 60.1700"
+    },
+    {
+      "name": "R_robin_constant temperature<=0.08C (designated stable rows)",
+      "passed": true,
+      "detail": "max|dT|=0.0037 C at t=60 r095_x (p=132.2913 r=132.2950); no immediate switch rows"
+    },
+    {
+      "name": "R_robin_constant cumulative heat<=1% (t>=120 s)",
+      "passed": true,
+      "detail": "max rel dQcum=0.000% worst=(1200, 19434263.301806796, 19434359.94723179)"
+    },
+    {
+      "name": "I timestamps echoed exactly",
+      "passed": true,
+      "detail": "single=[123.4]/[123.7] batch=[123.4, 123.7]; grid pair=[123.25]/[123.5] vs [123.25, 123.5]"
+    },
+    {
+      "name": "I arbitrary close times: single vs batch agree",
+      "passed": true,
+      "detail": "max|dT|=2.74e-08 C, max rel heat diff=3.98e-10 (tA dT=0.0e+00/tB dT=2.7e-08)"
+    },
+    {
+      "name": "I dt-aligned close pair is bitwise identical across queries",
+      "passed": true,
+      "detail": "grid pair max dT=0.0e+00/0.0e+00 max heat rel=0.0e+00/0.0e+00"
+    },
+    {
+      "name": "I insulated segment contributes zero heat",
+      "passed": true,
+      "detail": "insulated rate/cum all zero; outer total == cool_wall rate"
+    },
+    {
+      "name": "I energy balance closes",
+      "passed": true,
+      "detail": "relative residual=0.0000"
+    },
+    {
+      "name": "H2_hole_edge hole centre is void (not material)",
+      "passed": true,
+      "detail": "probe status=void, temperature=None"
+    },
+    {
+      "name": "H2_hole_edge hole-edge results finite and physical",
+      "passed": true,
+      "detail": "shared-arc T at times 180.00, 99.71, 71.28, 54.03, 43.45"
+    },
+    {
+      "name": "S sample counts 12 inserts/3 holes/96 events/200x2000",
+      "passed": true,
+      "detail": "inserts=12 holes=3 events=96 times=200 probes=2000"
+    },
+    {
+      "name": "S peak memory <= 512 MiB",
+      "passed": true,
+      "detail": "solver-reported peak RSS=76.5 MiB; /usr/bin/time -l peak=59.9 MiB"
+    },
+    {
+      "name": "S output dimensions and finiteness",
+      "passed": true,
+      "detail": "n_times=200 n_probes=2000; all values finite=True"
+    },
+    {
+      "name": "S sample vs fine grid convergence (designated, t>=120s, <=0.15C)",
+      "passed": true,
+      "detail": "designated max|dT|=0.1170 at int_1258 (2 designated probe-time points >0.08); all-probe max=0.1170; heat cum rel=0.528%"
+    },
+    {
+      "name": "S sample outer heat vs fine grid <=1% (t>=120s)",
+      "passed": true,
+      "detail": "max rel dQcum=0.528%"
+    },
+    {
+      "name": "S multi-material reveals slow thin edges",
+      "passed": true,
+      "detail": "peak thin-thick lag multi=35.74 C @t=9 s vs uniform peak=3.84 C @t=27 s; at 1800 s multi=0.40 / uniform=0.04 C"
+    }
+  ],
+  "metrics": {
+    "A_analytic_series vs exact Bessel series <=0.08C": {
+      "max_vs_analytic_C": 0.06494,
+      "n_roots": 24
+    },
+    "A_analytic_series prod vs fine radial ref <=0.08C": {
+      "max_temp_diff_C": 0.06494
+    },
+    "A_analytic_series heat vs fine radial ref <=1% (t>=120s)": {
+      "max_heat_cum_rel": 0.008201
+    },
+    "H_homogeneous_switch": {
+      "prod_seconds": 288.3,
+      "ref_seconds": 1.21,
+      "nodes": 39977,
+      "triangles": 78928,
+      "max_dT_switch_near_C": 0.60075,
+      "q_at_299": 9562.452967403475,
+      "q_at_301": 136500.04085929645,
+      "T_r095_at_299": 81.93816589462705,
+      "T_r095_at_301": 75.34564825335269
+    },
+    "H_homogeneous_switch temperature<=0.08C (designated stable rows)": {
+      "max_temp_diff_C": 0.06494
+    },
+    "H_homogeneous_switch cumulative heat<=1% (t>=120 s)": {
+      "max_heat_cum_rel": 0.008201,
+      "max_heat_rate_rel": 0.944319
+    },
+    "M_two_material_switch": {
+      "prod_seconds": 349.7,
+      "ref_seconds": 1.37,
+      "nodes": 39840,
+      "triangles": 78654,
+      "max_dT_switch_near_C": 0.73118,
+      "q_at_249": 8010.583428934039,
+      "q_at_251": 170549.7463446629
+    },
+    "M_two_material_switch temperature<=0.08C (designated stable rows)": {
+      "max_temp_diff_C": 0.05791
+    },
+    "M_two_material_switch cumulative heat<=1% (t>=120 s)": {
+      "max_heat_cum_rel": 0.007631,
+      "max_heat_rate_rel": 0.96474
+    },
+    "R_robin_constant": {
+      "prod_seconds": 50.3,
+      "ref_seconds": 1.17,
+      "nodes": 39977,
+      "triangles": 78928
+    },
+    "R_robin_constant temperature<=0.08C (designated stable rows)": {
+      "max_temp_diff_C": 0.00367
+    },
+    "R_robin_constant cumulative heat<=1% (t>=120 s)": {
+      "max_heat_cum_rel": 5e-06,
+      "max_heat_rate_rel": 3.8e-05
+    },
+    "I arbitrary close times: single vs batch agree": {
+      "max_single_batch_dT": 2.7414159831096185e-08,
+      "max_single_batch_heat_rel": 3.9768124768586654e-10
+    },
+    "I energy balance closes": {
+      "energy_rel_residual": 1.3340752795327544e-10
+    },
+    "H2_hole_edge": {
+      "edge_temperatures": [
+        180,
+        99.7118710990258,
+        71.2757882034747,
+        54.03261340531606,
+        43.44891570600538
+      ],
+      "nodes": 38316,
+      "triangles": 75416
+    },
+    "S sample counts 12 inserts/3 holes/96 events/200x2000": {
+      "inserts": 12,
+      "holes": 3,
+      "events": 96,
+      "times": 200,
+      "probes": 2000
+    },
+    "S peak memory <= 512 MiB": {
+      "peak_rss_mib": 76.5,
+      "time_l_peak_mib": 59.9,
+      "run_seconds": 215.8
+    },
+    "S output dimensions and finiteness": {
+      "nodes": 31198,
+      "triangles": 61120,
+      "steps": 4637,
+      "solve_seconds": 215.675832708
+    },
+    "S_uniform_run_seconds": 188.0,
+    "S sample vs fine grid convergence (designated, t>=120s, <=0.15C)": {
+      "sample_fine_max_desig_C": 0.11697,
+      "sample_fine_max_global_C": 0.11697,
+      "sample_desig_points_over_0p08": 2,
+      "sample_fine_heat_cum_rel": 0.005279,
+      "fine_nodes": 61569,
+      "fine_triangles": 121290,
+      "fine_seconds": 606.8
+    },
+    "S sample outer heat vs fine grid <=1% (t>=120s)": {
+      "sample_fine_heat_cum_rel_strict": 0.005279
+    },
+    "S_narrative": {
+      "peak_thin_minus_thick_multi_C": 35.741,
+      "peak_time_multi_s": 9.045226130653266,
+      "peak_thin_minus_thick_uniform_C": 3.836,
+      "peak_time_uniform_s": 27.1356783919598,
+      "lag_at_1800_multi_C": 0.4,
+      "lag_at_1800_uniform_C": 0.042,
+      "lag_curve_multi_sample": [
+        0.0,
+        21.847,
+        11.589,
+        7.536,
+        5.66,
+        4.55,
+        3.678,
+        3.046,
+        2.654,
+        2.186,
+        1.838,
+        1.566,
+        1.302,
+        1.108,
+        0.865,
+        0.837,
+        0.708,
+        0.455,
+        0.528,
+        0.407
+      ],
+      "lag_curve_uniform_sample": [
+        0.0,
+        2.513,
+        1.248,
+        0.826,
+        0.641,
+        0.527,
+        0.431,
+        0.358,
+        0.311,
+        0.255,
+        0.215,
+        0.184,
+        0.15,
+        0.132,
+        0.104,
+        0.092,
+        0.076,
+        0.05,
+        0.057,
+        0.043
+      ],
+      "thin_A_at_peak": 185.10789395191352,
+      "thick_R_at_peak": 147.73428418322018
+    },
+    "S_energy": {
+      "initial_internal_energy_J_per_m": 16739142.371133532,
+      "final_internal_energy_J_per_m": 2900422.4524037247,
+      "delta_internal_energy_J_per_m": -13838719.918729808,
+      "boundary_heat_cumulative_all_groups_J_per_m": 13711196.365069052,
+      "residual_J_per_m": -127523.55366075598,
+      "relative_residual": 0.009214981906538995
+    }
+  }
+}
