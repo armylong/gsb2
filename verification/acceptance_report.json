@@ -1,0 +1,240 @@
+{
+  "tool": "powder_audit.verify",
+  "generated_at": "2026-12-12T09:35:31+0800",
+  "python": "3.12.14",
+  "platform": "darwin",
+  "full": true,
+  "thresholds": {
+    "nonzero_relative": "0.000001",
+    "zero_absolute": "1E-9",
+    "memory_mib": 96.0
+  },
+  "ok": true,
+  "n_checks": 23,
+  "n_passed": 23,
+  "checks": [
+    {
+      "id": "precision::case_const_temp",
+      "name": "[case_const_temp] 与80位高精度参考一致（阈值 rel≤1e-6 / zero abs≤1e-9）",
+      "ok": true,
+      "detail": "比对 86 项，最大相对误差 2.636e-60（R003.humidity.std），零值最大绝对误差 0",
+      "metrics": {
+        "n_compared": 86,
+        "max_relative_error": 2.635515988109863e-60,
+        "max_abs_error_at_zero": "0",
+        "worst_rel_location": "R003.humidity.std"
+      }
+    },
+    {
+      "id": "semantics::const_temp",
+      "name": "情形1 温度完全相同：识别零方差协变量，退化为普通相关且方向为正",
+      "ok": true,
+      "detail": "status 异常配方=[]; 各配方 r(A,B|T)= ['0.821807', '0.812873', '0.823616', '0.813511']",
+      "metrics": {}
+    },
+    {
+      "id": "truth_verdict::case_const_temp",
+      "name": "[case_const_temp] 每个配方的方向判定与 truth/design.json 结构真值一致",
+      "ok": true,
+      "detail": "0 个配方×关系判定全部一致",
+      "metrics": {
+        "checked": 0
+      }
+    },
+    {
+      "id": "precision::case_temp_explains_all",
+      "name": "[case_temp_explains_all] 与80位高精度参考一致（阈值 rel≤1e-6 / zero abs≤1e-9）",
+      "ok": true,
+      "detail": "比对 86 项，最大相对误差 1.232e-60（R001.temperature.std），零值最大绝对误差 0",
+      "metrics": {
+        "n_compared": 86,
+        "max_relative_error": 1.2318898654771594e-60,
+        "max_abs_error_at_zero": "0",
+        "worst_rel_location": "R001.temperature.std"
+      }
+    },
+    {
+      "id": "semantics::temp_explains_all",
+      "name": "情形2 波动全由温度解释：原始相关很强但剔除温度后偏相关严格为0，判无法判断方向",
+      "ok": true,
+      "detail": "AB偏相关全零=True; HD偏相关全零=True; 原始r均>0.9=True; 判定集合={'undecidable'}",
+      "metrics": {}
+    },
+    {
+      "id": "truth_verdict::case_temp_explains_all",
+      "name": "[case_temp_explains_all] 每个配方的方向判定与 truth/design.json 结构真值一致",
+      "ok": true,
+      "detail": "8 个配方×关系判定全部一致",
+      "metrics": {
+        "checked": 8
+      }
+    },
+    {
+      "id": "precision::case_temp_most_independent",
+      "name": "[case_temp_most_independent] 与80位高精度参考一致（阈值 rel≤1e-6 / zero abs≤1e-9）",
+      "ok": true,
+      "detail": "比对 86 项，最大相对误差 1.995e-60（R002.temperature.mean），零值最大绝对误差 0",
+      "metrics": {
+        "n_compared": 86,
+        "max_relative_error": 1.9954994951324348e-60,
+        "max_abs_error_at_zero": "0",
+        "worst_rel_location": "R002.temperature.mean"
+      }
+    },
+    {
+      "id": "semantics::temp_most_independent",
+      "name": "情形3 温度解释大部分但仍有独立信号：剔除后仍为显著正相关，且原始相关被温度放大",
+      "ok": true,
+      "detail": "AB partial 区间=[0.6321,0.6116,0.6319,0.6358]; HD partial 区间=[0.4698,0.4785,0.4529,0.5079]",
+      "metrics": {}
+    },
+    {
+      "id": "truth_verdict::case_temp_most_independent",
+      "name": "[case_temp_most_independent] 每个配方的方向判定与 truth/design.json 结构真值一致",
+      "ok": true,
+      "detail": "8 个配方×关系判定全部一致",
+      "metrics": {
+        "checked": 8
+      }
+    },
+    {
+      "id": "precision::case_negative_signal",
+      "name": "[case_negative_signal] 与80位高精度参考一致（阈值 rel≤1e-6 / zero abs≤1e-9）",
+      "ok": true,
+      "detail": "比对 65 项，最大相对误差 2.779e-60（R003.humidity_drop_after_temperature.r_raw），零值最大绝对误差 0",
+      "metrics": {
+        "n_compared": 65,
+        "max_relative_error": 2.779297959198954e-60,
+        "max_abs_error_at_zero": "0",
+        "worst_rel_location": "R003.humidity_drop_after_temperature.r_raw"
+      }
+    },
+    {
+      "id": "semantics::negative",
+      "name": "附加负相关场景：工具能正确判负（证明不止会报正）",
+      "ok": true,
+      "detail": "AB partial=[-0.6124,-0.6196,-0.6042]; HD partial=[-0.7333,-0.7545,-0.7372]",
+      "metrics": {}
+    },
+    {
+      "id": "truth_verdict::case_negative_signal",
+      "name": "[case_negative_signal] 每个配方的方向判定与 truth/design.json 结构真值一致",
+      "ok": true,
+      "detail": "6 个配方×关系判定全部一致",
+      "metrics": {
+        "checked": 6
+      }
+    },
+    {
+      "id": "invariance::counterweight_both_readings",
+      "name": "尺度不变性 [counterweight_both_readings]：相关方向/判定不变，均值方差总权重可精确换回原尺度",
+      "ok": true,
+      "detail": "4 场景全部配方通过；偏相关最大数值差 0",
+      "metrics": {
+        "max_r_hp_diff": "0"
+      }
+    },
+    {
+      "id": "invariance::counterweight_reading_a_only",
+      "name": "尺度不变性 [counterweight_reading_a_only]：相关方向/判定不变，均值方差总权重可精确换回原尺度",
+      "ok": true,
+      "detail": "4 场景全部配方通过；偏相关最大数值差 0",
+      "metrics": {
+        "max_r_hp_diff": "0"
+      }
+    },
+    {
+      "id": "invariance::unit_x1000_all_channels",
+      "name": "尺度不变性 [unit_x1000_all_channels]：相关方向/判定不变，均值方差总权重可精确换回原尺度",
+      "ok": true,
+      "detail": "4 场景全部配方通过；偏相关最大数值差 0",
+      "metrics": {
+        "max_r_hp_diff": "0"
+      }
+    },
+    {
+      "id": "invariance::combined_uniform_affine",
+      "name": "尺度不变性 [combined_uniform_affine]：相关方向/判定不变，均值方差总权重可精确换回原尺度",
+      "ok": true,
+      "detail": "4 场景全部配方通过；偏相关最大数值差 0",
+      "metrics": {
+        "max_r_hp_diff": "0"
+      }
+    },
+    {
+      "id": "tick_separation_large_scale",
+      "name": "极大整数刻度（>2^53）下相差一格的读数：整数管线可分，float64 朴素法相撞",
+      "ok": true,
+      "detail": "精确均值差 A-B=1.250e-01（应为 1/8=0.125 tick）；float(base+1)==float(base): True；朴素 float 均值两份相同: True",
+      "metrics": {
+        "exact_mean_delta": "1/8",
+        "naive_float_collision": true
+      }
+    },
+    {
+      "id": "split_merge_small",
+      "name": "小规模：3 份班报分别读取后按配方合并 == 单文件全批（整数充分统计量逐位一致）",
+      "ok": true,
+      "detail": "valid=360，全部精确字段一致",
+      "metrics": {}
+    },
+    {
+      "id": "unittest_suite",
+      "name": "内置 unittest 套件全部通过（精确矩/偏相关/不变量/拆合/三场景/极端精度）",
+      "ok": true,
+      "detail": "Ran 19 tests; returncode=0; 日志 verification/unittest_output.txt",
+      "metrics": {
+        "tests_run": 19,
+        "log": "verification/unittest_output.txt",
+        "tail": "AgainstOracle.test_random_integer_data_matches_fraction_oracle) ... ok\ntest_csv_with_unit_suffixed_chinese_headers (test_readers.TestFlexibleReaders.test_csv_with_unit_suffixed_chinese_headers) ... ok\ntest_jsonl_with_chinese_keys (test_readers.TestFlexibleReaders.test_jsonl_with_chinese_keys) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.575s\n\nOK\n"
+      }
+    },
+    {
+      "id": "precision_2m_128",
+      "name": "200万行/128配方：包结果对80位高精度参考满足 1e-6 相对 / 1e-9 零绝对误差",
+      "ok": true,
+      "detail": "比对 2690 项；最大相对误差 4.200e-60（R127.temperature.mean_eng）；零值最大绝对误差 0",
+      "metrics": {
+        "n_compared": 2690,
+        "max_relative_error": 4.19985105158857e-60,
+        "max_abs_error_at_zero": "0",
+        "worst_rel_location": "R127.temperature.mean_eng",
+        "reference_seconds": 38.63,
+        "analyze_seconds": 30.23,
+        "rows_read": 2000000,
+        "valid": 1998178
+      }
+    },
+    {
+      "id": "truth_classes_2m",
+      "name": "128 配方真值类别全部复现：64正/32负/31严格零(含极端精度组)/1极端非零",
+      "ok": true,
+      "detail": "128 组方向判定与零真值全部正确（含 R126 极大原点+3温级）",
+      "metrics": {
+        "verdict_mismatches": [],
+        "zero_violations": []
+      }
+    },
+    {
+      "id": "memory_96mib_2m",
+      "name": "200万行分析进程峰值 RSS ≤ 96 MiB（流式累加，不载入行数据）",
+      "ok": true,
+      "detail": "实测峰值 RSS = 20.953 MiB（ru_maxrss，darwin）；分析耗时 30.2s",
+      "metrics": {
+        "peak_rss_mib": 20.953,
+        "limit_mib": 96.0,
+        "wall_seconds": 30.174
+      }
+    },
+    {
+      "id": "split_merge_2m",
+      "name": "200万行：16份班报目录分析与拼接成全批单文件分析结果逐字段一致（同配方表口径）",
+      "ok": true,
+      "detail": "拼接 2000000 行，valid=1998178，128 配方全部精确一致",
+      "metrics": {
+        "concat_rows": 2000000,
+        "concat_valid": 1998178
+      }
+    }
+  ]
+}

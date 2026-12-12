@@ -1,0 +1,46 @@
+{
+  "dataset": "case_negative_signal",
+  "seed": 7133304,
+  "mode": "case_negative_signal",
+  "num_reports": 2,
+  "total_rows_planned": 7200,
+  "rows_written": 7200,
+  "invalid_rows_injected": 8,
+  "report_files": [
+    "reports/report_01_早班.csv",
+    "reports/report_02_夜班.csv"
+  ],
+  "note": "所有数值列为整数刻度。expected_verdict 是生成结构给出的方向真值；各指标在本文件记录上的高精度经验真值由 tools/highprec_reference.py 独立计算到 truth/reference.json。",
+  "recipes": [
+    {
+      "recipe_id": "R001",
+      "class": "negative",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "negative",
+        "humidity_drop_after_temperature": "negative"
+      },
+      "generative_model": "同正模型但 B 的独立信号负载取反（A:+S, B:-2S, 湿度:+S），剔除 T 后两读数为负相关，湿度-落料偏差(B-A)亦为负。"
+    },
+    {
+      "recipe_id": "R002",
+      "class": "negative",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "negative",
+        "humidity_drop_after_temperature": "negative"
+      },
+      "generative_model": "同正模型但 B 的独立信号负载取反（A:+S, B:-2S, 湿度:+S），剔除 T 后两读数为负相关，湿度-落料偏差(B-A)亦为负。"
+    },
+    {
+      "recipe_id": "R003",
+      "class": "negative",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "negative",
+        "humidity_drop_after_temperature": "negative"
+      },
+      "generative_model": "同正模型但 B 的独立信号负载取反（A:+S, B:-2S, 湿度:+S），剔除 T 后两读数为负相关，湿度-落料偏差(B-A)亦为负。"
+    }
+  ]
+}

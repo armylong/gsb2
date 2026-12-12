@@ -1,0 +1,44 @@
+{
+  "dataset": "case_const_temp",
+  "seed": 7133301,
+  "mode": "case_const_temp",
+  "num_reports": 2,
+  "total_rows_planned": 7200,
+  "rows_written": 7200,
+  "invalid_rows_injected": 8,
+  "report_files": [
+    "reports/report_01_早班.csv",
+    "reports/report_02_夜班.csv"
+  ],
+  "note": "所有数值列为整数刻度。expected_verdict 是生成结构给出的方向真值；各指标在本文件记录上的高精度经验真值由 tools/highprec_reference.py 独立计算到 truth/reference.json。",
+  "recipes": [
+    {
+      "recipe_id": "R001",
+      "class": "const_temp",
+      "n_rows": 1800,
+      "expected_verdict": {},
+      "generative_model": "温度所有记录严格相同（Ctt=0），温度剔除退化为普通相关；共享信号使两读数与湿度-偏差均为正。"
+    },
+    {
+      "recipe_id": "R002",
+      "class": "const_temp",
+      "n_rows": 1800,
+      "expected_verdict": {},
+      "generative_model": "温度所有记录严格相同（Ctt=0），温度剔除退化为普通相关；共享信号使两读数与湿度-偏差均为正。"
+    },
+    {
+      "recipe_id": "R003",
+      "class": "const_temp",
+      "n_rows": 1800,
+      "expected_verdict": {},
+      "generative_model": "温度所有记录严格相同（Ctt=0），温度剔除退化为普通相关；共享信号使两读数与湿度-偏差均为正。"
+    },
+    {
+      "recipe_id": "R004",
+      "class": "const_temp",
+      "n_rows": 1800,
+      "expected_verdict": {},
+      "generative_model": "温度所有记录严格相同（Ctt=0），温度剔除退化为普通相关；共享信号使两读数与湿度-偏差均为正。"
+    }
+  ]
+}

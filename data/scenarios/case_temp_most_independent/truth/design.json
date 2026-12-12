@@ -1,0 +1,56 @@
+{
+  "dataset": "case_temp_most_independent",
+  "seed": 7133303,
+  "mode": "case_temp_most_independent",
+  "num_reports": 2,
+  "total_rows_planned": 9600,
+  "rows_written": 9600,
+  "invalid_rows_injected": 11,
+  "report_files": [
+    "reports/report_01_早班.csv",
+    "reports/report_02_夜班.csv"
+  ],
+  "note": "所有数值列为整数刻度。expected_verdict 是生成结构给出的方向真值；各指标在本文件记录上的高精度经验真值由 tools/highprec_reference.py 独立计算到 truth/reference.json。",
+  "recipes": [
+    {
+      "recipe_id": "R001",
+      "class": "positive",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "positive",
+        "humidity_drop_after_temperature": "positive"
+      },
+      "generative_model": "T 强负载主导两秤；独立共享信号 S 以 +1/+2 负载进入 A/B，剔除 T 后两读数正相关约 0.6，湿度-偏差约 +0.5。"
+    },
+    {
+      "recipe_id": "R002",
+      "class": "positive",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "positive",
+        "humidity_drop_after_temperature": "positive"
+      },
+      "generative_model": "T 强负载主导两秤；独立共享信号 S 以 +1/+2 负载进入 A/B，剔除 T 后两读数正相关约 0.6，湿度-偏差约 +0.5。"
+    },
+    {
+      "recipe_id": "R003",
+      "class": "positive",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "positive",
+        "humidity_drop_after_temperature": "positive"
+      },
+      "generative_model": "T 强负载主导两秤；独立共享信号 S 以 +1/+2 负载进入 A/B，剔除 T 后两读数正相关约 0.6，湿度-偏差约 +0.5。"
+    },
+    {
+      "recipe_id": "R004",
+      "class": "positive",
+      "n_rows": 2400,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "positive",
+        "humidity_drop_after_temperature": "positive"
+      },
+      "generative_model": "T 强负载主导两秤；独立共享信号 S 以 +1/+2 负载进入 A/B，剔除 T 后两读数正相关约 0.6，湿度-偏差约 +0.5。"
+    }
+  ]
+}

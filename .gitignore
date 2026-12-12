@@ -42,3 +42,11 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 本任务运行期产物 ----
+# 200 万行 / 128 配方基准（约 150MiB）由 `python3 -m powder_audit.cli generate benchmark` 确定性重建，不入库
+data/benchmark_2m/
+# 验收过程中的临时变换 / 拼接目录
+tmp/
+# Python 缓存（模板已含 __pycache__，这里补充）
+*.pyc

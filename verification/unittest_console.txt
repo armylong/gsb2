@@ -1,0 +1,26 @@
+test_affine_transform_invariance_and_scale_back (test_end_to_end.TestScenarioEndToEnd.test_affine_transform_invariance_and_scale_back) ... ok
+test_cli_analyze_smoke (test_end_to_end.TestScenarioEndToEnd.test_cli_analyze_smoke) ... [analyze] 进程峰值 RSS ≈ 21.047 MiB
+ok
+test_const_temp_scenario (test_end_to_end.TestScenarioEndToEnd.test_const_temp_scenario) ... ok
+test_extreme_huge_origin_short_span (test_end_to_end.TestScenarioEndToEnd.test_extreme_huge_origin_short_span) ... ok
+test_positive_and_negative_scenarios (test_end_to_end.TestScenarioEndToEnd.test_positive_and_negative_scenarios) ... ok
+test_split_reports_merge_equals_full_file (test_end_to_end.TestScenarioEndToEnd.test_split_reports_merge_equals_full_file) ... ok
+test_zero_temp_explains_all_scenario (test_end_to_end.TestScenarioEndToEnd.test_zero_temp_explains_all_scenario) ... ok
+test_accumulator_memory_independent_of_rows (test_moments.TestMoments.test_accumulator_memory_independent_of_rows) ... ok
+test_hand_computed_moments (test_moments.TestMoments.test_hand_computed_moments) ... ok
+test_huge_integer_ticks_one_tick_separable (test_moments.TestMoments.test_huge_integer_ticks_one_tick_separable) ... ok
+test_merge_equals_single_pass (test_moments.TestMoments.test_merge_equals_single_pass) ... ok
+test_merge_many_empty (test_moments.TestMoments.test_merge_many_empty) ... ok
+test_constant_control_falls_back_to_pearson (test_partial.TestPartialAgainstOracle.test_constant_control_falls_back_to_pearson) ... ok
+test_negative_verdict (test_partial.TestPartialAgainstOracle.test_negative_verdict) ... ok
+test_orthogonal_block_exact_zero (test_partial.TestPartialAgainstOracle.test_orthogonal_block_exact_zero) ... ok
+test_perfectly_explained_residual_undefined (test_partial.TestPartialAgainstOracle.test_perfectly_explained_residual_undefined) ... ok
+test_random_integer_data_matches_fraction_oracle (test_partial.TestPartialAgainstOracle.test_random_integer_data_matches_fraction_oracle) ... ok
+test_csv_with_unit_suffixed_chinese_headers (test_readers.TestFlexibleReaders.test_csv_with_unit_suffixed_chinese_headers) ... ok
+test_jsonl_with_chinese_keys (test_readers.TestFlexibleReaders.test_jsonl_with_chinese_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.541s
+
+OK
+[analyze] 报告已写入 /var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/pa_test_9dq55ltp/cli_report.json（有效 320 行, 2 配方, 0.008198s）

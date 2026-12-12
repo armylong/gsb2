@@ -1,0 +1,39 @@
+{
+  "name": "case_temp_most_independent",
+  "description": "粉末配料本地班报（确定性合成，整数刻度）；真相见 truth/design.json",
+  "version": 1,
+  "channels": {
+    "humidity": {
+      "label": "湿度",
+      "unit": "%",
+      "tick": "0.01",
+      "origin_ticks": 0
+    },
+    "temperature": {
+      "label": "温度",
+      "unit": "°C",
+      "tick": "0.001",
+      "origin_ticks": 0
+    },
+    "reading_a": {
+      "label": "配料秤读数",
+      "unit": "kg",
+      "tick": "0.001",
+      "origin_ticks": 0,
+      "role": "weight"
+    },
+    "reading_b": {
+      "label": "落料秤读数",
+      "unit": "kg",
+      "tick": "0.001",
+      "origin_ticks": 0
+    },
+    "deviation": {
+      "label": "落料偏差(读数B-读数A)",
+      "unit": "kg",
+      "tick": "0.001",
+      "origin_ticks": 0
+    }
+  },
+  "recipes_file": "recipes.json"
+}

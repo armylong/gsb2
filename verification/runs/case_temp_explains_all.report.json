@@ -1,0 +1,1144 @@
+{
+  "schema_version": 1,
+  "tool": "powder_audit",
+  "input": {
+    "path": "/Users/zhangzelong/works/gsb2/tasks/71333/repo/data/scenarios/case_temp_explains_all",
+    "files": [
+      "/Users/zhangzelong/works/gsb2/tasks/71333/repo/data/scenarios/case_temp_explains_all/reports/report_01_早班.csv",
+      "/Users/zhangzelong/works/gsb2/tasks/71333/repo/data/scenarios/case_temp_explains_all/reports/report_02_夜班.csv"
+    ],
+    "recipe_filter": null,
+    "shift_filter": null,
+    "report_filter": null
+  },
+  "counts": {
+    "files": 2,
+    "rows_read": 8000,
+    "valid": 8000,
+    "invalid": 0,
+    "filtered_out": 0,
+    "invalid_reasons": {},
+    "invalid_examples": [],
+    "n_recipes": 4,
+    "n_reports": 2,
+    "n_shifts": 2
+  },
+  "channel_definitions": {
+    "humidity": {
+      "label": "湿度",
+      "unit": "%",
+      "tick": "0.01"
+    },
+    "temperature": {
+      "label": "温度",
+      "unit": "°C",
+      "tick": "0.001"
+    },
+    "reading_a": {
+      "label": "配料秤读数",
+      "unit": "kg",
+      "tick": "0.001"
+    },
+    "reading_b": {
+      "label": "落料秤读数",
+      "unit": "kg",
+      "tick": "0.001"
+    },
+    "deviation": {
+      "label": "落料偏差(读数B-读数A)",
+      "unit": "kg",
+      "tick": "0.001"
+    }
+  },
+  "by_recipe": {
+    "R001": {
+      "recipe_name": "配方R001",
+      "n_valid": 2000,
+      "target_reading_a_ticks": 500000,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 1001800000,
+        "total_engineering": 1001800.0,
+        "total_engineering_hp": "1001800",
+        "total_engineering_exact": "1001800"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4260.0,
+          "mean_hp": "4260",
+          "mean_exact": "4260",
+          "std": 223.60679774997897,
+          "std_hp": "223.606797749978969640917366873127623544061835961152572427090",
+          "variance_exact": "50000",
+          "mean_engineering": 42.6,
+          "mean_engineering_hp": "42.60",
+          "std_engineering": 2.23606797749979,
+          "std_engineering_hp": "2.23606797749978969640917366873127623544061835961152572427090"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25001.5,
+          "mean_hp": "25001.5",
+          "mean_exact": "50003/2",
+          "std": 1.118033988749895,
+          "std_hp": "1.11803398874989484820458683436563811772030917980576286213545",
+          "variance_exact": "5/4",
+          "mean_engineering": 25.0015,
+          "mean_engineering_hp": "25.0015",
+          "std_engineering": 0.001118033988749895,
+          "std_engineering_hp": "0.00111803398874989484820458683436563811772030917980576286213545"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 500900.0,
+          "mean_hp": "500900",
+          "mean_exact": "500900",
+          "std": 672.0119046564577,
+          "std_hp": "672.011904656457704333361989389232821966657827813647702153185",
+          "variance_exact": "451600",
+          "mean_engineering": 500.9,
+          "mean_engineering_hp": "500.900",
+          "std_engineering": 0.6720119046564577,
+          "std_engineering_hp": "0.672011904656457704333361989389232821966657827813647702153185"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 502820.0,
+          "mean_hp": "502820",
+          "mean_exact": "502820",
+          "std": 2014.4478151592807,
+          "std_hp": "2014.44781515928081387768032658876888262388370575193193928286",
+          "variance_exact": "4058000",
+          "mean_engineering": 502.82,
+          "mean_engineering_hp": "502.820",
+          "std_engineering": 2.0144478151592806,
+          "std_engineering_hp": "2.01444781515928081387768032658876888262388370575193193928286"
+        },
+        "deviation": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 1920.0,
+          "mean_hp": "1920",
+          "mean_exact": "1920",
+          "std": 1345.213737664019,
+          "std_hp": "1345.21373766401895156943332342607149666064488294945809720835",
+          "variance_exact": "1809600",
+          "mean_engineering": 1.92,
+          "mean_engineering_hp": "1.920",
+          "std_engineering": 1.345213737664019,
+          "std_engineering_hp": "1.34521373766401895156943332342607149666064488294945809720835"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.9972425039975645,
+          "r_raw_hp": "0.997242503997564545805608050899264686484377378672554991666544",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.1994687905625541,
+          "r_raw_hp": "0.199468790562554080124540687583590678261262807999927927974220",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        }
+      }
+    },
+    "R002": {
+      "recipe_name": "配方R002",
+      "n_valid": 2000,
+      "target_reading_a_ticks": 500137,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 1002074000,
+        "total_engineering": 1002074.0,
+        "total_engineering_hp": "1002074",
+        "total_engineering_exact": "1002074"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4397.0,
+          "mean_hp": "4397",
+          "mean_exact": "4397",
+          "std": 223.60679774997897,
+          "std_hp": "223.606797749978969640917366873127623544061835961152572427090",
+          "variance_exact": "50000",
+          "mean_engineering": 43.97,
+          "mean_engineering_hp": "43.97",
+          "std_engineering": 2.23606797749979,
+          "std_engineering_hp": "2.23606797749978969640917366873127623544061835961152572427090"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25008.5,
+          "mean_hp": "25008.5",
+          "mean_exact": "50017/2",
+          "std": 1.118033988749895,
+          "std_hp": "1.11803398874989484820458683436563811772030917980576286213545",
+          "variance_exact": "5/4",
+          "mean_engineering": 25.0085,
+          "mean_engineering_hp": "25.0085",
+          "std_engineering": 0.001118033988749895,
+          "std_engineering_hp": "0.00111803398874989484820458683436563811772030917980576286213545"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501037.0,
+          "mean_hp": "501037",
+          "mean_exact": "501037",
+          "std": 672.0119046564577,
+          "std_hp": "672.011904656457704333361989389232821966657827813647702153185",
+          "variance_exact": "451600",
+          "mean_engineering": 501.037,
+          "mean_engineering_hp": "501.037",
+          "std_engineering": 0.6720119046564577,
+          "std_engineering_hp": "0.672011904656457704333361989389232821966657827813647702153185"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 502968.0,
+          "mean_hp": "502968",
+          "mean_exact": "502968",
+          "std": 2014.4478151592807,
+          "std_hp": "2014.44781515928081387768032658876888262388370575193193928286",
+          "variance_exact": "4058000",
+          "mean_engineering": 502.968,
+          "mean_engineering_hp": "502.968",
+          "std_engineering": 2.0144478151592806,
+          "std_engineering_hp": "2.01444781515928081387768032658876888262388370575193193928286"
+        },
+        "deviation": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 1931.0,
+          "mean_hp": "1931",
+          "mean_exact": "1931",
+          "std": 1345.213737664019,
+          "std_hp": "1345.21373766401895156943332342607149666064488294945809720835",
+          "variance_exact": "1809600",
+          "mean_engineering": 1.931,
+          "mean_engineering_hp": "1.931",
+          "std_engineering": 1.345213737664019,
+          "std_engineering_hp": "1.34521373766401895156943332342607149666064488294945809720835"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.9972425039975645,
+          "r_raw_hp": "0.997242503997564545805608050899264686484377378672554991666544",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.1994687905625541,
+          "r_raw_hp": "0.199468790562554080124540687583590678261262807999927927974220",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        }
+      }
+    },
+    "R003": {
+      "recipe_name": "配方R003",
+      "n_valid": 2000,
+      "target_reading_a_ticks": 500274,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 1002348000,
+        "total_engineering": 1002348.0,
+        "total_engineering_hp": "1002348",
+        "total_engineering_exact": "1002348"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4534.0,
+          "mean_hp": "4534",
+          "mean_exact": "4534",
+          "std": 223.60679774997897,
+          "std_hp": "223.606797749978969640917366873127623544061835961152572427090",
+          "variance_exact": "50000",
+          "mean_engineering": 45.34,
+          "mean_engineering_hp": "45.34",
+          "std_engineering": 2.23606797749979,
+          "std_engineering_hp": "2.23606797749978969640917366873127623544061835961152572427090"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25015.5,
+          "mean_hp": "25015.5",
+          "mean_exact": "50031/2",
+          "std": 1.118033988749895,
+          "std_hp": "1.11803398874989484820458683436563811772030917980576286213545",
+          "variance_exact": "5/4",
+          "mean_engineering": 25.0155,
+          "mean_engineering_hp": "25.0155",
+          "std_engineering": 0.001118033988749895,
+          "std_engineering_hp": "0.00111803398874989484820458683436563811772030917980576286213545"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501174.0,
+          "mean_hp": "501174",
+          "mean_exact": "501174",
+          "std": 672.0119046564577,
+          "std_hp": "672.011904656457704333361989389232821966657827813647702153185",
+          "variance_exact": "451600",
+          "mean_engineering": 501.174,
+          "mean_engineering_hp": "501.174",
+          "std_engineering": 0.6720119046564577,
+          "std_engineering_hp": "0.672011904656457704333361989389232821966657827813647702153185"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 503116.0,
+          "mean_hp": "503116",
+          "mean_exact": "503116",
+          "std": 2014.4478151592807,
+          "std_hp": "2014.44781515928081387768032658876888262388370575193193928286",
+          "variance_exact": "4058000",
+          "mean_engineering": 503.116,
+          "mean_engineering_hp": "503.116",
+          "std_engineering": 2.0144478151592806,
+          "std_engineering_hp": "2.01444781515928081387768032658876888262388370575193193928286"
+        },
+        "deviation": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 1942.0,
+          "mean_hp": "1942",
+          "mean_exact": "1942",
+          "std": 1345.213737664019,
+          "std_hp": "1345.21373766401895156943332342607149666064488294945809720835",
+          "variance_exact": "1809600",
+          "mean_engineering": 1.942,
+          "mean_engineering_hp": "1.942",
+          "std_engineering": 1.345213737664019,
+          "std_engineering_hp": "1.34521373766401895156943332342607149666064488294945809720835"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.9972425039975645,
+          "r_raw_hp": "0.997242503997564545805608050899264686484377378672554991666544",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.1994687905625541,
+          "r_raw_hp": "0.199468790562554080124540687583590678261262807999927927974220",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        }
+      }
+    },
+    "R004": {
+      "recipe_name": "配方R004",
+      "n_valid": 2000,
+      "target_reading_a_ticks": 500411,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 1002622000,
+        "total_engineering": 1002622.0,
+        "total_engineering_hp": "1002622",
+        "total_engineering_exact": "1002622"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4671.0,
+          "mean_hp": "4671",
+          "mean_exact": "4671",
+          "std": 223.60679774997897,
+          "std_hp": "223.606797749978969640917366873127623544061835961152572427090",
+          "variance_exact": "50000",
+          "mean_engineering": 46.71,
+          "mean_engineering_hp": "46.71",
+          "std_engineering": 2.23606797749979,
+          "std_engineering_hp": "2.23606797749978969640917366873127623544061835961152572427090"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25022.5,
+          "mean_hp": "25022.5",
+          "mean_exact": "50045/2",
+          "std": 1.118033988749895,
+          "std_hp": "1.11803398874989484820458683436563811772030917980576286213545",
+          "variance_exact": "5/4",
+          "mean_engineering": 25.0225,
+          "mean_engineering_hp": "25.0225",
+          "std_engineering": 0.001118033988749895,
+          "std_engineering_hp": "0.00111803398874989484820458683436563811772030917980576286213545"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501311.0,
+          "mean_hp": "501311",
+          "mean_exact": "501311",
+          "std": 672.0119046564577,
+          "std_hp": "672.011904656457704333361989389232821966657827813647702153185",
+          "variance_exact": "451600",
+          "mean_engineering": 501.311,
+          "mean_engineering_hp": "501.311",
+          "std_engineering": 0.6720119046564577,
+          "std_engineering_hp": "0.672011904656457704333361989389232821966657827813647702153185"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 503264.0,
+          "mean_hp": "503264",
+          "mean_exact": "503264",
+          "std": 2014.4478151592807,
+          "std_hp": "2014.44781515928081387768032658876888262388370575193193928286",
+          "variance_exact": "4058000",
+          "mean_engineering": 503.264,
+          "mean_engineering_hp": "503.264",
+          "std_engineering": 2.0144478151592806,
+          "std_engineering_hp": "2.01444781515928081387768032658876888262388370575193193928286"
+        },
+        "deviation": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 1953.0,
+          "mean_hp": "1953",
+          "mean_exact": "1953",
+          "std": 1345.213737664019,
+          "std_hp": "1345.21373766401895156943332342607149666064488294945809720835",
+          "variance_exact": "1809600",
+          "mean_engineering": 1.953,
+          "mean_engineering_hp": "1.953",
+          "std_engineering": 1.345213737664019,
+          "std_engineering_hp": "1.34521373766401895156943332342607149666064488294945809720835"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.9972425039975645,
+          "r_raw_hp": "0.997242503997564545805608050899264686484377378672554991666544",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 2000,
+          "r_raw": 0.1994687905625541,
+          "r_raw_hp": "0.199468790562554080124540687583590678261262807999927927974220",
+          "r": 0.0,
+          "r_hp": "0",
+          "numerator": 0,
+          "status": "ok",
+          "verdict": "undecidable",
+          "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+          "ci95": [
+            -0.04383093264146336,
+            0.04383093264146336
+          ],
+          "ci95_hp": [
+            "-0.04383093264146336",
+            "0.04383093264146336"
+          ]
+        }
+      }
+    }
+  },
+  "within_recipe_pooled": {
+    "n_recipes": 4,
+    "relationships": {
+      "scale_pair_after_temperature": {
+        "x": "reading_a",
+        "y": "reading_b",
+        "control": "temperature",
+        "n": 8000,
+        "r_raw": 0.9972425039975645,
+        "r_raw_hp": "0.997242503997564545805608050899264686484377378672554991666544",
+        "r": 0.0,
+        "r_hp": "0",
+        "numerator": 0,
+        "status": "ok",
+        "verdict": "undecidable",
+        "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+        "ci95": [
+          -0.021913664647957822,
+          0.021913664647957822
+        ],
+        "ci95_hp": [
+          "-0.021913664647957822",
+          "0.021913664647957822"
+        ],
+        "pooling": "sum_of_within_recipe_centered_crosses_row_weighted",
+        "caveat": "该聚合按行加权且保留各配方原始刻度量级；高波动配方（如极端精度组）会主导合并矩。题目要求的结论以 by_recipe 各配方结果为准，班次拆合一致性以同一配方累加器的合并为准。"
+      },
+      "humidity_drop_after_temperature": {
+        "x": "humidity",
+        "y": "deviation",
+        "control": "temperature",
+        "n": 8000,
+        "r_raw": 0.1994687905625541,
+        "r_raw_hp": "0.199468790562554080124540687583590678261262807999927927974220",
+        "r": 0.0,
+        "r_hp": "0",
+        "numerator": 0,
+        "status": "ok",
+        "verdict": "undecidable",
+        "reason": "剔除共同温度影响后协方差严格为 0：温度之外没有共同信号，既不能判正也不能判负（真值为零）。",
+        "ci95": [
+          -0.021913664647957822,
+          0.021913664647957822
+        ],
+        "ci95_hp": [
+          "-0.021913664647957822",
+          "0.021913664647957822"
+        ],
+        "pooling": "sum_of_within_recipe_centered_crosses_row_weighted",
+        "caveat": "该聚合按行加权且保留各配方原始刻度量级；高波动配方（如极端精度组）会主导合并矩。题目要求的结论以 by_recipe 各配方结果为准，班次拆合一致性以同一配方累加器的合并为准。"
+      }
+    },
+    "n_valid_total": 8000,
+    "grand_total_weight_kg_hp": "4008844",
+    "grand_total_weight_kg_float": 4008844.0
+  },
+  "by_report": {
+    "BR-20260101-01": {
+      "source": "report_01_早班.csv",
+      "shift_id": "早班",
+      "report_id": "BR-20260101-01",
+      "n_valid": 4000,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 2004422000,
+        "total_engineering": 2004422.0,
+        "total_engineering_hp": "2004422",
+        "total_engineering_exact": "2004422"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4465.5,
+          "mean_hp": "4465.5",
+          "mean_exact": "8931/2",
+          "std": 271.03735904852675,
+          "std_hp": "271.037359048526740178362561981098872473527637726699141026363",
+          "variance_exact": "293845/4",
+          "mean_engineering": 44.655,
+          "mean_engineering_hp": "44.655",
+          "std_engineering": 2.7103735904852675,
+          "std_engineering_hp": "2.71037359048526740178362561981098872473527637726699141026363"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25012.0,
+          "mean_hp": "25012",
+          "mean_exact": "25012",
+          "std": 7.905694150420948,
+          "std_hp": "7.90569415042094832999723386108179633429888784831304206714376",
+          "variance_exact": "125/2",
+          "mean_engineering": 25.012,
+          "mean_engineering_hp": "25.012",
+          "std_engineering": 0.007905694150420948,
+          "std_engineering_hp": "0.00790569415042094832999723386108179633429888784831304206714376"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501105.5,
+          "mean_hp": "501105.5",
+          "mean_exact": "1002211/2",
+          "std": 689.246871592465,
+          "std_hp": "689.246871592465046278741226913693900738264750538865840007401",
+          "variance_exact": "1900245/4",
+          "mean_engineering": 501.1055,
+          "mean_engineering_hp": "501.1055",
+          "std_engineering": 0.689246871592465,
+          "std_engineering_hp": "0.689246871592465046278741226913693900738264750538865840007401"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 503042.0,
+          "mean_hp": "503042",
+          "mean_exact": "503042",
+          "std": 2021.2322973869184,
+          "std_hp": "2021.23229738691836489348709900120658174906826027370879898615",
+          "variance_exact": "4085380",
+          "mean_engineering": 503.042,
+          "mean_engineering_hp": "503.042",
+          "std_engineering": 2.0212322973869186,
+          "std_engineering_hp": "2.02123229738691836489348709900120658174906826027370879898615"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.9872351734701361,
+          "r_raw_hp": "0.987235173470136084773862321888230333526115537557165022635015",
+          "r": 0.9970388366534741,
+          "r_hp": "0.997038836653474191801341761979648715652204685935890794040435",
+          "numerator": 20236990400000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.9968, 0.9972] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.9968497233609966,
+            0.997216613168054
+          ],
+          "ci95_hp": [
+            "0.9968497233609966",
+            "0.997216613168054"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.1697219540972712,
+          "r_raw_hp": "0.169721954097271212072768097907545159115643211831902843085677",
+          "r": 0.10237720932126249,
+          "r_hp": "0.102377209321262489634064727698425997415073818941266264552587",
+          "numerator": 479850800000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.07161, 0.1329] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.07161297280217181,
+            0.13294684460859327
+          ],
+          "ci95_hp": [
+            "0.07161297280217181",
+            "0.13294684460859327"
+          ]
+        }
+      }
+    },
+    "BR-20260101-02": {
+      "source": "report_02_夜班.csv",
+      "shift_id": "夜班",
+      "report_id": "BR-20260101-02",
+      "n_valid": 4000,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 2004422000,
+        "total_engineering": 2004422.0,
+        "total_engineering_hp": "2004422",
+        "total_engineering_exact": "2004422"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4465.5,
+          "mean_hp": "4465.5",
+          "mean_exact": "8931/2",
+          "std": 271.03735904852675,
+          "std_hp": "271.037359048526740178362561981098872473527637726699141026363",
+          "variance_exact": "293845/4",
+          "mean_engineering": 44.655,
+          "mean_engineering_hp": "44.655",
+          "std_engineering": 2.7103735904852675,
+          "std_engineering_hp": "2.71037359048526740178362561981098872473527637726699141026363"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25012.0,
+          "mean_hp": "25012",
+          "mean_exact": "25012",
+          "std": 7.905694150420948,
+          "std_hp": "7.90569415042094832999723386108179633429888784831304206714376",
+          "variance_exact": "125/2",
+          "mean_engineering": 25.012,
+          "mean_engineering_hp": "25.012",
+          "std_engineering": 0.007905694150420948,
+          "std_engineering_hp": "0.00790569415042094832999723386108179633429888784831304206714376"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501105.5,
+          "mean_hp": "501105.5",
+          "mean_exact": "1002211/2",
+          "std": 689.246871592465,
+          "std_hp": "689.246871592465046278741226913693900738264750538865840007401",
+          "variance_exact": "1900245/4",
+          "mean_engineering": 501.1055,
+          "mean_engineering_hp": "501.1055",
+          "std_engineering": 0.689246871592465,
+          "std_engineering_hp": "0.689246871592465046278741226913693900738264750538865840007401"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 503042.0,
+          "mean_hp": "503042",
+          "mean_exact": "503042",
+          "std": 2021.2322973869184,
+          "std_hp": "2021.23229738691836489348709900120658174906826027370879898615",
+          "variance_exact": "4085380",
+          "mean_engineering": 503.042,
+          "mean_engineering_hp": "503.042",
+          "std_engineering": 2.0212322973869186,
+          "std_engineering_hp": "2.02123229738691836489348709900120658174906826027370879898615"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.9872351734701361,
+          "r_raw_hp": "0.987235173470136084773862321888230333526115537557165022635015",
+          "r": 0.9970388366534741,
+          "r_hp": "0.997038836653474191801341761979648715652204685935890794040435",
+          "numerator": 20236990400000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.9968, 0.9972] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.9968497233609966,
+            0.997216613168054
+          ],
+          "ci95_hp": [
+            "0.9968497233609966",
+            "0.997216613168054"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.1697219540972712,
+          "r_raw_hp": "0.169721954097271212072768097907545159115643211831902843085677",
+          "r": 0.10237720932126249,
+          "r_hp": "0.102377209321262489634064727698425997415073818941266264552587",
+          "numerator": 479850800000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.07161, 0.1329] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.07161297280217181,
+            0.13294684460859327
+          ],
+          "ci95_hp": [
+            "0.07161297280217181",
+            "0.13294684460859327"
+          ]
+        }
+      }
+    }
+  },
+  "by_shift": {
+    "夜班": {
+      "shift_id": "夜班",
+      "n_valid": 4000,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 2004422000,
+        "total_engineering": 2004422.0,
+        "total_engineering_hp": "2004422",
+        "total_engineering_exact": "2004422"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4465.5,
+          "mean_hp": "4465.5",
+          "mean_exact": "8931/2",
+          "std": 271.03735904852675,
+          "std_hp": "271.037359048526740178362561981098872473527637726699141026363",
+          "variance_exact": "293845/4",
+          "mean_engineering": 44.655,
+          "mean_engineering_hp": "44.655",
+          "std_engineering": 2.7103735904852675,
+          "std_engineering_hp": "2.71037359048526740178362561981098872473527637726699141026363"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25012.0,
+          "mean_hp": "25012",
+          "mean_exact": "25012",
+          "std": 7.905694150420948,
+          "std_hp": "7.90569415042094832999723386108179633429888784831304206714376",
+          "variance_exact": "125/2",
+          "mean_engineering": 25.012,
+          "mean_engineering_hp": "25.012",
+          "std_engineering": 0.007905694150420948,
+          "std_engineering_hp": "0.00790569415042094832999723386108179633429888784831304206714376"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501105.5,
+          "mean_hp": "501105.5",
+          "mean_exact": "1002211/2",
+          "std": 689.246871592465,
+          "std_hp": "689.246871592465046278741226913693900738264750538865840007401",
+          "variance_exact": "1900245/4",
+          "mean_engineering": 501.1055,
+          "mean_engineering_hp": "501.1055",
+          "std_engineering": 0.689246871592465,
+          "std_engineering_hp": "0.689246871592465046278741226913693900738264750538865840007401"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 503042.0,
+          "mean_hp": "503042",
+          "mean_exact": "503042",
+          "std": 2021.2322973869184,
+          "std_hp": "2021.23229738691836489348709900120658174906826027370879898615",
+          "variance_exact": "4085380",
+          "mean_engineering": 503.042,
+          "mean_engineering_hp": "503.042",
+          "std_engineering": 2.0212322973869186,
+          "std_engineering_hp": "2.02123229738691836489348709900120658174906826027370879898615"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.9872351734701361,
+          "r_raw_hp": "0.987235173470136084773862321888230333526115537557165022635015",
+          "r": 0.9970388366534741,
+          "r_hp": "0.997038836653474191801341761979648715652204685935890794040435",
+          "numerator": 20236990400000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.9968, 0.9972] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.9968497233609966,
+            0.997216613168054
+          ],
+          "ci95_hp": [
+            "0.9968497233609966",
+            "0.997216613168054"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.1697219540972712,
+          "r_raw_hp": "0.169721954097271212072768097907545159115643211831902843085677",
+          "r": 0.10237720932126249,
+          "r_hp": "0.102377209321262489634064727698425997415073818941266264552587",
+          "numerator": 479850800000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.07161, 0.1329] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.07161297280217181,
+            0.13294684460859327
+          ],
+          "ci95_hp": [
+            "0.07161297280217181",
+            "0.13294684460859327"
+          ]
+        }
+      }
+    },
+    "早班": {
+      "shift_id": "早班",
+      "n_valid": 4000,
+      "total_weight": {
+        "channel": "reading_a",
+        "unit": "kg",
+        "total_ticks": 2004422000,
+        "total_engineering": 2004422.0,
+        "total_engineering_hp": "2004422",
+        "total_engineering_exact": "2004422"
+      },
+      "channels": {
+        "humidity": {
+          "unit": "%",
+          "tick": "0.01",
+          "origin_ticks": 0,
+          "mean": 4465.5,
+          "mean_hp": "4465.5",
+          "mean_exact": "8931/2",
+          "std": 271.03735904852675,
+          "std_hp": "271.037359048526740178362561981098872473527637726699141026363",
+          "variance_exact": "293845/4",
+          "mean_engineering": 44.655,
+          "mean_engineering_hp": "44.655",
+          "std_engineering": 2.7103735904852675,
+          "std_engineering_hp": "2.71037359048526740178362561981098872473527637726699141026363"
+        },
+        "temperature": {
+          "unit": "°C",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 25012.0,
+          "mean_hp": "25012",
+          "mean_exact": "25012",
+          "std": 7.905694150420948,
+          "std_hp": "7.90569415042094832999723386108179633429888784831304206714376",
+          "variance_exact": "125/2",
+          "mean_engineering": 25.012,
+          "mean_engineering_hp": "25.012",
+          "std_engineering": 0.007905694150420948,
+          "std_engineering_hp": "0.00790569415042094832999723386108179633429888784831304206714376"
+        },
+        "reading_a": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 501105.5,
+          "mean_hp": "501105.5",
+          "mean_exact": "1002211/2",
+          "std": 689.246871592465,
+          "std_hp": "689.246871592465046278741226913693900738264750538865840007401",
+          "variance_exact": "1900245/4",
+          "mean_engineering": 501.1055,
+          "mean_engineering_hp": "501.1055",
+          "std_engineering": 0.689246871592465,
+          "std_engineering_hp": "0.689246871592465046278741226913693900738264750538865840007401"
+        },
+        "reading_b": {
+          "unit": "kg",
+          "tick": "0.001",
+          "origin_ticks": 0,
+          "mean": 503042.0,
+          "mean_hp": "503042",
+          "mean_exact": "503042",
+          "std": 2021.2322973869184,
+          "std_hp": "2021.23229738691836489348709900120658174906826027370879898615",
+          "variance_exact": "4085380",
+          "mean_engineering": 503.042,
+          "mean_engineering_hp": "503.042",
+          "std_engineering": 2.0212322973869186,
+          "std_engineering_hp": "2.02123229738691836489348709900120658174906826027370879898615"
+        }
+      },
+      "relationships": {
+        "scale_pair_after_temperature": {
+          "x": "reading_a",
+          "y": "reading_b",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.9872351734701361,
+          "r_raw_hp": "0.987235173470136084773862321888230333526115537557165022635015",
+          "r": 0.9970388366534741,
+          "r_hp": "0.997038836653474191801341761979648715652204685935890794040435",
+          "numerator": 20236990400000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.9968, 0.9972] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.9968497233609966,
+            0.997216613168054
+          ],
+          "ci95_hp": [
+            "0.9968497233609966",
+            "0.997216613168054"
+          ]
+        },
+        "humidity_drop_after_temperature": {
+          "x": "humidity",
+          "y": "deviation",
+          "control": "temperature",
+          "n": 4000,
+          "r_raw": 0.1697219540972712,
+          "r_raw_hp": "0.169721954097271212072768097907545159115643211831902843085677",
+          "r": 0.10237720932126249,
+          "r_hp": "0.102377209321262489634064727698425997415073818941266264552587",
+          "numerator": 479850800000000000000,
+          "status": "ok",
+          "verdict": "positive",
+          "reason": "Fisher 95% 置信区间 [0.07161, 0.1329] 完全在 0 之上，判为正相关。",
+          "ci95": [
+            0.07161297280217181,
+            0.13294684460859327
+          ],
+          "ci95_hp": [
+            "0.07161297280217181",
+            "0.13294684460859327"
+          ]
+        }
+      }
+    }
+  },
+  "timing_seconds": 0.128885
+}

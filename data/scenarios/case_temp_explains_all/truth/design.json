@@ -1,0 +1,56 @@
+{
+  "dataset": "case_temp_explains_all",
+  "seed": 7133302,
+  "mode": "case_temp_explains_all",
+  "num_reports": 2,
+  "total_rows_planned": 8000,
+  "rows_written": 8000,
+  "invalid_rows_injected": 0,
+  "report_files": [
+    "reports/report_01_早班.csv",
+    "reports/report_02_夜班.csv"
+  ],
+  "note": "所有数值列为整数刻度。expected_verdict 是生成结构给出的方向真值；各指标在本文件记录上的高精度经验真值由 tools/highprec_reference.py 独立计算到 truth/reference.json。",
+  "recipes": [
+    {
+      "recipe_id": "R001",
+      "class": "zero",
+      "n_rows": 2000,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "undecidable",
+        "humidity_drop_after_temperature": "undecidable"
+      },
+      "generative_model": "4 行正交对比块 u/v 构造：A 残差∝u、B 残差∝v，C 行列式分子严格为 0；原始相关因共同温度负载而很强。"
+    },
+    {
+      "recipe_id": "R002",
+      "class": "zero",
+      "n_rows": 2000,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "undecidable",
+        "humidity_drop_after_temperature": "undecidable"
+      },
+      "generative_model": "4 行正交对比块 u/v 构造：A 残差∝u、B 残差∝v，C 行列式分子严格为 0；原始相关因共同温度负载而很强。"
+    },
+    {
+      "recipe_id": "R003",
+      "class": "zero",
+      "n_rows": 2000,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "undecidable",
+        "humidity_drop_after_temperature": "undecidable"
+      },
+      "generative_model": "4 行正交对比块 u/v 构造：A 残差∝u、B 残差∝v，C 行列式分子严格为 0；原始相关因共同温度负载而很强。"
+    },
+    {
+      "recipe_id": "R004",
+      "class": "zero",
+      "n_rows": 2000,
+      "expected_verdict": {
+        "scale_pair_after_temperature": "undecidable",
+        "humidity_drop_after_temperature": "undecidable"
+      },
+      "generative_model": "4 行正交对比块 u/v 构造：A 残差∝u、B 残差∝v，C 行列式分子严格为 0；原始相关因共同温度负载而很强。"
+    }
+  ]
+}
