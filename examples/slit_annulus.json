@@ -1,0 +1,33 @@
+{
+  "defaultG": 1.0,
+  "holes": [
+    {
+      "r": 0.030000000000000016,
+      "segments": 192,
+      "type": "circle"
+    }
+  ],
+  "kind": "slit_annulus",
+  "name": "slit_annulus",
+  "outer": {
+    "r": 0.05000000000000019,
+    "segments": 256,
+    "type": "circle"
+  },
+  "slits": [
+    {
+      "name": "radial_slit",
+      "path": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.05,
+          0.0
+        ]
+      ],
+      "width": 0.001
+    }
+  ]
+}
