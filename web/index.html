@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>岩壁复盘 · 同路线动作对照</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="9" fill="#f76707"/>
+        <path d="M11 30 L17 18 L22 24 L29 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="29" cy="11" r="3.4" fill="#fff"/>
+      </svg>
+      <div class="brand-text">
+        <h1>岩壁复盘</h1>
+        <p>同一路线 · 不同日期 · 动作并排对照</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pill">本地页面 · 数据不出本机</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============ 普通复盘页：路线 + 动作目录 ============ -->
+    <section id="catalog-view" class="view" aria-label="路线与动作目录">
+      <div class="catalog-hero">
+        <h2>选择一条路线，回看它的动作目录</h2>
+        <p>每条路线列出规范动作与各次记录落在该动作上的原始帧号。挑两次试做进入对照时，只加载对齐索引和当前附近的帧，不会先把两套逐帧图全部下载。</p>
+      </div>
+      <div id="route-cards" class="route-cards">
+        <div class="loading-block">正在读取路线目录…</div>
+      </div>
+
+      <section class="notes-section" aria-label="我的帧意见">
+        <div class="section-head">
+          <h2>我的帧意见</h2>
+          <span id="notes-count" class="count-badge">0 条</span>
+        </div>
+        <p class="section-hint">意见按「路线 + 那次记录 + 原始帧号」保存在本机；退出页面重开后，从这里可以直接找回原来那次的那一帧。</p>
+        <div id="notes-list" class="notes-list"></div>
+      </section>
+    </section>
+
+    <!-- ============ 两次试做对照页 ============ -->
+    <section id="compare-view" class="view hidden" aria-label="两次试做对照">
+      <div class="compare-top">
+        <button id="back-catalog" class="btn ghost" type="button">← 返回路线目录</button>
+        <div class="compare-title">
+          <h2 id="compare-route-name">—</h2>
+          <span id="compare-route-meta" class="route-meta-line"></span>
+        </div>
+        <div class="pair-pickers">
+          <label class="pick pick-a">
+            <span class="pick-dot dot-a" aria-hidden="true"></span>
+            <select id="pair-a" aria-label="左侧试做记录"></select>
+          </label>
+          <button id="swap-pair" class="btn icon-btn" type="button" title="交换左右两次记录" aria-label="交换左右记录">⇄</button>
+          <label class="pick pick-b">
+            <span class="pick-dot dot-b" aria-hidden="true"></span>
+            <select id="pair-b" aria-label="右侧试做记录"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="compare-loading" class="loading-block hidden">正在建立共有标记对齐…</div>
+
+      <div class="compare-layout">
+        <aside class="rail" aria-label="动作目录与定位">
+          <div class="rail-head">
+            <strong>动作目录</strong>
+            <span class="rail-hint">点条目直接定位到两侧原始帧</span>
+          </div>
+          <div id="rail-list" class="rail-list"></div>
+        </aside>
+
+        <div class="stage">
+          <div class="panes">
+            <article class="pane pane-a" data-pane="a">
+              <header class="pane-head">
+                <span class="pane-tag tag-a">A</span>
+                <div class="pane-id">
+                  <strong data-session-title>—</strong>
+                  <span data-session-meta>—</span>
+                </div>
+                <button class="btn tiny note-add" type="button" data-note-add="a">✎ 写意见</button>
+              </header>
+              <div class="frame-viewport" data-viewport>
+                <img class="frame-img" data-frame-img alt="" draggable="false">
+                <div class="frame-loading" data-loading>帧加载中…</div>
+                <div class="missing-panel" data-missing hidden>
+                  <div class="missing-glyph" aria-hidden="true">⊘</div>
+                  <p class="missing-title">这一侧没有对应画面</p>
+                  <p class="missing-reason" data-missing-reason></p>
+                </div>
+              </div>
+              <footer class="pane-foot">
+                <div class="readout-row">
+                  <span class="readout-label">原始帧</span>
+                  <strong class="frame-readout" data-frame-readout>–</strong>
+                  <span class="readout-total" data-frame-total></span>
+                  <span class="pane-state" data-pane-state></span>
+                </div>
+                <div class="note-editor" data-note-editor hidden>
+                  <textarea data-note-text rows="2" placeholder="对这一帧写意见，例如：右手点再高 5 厘米，左脚先踩…"></textarea>
+                  <div class="note-editor-actions">
+                    <button class="btn primary tiny" type="button" data-note-save>保存意见</button>
+                    <button class="btn ghost tiny" type="button" data-note-cancel>取消</button>
+                  </div>
+                </div>
+                <ul class="note-chips" data-note-chips aria-label="这一帧的意见"></ul>
+              </footer>
+            </article>
+
+            <article class="pane pane-b" data-pane="b">
+              <header class="pane-head">
+                <span class="pane-tag tag-b">B</span>
+                <div class="pane-id">
+                  <strong data-session-title>—</strong>
+                  <span data-session-meta>—</span>
+                </div>
+                <button class="btn tiny note-add" type="button" data-note-add="b">✎ 写意见</button>
+              </header>
+              <div class="frame-viewport" data-viewport>
+                <img class="frame-img" data-frame-img alt="" draggable="false">
+                <div class="frame-loading" data-loading>帧加载中…</div>
+                <div class="missing-panel" data-missing hidden>
+                  <div class="missing-glyph" aria-hidden="true">⊘</div>
+                  <p class="missing-title">这一侧没有对应画面</p>
+                  <p class="missing-reason" data-missing-reason></p>
+                </div>
+              </div>
+              <footer class="pane-foot">
+                <div class="readout-row">
+                  <span class="readout-label">原始帧</span>
+                  <strong class="frame-readout" data-frame-readout>–</strong>
+                  <span class="readout-total" data-frame-total></span>
+                  <span class="pane-state" data-pane-state></span>
+                </div>
+                <div class="note-editor" data-note-editor hidden>
+                  <textarea data-note-text rows="2" placeholder="对这一帧写意见，例如：停顿太久，下一次在 C05 少喘两口…"></textarea>
+                  <div class="note-editor-actions">
+                    <button class="btn primary tiny" type="button" data-note-save>保存意见</button>
+                    <button class="btn ghost tiny" type="button" data-note-cancel>取消</button>
+                  </div>
+                </div>
+                <ul class="note-chips" data-note-chips aria-label="这一帧的意见"></ul>
+              </footer>
+            </article>
+          </div>
+
+          <div class="scrubber" role="group" aria-label="对照时间轴">
+            <button id="step-prev" class="btn icon-btn" type="button" aria-label="上一个定位点">‹</button>
+            <div class="scrub-main">
+              <div class="scrub-labels">
+                <span id="step-position" class="step-position">定位点 0 / 0</span>
+                <span id="step-title" class="step-title">—</span>
+              </div>
+              <input id="scrubber" class="scrubber-input" type="range" min="0" max="0" step="1" value="0"
+                     aria-label="拖动对照定位，两侧按共有标记对齐">
+              <div id="scrub-ticks" class="scrub-ticks"></div>
+            </div>
+            <button id="step-next" class="btn icon-btn" type="button" aria-label="下一个定位点">›</button>
+          </div>
+
+          <details id="net-drawer" class="net-drawer">
+            <summary>帧请求记录 <span id="net-summary" class="net-summary">尚未请求帧</span></summary>
+            <div class="net-table-wrap">
+              <table class="net-table">
+                <thead>
+                  <tr><th>时间</th><th>侧</th><th>原始帧</th><th>结果</th><th>传输</th><th>耗时</th><th>请求</th></tr>
+                </thead>
+                <tbody id="net-log"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
