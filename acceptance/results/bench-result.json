@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "seed": 71149,
+  "ops": 300000,
+  "machines": 10,
+  "queries": 2000,
+  "workload_digest": "075a520ff05c44930deccc8ea958e8d70a19d22e414415b2e9a019dc3cf435f0",
+  "blob_bytes": 15600640,
+  "load_seconds": 0.434,
+  "build_seconds": 0.034,
+  "native_batch_seconds": 8.125,
+  "native_total_incl_io_seconds": 8.65,
+  "ref_sample_queries": 12,
+  "ref_seconds_per_query": 0.979719,
+  "ref_projected_seconds": 1959.4,
+  "ratio_projected": 226.54,
+  "ratio_denominator": "native_total_incl_io_seconds",
+  "ratio_required": 12.0,
+  "ratio_pass": true,
+  "stats": {
+    "groups": 1096,
+    "layers": 328278556,
+    "labels_kept": 328278556,
+    "max_frontier": 1,
+    "table_bytes": 320
+  },
+  "answers": {
+    "ok": 1800,
+    "empty": 0,
+    "no_path": 200,
+    "no_feasible": 0
+  },
+  "memory": {
+    "measurement": "fresh interpreter, build + 2000 queries",
+    "peak_rss_mb": 111.7,
+    "baseline_rss_mb": 21.0,
+    "incremental_mb": 90.7,
+    "blob_mb": 14.9,
+    "dp_table_bytes": 320,
+    "limit_mb": 192.0,
+    "pass": true
+  },
+  "correctness": {
+    "reference_mismatches": 0,
+    "batch_vs_single_mismatches": 0,
+    "thread_count_mismatches": 0,
+    "sample_details": [],
+    "pass": true
+  },
+  "harness_total_seconds": 30.0
+}

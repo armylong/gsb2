@@ -42,3 +42,12 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- chainopt 运行期产物 ----
+# 构建产物已被上面的 build/ 覆盖; 验收结果与日志保留在 acceptance/results/
+acceptance/results/*.log
+acceptance/bin/
+__pycache__/
+*.so
+*.dylib
+python/chainopt/_lib/

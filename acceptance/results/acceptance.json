@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "reference_cross_check": {
+    "queries": 120,
+    "ops": 2000,
+    "mismatches": 0,
+    "details": [],
+    "reference_seconds": 2.423,
+    "pass": true
+  },
+  "reference_cross_check_tradeoff": {
+    "queries": 80,
+    "ops": 600,
+    "mismatches": 0,
+    "details": [],
+    "reference_seconds": 11.58,
+    "pass": true
+  },
+  "determinism": {
+    "batch_vs_single_mismatches": 0,
+    "thread_count_mismatches": 0,
+    "query_order_mismatches": 0,
+    "repeat_mismatches": 0,
+    "pass": true
+  },
+  "edge_cases": {
+    "empty_chain": {
+      "status": "empty_chain",
+      "cost": 0,
+      "finish": 10,
+      "pass": true
+    },
+    "dependency_conflict": {
+      "status": "no_feasible_chain",
+      "reason": "dependency_conflict",
+      "conflict_op": 1,
+      "pass": true
+    },
+    "no_usable_option": {
+      "status": "no_feasible_chain",
+      "reason": "no_usable_option",
+      "conflict_op": 0,
+      "pass": true
+    },
+    "resource_limit": {
+      "status": "resource_limit",
+      "pass": true
+    },
+    "window_edge": {
+      "ok_status": "ok",
+      "ok_finish": 50,
+      "bad_status": "no_path_in_window",
+      "pass": true
+    },
+    "pass": true
+  },
+  "pareto_stress": {
+    "ops": 20000,
+    "queries": 4,
+    "max_frontier": 217,
+    "layers": 80000,
+    "elapsed_seconds": 0.17,
+    "replay_mismatches": 0,
+    "pass": true
+  },
+  "memory": {
+    "queries": 2000,
+    "ok_answers": 1800,
+    "no_path_answers": 200,
+    "peak_rss_mb": 111.6,
+    "baseline_rss_mb": 21.0,
+    "incremental_mb": 90.6,
+    "dp_table_bytes": 320,
+    "limit_mb": 192.0,
+    "elapsed_seconds": 9.0,
+    "pass": true
+  },
+  "pass": true
+}
