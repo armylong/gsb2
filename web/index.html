@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校版台 · 双扫描套印核对</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">校版台 <span class="sub">双扫描套印偏差核对 · 本地</span></div>
+  <div class="actions">
+    <button id="btn-fit" type="button">总览适配</button>
+    <button id="btn-sync" type="button" class="active">联动定位:开</button>
+    <button id="btn-arrivals" type="button">模拟补扫:停</button>
+    <button id="btn-review" type="button">复核单</button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="pane-wrap" id="wrap-left">
+    <div class="pane-head">
+      <label>左侧版本
+        <select id="sel-left"></select>
+      </label>
+      <span class="pane-state" id="state-left"></span>
+    </div>
+    <canvas id="canvas-left"></canvas>
+    <div class="readout" id="readout-left"></div>
+  </section>
+
+  <section class="pane-wrap" id="wrap-right">
+    <div class="pane-head">
+      <label>右侧版本
+        <select id="sel-right"></select>
+      </label>
+      <span class="pane-state" id="state-right"></span>
+    </div>
+    <canvas id="canvas-right"></canvas>
+    <div class="readout" id="readout-right"></div>
+  </section>
+</main>
+
+<footer class="infobar">
+  <div id="info-link"></div>
+  <div id="info-perf"></div>
+</footer>
+
+<!-- 复核单抽屉 -->
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <h2>复核单</h2>
+    <button id="btn-drawer-close" type="button">关闭</button>
+  </div>
+  <div class="drawer-body">
+    <div class="review-controls">
+      <input id="spot-note" placeholder="给当前圈点加备注(可选)">
+      <button id="btn-add-spot" type="button">＋ 圈住当前位置</button>
+      <button id="btn-save-review" type="button">保存复核单</button>
+    </div>
+    <div id="review-meta"></div>
+    <ol id="spot-list"></ol>
+    <h3>已保存复核单</h3>
+    <ul id="review-list"></ul>
+    <div class="export-controls">
+      <button id="btn-preview" type="button" disabled>打开预览(按需加载)</button>
+      <button id="btn-export-zip" type="button" disabled>导出 ZIP</button>
+      <button id="btn-export-html" type="button" disabled>导出 HTML</button>
+    </div>
+    <div id="preview-slot"></div>
+  </div>
+</aside>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>

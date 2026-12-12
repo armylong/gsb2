@@ -1,0 +1,13 @@
+{
+  "name": "proofstation-tests",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "校版台自动化核对: 冷开传输量 / 1px 定位 / 补扫隔离 / 复核单 / 交互耗时",
+  "scripts": {
+    "test": "node run-all.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}
