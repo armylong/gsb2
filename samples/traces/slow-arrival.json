@@ -1,0 +1,781 @@
+{
+  "caseId": "slow-arrival",
+  "title": "慢速稿：s03 英文注释迟到 6 秒",
+  "goal": "英文 chunk 长时间未到时，中文文本与前场提示全程可操作；迟到内容提交时，正在看的 s03-l09 屏幕位置偏差 ≤3px，长行折行后仍定位同一发言；换语言按稳定 lineId 定位。",
+  "startedAt": "2026-12-12T00:26:19.201Z",
+  "base": "http://127.0.0.1:53074",
+  "scenarioRules": [
+    {
+      "match": {
+        "scene": "s03",
+        "lang": "en"
+      },
+      "delayMs": 6000
+    },
+    {
+      "match": {
+        "pathIncludes": "/data/program.json"
+      },
+      "delayMs": 80
+    }
+  ],
+  "assertions": [
+    {
+      "name": "中文长行已渲染且成为当前行",
+      "pass": true,
+      "detail": "anchor=s03-l09"
+    },
+    {
+      "name": "s03-l09 为长行且在当前宽度下折成多行",
+      "pass": true,
+      "detail": "lineBoxes=4"
+    },
+    {
+      "name": "双语模式按当时所需只发起 s03/en 一个英文请求",
+      "pass": true,
+      "detail": "s03/en 请求总数=1"
+    },
+    {
+      "name": "前场提示牌显示下一场 s04",
+      "pass": true,
+      "detail": "next=s04 title=\"电子乐队「潮汐」暖场\" headline=38字"
+    },
+    {
+      "name": "前场页未请求任何 scenes 注释 chunk",
+      "pass": true,
+      "detail": "sceneChunkRequests=0"
+    },
+    {
+      "name": "长节目单可切换到 s05 并显示该场提示",
+      "pass": true,
+      "detail": "selected=s05 detail=\"合唱团 32 人分四排上台，指挥苏晴；立式麦 ×8，钢琴…\""
+    },
+    {
+      "name": "前场页切回提示牌正常",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "前场页无未捕获脚本错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "前场操作期间 s03/en 仍在慢速加载",
+      "pass": true,
+      "detail": "status=loading"
+    },
+    {
+      "name": "迟到英文到位后，当前句位置偏差 ≤3px（前后中位数）",
+      "pass": true,
+      "detail": "baseline=209.9 settled=210.2 Δ=0.24px"
+    },
+    {
+      "name": "逐帧采样最大偏离 ≤3px（含提交瞬间）",
+      "pass": true,
+      "detail": "maxDev=0.24px / 369帧"
+    },
+    {
+      "name": "应用内锚定补偿残差 ≤3px",
+      "pass": true,
+      "detail": "before=209.9 after=467.2 residual=0.23px"
+    },
+    {
+      "name": "同一 lineId 的英文发言已渲染且为长文本",
+      "pass": true,
+      "detail": "en长度=489"
+    },
+    {
+      "name": "切换到 English 后锚点仍是同一发言 s03-l09",
+      "pass": true,
+      "detail": "anchor=s03-l09"
+    },
+    {
+      "name": "英文单语视图中同一 lineId 可找到对应文本",
+      "pass": true,
+      "detail": "len=489"
+    },
+    {
+      "name": "换语言后该行回到统一阅读偏移（残差 ≤3px）",
+      "pass": true,
+      "detail": "wanted=210.15625 actual=210.5 residual=0.34375"
+    },
+    {
+      "name": "复核位置已保存为 s03 / zh / s03-l09",
+      "pass": true,
+      "detail": "{\"sceneId\":\"s03\",\"lang\":\"zh\",\"lineId\":\"s03-l09\",\"pinnedAt\":\"2026-12-12T00:26:26.776Z\"}"
+    },
+    {
+      "name": "重开后恢复原场次 s03",
+      "pass": true,
+      "detail": "scene=s03"
+    },
+    {
+      "name": "重开后恢复原语言 zh",
+      "pass": true,
+      "detail": "mode=zh"
+    },
+    {
+      "name": "重开后恢复原文本行 s03-l09 且标记仍在",
+      "pass": true,
+      "detail": "review={\"sceneId\":\"s03\",\"lang\":\"zh\",\"lineId\":\"s03-l09\",\"pinnedAt\":\"2026-12-12T00:26:26.776Z\"} pinned=s03-l09"
+    },
+    {
+      "name": "恢复后该行位于阅读区（190px 目标附近，容差 8px）",
+      "pass": true,
+      "detail": "relativeTop=190.25"
+    },
+    {
+      "name": "重开冷路径只请求 program 与恢复的 s03/zh，不预取 s03/en",
+      "pass": true,
+      "detail": "/data/program.json, /data/scenes/s03.zh.json"
+    }
+  ],
+  "checkpoints": [
+    {
+      "phase": "zh-reading-before-slow-en",
+      "snapshot": {
+        "ready": true,
+        "sceneId": "s03",
+        "mode": "zh",
+        "anchorLineId": "s03-l09",
+        "focusLang": "zh",
+        "review": null,
+        "storageReview": null,
+        "viewSeq": 2,
+        "chunks": {
+          "s03:zh": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 12,
+            "reqId": "rmxjocimf-pf5in"
+          }
+        },
+        "net": [
+          {
+            "seq": 1,
+            "reqId": "rmxjocimf-pf5in",
+            "url": "/data/scenes/s03.zh.json",
+            "sceneId": "s03",
+            "lang": "zh",
+            "state": "ok",
+            "status": 200,
+            "bytes": 1531,
+            "ms": 7,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:26:19.335Z",
+            "finishedAt": "2026-12-12T00:26:19.344Z"
+          }
+        ],
+        "metrics": {
+          "cls": 0.0024237895698704347,
+          "compensations": [],
+          "lastPlace": null
+        },
+        "scenario": {
+          "id": "slow-arrival",
+          "title": "慢速稿：s03 英文注释迟到 6 秒",
+          "goal": "英文 chunk 长时间未到时，中文文本与前场提示全程可操作；迟到内容提交时，正在看的 s03-l09 屏幕位置偏差 ≤3px，长行折行后仍定位同一发言；换语言按稳定 lineId 定位。",
+          "rules": [
+            {
+              "match": {
+                "scene": "s03",
+                "lang": "en"
+              },
+              "delayMs": 6000
+            },
+            {
+              "match": {
+                "pathIncludes": "/data/program.json"
+              },
+              "delayMs": 80
+            }
+          ]
+        },
+        "visibleLine": {
+          "lineId": "s03-l09",
+          "el": "ref: <Node>",
+          "offsetY": 210.3
+        },
+        "currentRowRect": {
+          "viewportTop": 389.94,
+          "relativeTop": 210.25,
+          "height": 180.06
+        },
+        "url": "http://127.0.0.1:53074/rehearsal/?scene=s03&lang=zh"
+      }
+    },
+    {
+      "phase": "en-arrived-anchor-stable",
+      "snapshot": {
+        "ready": true,
+        "sceneId": "s03",
+        "mode": "both",
+        "anchorLineId": "s03-l09",
+        "focusLang": "zh",
+        "review": null,
+        "storageReview": null,
+        "viewSeq": 3,
+        "chunks": {
+          "s03:zh": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 12,
+            "reqId": "rmxjocimf-pf5in"
+          },
+          "s03:en": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 12,
+            "reqId": "rmxjocix4-sv0dl"
+          }
+        },
+        "net": [
+          {
+            "seq": 1,
+            "reqId": "rmxjocimf-pf5in",
+            "url": "/data/scenes/s03.zh.json",
+            "sceneId": "s03",
+            "lang": "zh",
+            "state": "ok",
+            "status": 200,
+            "bytes": 1531,
+            "ms": 7,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:26:19.335Z",
+            "finishedAt": "2026-12-12T00:26:19.344Z"
+          },
+          {
+            "seq": 2,
+            "reqId": "rmxjocix4-sv0dl",
+            "url": "/data/scenes/s03.en.json",
+            "sceneId": "s03",
+            "lang": "en",
+            "state": "ok",
+            "status": 200,
+            "bytes": 3591,
+            "ms": 6004,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:26:19.720Z",
+            "finishedAt": "2026-12-12T00:26:25.725Z"
+          }
+        ],
+        "metrics": {
+          "cls": 0.0024237895698704347,
+          "compensations": [
+            {
+              "at": "2026-12-12T00:26:19.719Z",
+              "sceneId": "s03",
+              "mode": "both",
+              "lineId": "s03-l09",
+              "beforeY": 210.25,
+              "afterY": 815.921875,
+              "shiftedPx": 605.67,
+              "residualPx": 0.33
+            },
+            {
+              "at": "2026-12-12T00:26:25.728Z",
+              "sceneId": "s03",
+              "mode": "both",
+              "lineId": "s03-l09",
+              "beforeY": 209.921875,
+              "afterY": 467.15625,
+              "shiftedPx": 257.23,
+              "residualPx": 0.23
+            }
+          ],
+          "lastPlace": {
+            "at": "2026-12-12T00:26:19.719Z",
+            "lineId": "s03-l09",
+            "offset": 210.25,
+            "wantedOffset": 210.25,
+            "actualOffset": 209.92,
+            "residualPx": 0.328125
+          }
+        },
+        "scenario": {
+          "id": "slow-arrival",
+          "title": "慢速稿：s03 英文注释迟到 6 秒",
+          "goal": "英文 chunk 长时间未到时，中文文本与前场提示全程可操作；迟到内容提交时，正在看的 s03-l09 屏幕位置偏差 ≤3px，长行折行后仍定位同一发言；换语言按稳定 lineId 定位。",
+          "rules": [
+            {
+              "match": {
+                "scene": "s03",
+                "lang": "en"
+              },
+              "delayMs": 6000
+            },
+            {
+              "match": {
+                "pathIncludes": "/data/program.json"
+              },
+              "delayMs": 80
+            }
+          ]
+        },
+        "visibleLine": {
+          "lineId": "s03-l09",
+          "el": "ref: <Node>",
+          "offsetY": 210.2
+        },
+        "currentRowRect": {
+          "viewportTop": 434.84,
+          "relativeTop": 210.16,
+          "height": 432.63
+        },
+        "url": "http://127.0.0.1:53074/rehearsal/?scene=s03&lang=both"
+      },
+      "pixel": {
+        "sampleCount": 369,
+        "baselineY": 209.92,
+        "settledY": 210.16,
+        "driftAfterPx": 0.24,
+        "maxFrameDeviationPx": 0.24
+      }
+    },
+    {
+      "phase": "reopen-restored",
+      "snapshot": {
+        "ready": true,
+        "sceneId": "s03",
+        "mode": "zh",
+        "anchorLineId": "s03-l09",
+        "focusLang": "zh",
+        "review": {
+          "sceneId": "s03",
+          "lang": "zh",
+          "lineId": "s03-l09",
+          "pinnedAt": "2026-12-12T00:26:26.776Z"
+        },
+        "storageReview": {
+          "sceneId": "s03",
+          "lang": "zh",
+          "lineId": "s03-l09",
+          "pinnedAt": "2026-12-12T00:26:26.776Z"
+        },
+        "viewSeq": 1,
+        "chunks": {
+          "s03:zh": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 12,
+            "reqId": "rmxjocofs-94grw"
+          }
+        },
+        "net": [
+          {
+            "seq": 1,
+            "reqId": "rmxjocofs-94grw",
+            "url": "/data/scenes/s03.zh.json",
+            "sceneId": "s03",
+            "lang": "zh",
+            "state": "ok",
+            "status": 200,
+            "bytes": 1531,
+            "ms": 2,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:26:26.872Z",
+            "finishedAt": "2026-12-12T00:26:26.874Z"
+          }
+        ],
+        "metrics": {
+          "cls": 0.0658702358669705,
+          "compensations": [],
+          "lastPlace": {
+            "at": "2026-12-12T00:26:26.876Z",
+            "lineId": "s03-l09",
+            "offset": 190,
+            "wantedOffset": 190,
+            "actualOffset": 190.25,
+            "residualPx": 0.25
+          }
+        },
+        "scenario": {
+          "id": "slow-arrival",
+          "title": "慢速稿：s03 英文注释迟到 6 秒",
+          "goal": "英文 chunk 长时间未到时，中文文本与前场提示全程可操作；迟到内容提交时，正在看的 s03-l09 屏幕位置偏差 ≤3px，长行折行后仍定位同一发言；换语言按稳定 lineId 定位。",
+          "rules": [
+            {
+              "match": {
+                "scene": "s03",
+                "lang": "en"
+              },
+              "delayMs": 6000
+            },
+            {
+              "match": {
+                "pathIncludes": "/data/program.json"
+              },
+              "delayMs": 80
+            }
+          ]
+        },
+        "visibleLine": {
+          "lineId": "s03-l09",
+          "el": "ref: <Node>",
+          "offsetY": 190.3
+        },
+        "currentRowRect": {
+          "viewportTop": 373.94,
+          "relativeTop": 190.25,
+          "height": 180.06
+        },
+        "url": "http://127.0.0.1:53074/rehearsal/?scene=s03&lang=zh"
+      },
+      "pinnedRect": {
+        "relativeTop": 190.25
+      }
+    }
+  ],
+  "correlation": [
+    {
+      "phase": "中文阅读中，英文未展开",
+      "at": "2026-12-12T00:26:19.702Z",
+      "request": {
+        "seq": 6,
+        "path": "/data/scenes/s03.zh.json",
+        "sceneId": "s03",
+        "lang": "zh",
+        "status": 200,
+        "state": "response",
+        "ms": 6,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s03-l09",
+        "offsetY": 210.3,
+        "anchorLineId": "s03-l09"
+      },
+      "savedReview": null
+    },
+    {
+      "phase": "s03/en 延迟到位，当前行仍为 s03-l09",
+      "at": "2026-12-12T00:26:26.442Z",
+      "request": {
+        "seq": 7,
+        "path": "/data/scenes/s03.en.json",
+        "sceneId": "s03",
+        "lang": "en",
+        "status": 200,
+        "state": "response",
+        "ms": 6003,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s03-l09",
+        "offsetY": 210.2,
+        "anchorLineId": "s03-l09"
+      },
+      "savedReview": null
+    },
+    {
+      "phase": "换语言后定位对应发言",
+      "at": "2026-12-12T00:26:26.776Z",
+      "request": {
+        "seq": 7,
+        "path": "/data/scenes/s03.en.json",
+        "sceneId": "s03",
+        "lang": "en",
+        "status": 200,
+        "state": "response",
+        "ms": 6003,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s03-l09",
+        "offsetY": 210.5,
+        "anchorLineId": "s03-l09"
+      },
+      "savedReview": null
+    },
+    {
+      "phase": "关闭再打开：恢复原场次/语言/行",
+      "at": "2026-12-12T00:26:27.198Z",
+      "request": {
+        "seq": 17,
+        "path": "/data/scenes/s03.zh.json",
+        "sceneId": "s03",
+        "lang": "zh",
+        "status": 200,
+        "state": "response",
+        "ms": 1,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s03-l09",
+        "offsetY": 190.3,
+        "anchorLineId": "s03-l09"
+      },
+      "savedReview": {
+        "sceneId": "s03",
+        "lang": "zh",
+        "lineId": "s03-l09"
+      }
+    }
+  ],
+  "measurements": {
+    "pixel": {
+      "sampleCount": 369,
+      "baselineY": 209.92,
+      "settledY": 210.16,
+      "driftAfterPx": 0.24,
+      "maxFrameDeviationPx": 0.24
+    },
+    "compensation": {
+      "at": "2026-12-12T00:26:25.728Z",
+      "sceneId": "s03",
+      "mode": "both",
+      "lineId": "s03-l09",
+      "beforeY": 209.921875,
+      "afterY": 467.15625,
+      "shiftedPx": 257.23,
+      "residualPx": 0.23
+    }
+  },
+  "network": [
+    {
+      "seq": 1,
+      "url": "http://127.0.0.1:53074/rehearsal/",
+      "path": "/rehearsal/",
+      "method": "GET",
+      "type": "document",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 7,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.207Z"
+    },
+    {
+      "seq": 2,
+      "url": "http://127.0.0.1:53074/rehearsal/main-HPBAQENU.css",
+      "path": "/rehearsal/main-HPBAQENU.css",
+      "method": "GET",
+      "type": "stylesheet",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 5,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.224Z"
+    },
+    {
+      "seq": 3,
+      "url": "http://127.0.0.1:53074/rehearsal/main-WLGGH4ZI.js",
+      "path": "/rehearsal/main-WLGGH4ZI.js",
+      "method": "GET",
+      "type": "script",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 6,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.224Z"
+    },
+    {
+      "seq": 4,
+      "url": "http://127.0.0.1:53074/data/program.json",
+      "path": "/data/program.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 84,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.250Z"
+    },
+    {
+      "seq": 5,
+      "url": "http://127.0.0.1:53074/__scenario",
+      "path": "/__scenario",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 5,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.337Z"
+    },
+    {
+      "seq": 6,
+      "url": "http://127.0.0.1:53074/data/scenes/s03.zh.json",
+      "path": "/data/scenes/s03.zh.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s03",
+      "lang": "zh",
+      "state": "response",
+      "status": 200,
+      "ms": 6,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.337Z"
+    },
+    {
+      "seq": 7,
+      "url": "http://127.0.0.1:53074/data/scenes/s03.en.json",
+      "path": "/data/scenes/s03.en.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s03",
+      "lang": "en",
+      "state": "response",
+      "status": 200,
+      "ms": 6003,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.722Z"
+    },
+    {
+      "seq": 8,
+      "url": "http://127.0.0.1:53074/foh/",
+      "path": "/foh/",
+      "method": "GET",
+      "type": "document",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 3,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.896Z"
+    },
+    {
+      "seq": 9,
+      "url": "http://127.0.0.1:53074/foh/main-4FOGXFC7.css",
+      "path": "/foh/main-4FOGXFC7.css",
+      "method": "GET",
+      "type": "stylesheet",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.904Z"
+    },
+    {
+      "seq": 10,
+      "url": "http://127.0.0.1:53074/foh/main-D3RP5XJI.js",
+      "path": "/foh/main-D3RP5XJI.js",
+      "method": "GET",
+      "type": "script",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 13,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.904Z"
+    },
+    {
+      "seq": 11,
+      "url": "http://127.0.0.1:53074/data/program.json",
+      "path": "/data/program.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 83,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:19.918Z"
+    },
+    {
+      "seq": 12,
+      "url": "http://127.0.0.1:53074/rehearsal/",
+      "path": "/rehearsal/",
+      "method": "GET",
+      "type": "document",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:26.783Z"
+    },
+    {
+      "seq": 13,
+      "url": "http://127.0.0.1:53074/rehearsal/main-HPBAQENU.css",
+      "path": "/rehearsal/main-HPBAQENU.css",
+      "method": "GET",
+      "type": "stylesheet",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:26.790Z"
+    },
+    {
+      "seq": 14,
+      "url": "http://127.0.0.1:53074/rehearsal/main-WLGGH4ZI.js",
+      "path": "/rehearsal/main-WLGGH4ZI.js",
+      "method": "GET",
+      "type": "script",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 0,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:26.791Z"
+    },
+    {
+      "seq": 15,
+      "url": "http://127.0.0.1:53074/data/program.json",
+      "path": "/data/program.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 80,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:26.792Z"
+    },
+    {
+      "seq": 16,
+      "url": "http://127.0.0.1:53074/__scenario",
+      "path": "/__scenario",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 0,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:26.874Z"
+    },
+    {
+      "seq": 17,
+      "url": "http://127.0.0.1:53074/data/scenes/s03.zh.json",
+      "path": "/data/scenes/s03.zh.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s03",
+      "lang": "zh",
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:26:26.874Z"
+    }
+  ],
+  "consoleErrors": [],
+  "fatal": null
+}

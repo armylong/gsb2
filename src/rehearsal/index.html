@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>导演联排视图 · 双语注释复核 · 山谷音乐节</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5fe0'/%3E%3Cpath d='M7 20l5-9 4 6 3-4 6 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <!--BUILD:HEAD-->
+</head>
+<body>
+  <div class="r-app">
+    <header class="r-topbar">
+      <div class="r-brand">
+        <div class="mark" aria-hidden="true">导</div>
+        <div>
+          <h1>导演联排视图 · 双语注释复核</h1>
+          <div class="sub" id="r-brand-sub">山谷音乐节 · 2026 冬日联排</div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <span class="scenario-badge" id="scenario-badge" title="当前服务注入的回放场景">场景：正常</span>
+      <a class="top-link" href="/foh/" target="_blank" rel="noopener">前场屏 ↗</a>
+      <button type="button" class="icon-btn" id="probe-toggle" aria-pressed="true" aria-controls="probe-dock">对照探针</button>
+    </header>
+
+    <div class="r-layout">
+      <aside class="r-sidebar" aria-label="场次列表">
+        <div class="sidebar-head">场次 · SCENES</div>
+        <nav class="scene-nav" id="scene-nav"></nav>
+        <div class="sidebar-foot">
+          注释按「场次 + 语言」在展开时单独请求；<br>
+          行号在中英文之间保持同一身份。<br>
+          按 <b>M</b> 把当前行记为复核位置。
+        </div>
+      </aside>
+
+      <main class="r-main">
+        <div class="reader-toolbar">
+          <div class="reader-heading">
+            <h2 id="scene-title">正在载入节目单…</h2>
+            <div class="meta" id="scene-meta"></div>
+          </div>
+          <div class="mode-switch" role="group" aria-label="语言显示模式">
+            <button type="button" data-mode="zh" aria-pressed="true">中文</button>
+            <button type="button" data-mode="en" aria-pressed="false">English</button>
+            <button type="button" data-mode="both" aria-pressed="false">双语对照</button>
+          </div>
+          <div class="chunk-chips" id="chunk-chips"></div>
+          <div class="current-readout" id="current-readout">当前可见行：<b data-probe="visible-line">—</b></div>
+        </div>
+        <div class="reader-scroll" id="reader-scroll" tabindex="0" aria-label="注释文本滚动区">
+          <article class="reader" id="reader" data-reader-scene="" data-reader-mode="" data-current-line=""></article>
+        </div>
+      </main>
+
+      <aside class="probe-dock" id="probe-dock" aria-label="请求与复核位置对照探针">
+        <div class="probe-head">
+          <h3>对照探针</h3>
+          <span class="spacer"></span>
+          <button type="button" class="probe-close" id="probe-close" aria-label="收起探针">×</button>
+        </div>
+        <div class="probe-body" id="probe-body"></div>
+      </aside>
+      <div class="probe-overlay-mask" id="probe-mask"></div>
+    </div>
+  </div>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <!--BUILD:BODY-->
+</body>
+</html>

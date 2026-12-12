@@ -1,0 +1,53 @@
+{
+  "measuredAt": "2026-12-12T00:21:31.481Z",
+  "page": "http://127.0.0.1:52953/foh/",
+  "method": "Chrome CDP Network.loadingFinished.encodedDataLength; fresh context; cache disabled",
+  "limitBytes": 112640,
+  "cdpByType": {
+    "Stylesheet": {
+      "bytes": 3085,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:52953/foh/main-4FOGXFC7.css",
+          "bytes": 3085
+        }
+      ]
+    },
+    "Document": {
+      "bytes": 1414,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:52953/foh/",
+          "bytes": 1414
+        }
+      ]
+    },
+    "Script": {
+      "bytes": 3443,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:52953/foh/main-D3RP5XJI.js",
+          "bytes": 3443
+        }
+      ]
+    },
+    "Fetch": {
+      "bytes": 2805,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:52953/data/program.json",
+          "bytes": 2805
+        }
+      ]
+    }
+  },
+  "scriptWireBytes": 3443,
+  "fontWireBytes": 0,
+  "scriptFontWireBytes": 3443,
+  "scriptFontKib": 3.36,
+  "resourceTimingScriptFontTransferBytes": 3480,
+  "buildFohJsRawBytes": 8664,
+  "buildFohJsGzipBytes": 3180,
+  "fontFilesReferenced": 0,
+  "pass": true
+}

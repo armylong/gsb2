@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>山谷音乐节联排 · 本地生产构建</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e16'/%3E%3Cpath d='M7 20l5-9 4 6 3-4 6 7z' fill='%23ffb43a'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; background: #0b0e16; color: #eef2ff; min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; }
+    .card { width: min(860px, 100%); }
+    .kicker { color: #ffb43a; font-weight: 800; letter-spacing: 5px; font-size: 13px; }
+    h1 { font-size: clamp(30px, 4.5vw, 46px); margin: 14px 0 10px; letter-spacing: 2px; }
+    p.lead { color: #9aa7c7; line-height: 1.8; margin: 0 0 30px; font-size: 16px; }
+    .links { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    a.tile { display: block; text-decoration: none; color: inherit; background: #161c2e; border: 1px solid #2a3352; border-radius: 18px; padding: 26px 28px; transition: transform .12s, border-color .15s; }
+    a.tile:hover { transform: translateY(-3px); border-color: #ffb43a; }
+    a.tile.alt:hover { border-color: #54d6e0; }
+    .tile h2 { margin: 0 0 8px; font-size: 22px; }
+    .tile .path { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #54d6e0; }
+    .tile p { color: #9aa7c7; font-size: 14px; line-height: 1.7; margin: 12px 0 0; }
+    .meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; border: 1px solid #2a3352; background: #121725; color: #9aa7c7; padding: 7px 13px; border-radius: 999px; }
+    .foot { margin-top: 22px; color: #6b789c; font-size: 13px; line-height: 1.8; }
+    code { background: #161c2e; border: 1px solid #2a3352; border-radius: 6px; padding: 1px 7px; font-family: ui-monospace, Menlo, Consolas, monospace; color: #ffd98a; }
+    @media (max-width: 640px) { .links { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="kicker">LOCAL PRODUCTION BUILD · 本地生产构建</div>
+    <h1>山谷音乐节 · 联排双屏系统</h1>
+    <p class="lead">前场屏只保留「下一段」提示牌并可独立查看长节目单；导演联排视图按场次与语言按需加载双语注释，行身份跨语言、跨重开保持一致，慢速与失败样例可重放对照。</p>
+    <div class="links">
+      <a class="tile" href="/foh/">
+        <h2>前场屏（只读）</h2>
+        <div class="path">/foh/</div>
+        <p>下一段提示牌、正在进行场次、完整长节目单与每场执行提示。冷开只加载节目单，首屏脚本+字体实际传输预算 110 KiB。</p>
+      </a>
+      <a class="tile alt" href="/rehearsal/">
+        <h2>导演联排视图</h2>
+        <div class="path">/rehearsal/</div>
+        <p>同一场次中文 / English / 双语对照；按稳定行号定位对应发言；保存复核位置，重开回到原场次、语言与行；右下角对照探针展示请求、可见行与存档。</p>
+      </a>
+    </div>
+    <div class="meta">
+      <span class="chip">npm run build</span>
+      <span class="chip">npm run serve</span>
+      <span class="chip">npm run verify</span>
+      <span class="chip">npm run replay</span>
+      <span class="chip">samples/scenarios.json</span>
+    </div>
+    <p class="foot">
+      回放样例：<code>npm run replay:slow</code>（s03 英文迟到 6s）·
+      <code>npm run replay:failure</code>（s04 英文首次 500 重试成功）·
+      <code>npm run replay:missing</code>（s05 英文 404 未到稿）。<br>
+      手动注入场景：<code>npm run serve -- --scenario slow-arrival</code> 后打开 <a href="/rehearsal/" style="color:#54d6e0">/rehearsal/</a>。
+    </p>
+  </main>
+</body>
+</html>

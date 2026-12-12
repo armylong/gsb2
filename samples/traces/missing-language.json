@@ -1,0 +1,671 @@
+{
+  "caseId": "missing-language",
+  "title": "缺译样例：s05 英文注释 404（尚未到稿）",
+  "goal": "一种语言确实不存在时，明确提示“尚未到达”并可重试；另一份中文文本可滚动、可标记复核位置；前场页完全不依赖该 chunk。",
+  "startedAt": "2026-12-12T00:21:49.348Z",
+  "base": "http://127.0.0.1:52995",
+  "scenarioRules": [
+    {
+      "match": {
+        "scene": "s05",
+        "lang": "en"
+      },
+      "fail": 404
+    }
+  ],
+  "assertions": [
+    {
+      "name": "s05/en 被识别为未到达（404 missing）",
+      "pass": true,
+      "detail": "statusCode=404"
+    },
+    {
+      "name": "请求对照中存在 s05/en 且状态 404",
+      "pass": true,
+      "detail": "/data/scenes/s05.en.json:404"
+    },
+    {
+      "name": "英文缺稿时 s05 中文文本仍可操作",
+      "pass": true,
+      "detail": "zh长度=48"
+    },
+    {
+      "name": "在缺稿场次仍可保存中文复核位置",
+      "pass": true,
+      "detail": "{\"sceneId\":\"s05\",\"lang\":\"zh\",\"lineId\":\"s05-l02\",\"pinnedAt\":\"2026-12-12T00:21:49.518Z\"}"
+    },
+    {
+      "name": "前场提示牌显示下一场 s04",
+      "pass": true,
+      "detail": "next=s04 title=\"电子乐队「潮汐」暖场\" headline=38字"
+    },
+    {
+      "name": "前场页未请求任何 scenes 注释 chunk",
+      "pass": true,
+      "detail": "sceneChunkRequests=0"
+    },
+    {
+      "name": "长节目单可切换到 s06 并显示该场提示",
+      "pass": true,
+      "detail": "selected=s06 detail=\"打铁花表演队 6 人就位前区外安全区；旁白林岚，火光 C…\""
+    },
+    {
+      "name": "前场页切回提示牌正常",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "前场页无未捕获脚本错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "重试后仍是未到达状态，错误态保持可理解",
+      "pass": true,
+      "detail": "status=missing"
+    },
+    {
+      "name": "中文行在重试后仍在 DOM 中",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "缺稿样例重开后恢复 s05 / zh / s05-l02",
+      "pass": true,
+      "detail": "{\"sceneId\":\"s05\",\"lang\":\"zh\",\"lineId\":\"s05-l02\",\"pinnedAt\":\"2026-12-12T00:21:49.518Z\"}"
+    }
+  ],
+  "checkpoints": [
+    {
+      "phase": "en-missing-zh-pinned",
+      "snapshot": {
+        "ready": true,
+        "sceneId": "s05",
+        "mode": "both",
+        "anchorLineId": "s05-l02",
+        "focusLang": "zh",
+        "review": {
+          "sceneId": "s05",
+          "lang": "zh",
+          "lineId": "s05-l02",
+          "pinnedAt": "2026-12-12T00:21:49.518Z"
+        },
+        "storageReview": {
+          "sceneId": "s05",
+          "lang": "zh",
+          "lineId": "s05-l02",
+          "pinnedAt": "2026-12-12T00:21:49.518Z"
+        },
+        "viewSeq": 3,
+        "chunks": {
+          "s03:zh": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 12,
+            "reqId": "rmxjo6qbw-u6syv"
+          },
+          "s05:zh": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 8,
+            "reqId": "rmxjo6qdj-qp7uq"
+          },
+          "s05:en": {
+            "status": "missing",
+            "statusCode": 404,
+            "lineCount": 0,
+            "reqId": "rmxjo6qep-iphm9"
+          }
+        },
+        "net": [
+          {
+            "seq": 1,
+            "reqId": "rmxjo6qbw-u6syv",
+            "url": "/data/scenes/s03.zh.json",
+            "sceneId": "s03",
+            "lang": "zh",
+            "state": "ok",
+            "status": 200,
+            "bytes": 1531,
+            "ms": 1,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:21:49.388Z",
+            "finishedAt": "2026-12-12T00:21:49.390Z"
+          },
+          {
+            "seq": 2,
+            "reqId": "rmxjo6qdj-qp7uq",
+            "url": "/data/scenes/s05.zh.json",
+            "sceneId": "s05",
+            "lang": "zh",
+            "state": "ok",
+            "status": 200,
+            "bytes": 927,
+            "ms": 34,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:21:49.447Z",
+            "finishedAt": "2026-12-12T00:21:49.482Z"
+          },
+          {
+            "seq": 3,
+            "reqId": "rmxjo6qep-iphm9",
+            "url": "/data/scenes/s05.en.json",
+            "sceneId": "s05",
+            "lang": "en",
+            "state": "http-error",
+            "status": 404,
+            "bytes": null,
+            "ms": 7,
+            "applied": true,
+            "note": "HTTP 404",
+            "startedAt": "2026-12-12T00:21:49.489Z",
+            "finishedAt": "2026-12-12T00:21:49.497Z"
+          }
+        ],
+        "metrics": {
+          "cls": 0.08599520112967785,
+          "compensations": [
+            {
+              "at": "2026-12-12T00:21:49.489Z",
+              "sceneId": "s05",
+              "mode": "both",
+              "lineId": "s05-l02",
+              "beforeY": 153.03125,
+              "afterY": 207.546875,
+              "shiftedPx": 54.52,
+              "residualPx": 0.48
+            },
+            {
+              "at": "2026-12-12T00:21:49.499Z",
+              "sceneId": "s05",
+              "mode": "both",
+              "lineId": "s05-l02",
+              "beforeY": 152.546875,
+              "afterY": 152.546875,
+              "shiftedPx": 0,
+              "residualPx": 0
+            },
+            {
+              "at": "2026-12-12T00:21:49.519Z",
+              "sceneId": "s05",
+              "mode": "both",
+              "lineId": "s05-l02",
+              "beforeY": 199.546875,
+              "afterY": 199.546875,
+              "shiftedPx": 0,
+              "residualPx": 0
+            }
+          ],
+          "lastPlace": {
+            "at": "2026-12-12T00:21:49.489Z",
+            "lineId": "s05-l02",
+            "offset": 153.03125,
+            "wantedOffset": 153.03125,
+            "actualOffset": 152.55,
+            "residualPx": 0.484375
+          }
+        },
+        "scenario": {
+          "id": "missing-language",
+          "title": "缺译样例：s05 英文注释 404（尚未到稿）",
+          "goal": "一种语言确实不存在时，明确提示“尚未到达”并可重试；另一份中文文本可滚动、可标记复核位置；前场页完全不依赖该 chunk。",
+          "rules": [
+            {
+              "match": {
+                "scene": "s05",
+                "lang": "en"
+              },
+              "fail": 404
+            }
+          ]
+        },
+        "visibleLine": {
+          "lineId": "s05-l02",
+          "el": "ref: <Node>",
+          "offsetY": 199.5
+        },
+        "currentRowRect": {
+          "viewportTop": 414.23,
+          "relativeTop": 199.55,
+          "height": 173.55
+        },
+        "url": "http://127.0.0.1:52995/rehearsal/?scene=s05&lang=both"
+      }
+    },
+    {
+      "phase": "reopen-restored",
+      "snapshot": {
+        "ready": true,
+        "sceneId": "s05",
+        "mode": "zh",
+        "anchorLineId": "s05-l02",
+        "focusLang": "zh",
+        "review": {
+          "sceneId": "s05",
+          "lang": "zh",
+          "lineId": "s05-l02",
+          "pinnedAt": "2026-12-12T00:21:49.518Z"
+        },
+        "storageReview": {
+          "sceneId": "s05",
+          "lang": "zh",
+          "lineId": "s05-l02",
+          "pinnedAt": "2026-12-12T00:21:49.518Z"
+        },
+        "viewSeq": 1,
+        "chunks": {
+          "s05:zh": {
+            "status": "ready",
+            "statusCode": null,
+            "lineCount": 8,
+            "reqId": "rmxjo6rdo-fko6b"
+          }
+        },
+        "net": [
+          {
+            "seq": 1,
+            "reqId": "rmxjo6rdo-fko6b",
+            "url": "/data/scenes/s05.zh.json",
+            "sceneId": "s05",
+            "lang": "zh",
+            "state": "ok",
+            "status": 200,
+            "bytes": 927,
+            "ms": 2,
+            "applied": true,
+            "note": "",
+            "startedAt": "2026-12-12T00:21:50.748Z",
+            "finishedAt": "2026-12-12T00:21:50.752Z"
+          }
+        ],
+        "metrics": {
+          "cls": 0.003318152232228974,
+          "compensations": [],
+          "lastPlace": {
+            "at": "2026-12-12T00:21:50.754Z",
+            "lineId": "s05-l02",
+            "offset": 190,
+            "wantedOffset": 190,
+            "actualOffset": 153.03,
+            "residualPx": 36.96875
+          }
+        },
+        "scenario": {
+          "id": "missing-language",
+          "title": "缺译样例：s05 英文注释 404（尚未到稿）",
+          "goal": "一种语言确实不存在时，明确提示“尚未到达”并可重试；另一份中文文本可滚动、可标记复核位置；前场页完全不依赖该 chunk。",
+          "rules": [
+            {
+              "match": {
+                "scene": "s05",
+                "lang": "en"
+              },
+              "fail": 404
+            }
+          ]
+        },
+        "visibleLine": {
+          "lineId": "s05-l02",
+          "el": "ref: <Node>",
+          "offsetY": 153
+        },
+        "currentRowRect": {
+          "viewportTop": 336.72,
+          "relativeTop": 153.03,
+          "height": 119.03
+        },
+        "url": "http://127.0.0.1:52995/rehearsal/?scene=s05&lang=zh"
+      }
+    }
+  ],
+  "correlation": [
+    {
+      "phase": "s05/en 404，中文 s05-l02 已标记",
+      "at": "2026-12-12T00:21:49.523Z",
+      "request": {
+        "seq": 7,
+        "path": "/data/scenes/s05.zh.json",
+        "sceneId": "s05",
+        "lang": "zh",
+        "status": 200,
+        "state": "response",
+        "ms": 33,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s05-l02",
+        "offsetY": 199.5,
+        "anchorLineId": "s05-l02"
+      },
+      "savedReview": {
+        "sceneId": "s05",
+        "lang": "zh",
+        "lineId": "s05-l02"
+      }
+    },
+    {
+      "phase": "缺稿重试仍 404，中文阅读不中断",
+      "at": "2026-12-12T00:21:50.737Z",
+      "request": {
+        "seq": 13,
+        "path": "/data/scenes/s05.en.json",
+        "sceneId": "s05",
+        "lang": "en",
+        "status": 404,
+        "state": "response",
+        "ms": 12,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s05-l02",
+        "offsetY": 199.5,
+        "anchorLineId": "s05-l02"
+      },
+      "savedReview": {
+        "sceneId": "s05",
+        "lang": "zh",
+        "lineId": "s05-l02"
+      }
+    },
+    {
+      "phase": "重开后复核位置仍对应 s05/zh/s05-l02",
+      "at": "2026-12-12T00:21:51.013Z",
+      "request": {
+        "seq": 19,
+        "path": "/data/scenes/s05.zh.json",
+        "sceneId": "s05",
+        "lang": "zh",
+        "status": 200,
+        "state": "response",
+        "ms": 0,
+        "failure": null
+      },
+      "visibleLine": {
+        "lineId": "s05-l02",
+        "offsetY": 153,
+        "anchorLineId": "s05-l02"
+      },
+      "savedReview": {
+        "sceneId": "s05",
+        "lang": "zh",
+        "lineId": "s05-l02"
+      }
+    }
+  ],
+  "measurements": {},
+  "network": [
+    {
+      "seq": 1,
+      "url": "http://127.0.0.1:52995/rehearsal/",
+      "path": "/rehearsal/",
+      "method": "GET",
+      "type": "document",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 3,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.353Z"
+    },
+    {
+      "seq": 2,
+      "url": "http://127.0.0.1:52995/rehearsal/main-HPBAQENU.css",
+      "path": "/rehearsal/main-HPBAQENU.css",
+      "method": "GET",
+      "type": "stylesheet",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 6,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.363Z"
+    },
+    {
+      "seq": 3,
+      "url": "http://127.0.0.1:52995/rehearsal/main-WLGGH4ZI.js",
+      "path": "/rehearsal/main-WLGGH4ZI.js",
+      "method": "GET",
+      "type": "script",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 5,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.364Z"
+    },
+    {
+      "seq": 4,
+      "url": "http://127.0.0.1:52995/data/program.json",
+      "path": "/data/program.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 13,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.370Z"
+    },
+    {
+      "seq": 5,
+      "url": "http://127.0.0.1:52995/__scenario",
+      "path": "/__scenario",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.390Z"
+    },
+    {
+      "seq": 6,
+      "url": "http://127.0.0.1:52995/data/scenes/s03.zh.json",
+      "path": "/data/scenes/s03.zh.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s03",
+      "lang": "zh",
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.390Z"
+    },
+    {
+      "seq": 7,
+      "url": "http://127.0.0.1:52995/data/scenes/s05.zh.json",
+      "path": "/data/scenes/s05.zh.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s05",
+      "lang": "zh",
+      "state": "response",
+      "status": 200,
+      "ms": 33,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.450Z"
+    },
+    {
+      "seq": 8,
+      "url": "http://127.0.0.1:52995/data/scenes/s05.en.json",
+      "path": "/data/scenes/s05.en.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s05",
+      "lang": "en",
+      "state": "failed",
+      "status": 404,
+      "ms": 6,
+      "failure": "net::ERR_ABORTED",
+      "startedAt": "2026-12-12T00:21:49.491Z"
+    },
+    {
+      "seq": 9,
+      "url": "http://127.0.0.1:52995/foh/",
+      "path": "/foh/",
+      "method": "GET",
+      "type": "document",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.538Z"
+    },
+    {
+      "seq": 10,
+      "url": "http://127.0.0.1:52995/foh/main-4FOGXFC7.css",
+      "path": "/foh/main-4FOGXFC7.css",
+      "method": "GET",
+      "type": "stylesheet",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.544Z"
+    },
+    {
+      "seq": 11,
+      "url": "http://127.0.0.1:52995/foh/main-D3RP5XJI.js",
+      "path": "/foh/main-D3RP5XJI.js",
+      "method": "GET",
+      "type": "script",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.544Z"
+    },
+    {
+      "seq": 12,
+      "url": "http://127.0.0.1:52995/data/program.json",
+      "path": "/data/program.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 18,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:49.547Z"
+    },
+    {
+      "seq": 13,
+      "url": "http://127.0.0.1:52995/data/scenes/s05.en.json",
+      "path": "/data/scenes/s05.en.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s05",
+      "lang": "en",
+      "state": "failed",
+      "status": 404,
+      "ms": 12,
+      "failure": "net::ERR_ABORTED",
+      "startedAt": "2026-12-12T00:21:49.832Z"
+    },
+    {
+      "seq": 14,
+      "url": "http://127.0.0.1:52995/rehearsal/",
+      "path": "/rehearsal/",
+      "method": "GET",
+      "type": "document",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:50.739Z"
+    },
+    {
+      "seq": 15,
+      "url": "http://127.0.0.1:52995/rehearsal/main-HPBAQENU.css",
+      "path": "/rehearsal/main-HPBAQENU.css",
+      "method": "GET",
+      "type": "stylesheet",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:50.748Z"
+    },
+    {
+      "seq": 16,
+      "url": "http://127.0.0.1:52995/rehearsal/main-WLGGH4ZI.js",
+      "path": "/rehearsal/main-WLGGH4ZI.js",
+      "method": "GET",
+      "type": "script",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 0,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:50.749Z"
+    },
+    {
+      "seq": 17,
+      "url": "http://127.0.0.1:52995/data/program.json",
+      "path": "/data/program.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:50.749Z"
+    },
+    {
+      "seq": 18,
+      "url": "http://127.0.0.1:52995/__scenario",
+      "path": "/__scenario",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": null,
+      "lang": null,
+      "state": "response",
+      "status": 200,
+      "ms": 1,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:50.752Z"
+    },
+    {
+      "seq": 19,
+      "url": "http://127.0.0.1:52995/data/scenes/s05.zh.json",
+      "path": "/data/scenes/s05.zh.json",
+      "method": "GET",
+      "type": "fetch",
+      "sceneId": "s05",
+      "lang": "zh",
+      "state": "response",
+      "status": 200,
+      "ms": 0,
+      "failure": null,
+      "startedAt": "2026-12-12T00:21:50.753Z"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "fatal": null
+}

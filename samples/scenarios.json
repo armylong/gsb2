@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "note": "可重放样例的场景规则。由 server/serve.mjs --scenario <id> 在真实静态服务上注入；scripts/replay.mjs <id|all> 会为每个样例单独起服务、驱动系统 Chrome 走真实页面，并把请求-场次-可见行-复核位置对照写入 samples/traces/。",
+    "ruleFields": {
+      "match.scene": "精确匹配 URL 中的场次 id",
+      "match.lang": "精确匹配 URL 中的语言 zh|en",
+      "match.pathIncludes": "URL 路径包含片段",
+      "delayMs": "在返回前等待的毫秒数（模拟慢速稿）",
+      "fail": "返回的 HTTP 状态：500 模拟服务端失败，404 模拟稿子不存在/未到",
+      "failTimes": "前 N 次命中返回 fail，之后放行（模拟重试成功）；不填则一直失败"
+    }
+  },
+  "cases": {
+    "slow-arrival": {
+      "title": "慢速稿：s03 英文注释迟到 6 秒",
+      "goal": "英文 chunk 长时间未到时，中文文本与前场提示全程可操作；迟到内容提交时，正在看的 s03-l09 屏幕位置偏差 ≤3px，长行折行后仍定位同一发言；换语言按稳定 lineId 定位。",
+      "rules": [
+        { "match": { "scene": "s03", "lang": "en" }, "delayMs": 6000 },
+        { "match": { "pathIncludes": "/data/program.json" }, "delayMs": 80 }
+      ]
+    },
+    "failure-retry": {
+      "title": "失败样例：s04 英文首次 500，重试后成功",
+      "goal": "chunk 失败时页面给出可重试的错误态，同场中文与前场提示不受影响；点击重试后同一 language+scene 的请求成功，锚定行不跳动，复核位置可重开恢复。",
+      "rules": [
+        { "match": { "scene": "s04", "lang": "en" }, "fail": 500, "failTimes": 1, "delayMs": 350 }
+      ]
+    },
+    "missing-language": {
+      "title": "缺译样例：s05 英文注释 404（尚未到稿）",
+      "goal": "一种语言确实不存在时，明确提示“尚未到达”并可重试；另一份中文文本可滚动、可标记复核位置；前场页完全不依赖该 chunk。",
+      "rules": [
+        { "match": { "scene": "s05", "lang": "en" }, "fail": 404 }
+      ]
+    },
+    "race-stale": {
+      "title": "竞态样例（verify 内部使用）：s02 慢响应落在切场之后",
+      "goal": "切到场次 B 后，场次 A 的迟到响应即使返回也不得上屏；探针中该请求标记为 applied=false。",
+      "rules": [
+        { "match": { "scene": "s02", "lang": "zh" }, "delayMs": 2600 }
+      ]
+    }
+  }
+}

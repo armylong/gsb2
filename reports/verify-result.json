@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-12-12T00:21:51.160Z",
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "results": [
+    {
+      "name": "构建产出 dist/foh 与 dist/rehearsal 两个入口",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "所有双语场次 zh/en 行 id 集合与顺序完全一致",
+      "pass": true,
+      "detail": "7 个双语场次对齐"
+    },
+    {
+      "name": "节目单 cue 指向的场次存在",
+      "pass": true,
+      "detail": "current=s03 next=s04"
+    },
+    {
+      "name": "首屏脚本+字体实际传输 ≤ 110 KiB（实测 3.36 KiB；字体 0B）",
+      "pass": true,
+      "detail": "Script=3.36KiB Font=0B CDP合计=3.36KiB"
+    },
+    {
+      "name": "提示牌默认展示下一场 s04 且有提示文案",
+      "pass": true,
+      "detail": "next=s04"
+    },
+    {
+      "name": "前场冷开只请求 program.json，无任何 scenes chunk",
+      "pass": true,
+      "detail": "/data/program.json"
+    },
+    {
+      "name": "长节目单列出全部 8 个场次",
+      "pass": true,
+      "detail": "count=8"
+    },
+    {
+      "name": "长节目单中点选 s07 显示该场提示",
+      "pass": true,
+      "detail": "陈禾 + 松涛 + 潮汐 + 山谷合唱团全员同台；主题歌完整联排，大屏出歌词与山"
+    },
+    {
+      "name": "打开联排页只加载默认当前场 s03 的中文 chunk（不整套下载）",
+      "pass": true,
+      "detail": "/data/scenes/s03.zh.json"
+    },
+    {
+      "name": "切到 s01 时按当时场次+中文发起请求",
+      "pass": true,
+      "detail": "s01/zh 请求=1"
+    },
+    {
+      "name": "中文模式下不预取 s01/en",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "切 English 才请求 s01/en",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "换语言后锚点仍是同一发言 s03-l05",
+      "pass": true,
+      "detail": "anchor=s03-l05 enFound=true"
+    },
+    {
+      "name": "重开恢复原场次 s03 / 语言 en / 行 s03-l05",
+      "pass": true,
+      "detail": "{\"sceneId\":\"s03\",\"lang\":\"en\",\"lineId\":\"s03-l05\",\"pinnedAt\":\"2026-12-12T00:21:33.345Z\"}"
+    },
+    {
+      "name": "切到 s04 后阅读区始终是 s04，无 s02 旧内容",
+      "pass": true,
+      "detail": "readerScene=s04 s02Rows=0"
+    },
+    {
+      "name": "s02 迟到响应被纪元守卫标记为未上屏（applied=false）",
+      "pass": true,
+      "detail": "state=ok applied=false"
+    },
+    {
+      "name": "探针仍保留该请求的场次/语言对照记录",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "切回 s02 时缓存内容正确渲染（无串场）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "注入 500 后出现重试入口且中文仍渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "重试后 s06/en 成功渲染 8 行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replay.mjs all 退出码为 0",
+      "pass": true,
+      "detail": "status=0"
+    },
+    {
+      "name": "样例 slow-arrival 全部断言通过（22/22，含 4 条对照）",
+      "pass": true,
+      "detail": "correlation=4"
+    },
+    {
+      "name": "慢速样例 3px 漂移证据落盘",
+      "pass": true,
+      "detail": "driftAfter=0.24px maxFrame=0.24px frames=368"
+    },
+    {
+      "name": "样例 failure-retry 全部断言通过（14/14，含 4 条对照）",
+      "pass": true,
+      "detail": "correlation=4"
+    },
+    {
+      "name": "样例 missing-language 全部断言通过（12/12，含 3 条对照）",
+      "pass": true,
+      "detail": "correlation=3"
+    }
+  ],
+  "budget": {
+    "measuredAt": "2026-12-12T00:21:31.481Z",
+    "page": "http://127.0.0.1:52953/foh/",
+    "method": "Chrome CDP Network.loadingFinished.encodedDataLength; fresh context; cache disabled",
+    "limitBytes": 112640,
+    "cdpByType": {
+      "Stylesheet": {
+        "bytes": 3085,
+        "requests": [
+          {
+            "url": "http://127.0.0.1:52953/foh/main-4FOGXFC7.css",
+            "bytes": 3085
+          }
+        ]
+      },
+      "Document": {
+        "bytes": 1414,
+        "requests": [
+          {
+            "url": "http://127.0.0.1:52953/foh/",
+            "bytes": 1414
+          }
+        ]
+      },
+      "Script": {
+        "bytes": 3443,
+        "requests": [
+          {
+            "url": "http://127.0.0.1:52953/foh/main-D3RP5XJI.js",
+            "bytes": 3443
+          }
+        ]
+      },
+      "Fetch": {
+        "bytes": 2805,
+        "requests": [
+          {
+            "url": "http://127.0.0.1:52953/data/program.json",
+            "bytes": 2805
+          }
+        ]
+      }
+    },
+    "scriptWireBytes": 3443,
+    "fontWireBytes": 0,
+    "scriptFontWireBytes": 3443,
+    "scriptFontKib": 3.36,
+    "resourceTimingScriptFontTransferBytes": 3480,
+    "buildFohJsRawBytes": 8664,
+    "buildFohJsGzipBytes": 3180,
+    "fontFilesReferenced": 0,
+    "pass": true
+  }
+}

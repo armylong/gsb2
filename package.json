@@ -1,0 +1,26 @@
+{
+  "name": "festival-rehearsal-cue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "音乐节联排前场提示牌与双语注释复核：本地生产构建、按场次/语言懒加载、竞态防护、3px 锚定与可重放慢速/失败样例",
+  "scripts": {
+    "gen:data": "node scripts/gen-data.mjs",
+    "build": "node build.mjs",
+    "serve": "node server/serve.mjs",
+    "start": "npm run build && node server/serve.mjs",
+    "budget": "node scripts/budget.mjs",
+    "verify": "node scripts/verify.mjs",
+    "replay": "node scripts/replay.mjs all",
+    "replay:slow": "node scripts/replay.mjs slow-arrival",
+    "replay:failure": "node scripts/replay.mjs failure-retry",
+    "replay:missing": "node scripts/replay.mjs missing-language"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
