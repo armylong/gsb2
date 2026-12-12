@@ -1,0 +1,229 @@
+{
+  "elapsed_sec": 5.25,
+  "python": "3.12.14",
+  "cwd": "/Users/zhangzelong/works/gsb2/tasks/71127/repo",
+  "loadavg": [
+    4.12744140625,
+    4.7158203125,
+    5.96923828125
+  ],
+  "checks": [
+    {
+      "name": "selftest",
+      "ok": true,
+      "detail": "python -m sev_rank selftest",
+      "tail": "l2=0.0 seed=20260711\n[done] 训练完成：6 轮流程；分数 -> /var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/sev_rank_selftest_pzoww15r/run_w4/scores.npy\n[done] 记录与恢复点 -> /var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/sev_rank_selftest_pzoww15r/run_w4/updates.jsonl / /var/folders/gk/swbwm9nd39v50g0b9bf246v80000gn/T/sev_rank_selftest_pzoww15r/run_w4/checkpoint/checkpoint.json\n[selftest] 对齐 w=1 vs w=2: loss Δ=0.000e+00, grad Δ=0.000e+00, update Δ=0.000e+00, score Δ=0.000e+00, 参数哈希不一致轮数=0 -> OK\n[selftest] 对齐 w=1 vs w=3: loss Δ=0.000e+00, grad Δ=0.000e+00, update Δ=0.000e+00, score Δ=0.000e+00, 参数哈希不一致轮数=0 -> OK\n[selftest] 对齐 w=1 vs w=4: loss Δ=0.000e+00, grad Δ=0.000e+00, update Δ=0.000e+00, score Δ=0.000e+00, 参数哈希不一致轮数=0 -> OK\n[selftest] 空轮 01_r1_empty: status=empty 参数不变=True -> OK\n[selftest] 总体: 全部通过 ✅\n"
+    },
+    {
+      "name": "data_generated_and_valid",
+      "ok": true,
+      "detail": "合计 6 轮、277 条比较；校验通过。"
+    },
+    {
+      "name": "alignment_workers_2_vs_1",
+      "ok": true,
+      "detail": "maxΔ loss=0.00e+00 grad=0.00e+00 update=0.00e+00 score=0.00e+00 hash_mismatch=0"
+    },
+    {
+      "name": "alignment_workers_3_vs_1",
+      "ok": true,
+      "detail": "maxΔ loss=0.00e+00 grad=0.00e+00 update=0.00e+00 score=0.00e+00 hash_mismatch=0"
+    },
+    {
+      "name": "alignment_workers_4_vs_1",
+      "ok": true,
+      "detail": "maxΔ loss=0.00e+00 grad=0.00e+00 update=0.00e+00 score=0.00e+00 hash_mismatch=0"
+    },
+    {
+      "name": "within_group_relations_preserved",
+      "ok": true,
+      "detail": "00_r0_full:record=52; 01_r1_empty:record=0; 02_r2_tiny:record=3; 03_r3_big:record=136; 04_r4_full:record=58; 05_r5_mixed:record=28"
+    },
+    {
+      "name": "empty_round_is_noop",
+      "ok": true,
+      "detail": "01_r1_empty 参数哈希前后一致、update_norm=0"
+    },
+    {
+      "name": "empty_round_does_not_affect_next",
+      "ok": true,
+      "detail": "按 round_id 比对删除空轮变体，参数哈希全同，loss 最大差 0.00e+00"
+    },
+    {
+      "name": "worker_exit_detected_and_point_saved",
+      "ok": true,
+      "detail": "rc=2 state=interrupted committed=3 at_round=3"
+    },
+    {
+      "name": "resume_after_worker_crash_no_duplicate",
+      "ok": true,
+      "detail": "恢复段 workers=[4, 4, 4, 3, 3, 3]；vs w1 {'n_records_ref': 6, 'n_records_other': 6, 'max_abs_loss_diff': 0.0, 'max_abs_grad_norm_diff': 0.0, 'max_abs_update_norm_diff': 0.0, 'max_abs_score_diff': 0.0, 'param_hash_mismatch_rounds': 0, 'within_tol': True}"
+    },
+    {
+      "name": "reconcile_recompute_worker_recovery",
+      "ok": true,
+      "detail": "checks=10/10"
+    },
+    {
+      "name": "coordinator_hard_crash_point",
+      "ok": true,
+      "detail": "rc=137，已提交 2 轮（记录先于 checkpoint 落盘）"
+    },
+    {
+      "name": "replay_row_reorder_canonical_hash_invariant",
+      "ok": true,
+      "detail": "hash=707dcb85f8caadb8… 打乱组内/组块顺序后不变"
+    },
+    {
+      "name": "resume_after_reorder_matches_reference",
+      "ok": true,
+      "detail": "workers 段=[2, 2, 4, 4, 4, 4]；vs 原序 w1 {'n_records_ref': 6, 'n_records_other': 6, 'max_abs_loss_diff': 0.0, 'max_abs_grad_norm_diff': 0.0, 'max_abs_update_norm_diff': 0.0, 'max_abs_score_diff': 0.0, 'param_hash_mismatch_rounds': 0, 'within_tol': True}"
+    },
+    {
+      "name": "reconcile_recompute_shuffle_recovery",
+      "ok": true,
+      "detail": "max diffs={'scores_vs_checkpoint_model': 0.0, 'recompute_loss': 0.0, 'recompute_grad_norm': 0.0, 'recompute_update_norm': 0.0}"
+    },
+    {
+      "name": "resume_completed_run_is_idempotent",
+      "ok": true,
+      "detail": "records 6 -> 6"
+    },
+    {
+      "name": "reconcile_reference_run",
+      "ok": true,
+      "detail": "{'scores_vs_checkpoint_model': 0.0, 'recompute_loss': 0.0, 'recompute_grad_norm': 0.0, 'recompute_update_norm': 0.0}"
+    },
+    {
+      "name": "performance_100k_w4_speedup_ge_1.6",
+      "ok": true,
+      "detail": "加速比 1.930x（吞吐 1.930x），93995 对/轮（每照片对本组对照），w1 vs w4 参数哈希一致=True，bench rc=0"
+    }
+  ],
+  "alignment": {
+    "w2_vs_w1": {
+      "n_records_ref": 6,
+      "n_records_other": 6,
+      "max_abs_loss_diff": 0.0,
+      "max_abs_grad_norm_diff": 0.0,
+      "max_abs_update_norm_diff": 0.0,
+      "max_abs_score_diff": 0.0,
+      "param_hash_mismatch_rounds": 0,
+      "within_tol": true
+    },
+    "w3_vs_w1": {
+      "n_records_ref": 6,
+      "n_records_other": 6,
+      "max_abs_loss_diff": 0.0,
+      "max_abs_grad_norm_diff": 0.0,
+      "max_abs_update_norm_diff": 0.0,
+      "max_abs_score_diff": 0.0,
+      "param_hash_mismatch_rounds": 0,
+      "within_tol": true
+    },
+    "w4_vs_w1": {
+      "n_records_ref": 6,
+      "n_records_other": 6,
+      "max_abs_loss_diff": 0.0,
+      "max_abs_grad_norm_diff": 0.0,
+      "max_abs_update_norm_diff": 0.0,
+      "max_abs_score_diff": 0.0,
+      "param_hash_mismatch_rounds": 0,
+      "within_tol": true
+    }
+  },
+  "recovery": {
+    "worker_crash": {
+      "compare": {
+        "n_records_ref": 6,
+        "n_records_other": 6,
+        "max_abs_loss_diff": 0.0,
+        "max_abs_grad_norm_diff": 0.0,
+        "max_abs_update_norm_diff": 0.0,
+        "max_abs_score_diff": 0.0,
+        "param_hash_mismatch_rounds": 0,
+        "within_tol": true
+      },
+      "reconcile": {
+        "scores_vs_checkpoint_model": 0.0,
+        "recompute_loss": 0.0,
+        "recompute_grad_norm": 0.0,
+        "recompute_update_norm": 0.0
+      }
+    },
+    "coordinator_crash_shuffle": {
+      "hash_before": "707dcb85f8caadb8a3aa0caa3f7f1811a16ce896e8e79bfbf22f47dc56497af1",
+      "hash_after": "707dcb85f8caadb8a3aa0caa3f7f1811a16ce896e8e79bfbf22f47dc56497af1",
+      "compare": {
+        "n_records_ref": 6,
+        "n_records_other": 6,
+        "max_abs_loss_diff": 0.0,
+        "max_abs_grad_norm_diff": 0.0,
+        "max_abs_update_norm_diff": 0.0,
+        "max_abs_score_diff": 0.0,
+        "param_hash_mismatch_rounds": 0,
+        "within_tol": true
+      },
+      "reconcile": {
+        "scores_vs_checkpoint_model": 0.0,
+        "recompute_loss": 0.0,
+        "recompute_grad_norm": 0.0,
+        "recompute_update_norm": 0.0
+      }
+    }
+  },
+  "performance": {
+    "w2": {
+      "speedup_time": 1.217296550390405,
+      "speedup_throughput": 1.217296550390405,
+      "serial_median_sec": 0.1801266670008772,
+      "parallel_median_sec": 0.14797270800045226,
+      "serial_pairs_per_sec": 6261926.780638799,
+      "parallel_pairs_per_sec": 7622621.868868904,
+      "comparisons_per_round": 93995,
+      "params_hash_equal": true,
+      "meets_1_6": false,
+      "bench_pass_flag": false,
+      "loadavg": [
+        3.87744140625,
+        4.677734375,
+        5.96337890625
+      ]
+    },
+    "w3": {
+      "speedup_time": 1.5988397382810777,
+      "speedup_throughput": 1.5988397382810777,
+      "serial_median_sec": 0.1830435000010766,
+      "parallel_median_sec": 0.11448520800331607,
+      "serial_pairs_per_sec": 6162141.785932665,
+      "parallel_pairs_per_sec": 9852277.160271475,
+      "comparisons_per_round": 93995,
+      "params_hash_equal": true,
+      "meets_1_6": false,
+      "bench_pass_flag": false,
+      "loadavg": [
+        4.12744140625,
+        4.7158203125,
+        5.96923828125
+      ]
+    },
+    "w4": {
+      "speedup_time": 1.9304526353765161,
+      "speedup_throughput": 1.9304526353765161,
+      "serial_median_sec": 0.17940058300155215,
+      "parallel_median_sec": 0.09293187499861233,
+      "serial_pairs_per_sec": 6287270.537968325,
+      "parallel_pairs_per_sec": 12137277.97934608,
+      "comparisons_per_round": 93995,
+      "params_hash_equal": true,
+      "meets_1_6": true,
+      "bench_pass_flag": true,
+      "loadavg": [
+        4.12744140625,
+        4.7158203125,
+        5.96923828125
+      ]
+    }
+  },
+  "all_ok": true
+}
